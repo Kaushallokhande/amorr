@@ -8,8 +8,8 @@ export class App extends Component {
       <View>
         <ScrollView>
           {/* <Text>App</Text> */}
-          {/* <LoginForm /> */}
-          <Otp/>
+          <LoginForm />
+          {/* <Otp/> */}
         </ScrollView>
       </View>
     );
