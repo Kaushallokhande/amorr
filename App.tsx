@@ -8,11 +8,11 @@ export class App extends Component {
   render() {
     return (
       <LinearGradient className="flex-1" colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}>
-        <ScrollView>
+        <ScrollView >
           {/* <Text>App</Text> */}
-          <LoginForm />
+          {/* <LoginForm /> */}
           {/* <Otp/> */}
-          {/* <Adhaar/> */}
+          <Adhaar/>
         </ScrollView>
       </LinearGradient>
     );

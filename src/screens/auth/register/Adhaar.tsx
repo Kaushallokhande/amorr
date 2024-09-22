@@ -22,7 +22,7 @@ export default function Adhaar() {
           className="text-3xl font-bold text-center text-gray-800">
           Verify Your Aadhaar
         </Text>
-        <Text className="text-center ml-14 p-2 w-[70%]">
+        <Text className="text-center text-defaultText ml-14 p-2 w-[70%]">
           Verifying aadhar is madatory f using This Function of The App.
         </Text>
       </View>
@@ -32,7 +32,7 @@ export default function Adhaar() {
           keyboardType="Phone-pad"
           placeholder="Enter Your Aadhar Number"></TextInput>
         <Text className="text-center p-2">Or</Text>
-        <TouchableOpacity className="bg-[#D9D9D9] w-28  ml-[30%]  items-center rounded-3xl ">
+        <TouchableOpacity className="bg-[#D9D9D9] w-28 mx-auto items-center rounded-3xl ">
           <Text className="text-center p-3 text-[#1877F2]">Verify Later</Text>
         </TouchableOpacity>
 
@@ -42,10 +42,16 @@ export default function Adhaar() {
             colors={['#994ECC', '#5108C4']}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}>
-            <Text className="p-3 text-center text-[#FFFFFF]">Continute</Text>
+            <Text className="p-3 text-center text-[#FFFFFF]">Continue</Text>
           </LinearGradient>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
+
+
+/* COMMENTS BY AYUSH  */
+// text/placeholder colors everywhere are white
+// you need to give text color always to "text-defaultText"
+// Spelling of Continue is wrong
