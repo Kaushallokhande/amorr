@@ -4,6 +4,7 @@ import LoginForm from './src/screens/auth/Login/LoginForm';
 import Otp from './src/screens/auth/register/Otp';
 import LinearGradient from 'react-native-linear-gradient';
 import Adhaar from './src/screens/auth/register/Adhaar';
+import Signup from './src/screens/auth/register/SignupForm'
 export class App extends Component {
   render() {
     return (
@@ -12,7 +13,8 @@ export class App extends Component {
           {/* <Text>App</Text> */}
           {/* <LoginForm /> */}
           {/* <Otp/> */}
-          <Adhaar/>
+          {/* <Adhaar/> */}
+          <Signup/>
         </ScrollView>
       </LinearGradient>
     );
