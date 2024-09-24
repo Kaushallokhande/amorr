@@ -1,24 +1,34 @@
-import {ScrollView, Text, View} from 'react-native';
-import React, {Component} from 'react';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { ScrollView } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+
 import LoginForm from './src/screens/auth/Login/LoginForm';
 import Otp from './src/screens/auth/register/Otp';
-import LinearGradient from 'react-native-linear-gradient';
 import Adhaar from './src/screens/auth/register/Adhaar';
-import Signup from './src/screens/auth/register/SignupForm'
-export class App extends Component {
-  render() {
-    return (
-      <LinearGradient className="flex-1" colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}>
-        <ScrollView >
-          {/* <Text>App</Text> */}
-          {/* <LoginForm /> */}
-          {/* <Otp/> */}
-          {/* <Adhaar/> */}
-          <Signup/>
+import Signup from './src/screens/auth/register/SignupForm';
+
+const Stack = createStackNavigator();
+
+const App = () => {
+  return (
+    <NavigationContainer>
+      <LinearGradient
+        colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
+        style={{ flex: 1 }}
+      >
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+          <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Login" component={LoginForm} />
+            <Stack.Screen name="Otp" component={Otp} />
+            <Stack.Screen name="Adhaar" component={Adhaar} />
+            <Stack.Screen name="Signup" component={Signup} />
+          </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
-    );
-  }
-}
+    </NavigationContainer>
+  );
+};
 
 export default App;

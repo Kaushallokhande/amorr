@@ -2,7 +2,7 @@ import { View, Text, Image, TextInput, TouchableOpacity } from 'react-native';
 import React from 'react';
 import LoginImage from '../../../../assets/LoginImage.png';
 
-export default function LoginForm() {
+export default function LoginForm({ navigation }) {
   return (
     <View className="flex-1">
       <View className="w-full h-auto" style={{ borderBottomRightRadius: 60, borderBottomLeftRadius: 70, borderBottomEndRadius: 50 }} >
@@ -21,7 +21,7 @@ export default function LoginForm() {
         </TouchableOpacity>
         <View className="flex-row mt-5 justify-center">
           <Text className="text-black">Don't have an account?</Text>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Signup')}>
             <Text className="text-b-300 text-blue-300 font-bold ml-2">Signup</Text>
           </TouchableOpacity>
         </View>
