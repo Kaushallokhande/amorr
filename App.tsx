@@ -8,6 +8,7 @@ import LoginForm from './src/screens/auth/Login/LoginForm';
 import Otp from './src/screens/auth/register/Otp';
 import Adhaar from './src/screens/auth/register/Adhaar';
 import Signup from './src/screens/auth/register/SignupForm';
+import SetupInit from './src/screens/auth/register/SetupInit';
 
 const Stack = createStackNavigator();
 
@@ -18,12 +19,13 @@ const App = () => {
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
         style={{ flex: 1 }}
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-          <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
+          <Stack.Navigator initialRouteName="SetupInit" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
             <Stack.Screen name="Signup" component={Signup} />
+            <Stack.Screen name="SetupInit" component={SetupInit} />
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>

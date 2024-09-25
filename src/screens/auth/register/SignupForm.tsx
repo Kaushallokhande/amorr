@@ -145,24 +145,24 @@ const SignupForm = () => {
           </Text>
         </View>
         {/* Register Button */}
-        <TouchableOpacity
-          className="shadow"
-          style={{
-            shadowColor: '#7A00E640', // Replace with your color
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.8,
-            shadowRadius: 10,
-            elevation: 8,
-          }}
-          onPress={() => console.log('Register pressed')}>
-          <LinearGradient
-            className="rounded-xl"
-            colors={['#994ECC', '#5108C4']}
-            start={{x: 0, y: 0}}
-            end={{x: 1, y: 0}}>
-            <Text className="p-3 text-center text-[#FFFFFF]">Register</Text>
-          </LinearGradient>
-        </TouchableOpacity>
+          <TouchableOpacity
+            className="shadow"
+            style={{
+              shadowColor: '#7A00E640', // Replace with your color
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.8,
+              shadowRadius: 10,
+              elevation: 8,
+            }}
+            onPress={() => console.log('Register pressed')}>
+            <LinearGradient
+              className="rounded-xl"
+              colors={['#994ECC', '#5108C4']}
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 0}}>
+              <Text className="p-3 text-center text-[#FFFFFF]">Register</Text>
+            </LinearGradient>
+          </TouchableOpacity>
 
         {/* Sign In Link */}
         <View className="flex-row justify-center m-4">
