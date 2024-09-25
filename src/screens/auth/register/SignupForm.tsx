@@ -59,7 +59,7 @@ const SignupForm = ({ navigation }:any) => {
   const [form, setForm] = useState({
     fullName: '',
     phoneNumber: '',
-    email: '',
+    email: '', 
     password: '',
   });
 
