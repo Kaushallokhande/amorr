@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Animated, Image, Keyboard } from 'react-native';
 import SignupHome from '../../../../assets/SignupHome.png';
-import LinearGradient from 'react-native-linear-gradient';
+import AuthButton from '../../../components/AuthButton';
 const FloatingLabelInput = ({ label, placeholder, value, onChangeText, keyboardType, secureTextEntry }) => {
   const [isFocused, setIsFocused] = useState(false);
   const animatedIsFocused = useRef(new Animated.Value(value ? 1 : 0)).current;
@@ -54,7 +54,7 @@ const FloatingLabelInput = ({ label, placeholder, value, onChangeText, keyboardT
   );
 };
 
-const SignupForm = () => {
+const SignupForm = ({ navigation }:any) => {
   const [checked, setChecked] = React.useState(false);
   const [form, setForm] = useState({
     fullName: '',
@@ -145,24 +145,9 @@ const SignupForm = () => {
           </Text>
         </View>
         {/* Register Button */}
-          <TouchableOpacity
-            className="shadow"
-            style={{
-              shadowColor: '#7A00E640', // Replace with your color
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.8,
-              shadowRadius: 10,
-              elevation: 8,
-            }}
-            onPress={() => console.log('Register pressed')}>
-            <LinearGradient
-              className="rounded-xl"
-              colors={['#994ECC', '#5108C4']}
-              start={{x: 0, y: 0}}
-              end={{x: 1, y: 0}}>
-              <Text className="p-3 text-center text-[#FFFFFF]">Register</Text>
-            </LinearGradient>
-          </TouchableOpacity>
+        <View className="">
+          <AuthButton btnLabel="Register" navTo="Adhaar" navigation={navigation} />
+        </View>
 
         {/* Sign In Link */}
         <View className="flex-row justify-center m-4">

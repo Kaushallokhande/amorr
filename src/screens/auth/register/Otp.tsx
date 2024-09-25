@@ -4,7 +4,8 @@ import { View, Text, TextInput, TouchableOpacity, Image } from 'react-native';
 import OtpHome from '../../../../assets/OtpHome.png'
 import leftArrow from '../../../../assets/leftArrow.png'
 import LinearGradient from 'react-native-linear-gradient';
-const Otp = () => {
+import AuthButton from '../../../components/AuthButton';
+const Otp = ({navigation}:any) => {
     const [Otp, setOtp] = useState(['', '', '', '']);
     const [activeInput, setActiveInput] = useState<number>(0);
     const handleOtpChange = (value: any, index: any) => {
@@ -69,24 +70,9 @@ const Otp = () => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <TouchableOpacity
-                    className="shadow"
-                    style={{
-                        shadowColor: '#7A00E640', // Replace with your color
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.8,
-                        shadowRadius: 10,
-                        elevation: 8,
-                    }}
-                    onPress={() => console.log('Register pressed')}>
-                    <LinearGradient
-                        className="rounded-xl"
-                        colors={['#994ECC', '#5108C4']}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 0 }}>
-                        <Text className="p-3 text-xl text-center text-[#FFFFFF]">Submit</Text>
-                    </LinearGradient>
-                </TouchableOpacity>
+                <View className="">
+                    <AuthButton btnLabel="Submit" navTo="SetupInit" navigation={navigation} />
+                </View>
             </View>
         </View>
     );
