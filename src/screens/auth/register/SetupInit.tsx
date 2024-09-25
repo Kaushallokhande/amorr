@@ -23,7 +23,7 @@ export default function SetupInit({ navigation }) {
                         shadowRadius: 10,
                         elevation: 8,
                     }}
-                    onPress={() => console.log('Register pressed')}>
+                    onPress={() => console.log('Age nahi banaya hehe!')}>
                     <LinearGradient
                         className="rounded-xl"
                         colors={['#994ECC', '#5108C4']}
