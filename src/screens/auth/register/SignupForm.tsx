@@ -2,64 +2,15 @@ import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Animated, Image, Keyboard } from 'react-native';
 import SignupHome from '../../../../assets/SignupHome.png';
 import AuthButton from '../../../components/AuthButton';
-const FloatingLabelInput = ({ label, placeholder, value, onChangeText, keyboardType, secureTextEntry }) => {
-  const [isFocused, setIsFocused] = useState(false);
-  const animatedIsFocused = useRef(new Animated.Value(value ? 1 : 0)).current;
+import InputField from '../../../components/InputField';
 
-  useEffect(() => {
-    Animated.timing(animatedIsFocused, {
-      toValue: isFocused || value ? 1 : 0,
-      duration: 200,
-      useNativeDriver: false,
-    }).start();
-  }, [isFocused, value]);
 
-  const labelStyle = {
-    position: 'absolute',
-    left: 15,
-    top: animatedIsFocused.interpolate({
-      inputRange: [0, 1],
-      outputRange: [18, -15],
-    }),
-    fontSize: animatedIsFocused.interpolate({
-      inputRange: [0, 1],
-      outputRange: [18, 12],
-    }),
-    color: animatedIsFocused.interpolate({
-      inputRange: [0, 1],
-      outputRange: ['gray', 'black'],
-    }),
-    backgroundColor: 'transparent',
-    paddingHorizontal: 3,
-  };
-
-  return (
-    <View>
-      <Animated.Text style={labelStyle}>
-        {label}
-      </Animated.Text>
-      <TextInput
-        className="border border-[#383737] text-black bg-[#FFFFFF] rounded-2xl px-4 py-2 mb-4"
-        value={value}
-
-        placeholder={placeholder}
-        placeholderTextColor='gray'
-        onChangeText={onChangeText}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        keyboardType={keyboardType}
-        secureTextEntry={secureTextEntry}
-      />
-    </View>
-  );
-};
-
-const SignupForm = ({ navigation }:any) => {
+const SignupForm = ({ navigation }: any) => {
   const [checked, setChecked] = React.useState(false);
   const [form, setForm] = useState({
     fullName: '',
     phoneNumber: '',
-    email: '', 
+    email: '',
     password: '',
   });
 
@@ -68,7 +19,7 @@ const SignupForm = ({ navigation }:any) => {
   };
 
   return (
-    <View className="flex-1">
+    <View className="flex-1 py-[60px]">
       {/* Back Arrow */}
       <TouchableOpacity className="absolute top-4 left-4">
         <Text className="text-2xl">{'<'}</Text>
@@ -79,82 +30,62 @@ const SignupForm = ({ navigation }:any) => {
         <Image source={SignupHome} resizeMode="contain" className="w-65 h-50" />
       </View>
 
-      <View className="px-6  ">
-        {/* Title */}
-        <Text
-          style={{ fontSize: 34 }}
-          className=" text-[#383737] font-semibold text-center mb-2">
-          Register Account
-        </Text>
-        <Text
-          className="text-center  text-[#383737] mb-8 ml-1"
-          style={{ fontSize: 11.5 }}>
-          Register your account to get started with the app
-        </Text>
+      <View className="px-8 flex flex-col justify-between h-[550px]">
+        <View>
+          {/* Title */}
+          <Text
+            style={{ fontSize: 34 }}
+            className=" text-[#383737] font-semibold text-center mb-2">
+            Register Account
+          </Text>
+          <Text
+            className="text-center  text-[#383737] mb-8 ml-1"
+            style={{ fontSize: 11.5 }}>
+            Register your account to get started with the app
+          </Text>
 
-        {/* Full Name Input */}
-        <FloatingLabelInput
-          // className="border border-[#383737] bg-[#FFFFFF] rounded-2xl px-4 py-3 mb-4"
-          label="Full Name"
-          placeholder="Enter your full name"
-          value={form.fullName}
-          onChangeText={value => handleInputChange('fullName', value)}
-        />
+          {/* Full Name Input */}
+          <InputField pl="Enter Your Full Name" handleChange={handleInputChange} />
 
-        {/* Phone Number Input */}
-        <FloatingLabelInput
-          //   className="border border-[#383737] bg-[#FFFFFF] rounded-2xl px-4 py-3 mb-4"
-          label="Number"
-          placeholder="Enter your number"
-          //placeholderTextColor="gray"
-          value={form.phoneNumber}
-          onChangeText={(value) => handleInputChange('phoneNumber', value)}
-          keyboardType="numeric"
-        />
+          <InputField pl="Enter Your Mobile Number" handleChange={handleInputChange} />
 
-        {/* Email Address Input */}
-        <FloatingLabelInput
-          //className="border border-[#383737] bg-[#FFFFFF] text-[#383737] rounded-2xl px-4 py-3 mb-4"
-          label="Email Adress"
-          placeholder="Email Address"
-          // placeholderTextColor="gray"
 
-          value={form.email}
-          onChangeText={(value) => handleInputChange('email', value)}
-          keyboardType="email-address"
-        />
-
-        {/* Password Input */}
-        <FloatingLabelInput
+          {/* Password Input */}
+          {/* <FloatingLabelInput
           //className="border border-[#383737] bg-[#FFFFFF] rounded-2xl px-4 py-3 mb-6"
           label="Create Password"
           placeholder="Create Password"
           // placeholderTextColor="gray"
           value={form.password}
           onChangeText={(value) => handleInputChange('password', value)}
-        />
+        /> */}
+          <InputField pl="Enter Your Password" handleChange={handleInputChange} />
+          <InputField pl="Re-Enter Your Password" handleChange={handleInputChange} />
 
-        {/* Terms and Conditions */}
-        <View className="flex-row items-center mb-6">
+          {/* Terms and Conditions */}
+          <View className="flex-row items-center mb-6">
 
-          <Text style={{ fontSize: 12 }} className="text-sm text-gray-600 pl-5">
-            By creating an account, you are accepting{' '}
-            <Text className="font-semibold text-indigo-600">
-              Terms & Conditions
+            <Text style={{ fontSize: 12 }} className="text-sm text-gray-600 pl-5">
+              By creating an account, you are accepting{' '}
+              <Text className="font-semibold text-indigo-600">
+                Terms & Conditions
+              </Text>
             </Text>
-          </Text>
+          </View>
         </View>
-        {/* Register Button */}
-        <View className="">
-          <AuthButton btnLabel="Register" navTo="Adhaar" navigation={navigation} />
-        </View>
+        <View>
+          {/* Register Button */}
+          <View className="">
+            <AuthButton btnLabel="Register" navTo="Adhaar" navigation={navigation} />
+          </View>
 
-        {/* Sign In Link */}
-        <View className="flex-row justify-center m-4">
-          <Text className="text-gray-500">Already have an account?</Text>
-          <TouchableOpacity>
-            <Text className="text-indigo-600 ml-1">Sign in</Text>
-          </TouchableOpacity>
+          {/* Sign In Link */}
+          <View className="flex-row justify-center m-4">
+            <Text className="text-gray-500">Already have an account?</Text>
+            <TouchableOpacity>
+              <Text className="text-indigo-600 ml-1">Sign in</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </View>
