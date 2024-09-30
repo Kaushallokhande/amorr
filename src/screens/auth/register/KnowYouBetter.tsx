@@ -22,23 +22,7 @@ export default function KnowYouBetter({ navigation }: any) {
         {
             interestCategory: "Could you please specify your religion?",
             interests: ["✝️ Christianity", "🕉️ Hinduism", "🕌 Islam", "🌟 Prefer Not To Say", "🚫 Atheist", "🌏 Other"]
-        },
-        {
-            interestCategory: "Do you own a pet?",
-            interests: ["😺 Yes, Cat", "🐶 Yes, Dog", "🐰 Yes, Other", "🦖 Yes, Exotic Pets", "🐾 Yes, Both", "🚫 No"]
-        },
-        {
-            interestCategory: "Could you please specify your religion?",
-            interests: ["✝️ Christianity", "🕉️ Hinduism", "🕌 Islam", "🌟 Prefer Not To Say", "🚫 Atheist", "🌏 Other"]
-        },
-        {
-            interestCategory: "Do you own a pet?",
-            interests: ["😺 Yes, Cat", "🐶 Yes, Dog", "🐰 Yes, Other", "🦖 Yes, Exotic Pets", "🐾 Yes, Both", "🚫 No"]
-        },
-        {
-            interestCategory: "Could you please specify your religion?",
-            interests: ["✝️ Christianity", "🕉️ Hinduism", "🕌 Islam", "🌟 Prefer Not To Say", "🚫 Atheist", "🌏 Other"]
-        },
+        }
     ]
 
 
@@ -50,21 +34,18 @@ export default function KnowYouBetter({ navigation }: any) {
                     className="text-[40px] font-bold text-center text-gray-800">
                     Know You Better
                 </Text>
-                <Text className="text-center text-defaultText ml-14 p-2 w-[70%]">
+                <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
                     Please select two or more to proceed.
                 </Text>
             </View>
             <ScrollView>
-                {/* <InterestSection interestCategory="Do you own a pet?" interests={["😺 Yes, Cat", "🐶 Yes, Dog", "🐰 Yes, Other", "🦖 Yes, Exotic Pets", "🐾 Yes, Both", "🚫 No"]} />
-                <InterestSection interestCategory="Do you own a pet?" interests={["😺 Yes, Cat", "🐶 Yes, Dog", "🐰 Yes, Other", "🦖 Yes, Exotic Pets", "🐾 Yes, Both", "🚫 No"]} /> */}
-
-                {interestDemo.map((interest: any, index: any) => (
+                {interestDemo.map((index: any, interest: any) => (
                     <InterestSection key={index} interestCategory={interest.interestCategory} interests={interest.interests} />
                 ))}
             </ScrollView>
             {/* <View> */}
                 <View className="w-[90%] mx-auto p-4">
-                    <AuthButton btnLabel="Continue" navTo="Otp" navigation={navigation} />
+                    <AuthButton btnLabel="Next" navTo="YourBestShots" navigation={navigation} />
                 </View>
             {/* </View> */}
         </View>

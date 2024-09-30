@@ -38,7 +38,7 @@ export default function Education({ navigation }: any) {
                     <DropdownMenu onSelect={onSelect} items={['High School', 'Intermediate', 'Graduation', 'Post Graduation', 'Other']} />
                 </View>
                 <View className="w-full">
-                    <AuthButton btnLabel="Continue" navTo="Login" navigation={navigation} />
+                    <AuthButton btnLabel="Continue" navTo="KnowYouBetter" navigation={navigation} /> 
                 </View>
             </View>
         </View>
