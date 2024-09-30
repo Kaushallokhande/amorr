@@ -10,6 +10,8 @@ import Adhaar from './src/screens/auth/register/Adhaar';
 import Signup from './src/screens/auth/register/SignupForm';
 import SetupInit from './src/screens/auth/register/SetupInit';
 import BirthDatePage from './src/screens/BirthDatePage';
+import Gender from './src/components/Gender';
+import InputForm from './src/components/InputForm';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -20,13 +22,15 @@ const App = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="BirthDate" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="InputForm" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
             <Stack.Screen name="Signup" component={Signup} />
             <Stack.Screen name="BirthDate" component={BirthDatePage}/>
             <Stack.Screen name="SetupInit" component={SetupInit} />
+            <Stack.Screen name="Gender" component={Gender}/>
+            <Stack.Screen name="InputForm" component={InputForm}/>
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
