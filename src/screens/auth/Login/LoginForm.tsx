@@ -4,7 +4,7 @@ import LoginImage from '../../../../assets/LoginImage.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 
-export default function LoginForm({ navigation }) {
+export default function LoginForm({ navigation } : any) {
 
   const [loginWOtp, setLoginWOtp] = useState(false);
 
