@@ -10,7 +10,7 @@ import Adhaar from './src/screens/auth/register/Adhaar';
 import Signup from './src/screens/auth/register/SignupForm';
 import SetupInit from './src/screens/auth/register/SetupInit';
 import Education from './src/screens/auth/register/Education';
-
+import BirthDatePage from './src/screens/BirthDatePage';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -26,6 +26,7 @@ const App = () => {
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
             <Stack.Screen name="Signup" component={Signup} />
+            <Stack.Screen name="BirthDate" component={BirthDatePage}/>
             <Stack.Screen name="SetupInit" component={SetupInit} />
             <Stack.Screen name="SetupEducation" component={Education} />
           </Stack.Navigator>
