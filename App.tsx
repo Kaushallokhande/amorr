@@ -9,7 +9,7 @@ import Otp from './src/screens/auth/register/Otp';
 import Adhaar from './src/screens/auth/register/Adhaar';
 import Signup from './src/screens/auth/register/SignupForm';
 import SetupInit from './src/screens/auth/register/SetupInit';
-
+import BirthDatePage from './src/screens/BirthDatePage';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -20,11 +20,12 @@ const App = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="BirthDate" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
             <Stack.Screen name="Signup" component={Signup} />
+            <Stack.Screen name="BirthDate" component={BirthDatePage}/>
             <Stack.Screen name="SetupInit" component={SetupInit} />
           </Stack.Navigator>
         </ScrollView>
