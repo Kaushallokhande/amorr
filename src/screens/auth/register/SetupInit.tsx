@@ -4,7 +4,7 @@ import profileSetupImg from '../../../../assets/profileSetup.png';
 import LinearGradient from 'react-native-linear-gradient';
 import AuthButton from '../../../components/AuthButton';
 
-export default function SetupInit({ navigation }) {
+export default function SetupInit({ navigation } : any) {
     return (
         <View className="flex-1">
             <Image className="w-full h-[500px] top-1/4 m-auto absolute" source={profileSetupImg} />

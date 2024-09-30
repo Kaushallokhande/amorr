@@ -14,7 +14,7 @@ const SignupForm = ({ navigation }: any) => {
     password: '',
   });
 
-  const handleInputChange = (name, value) => {
+  const handleInputChange = (name:any, value:any) => {
     setForm({ ...form, [name]: value });
   };
 
@@ -83,7 +83,7 @@ const SignupForm = ({ navigation }: any) => {
           <View className="flex-row justify-center m-4">
             <Text className="text-gray-500">Already have an account?</Text>
             <TouchableOpacity>
-              <Text className="text-indigo-600 ml-1">Sign in</Text>
+              <Text className="text-indigo-600 ml-1 font-[500]" onPress={() => navigation.navigate('Login')}>Sign in</Text>
             </TouchableOpacity>
           </View>
         </View>
