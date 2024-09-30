@@ -6,7 +6,7 @@ import Other from '../../assets/Other.png';
 export default function Gender() {
     const [selectedGender, setSelectedGender] = useState('');
   return (
-    <View className="m-5">
+    <View className="m-2">
        <TouchableOpacity
         onPress={() => setSelectedGender('male')}
         className={`border flex-row rounded-lg p-2 m-3 border-solid ${

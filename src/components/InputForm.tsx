@@ -4,6 +4,7 @@ import {ProgressBar} from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import LookingFor from '../../assets/LookingForImg.png';
 import AuthButton from './AuthButton';
+import Gender from './Gender';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 export default function InputForm() {
   return (
@@ -17,7 +18,7 @@ export default function InputForm() {
           <ProgressBar progress={0.3} className="h-3" />
         </LinearGradient>
       </View>
-      <View className="mx-auto mt-12 p-4 items-center">
+      <View className="mx-auto mt-8 p-4 items-center">
         <Image className="" source={LookingFor} />
       </View>
       <Text className="text-defaultText text-center text-3xl font-bold">
@@ -28,7 +29,8 @@ export default function InputForm() {
         affect your feed recommendations.
       </Text>
       {/* this section is for gender selection */}
-      <View className="">
+      <Gender/>
+      <View className="mb-5 p-4">
         <AuthButton/>
       </View>
     </View>
