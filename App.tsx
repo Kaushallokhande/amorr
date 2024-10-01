@@ -13,6 +13,7 @@ import Education from './src/screens/auth/register/Education';
 import BirthDatePage from './src/screens/BirthDatePage';
 import KnowYouBetter from './src/screens/auth/register/KnowYouBetter';
 import YourBestShots from './src/screens/auth/register/YourBestShots';
+import Gender from './src/components/Gender';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -23,7 +24,7 @@ const App = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="YourBestShots" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="BirthDatePage" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
@@ -33,6 +34,8 @@ const App = () => {
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
+            <Stack.Screen name="Gender" component={Gender}/>
+            <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
 
           </Stack.Navigator>
         </ScrollView>

@@ -6,6 +6,8 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 // import { Picker } from '@react-native-picker/picker';
 import {ProgressBar} from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
+import { Picker } from '@react-native-picker/picker';
+import DropdownMenu from '../components/Dropdown';
 export default function BirthDatePage() {
   const [month, setMonth] = useState('');
   const [day, setDay] = useState('');
@@ -26,26 +28,30 @@ export default function BirthDatePage() {
           <ProgressBar progress={0.15} className="h-3" />
         </LinearGradient>
       </View>
-      <View className="items-center m-8 ">
+      <View className="items-center m-8 mt-[50px]">
         <Image className="w-full m-3" source={BirthDateImg} />
       </View>
       <Text className="text-defaultText text-center text-3xl font-bold">
         When's your Birthday?
       </Text>
-      <Text className="text-defaultText opacity-50 text-center text-sm mb-8 ">
+      <Text className="text-defaultText opacity-50 text-center text-sm mb-8 w-[80%] mx-auto">
         Your Age Information will be Updated On your Profile Page And will be
         Publicaly displayed On your Dashboard
       </Text>
       <View>
-        {/* <Picker selectedValue={month}>
-          <Picker.Item label="Month" value="" />
+        <Picker selectedValue={month}>
+          {/* <Picker.Item label="Month" value="" /> */}
+          {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((month) => (
+            <Picker.Item className="text-center text-defaultText" key={month} label={month} value={month} />
+          ))}
         </Picker>
         <Picker>
           <Picker.Item label="Day" value="" />
         </Picker>
         <Picker>
           <Picker.Item label="Year" value="" />
-        </Picker> */}
+        </Picker>
+        {/* <DropdownMenu items={} placeholder="Month" onSelect={() => {console.log("hehe")}} /> */}
 
       </View>
       <TouchableOpacity className=" justify-center mx-auto">
