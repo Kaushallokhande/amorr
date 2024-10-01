@@ -14,6 +14,7 @@ import BirthDatePage from './src/screens/BirthDatePage';
 import KnowYouBetter from './src/screens/auth/register/KnowYouBetter';
 import YourBestShots from './src/screens/auth/register/YourBestShots';
 import Gender from './src/components/GenderSection/Gender';
+import InputForm from './src/screens/auth/register/Preferences';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -34,7 +35,7 @@ const App = () => {
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
-            <Stack.Screen name="Gender" component={Gender} />
+            <Stack.Screen name="Gender" component={InputForm} />
             <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
           </Stack.Navigator>
         </ScrollView>
