@@ -18,6 +18,8 @@ export default function InputForm() {
     gender: '',
     LookingFor: '',
     location: '',
+    Height:'',
+    
   });
   const [currentStep, setCurrentStep] = useState(0);
   const info: any = {
