@@ -1,10 +1,9 @@
 import {View, Text, Image,TouchableOpacity} from 'react-native';
 import {React,useState} from 'react';
-import Male from '../../assets/Male.png';
-import Female from '../../assets/Female.png';
-import Other from '../../assets/Other.png';
-export default function Gender() {
-    const [selectedGender, setSelectedGender] = useState('');
+import Male from '../../../assets/Male.png'
+import Female from '../../../assets/Female.png';
+import Other from '../../../assets/Other.png';
+export default function Gender({selectedGender,setSelectedGender}) {
   return (
     <View className="m-2">
        <TouchableOpacity
