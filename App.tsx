@@ -11,11 +11,6 @@ import Signup from './src/screens/auth/register/SignupForm';
 import SetupInit from './src/screens/auth/register/SetupInit';
 import Education from './src/screens/auth/register/Education';
 import BirthDatePage from './src/screens/BirthDatePage';
-<<<<<<< HEAD
-import Gender from './src/components/GenderSection/Gender';
-import InputForm from './src/components/GenderSection/InputForm';
-=======
->>>>>>> 2a9f1f887984d96e8b5fa89b23906d01c759445a
 import KnowYouBetter from './src/screens/auth/register/KnowYouBetter';
 import YourBestShots from './src/screens/auth/register/YourBestShots';
 const Stack = createStackNavigator();
