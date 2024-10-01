@@ -1,0 +1,63 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+
+const PromptTextarea = ({ prompt }: any) => {
+    const [open, setOpen] = useState(false);
+    const [answer, setAnswer] = useState('');
+    const maxChars = 100;
+
+    const handleInputChange = (text: string) => {
+        if (text.length <= maxChars) {
+            setAnswer(text);
+        }
+    };
+
+    return (
+        <View className="w-full mb-3">
+            <TouchableOpacity
+                className={`bg-lightBlue rounded-xl ${open ? "pt-1 px-3 pb-3" : "p-3"} mb-1`}
+                onPress={() => setOpen(!open)}
+            >
+                <View className="py-2 text-defaultText flex flex-row w-full justify-between">
+                    <Text className="text-defaultText">{prompt || "Select a Prompt"}</Text>
+                    <Text className="text-defaultText"> {">"} </Text>
+                </View>
+
+                {open && (
+                    <>
+                        <TextInput
+                            className="text-defaultText bg-inputBg2 rounded-xl p-3"
+                            multiline
+                            placeholder="Type your answer here..."
+                            placeholderTextColor="gray"
+                            onChangeText={handleInputChange}
+                            value={answer}
+                            style={styles.textInput}
+                        />
+                        <Text
+                            style={[
+                                styles.charCount,
+                                answer.length > maxChars ? { color: 'red' } : { color: 'gray' }
+                            ]}
+                        >
+                            {answer.length}/{maxChars}
+                        </Text>
+                    </>
+                )}
+            </TouchableOpacity>
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    textInput: {
+        height: 70,
+        textAlignVertical: 'top',
+    },
+    charCount: {
+        alignSelf: 'flex-end',
+        marginTop: 5,
+    },
+});
+
+export default PromptTextarea;
