@@ -122,13 +122,13 @@ export default function InputForm() {
         <TouchableOpacity
           className="shadow w-full"
           style={{
-            shadowColor: '#7A00E640', // Replace with your color
+            shadowColor: '#7A00E640',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.8,
             shadowRadius: 10,
             elevation: 8,
           }}
-          onPress={() => handleNext()}>
+          onPress={handleNext}>
           <LinearGradient
             className="rounded-xl"
             colors={['#994ECC', '#5108C4']}
