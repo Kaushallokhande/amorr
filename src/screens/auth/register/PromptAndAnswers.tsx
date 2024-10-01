@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import AuthButton from '../../../components/AuthButton';
 import PromptTextarea from '../../../components/PromptTextarea';
 
-export default function PromptAndAnswers({ navigation }:any) {
+export default function PromptAndAnswers({ navigation }: any) {
     const prompts = [
         "Favorite Way To Spend A Weekend?",
         "What's A Small Thing That Makes Your Day Better?",
@@ -18,9 +18,9 @@ export default function PromptAndAnswers({ navigation }:any) {
 
     return (
         <View className="h-full flex-1 py-[50px]">
-            <View className="mt-[50px]">
+            <View className="mt-[50px] mb-[20px]">
                 <Text style={{ fontFamily: 'Satoshi' }} className="text-[40px] font-bold text-center text-gray-800">
-                    Know You Better
+                    Select a prompt
                 </Text>
                 <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
                     Please select two or more to proceed.
