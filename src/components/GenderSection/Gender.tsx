@@ -1,19 +1,9 @@
-<<<<<<< HEAD:src/components/GenderSection/Gender.tsx
 import {View, Text, Image,TouchableOpacity} from 'react-native';
-import {React,useState} from 'react';
+import {React, useState} from 'react';
 import Male from '../../../assets/Male.png'
 import Female from '../../../assets/Female.png';
 import Other from '../../../assets/Other.png';
 export default function Gender({selectedGender,setSelectedGender}) {
-=======
-import { View, Text, Image, TouchableOpacity } from 'react-native';
-import { React, useState } from 'react';
-import Male from '../../assets/Male.png';
-import Female from '../../assets/Female.png';
-import Other from '../../assets/Other.png';
-export default function Gender() {
-  const [selectedGender, setSelectedGender] = useState('');
->>>>>>> 2a9f1f887984d96e8b5fa89b23906d01c759445a:src/components/Gender.tsx
   return (
     <View className="m-2">
       <TouchableOpacity
