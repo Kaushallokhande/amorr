@@ -7,7 +7,7 @@ module.exports = {
         blueText: '#651BC7',
         lightGrayText: '#7D7777',
         inputBg: '#D9D9D9',
-        inputBg2: '#D4D0D6',
+        inputBg2: '#D4CFD6',
         defaultText: '#3B3535',
       },
     },
