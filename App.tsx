@@ -1,7 +1,7 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { ScrollView } from 'react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+import {ScrollView} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 import LoginForm from './src/screens/auth/Login/LoginForm';
@@ -13,8 +13,9 @@ import Education from './src/screens/auth/register/Education';
 import BirthDatePage from './src/screens/BirthDatePage';
 import KnowYouBetter from './src/screens/auth/register/KnowYouBetter';
 import YourBestShots from './src/screens/auth/register/YourBestShots';
-import Gender from './src/components/GenderSection/Gender';
+import Gender from './src/components/Preferences/Gender';
 import InputForm from './src/screens/auth/register/Preferences';
+import RelationshipChoice from './src/components/Preferences/RelationShipPreference';
 import MultipleInterests from './src/screens/auth/register/MultipleInterests';
 import PromptAndAnswers from './src/screens/auth/register/PromptAndAnswers';
 const Stack = createStackNavigator();
@@ -32,11 +33,12 @@ const App = () => {
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
             <Stack.Screen name="Signup" component={Signup} />
-            <Stack.Screen name="BirthDate" component={BirthDatePage}/>
+            <Stack.Screen name="BirthDate" component={BirthDatePage} />
             <Stack.Screen name="SetupInit" component={SetupInit} />
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="Gender" component={InputForm} />
             <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
+            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice}/>
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
             <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
