@@ -6,6 +6,7 @@ import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { ProgressBar } from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import PromptAndAnswers from './auth/register/PromptAndAnswers';
 
 export default function BirthDatePage() {
   const [birthDate, setBirthDate] = useState(new Date());
@@ -83,7 +84,7 @@ export default function BirthDatePage() {
           className="mt-6 opacity-50 rounded-2xl"
         />
       </TouchableOpacity> */}
-      <View className="mb-5 p-4 absolute bottom-[30px] w-full">
+      <View className="mt-[90px] p-4 w-full">
         <TouchableOpacity
           className="shadow w-full"
           style={{
@@ -93,7 +94,7 @@ export default function BirthDatePage() {
             shadowRadius: 10,
             elevation: 8,
           }}
-          onPress={() => {}}>
+          onPress={() => { {/* yaha pe dekhlo kya lagana hai Deepak */} }}>
           <LinearGradient
             className="rounded-xl"
             colors={['#994ECC', '#5108C4']}
