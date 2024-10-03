@@ -17,7 +17,7 @@ export default function PromptAndAnswers({ navigation }: any) {
     ];
 
     return (
-        <View className="h-full flex-1 py-[50px]">
+        <ScrollView className="h-full flex-1 py-[50px]">
             <View className="mt-[50px] mb-[20px]">
                 <Text style={{ fontFamily: 'Satoshi' }} className="text-[40px] font-bold text-center text-gray-800">
                     Select a prompt
@@ -36,6 +36,6 @@ export default function PromptAndAnswers({ navigation }: any) {
             <View className="w-[95%] mx-auto p-4">
                 <AuthButton btnLabel="Next" navTo="YourBestShots" navigation={navigation} />
             </View>
-        </View>
+        </ScrollView>
     );
 }

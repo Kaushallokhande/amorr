@@ -170,6 +170,7 @@ import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity, Alert } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import AuthButton from '../../../components/AuthButton';
+import { ScrollView } from 'react-native-gesture-handler';
 
 export default function YourBestShots({ navigation }: any) {
     const [selectedImages, setSelectedImages] = useState<any[]>([]);
@@ -208,7 +209,7 @@ export default function YourBestShots({ navigation }: any) {
     };
 
     return (
-        <View className="h-full flex-1 py-[50px]">
+        <ScrollView className="h-full flex-1 py-[50px]">
             <View className="mt-[50px]">
                 <Text
                     style={{ fontFamily: 'Satoshi' }}
@@ -258,8 +259,8 @@ export default function YourBestShots({ navigation }: any) {
             </View>
 
             <View className="w-[90%] mx-auto p-4">
-                <AuthButton btnLabel="Next" navTo="KnowYouBetter" navigation={navigation} />
+                <AuthButton btnLabel="Next" navTo="PromptAndAnswers" navigation={navigation} />
             </View>
-        </View>
+        </ScrollView>
     );
 }
