@@ -184,6 +184,8 @@ import PromptAndAnswers from './src/screens/auth/register/PromptAndAnswers';
 
 // Main components
 import MatchPage from './src/screens/Main/MatchPage/MatchPage';
+import CoverImage from './src/components/ProfileSection/CoverImage';
+import ProfileDescription from './src/components/ProfileSection/ProfileDescription';
 
 const Stack = createStackNavigator();
 
@@ -215,6 +217,9 @@ const App = () => {
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchFlow} />
+            <Stack.Screen name="CoverImage" component={CoverImage} />
+            <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
+
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
