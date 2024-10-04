@@ -7,10 +7,10 @@ export default function InterestSection({ interestCategory, interests, key }: an
     const [selectedInterest, setSelectedInterest] = useState([]);
 
     return (
-        <View className="py-7 border-b w-[90%] mx-auto" key={key}>
+        <View className="py-7 border-b w-[90%] mx-auto">
             <Text className="text-xl p-3 text-defaultText">{interestCategory}</Text>
             <View className="flex flex-row flex-wrap">
-                {interests?.map((index: any, interest: any ) => (
+                {interests?.map((interest: any,index: any) => (
                     <InterestCapsule
                         index={index}
                         interest={interest}

@@ -18,23 +18,25 @@ export default function PromptAndAnswers({ navigation }: any) {
 
     return (
         <ScrollView className="h-full flex-1 py-[50px]">
-            <View className="mt-[50px] mb-[20px]">
-                <Text style={{ fontFamily: 'Satoshi' }} className="text-[40px] font-bold text-center text-gray-800">
-                    Select a prompt
-                </Text>
-                <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
-                    Please select two or more to proceed.
-                </Text>
-            </View>
-            <ScrollView>
-                <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
-                    {prompts.map((prompt, index) => (
-                        <PromptTextarea key={index} prompt={prompt} />
-                    ))}
+            <View className="w-full h-auto pb-[70px]">
+                <View className="mb-[20px]">
+                    <Text style={{ fontFamily: 'Satoshi' }} className="text-[40px] font-bold text-center text-gray-800">
+                        Select a prompt
+                    </Text>
+                    <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
+                        Please select two or more to proceed.
+                    </Text>
                 </View>
-            </ScrollView>
-            <View className="w-[95%] mx-auto p-4">
-                <AuthButton btnLabel="Next" navTo="YourBestShots" navigation={navigation} />
+                <ScrollView>
+                    <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
+                        {prompts.map((prompt, index) => (
+                            <PromptTextarea key={index} prompt={prompt} />
+                        ))}
+                    </View>
+                </ScrollView>
+                <View className="w-[95%] mx-auto p-4">
+                    <AuthButton btnLabel="Next" navTo="YourBestShots" navigation={navigation} />
+                </View>
             </View>
         </ScrollView>
     );

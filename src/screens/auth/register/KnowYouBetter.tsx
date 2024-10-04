@@ -39,7 +39,7 @@ export default function KnowYouBetter({ navigation }: any) {
                 </Text>
             </View>
             <ScrollView>
-                {interestDemo?.map((index: any, interest: any) => (
+                {interestDemo?.map((interest: any, index: any ) => (
                     <InterestSection key={index} interestCategory={interest.interestCategory} interests={interest.interests} />
                 ))}
             </ScrollView>
