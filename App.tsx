@@ -18,6 +18,8 @@ import InputForm from './src/screens/auth/register/Preferences';
 import RelationshipChoice from './src/components/Preferences/RelationShipPreference';
 import MultipleInterests from './src/screens/auth/register/MultipleInterests';
 import PromptAndAnswers from './src/screens/auth/register/PromptAndAnswers';
+import CoverImage from './src/components/ProfileSection/CoverImage';
+import ProfileDescription from './src/components/ProfileSection/ProfileDescription';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -28,7 +30,7 @@ const App = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="PromptAndAnswers" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="ProfileDescription" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
@@ -43,6 +45,9 @@ const App = () => {
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
             <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
             <Stack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+            <Stack.Screen name="CoverImage" component={CoverImage} />
+            <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
+
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
