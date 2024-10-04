@@ -26,6 +26,8 @@ DerivedData
 #
 build/
 .idea
+.yarn/*
+.bundle
 .gradle
 local.properties
 *.iml
@@ -33,7 +35,7 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
-
+package-lock.json
 # node.js
 #
 node_modules/
