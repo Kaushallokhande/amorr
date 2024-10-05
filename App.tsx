@@ -181,11 +181,13 @@ import InputForm from './src/screens/auth/register/Preferences';
 import RelationshipChoice from './src/components/Preferences/RelationShipPreference';
 import MultipleInterests from './src/screens/auth/register/MultipleInterests';
 import PromptAndAnswers from './src/screens/auth/register/PromptAndAnswers';
+import PhotoGallery from './src/components/ProfileSection/PhotoGallery';
 
 // Main components
 import MatchPage from './src/screens/Main/MatchPage/MatchPage';
 import CoverImage from './src/components/ProfileSection/CoverImage';
 import ProfileDescription from './src/components/ProfileSection/ProfileDescription';
+import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 
 const Stack = createStackNavigator();
 
@@ -198,7 +200,7 @@ const App = () => {
       >
 
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="HomeMatchPage" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="PersonalProfile" screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
@@ -214,11 +216,14 @@ const App = () => {
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
             <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
             <Stack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+            <Stack.Screen name="PhotoGallery" component={PhotoGallery} />
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchFlow} />
             <Stack.Screen name="CoverImage" component={CoverImage} />
             <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
+            <Stack.Screen name="PersonalProfile" component={PersonalProfile}/>
+
 
           </Stack.Navigator>
         </ScrollView>

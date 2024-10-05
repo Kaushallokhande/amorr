@@ -20,7 +20,7 @@ export default function ({coverImage, ProfileImage}) {
       </Svg>
       <View className="absolute bottom-[-60] left-[30%] transform -translate-x-[50%]">
         <Image
-          className="h-36 w-36 rounded-full border-4 border-white"
+          className="h-36 w-36  rounded-full border-4 border-white"
           source={Female}
         />
       </View>
