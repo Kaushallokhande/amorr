@@ -63,7 +63,7 @@ const MatchPage = () => {
             <ScrollView>
                 <TopBar profileImg={userIcon} />
                 {partners.map((partner: any, index: any) => (
-                    <View className={`${partners.length > 1 && "mb-[140px]"}`}>
+                    <View key={index} className={`${partners.length > 1 && "mb-[140px]"}`}>
                         <ProfileCard partner={partner} />
                     </View>
                 ))}
