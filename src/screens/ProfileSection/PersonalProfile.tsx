@@ -1,19 +1,18 @@
-import React from 'react';
-import { View, Text } from 'react-native';
-import BirthDateImg from '../../../assets/BirthdateImg.png'
-import AyushImage from '../../../assets/AyushProfile.png'
+import React, {useState} from 'react';
+import {View, ScrollView} from 'react-native';
+import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
-import { ScrollView } from 'react-native-gesture-handler';
 import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
-import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
+import CircularProgressBar from '../../components/CirularProgressBar';
+import ProfileIcon from '../../../assets/ProfileIcon.png';
+import ImagePicker from '../../components/ProfileSection/ImagePicker';
 
-export default function PersonalProfile() {
-  const ph = [
-    AyushImage,
-    AyushImage,
-    AyushImage
-  ];
+export default function PersonalProfile({coverImage, PersonalProfile}) {
+  // Manage state for the photos array
+  const [photos, setPhotos] = useState([AyushImage, AyushImage]);
+
+  const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
 
   const pr = [
     {
@@ -30,16 +29,36 @@ export default function PersonalProfile() {
     },
   ];
 
+  // Function to add a new photo to the photos array
+  const handlePhotoUpload = newPhoto => {
+    setPhotos([...photos, newPhoto]); // Update the state with the new photo
+  };
+
   return (
-    <View>
-      <Text className="text-defaultText">Personal Profile</Text>
-      <CoverImage/>
-   
-      <ProfileDescription/>
-      {ph.length >= 3 && ph.length >= pr.length &&
-        ph.map((item, index) => (
-          <PhotoGallery ph={item} pr={pr[index]} />
-        ))}
-    </View>
+    <ScrollView className="">
+      <View className="relative">
+        <CoverImage coverImage={coverImage} />
+        <CircularProgressBar
+          width={150}
+          progress={60}
+          ProfileImage={ProfileImage}
+        />
+      </View>
+      <View className="translate-y-12 m-2">
+        <ProfileDescription />
+      </View>
+
+      {/* Render PhotoGallery for each photo */}
+      {photos.map((item, index) => (
+        <PhotoGallery key={index} ph={item} pr={pr[index]} />
+      ))}
+
+      {/* Conditionally render ImagePicker if there are less than 3 photos */}
+      {photos.length < 3 && (
+        <View className="">
+          <ImagePicker/>
+        </View>
+      )}
+    </ScrollView>
   );
 }

@@ -6,10 +6,10 @@ export default function ProfileDescription({Description,ProfileName,ProfileLocat
   return (
     <View>
       <View className="">
-        <Text className="text-defaultText text-2xl text-center">Deepak kumar shah | 21 🌟 </Text>
+        <Text className="text-defaultText text-2xl font-bold text-center">Deepak kumar shah | 21 🌟 </Text>
       </View>
       
-        <Text className="text-center pt-1 text-defaultText">Location</Text>
+        <Text className="text-center pt-1 text-defaultText">Location, Uttar Pradesh</Text>
      
       <View className="m-2 p-1">
         <Text className="text-defaultText">
@@ -47,7 +47,7 @@ export default function ProfileDescription({Description,ProfileName,ProfileLocat
       <View>
         <Text className="text-defaultText ml-2 p-2 text-2xl">My Interest</Text>
         {a && a.length > 0 && (
-          <View className="flex ml-3 rounded-lg flex-row flex-wrap">
+          <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
           
             {a.map((info:Any, index:Any) => (
               <Text key={index} className="text-defaultText  bg-white border-violet-600 p-2 m-1 rounded-2xl border ">

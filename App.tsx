@@ -1,8 +1,10 @@
-
 import React from 'react';
-import { NavigationContainer, useNavigationState } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { ScrollView, Text, View } from 'react-native';
+import {
+  NavigationContainer,
+  useNavigationState,
+} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+import {ScrollView, Text, View} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Import your Navbar
@@ -34,7 +36,6 @@ import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 const Stack = createStackNavigator();
 
 const App = () => {
-
   // const routesWithNavbar = ['HomeMatchPage', 'CoverImage', 'ProfileDescription']; // Adjust as needed
 
   // // To track the route name, use useNavigationState
@@ -46,16 +47,17 @@ const App = () => {
   // // Conditionally show the Navbar
   // const shouldShowNavbar = routesWithNavbar.includes(currentRouteName);
 
-
   return (
     <NavigationContainer>
       <LinearGradient
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
-        style={{ flex: 1 }}
-      >
-
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="text-defaultText">
-          <Stack.Navigator initialRouteName="PersonalProfile" screenOptions={{ headerShown: false }}>
+        style={{flex: 1}}>
+        <ScrollView
+          contentContainerStyle={{flexGrow: 1}}
+          className="text-defaultText">
+          <Stack.Navigator
+            initialRouteName="PersonalProfile"
+            screenOptions={{headerShown: false}}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
@@ -66,22 +68,33 @@ const App = () => {
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="Gender" component={InputForm} />
             <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
-            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
+            <Stack.Screen
+              name="RelationShipPreferences"
+              component={RelationshipChoice}
+            />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
-            <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
-            <Stack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+            <Stack.Screen
+              name="MultipleInterests"
+              component={MultipleInterests}
+            />
+            <Stack.Screen
+              name="PromptAndAnswers"
+              component={PromptAndAnswers}
+            />
             <Stack.Screen name="PhotoGallery" component={PhotoGallery} />
+            <Stack.Screen name="PersonalProfile" component={PersonalProfile} />
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
             <Stack.Screen name="CoverImage" component={CoverImage} />
-            <Stack.Screen name="ProfileDescription" component={ProfileDescription} />
-
+            <Stack.Screen
+              name="ProfileDescription"
+              component={ProfileDescription}
+            />
           </Stack.Navigator>
         </ScrollView>
         {/* {shouldShowNavbar && <Navbar />} */}
-
       </LinearGradient>
     </NavigationContainer>
   );
@@ -101,4 +114,3 @@ const App = () => {
 // };
 
 export default App;
-
