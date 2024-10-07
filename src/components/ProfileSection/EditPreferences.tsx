@@ -1,0 +1,397 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+} from 'react-native';
+import {IoIosArrowForward} from 'react-icons/io';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {Button} from 'react-native-paper';
+
+const EditPreferences = ({}) => {
+  const [preferences, setPreferences] = useState({
+    gender: 'Male',
+    lookingFor: 'Female',
+    relationshipType: 'Situationship',
+    ageRange: '25-30',
+  });
+  const [isEditing, setIsEditing] = useState({
+    gender: false,
+    lookingFor: false,
+    relationshipType: false,
+    ageRange: false,
+  });
+  const [lifeStyle, setLifeStyle] = useState({
+    smoke: 'yes',
+    Religion: 'Hindu',
+    Pet: 'dog',
+    Alcohol: 'Yes',
+    Exercise: 'Yes',
+    Wheather: 'Winter',
+  });
+  const [interests, setInterests] = useState([
+    'Gaming',
+    'Basketball',
+    'Singing',
+  ]);
+  const [newInterest, setNewInterest] = useState(''); // New interest to be added
+  const [languages, setLanguages] = useState(['English', 'Hindi']); // State for languages
+  const [newLanguage, setNewLanguage] = useState(''); // New language to be added
+  const [isLifeStyleEditing, setIsLifeStyleEditing] = useState({
+    smoke: false,
+    Religion: false,
+    Pet: false,
+    Alcohol: false,
+    Exercise: false,
+    Wheather: false,
+  });
+  const toggleEditing = field => {
+    setIsEditing(prev => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+    setIsLifeStyleEditing(prev => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+  };
+  const handleChange = (field, value) => {
+    setPreferences(prev => ({
+      ...prev,
+      [field]: value,
+    }));
+    setIsEditing(prev => ({
+      ...prev,
+      [field]: false,
+    }));
+    setLifeStyle(prev => ({
+      ...prev,
+      [field]: value,
+    }));
+    setIsLifeStyleEditing(prev => ({
+      ...prev,
+      [field]: false,
+    }));
+  };
+  // Function to add a new interest
+  const handleAddInterest = () => {
+    if (newInterest.trim()) {
+      setInterests([...interests, newInterest.trim()]);
+      setNewInterest(''); // Clear input field after adding
+    }
+  };
+
+  // Function to remove an interest
+  const handleRemoveInterest = interestToRemove => {
+    setInterests(interests.filter(interest => interest !== interestToRemove));
+  };
+
+  const handleAddLanguage = () => {
+    if (newLanguage.trim()) {
+      setLanguages([...languages, newLanguage.trim()]);
+      setNewLanguage(''); // Clear input field after adding
+    }
+  };
+  const handleRemoveLanguage = languageToRemove => {
+    setLanguages(languages.filter(language => language !== languageToRemove));
+  };
+
+  return (
+    <ScrollView className="p-5 h-full">
+      <View className="bg-[#F5E0F7] rounded-2xl p-5">
+        <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
+          Preferences:
+        </Text>
+
+        {/* Gender Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('gender')}>
+          <Text className="text-base text-defaultText">
+            What Is Your Gender?
+          </Text>
+          {isEditing.gender ? (
+            <View>
+              <Button onPress={() => handleChange('gender', 'Male')}>
+                Male
+              </Button>
+              <Button onPress={() => handleChange('gender', 'Female')}>
+                Female
+              </Button>
+              <Button onPress={() => handleChange('gender', 'NonBinary')}>
+                Non-Binary
+              </Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {preferences.gender} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Looking For Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('lookingFor')}>
+          <Text className="text-base text-defaultText">Looking For?</Text>
+          {isEditing.lookingFor ? (
+            <View>
+              <Button onPress={() => handleChange('lookingFor', 'Male')}>
+                Male
+              </Button>
+              <Button onPress={() => handleChange('lookingFor', 'Female')}>
+                Female
+              </Button>
+              <Button onPress={() => handleChange('lookingFor', 'NonBinary')}>
+                Non-Binary
+              </Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {preferences.lookingFor} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Relationship Type Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('relationshipType')}>
+          <Text className="text-base text-defaultText">Relationship Type?</Text>
+          {isEditing.relationshipType ? (
+            <View>
+              <Button
+                onPress={() => handleChange('relationshipType', 'Casual')}>
+                Casual
+              </Button>
+              <Button
+                onPress={() => handleChange('relationshipType', 'Serious')}>
+                Serious
+              </Button>
+              <Button
+                onPress={() =>
+                  handleChange('relationshipType', 'Situationship')
+                }>
+                Situationship
+              </Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {preferences.relationshipType} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Age Range Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('ageRange')}>
+          <Text className="text-base text-defaultText">
+            Preferred Age Range
+          </Text>
+          {isEditing.ageRange ? (
+            <View>
+              <Button onPress={() => handleChange('ageRange', '18-24')}>
+                18-24
+              </Button>
+              <Button onPress={() => handleChange('ageRange', '25-30')}>
+                25-30
+              </Button>
+              <Button onPress={() => handleChange('ageRange', '30-40')}>
+                30-40
+              </Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {preferences.ageRange} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+      </View>
+      <View className="bg-[#F5E0F7] mt-5 rounded-2xl p-5">
+        <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
+          LifeStyle:
+        </Text>
+
+        {/* Gender Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('smoke')}>
+          <Text className="text-base text-defaultText">Do you smoke?</Text>
+          {isLifeStyleEditing.smoke ? (
+            <View>
+              <Button onPress={() => handleChange('smoke', 'Yes')}>Yes</Button>
+              <Button onPress={() => handleChange('smoke', 'No')}>No</Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {lifeStyle.smoke} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Looking For Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('Religion')}>
+          <Text className="text-base text-defaultText">Religion</Text>
+          {isLifeStyleEditing.Religion ? (
+            <View>
+              <Button onPress={() => handleChange('Religion', 'Hindu')}>
+                Hindu
+              </Button>
+              <Button onPress={() => handleChange('Religion', 'Muslim')}>
+                Muslim
+              </Button>
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {lifeStyle.Religion} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Relationship Type Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('Pet')}>
+          <Text className="text-base text-defaultText">Pet</Text>
+          {isLifeStyleEditing.Pet ? (
+            <View>
+              <Button onPress={() => handleChange('Pet', 'Dog')}>Dog</Button>
+              <Button onPress={() => handleChange('Pet', 'Cat')}>Cat</Button>
+              {/* <Button onPress={() => handleChange('relationshipType', 'Situationship')}>Situationship</Button> */}
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">{lifeStyle.Pet} ➡️</Text>
+          )}
+        </TouchableOpacity>
+
+        {/* Age Range Section */}
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('Alcohol')}>
+          <Text className="text-base text-defaultText">Alcohol</Text>
+          {isLifeStyleEditing.Alcohol ? (
+            <View>
+              <Button onPress={() => handleChange('Alcohol', 'Yes')}>
+                Yes
+              </Button>
+              <Button onPress={() => handleChange('Alcohol', 'No')}>No</Button>
+              {/* <Button onPress={() => handleChange('Alochol', '30-40')}>30-40</Button> */}
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {lifeStyle.Alcohol} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('Exercise')}>
+          <Text className="text-base text-defaultText">Exercise</Text>
+          {isLifeStyleEditing.Exercise ? (
+            <View>
+              <Button onPress={() => handleChange('Excercise', 'Yes')}>
+                Yes
+              </Button>
+              <Button onPress={() => handleChange('Exercise', 'No')}>No</Button>
+              {/* <Button onPress={() => handleChange('Alochol', '30-40')}>30-40</Button> */}
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {lifeStyle.Exercise} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+        <TouchableOpacity
+          className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
+          onPress={() => toggleEditing('Wheather')}>
+          <Text className="text-base text-defaultText">Wheather</Text>
+          {isLifeStyleEditing.Wheather ? (
+            <View>
+              <Button onPress={() => handleChange('Wheather', 'Winter')}>
+                Winter
+              </Button>
+              <Button onPress={() => handleChange('Wheather', 'Summer')}>
+                Summer
+              </Button>
+              <Button onPress={() => handleChange('Wheather', 'Rainy')}>
+                Rainy
+              </Button>
+              {/* <Button onPress={() => handleChange('Alochol', '30-40')}>30-40</Button> */}
+            </View>
+          ) : (
+            <Text className="text-base text-gray-500">
+              {lifeStyle.Wheather} ➡️
+            </Text>
+          )}
+        </TouchableOpacity>
+      </View>
+      <View className="bg-[#F5E0F7] mt-5 rounded-2xl p-5">
+        <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
+          Interests:
+        </Text>
+
+        {/* List of interests */}
+        <View className="flex-row flex-wrap">
+          {interests.map((interest, index) => (
+            <TouchableOpacity
+              key={index}
+              onPress={() => handleRemoveInterest(interest)}
+              className=" p-1 m-1 bg-white rounded-lg">
+              <Text className=" text-gray-500">{interest} ✖️</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Input for adding new interests */}
+        <View className="flex-row justify-between items-center mt-4">
+          <TextInput
+            value={newInterest}
+            onChangeText={setNewInterest}
+            placeholder="Add a new interest"
+            className="border rounded-lg p-2 flex-grow mr-2"
+          />
+          <Button mode="contained" onPress={handleAddInterest}>
+            Add
+          </Button>
+        </View>
+      </View>
+      <View className="bg-[#F5E0F7] mt-4 p-5 mb-9 rounded-lg">
+        <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
+          Languages:
+        </Text>
+
+        {/* List of languages */}
+        <View className="flex-row flex-wrap">
+          {languages.map((language, index) => (
+            <TouchableOpacity
+              key={index}
+              onPress={() => handleRemoveLanguage(language)}
+              className="m-1 p-1 bg-white rounded-lg">
+              <Text className="text-gray-500">{language} ✖️</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Input for adding new languages */}
+        <View className="flex-row justify-between items-center mt-4">
+          <TextInput
+            value={newLanguage}
+            onChangeText={setNewLanguage}
+            placeholder="Add a new language"
+            className="border rounded-lg p-2 flex-grow mr-2"
+          />
+          <Button mode="contained" onPress={handleAddLanguage}>
+            Add
+          </Button>
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+export default EditPreferences;

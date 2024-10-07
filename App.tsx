@@ -32,6 +32,7 @@ import MatchPage from './src/screens/Main/MatchPage/MatchPage';
 import CoverImage from './src/components/ProfileSection/CoverImage';
 import ProfileDescription from './src/components/ProfileSection/ProfileDescription';
 import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
+import EditPreferences from './src/components/ProfileSection/EditPreferences';
 
 const Stack = createStackNavigator();
 
@@ -56,7 +57,7 @@ const App = () => {
           contentContainerStyle={{flexGrow: 1}}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="PersonalProfile"
+            initialRouteName="EditPreferences"
             screenOptions={{headerShown: false}}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
@@ -87,11 +88,12 @@ const App = () => {
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
-            <Stack.Screen name="CoverImage" component={CoverImage} />
+            {/* <Stack.Screen name="CoverImage" component={CoverImage} /> */}
             <Stack.Screen
               name="ProfileDescription"
               component={ProfileDescription}
             />
+            <Stack.Screen name="EditPreferences" component={EditPreferences}/>
           </Stack.Navigator>
         </ScrollView>
         {/* {shouldShowNavbar && <Navbar />} */}
