@@ -9,6 +9,7 @@ import {
 import {IoIosArrowForward} from 'react-icons/io';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {Button} from 'react-native-paper';
+import EditPersonalInfo from './EditPersonalInfo';
 
 const EditPreferences = ({}) => {
   const [preferences, setPreferences] = useState({
@@ -97,9 +98,23 @@ const EditPreferences = ({}) => {
   const handleRemoveLanguage = languageToRemove => {
     setLanguages(languages.filter(language => language !== languageToRemove));
   };
+ //state for changing personal info
+  const [personalInfo, setPersonalInfo] = useState({
+    name: 'Ayush Awasthi',
+    age: '20',
+    location: 'Lucknow, Uttar Pradesh',
+    bio: "Hey, I'm Ayush, Just Another Soul Wandering Through The Labyrinth Of Dating Apps...",
+    height: '178',
+    birthday: '8 Oct, 2005',
+    education: 'Higher Education',
+  });
 
   return (
-    <ScrollView className="p-5 h-full">
+    <ScrollView className="p-3 h-full">
+      <EditPersonalInfo
+        personalInfo={personalInfo}
+        setPersonalInfo={setPersonalInfo}
+      />
       <View className="bg-[#F5E0F7] rounded-2xl p-5">
         <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
           Preferences:
@@ -353,7 +368,8 @@ const EditPreferences = ({}) => {
             value={newInterest}
             onChangeText={setNewInterest}
             placeholder="Add a new interest"
-            className="border rounded-lg p-2 flex-grow mr-2"
+            placeholderTextColor={'gray'}
+            className="border text-defaultText rounded-lg p-2 flex-grow mr-2"
           />
           <Button mode="contained" onPress={handleAddInterest}>
             Add
@@ -361,7 +377,7 @@ const EditPreferences = ({}) => {
         </View>
       </View>
       <View className="bg-[#F5E0F7] mt-4 p-5 mb-9 rounded-lg">
-        <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
+        <Text className="text-lg  text-defaultText font-bold mb-3">
           Languages:
         </Text>
 
@@ -383,7 +399,8 @@ const EditPreferences = ({}) => {
             value={newLanguage}
             onChangeText={setNewLanguage}
             placeholder="Add a new language"
-            className="border rounded-lg p-2 flex-grow mr-2"
+            placeholderTextColor={'gray'}
+            className="border text-defaultText rounded-lg p-2 flex-grow mr-2"
           />
           <Button mode="contained" onPress={handleAddLanguage}>
             Add

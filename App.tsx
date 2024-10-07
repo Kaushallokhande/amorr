@@ -33,6 +33,7 @@ import CoverImage from './src/components/ProfileSection/CoverImage';
 import ProfileDescription from './src/components/ProfileSection/ProfileDescription';
 import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 import EditPreferences from './src/components/ProfileSection/EditPreferences';
+import EditProfile from './src/screens/ProfileSection/EditProfile';
 
 const Stack = createStackNavigator();
 
@@ -57,7 +58,7 @@ const App = () => {
           contentContainerStyle={{flexGrow: 1}}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="EditPreferences"
+            initialRouteName="EditProfile"
             screenOptions={{headerShown: false}}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
@@ -93,7 +94,7 @@ const App = () => {
               name="ProfileDescription"
               component={ProfileDescription}
             />
-            <Stack.Screen name="EditPreferences" component={EditPreferences}/>
+            <Stack.Screen name="EditProfile" component={EditProfile}/>
           </Stack.Navigator>
         </ScrollView>
         {/* {shouldShowNavbar && <Navbar />} */}
