@@ -7,6 +7,7 @@ import {RxCross2} from 'react-icons/rx';
 import EditPreferences from '../../components/ProfileSection/EditPreferences';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfilePhoto from '../../components/ProfilePhoto';
+import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider'
 export default function EditProfile() {
   const [newCoverImage, setNeCoverImage] = useState(null);
   return (
@@ -27,6 +28,7 @@ export default function EditProfile() {
       </View>
 
       <EditPreferences />
+      <BottomToUpSlider width={350}/>
     </ScrollView>
   );
 }

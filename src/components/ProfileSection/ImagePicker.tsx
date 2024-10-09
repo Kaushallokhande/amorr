@@ -3,7 +3,7 @@ import {View, Text, Image, TouchableOpacity, Alert} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
 import {useState} from 'react';
 import {ScrollView} from 'react-native-gesture-handler';
-export default function ImagePicker() {
+export default function ImagePicker({maxImages,layoutStyle}) {
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const handleImagePicker = ({onPhotoUpload}) => {
     launchImageLibrary(
@@ -59,11 +59,11 @@ export default function ImagePicker() {
   return (
     <ScrollView className=" h-full flex-1">
       <View className="w-[90%] mx-auto p-4">
-        <View className="flex flex-row flex-wrap justify-center">
-          {Array.from({length: 1}).map((_, index) => {
+        <View style={layoutStyle} className="">
+          {Array.from({length: maxImages}).map((_, index) => {
             const image = selectedImages[index];
             return (
-              <View key={index} className="w-[100%] h-[300px] m-1 relative">
+              <View key={index} style={{width:layoutStyle.width,height:layoutStyle.height}} className=" m-1 relative">
                 {image ? (
                   <>
                     <Image

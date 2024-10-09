@@ -10,6 +10,8 @@ import {IoIosArrowForward} from 'react-icons/io';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {Button} from 'react-native-paper';
 import EditPersonalInfo from './EditPersonalInfo';
+import ImagePicker from './ImagePicker';
+import { width } from '@fortawesome/free-solid-svg-icons/fa0';
 
 const EditPreferences = ({}) => {
   const [preferences, setPreferences] = useState({
@@ -115,6 +117,8 @@ const EditPreferences = ({}) => {
         personalInfo={personalInfo}
         setPersonalInfo={setPersonalInfo}
       />
+      <ImagePicker maxImages={4} layoutStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' ,width: '100%'}} />
+
       <View className="bg-[#F5E0F7] rounded-2xl p-5">
         <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
           Preferences:
