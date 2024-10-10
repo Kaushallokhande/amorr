@@ -25,7 +25,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
           cx={width / 2}
           cy={width / 2}
           r={radius}
-          stroke="#4caf50" // Progress color
+          stroke="#651BC7" // Progress color
           strokeWidth="10"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}

@@ -10,7 +10,7 @@ import ImagePicker from '../../components/ProfileSection/ImagePicker';
 
 export default function PersonalProfile({coverImage, PersonalProfile}) {
   // Manage state for the photos array
-  const [photos, setPhotos] = useState([AyushImage, AyushImage]);
+  const [photos, setPhotos] = useState([AyushImage, ]);
 
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
 
