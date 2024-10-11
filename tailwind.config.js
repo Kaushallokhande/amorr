@@ -4,12 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        defaultText: '#3B3535',
         blueText: '#651BC7',
+
         lightBlue: '#F5E0F7',
         lightGrayText: '#7D7777',
+
         inputBg: '#D9D9D9',
         inputBg2: '#D4CFD5',
-        defaultText: '#3B3535',
+
+        chatUser: '#E9A8F2',
+        chatPartner: '#F6E1F7',
       },
     },
   },

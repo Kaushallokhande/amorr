@@ -35,6 +35,7 @@ export default function ProfileCard({ partner }: any) {
                     <View className="p-4 flex flex-row justify-around">
                         {partner.images.map((img: any, index: any) => (
                             <View
+                                key={index}
                                 className={` h-[12px] rounded-full transition-all ${curImg == index ? "bg-blueText" : "bg-inputBg"}`}
                                 style={{ width: `${100 / Math.min(partner.images.length, 6) - 2}%` }}
                             ></View>

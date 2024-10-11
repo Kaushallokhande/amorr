@@ -10,7 +10,7 @@ import premiumIcon from '../../assets/premiumBtn.png'
 import profileIcon from '../../assets/profileBtn.png'
 import LinearGradient from 'react-native-linear-gradient';
 
-const Navbar = () => {
+const Navbar = ({navigation} : any) => {
     return (
         <LinearGradient
             className="w-full h-[12vh] z-[10] flex-row justify-between items-center p-4 py-3 absolute bottom-0"
@@ -37,7 +37,7 @@ const Navbar = () => {
                         <Image className="" source={premiumIcon} />
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('PersonalProfile')}>
                     <Text className="text-defaultText h-full pt-[50%]">
                         <Image className="" source={profileIcon} />
                     </Text>

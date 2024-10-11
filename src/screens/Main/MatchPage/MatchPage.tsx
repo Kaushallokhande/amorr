@@ -9,7 +9,7 @@ import partnerImg1 from '../../../../assets/partner1.jpeg';
 import partnerImg2 from '../../../../assets/partner2.jpg';
 import partnerImg3 from '../../../../assets/partner3.jpg';
 
-const MatchPage = () => {
+const MatchPage = ({ navigation }: any) => {
 
     const partners = [
         {
@@ -59,7 +59,7 @@ const MatchPage = () => {
 
     return (
         <View className="flex-1">
-            <Navbar />
+            <Navbar navigation={navigation} />
             <ScrollView>
                 <TopBar profileImg={userIcon} />
                 {partners.map((partner: any, index: any) => (
