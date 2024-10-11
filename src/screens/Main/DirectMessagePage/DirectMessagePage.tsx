@@ -43,7 +43,7 @@ export default function DirectMessagePage({ navigation }: any) {
 
     return (
         <View>
-            <View>
+            <View className="flex h-full">
                 <View className="flex flex-row items-center p-4 gap-3 bg-white shadow-lg">
                     <TouchableOpacity onPress={() => navigation.goBack()}>
                         <Text className="text-defaultText text-[25px]">
@@ -60,7 +60,7 @@ export default function DirectMessagePage({ navigation }: any) {
                     />
                     <Text className="text-black text-[20px] font-[500]">{partner?.name}</Text>
                 </View>
-                <ScrollView className="p-6 min-h-[75%]">
+                <ScrollView className="p-6 min-h-[85%]">
                     {messages.map((message: any, index: any) => (
                         <UserConvo key={index} convo={message} />
                     ))}
