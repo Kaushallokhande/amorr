@@ -1,25 +1,78 @@
-import React from 'react';
-import {View, Image} from 'react-native';
+import React, { useState } from 'react';
+import { View, Image, TouchableOpacity, Alert } from 'react-native';
+import { launchImageLibrary } from 'react-native-image-picker';
+import cameraIcon from '../../assets/cameraIcon.png';
 
+export default function ProfilePhoto({ width, ProfileImage }) {
+  const [selectedImage, setSelectedImage] = useState(ProfileImage);
+  const [flag, setFlag] = useState(false); // Set the flag to control behavior
 
-export default function ProfilePhoto({width, ProfileImage}) {
+  // Function to handle selecting a new profile image
+  const handleImagePick = () => {
+    const options = {
+      mediaType: 'photo',
+      maxWidth: 300,
+      maxHeight: 300,
+      quality: 1,
+    };
+
+    launchImageLibrary(options, (response) => {
+      if (response.didCancel) {
+        Alert.alert('Cancelled image selection.');
+      } else if (response.error) {
+        Alert.alert('Error picking image:', response.error);
+      } else {
+        const { uri } = response.assets[0]; // Get the image URI
+        setSelectedImage({ uri });
+      }
+    });
+  };
+
   return (
-    <View style={{position: 'absolute', width: width, height: width}} className=" bottom-[-70] left-[25%] transform -translate-x-[50%]">
-      {/* Profile Image */}
-      <Image
-      className="relative"
-        source={ProfileImage}
-        style={{
-          width: width - 20, // Adjust based on the strokeWidth
-          height: width - 20,
-          borderRadius: (width - 20) / 2,
-          borderWidth: 4,
-          borderColor: 'white',
-          position: 'relative',
-          top: 10,
-          left: 10,
-        }}
-      />
+    <View
+      style={{
+        position: 'absolute',
+        width: width,
+        height: width,
+      }}
+      className="bottom-[-70] left-[25%] transform -translate-x-[50%]"
+    >
+      {flag && (
+        <TouchableOpacity
+          onPress={handleImagePick}
+          style={{
+            position: 'absolute',
+            top: 10,
+            left: '40%',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          {/* Camera icon */}
+          <Image source={cameraIcon} style={{ width: 30, height: 30 }} />
+        </TouchableOpacity>
+      )}
+
+      {/* Conditional opacity based on flag */}
+      <TouchableOpacity
+        onPress={flag ? handleImagePick : null}
+        activeOpacity={flag ? 0.7 : 1} // Active opacity if clickable
+        style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
+      >
+        <Image
+          source={selectedImage}
+          style={{
+            width: width - 20, // Adjust based on the strokeWidth
+            height: width - 20,
+            borderRadius: (width - 20) / 2,
+            borderWidth: 4,
+            borderColor: 'white',
+            position: 'relative',
+            top: 10,
+            left: 10,
+          }}
+        />
+      </TouchableOpacity>
     </View>
   );
 }

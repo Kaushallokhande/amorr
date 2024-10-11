@@ -1,80 +1,74 @@
-import React, {useState, useRef} from 'react';
+
+
+import React from 'react';
 import {
   View,
   Text,
+  Modal,
   TouchableOpacity,
+  StyleSheet,
   Animated,
-  Dimensions,
-  TouchableWithoutFeedback,
-  button,
+  Pressable,
 } from 'react-native';
-import {Button} from 'react-native-paper';
-
-// Get device height for animation
-const {height: deviceHeight} = Dimensions.get('window');
-
-interface SlideUpComponentProps {
-  width: string; // This will be controlled by props
-}
-
-const BottomToUpSlider: React.FC<SlideUpComponentProps> = ({width}) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const slideAnim = useRef(new Animated.Value(deviceHeight)).current;
-
-  // Show the slide-up component
-  const showSlideUpComponent = () => {
-    setIsVisible(true);
-    Animated.timing(slideAnim, {
-      toValue: 0, // Bring the component up to the view
-      duration: 300,
+//import { AnimatedView } from 'react-native-reanimated/lib/typescript/component/View';
+const BottomToUpSlider = ({setStatus}) => {
+  // const[status,setStatus]=React.useState(false);
+  const slide = React.useRef(new Animated.Value(300)).current;
+  const slideup = () => {
+    Animated.timing(slide, {
+      toValue: 0,
+      duration: 800,
       useNativeDriver: true,
     }).start();
   };
-
-  // Hide the slide-up component
-  const hideSlideUpComponent = () => {
-    Animated.timing(slideAnim, {
-      toValue: deviceHeight, // Slide the component back down
-      duration: 300,
+  const slideDown = () => {
+    Animated.timing(slide, {
+      toValue: 300,
+      duration: 800,
       useNativeDriver: true,
-    }).start(() => setIsVisible(false)); // Set isVisible to false after the animation
+    }).start();
+  };
+  const closeModel = () => {
+    slideDown();
+    setTimeout(() => {
+      setStatus(false);
+    }, 800);
+    //setStatus(false);
   };
 
+  React.useEffect(() => {
+    slideup();
+  }, []);
   return (
-    <View className="flex-1 bg-gray-100">
-      {/* Button to show the sliding component */}
-      <Button onPress={hideSlideUpComponent}> click me</Button>
-      <TouchableOpacity
-        onPress={showSlideUpComponent}
-        className="m-4 p-4 bg-blue-500 rounded-lg">
-        <Text className="text-black text-center">Show Component</Text>
-      </TouchableOpacity>
-
-      {/* Overlay when component is visible */}
-      {isVisible && (
-        <TouchableWithoutFeedback onPress={hideSlideUpComponent}>
-          <View className="flex-1 absolute inset-0">
-            <View className="absolute inset-0 bg-black opacity-40" />
-          </View>
-        </TouchableWithoutFeedback>
-      )}
-
-      {/* Sliding component */}
-      {isVisible && (
+    <Pressable onPress={closeModel} style={styles.backdrop}>
+      <Pressable  style={{width:'100%',height:'40%'}}>
         <Animated.View
-          style={{
-            transform: [{translateY: slideAnim}],
-            height: '60%',
-            width: width || '100%', // Width controlled by props
-          }}
-          className="absolute bottom-0 bg-white p-4 rounded-t-lg">
-          <Text className="text-center text-xl text-gray-700">
-            Slide-up component
-          </Text>
+          style={[styles.bottomsheet, {transform: [{translateY: slide}]}]}
+          className="px-4 py-5">
+          <Text className="text-defaultText font-bold">Login /Signup</Text>
         </Animated.View>
-      )}
-    </View>
+      </Pressable>
+    </Pressable>
   );
 };
-
 export default BottomToUpSlider;
+
+const styles = StyleSheet.create({
+  backdrop: {
+    position: 'absolute',
+    flex: 1,
+    top: 0,
+    left: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    width: '100%',
+    height: '100%',
+    justifyContent: 'flex-end',
+  },
+  bottomsheet: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'white',
+    borderTopRightRadius: 20,
+    borderTopLeftRadius: 20,
+  },
+});
