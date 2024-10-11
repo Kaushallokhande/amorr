@@ -8,9 +8,28 @@ import EditPreferences from '../../components/ProfileSection/EditPreferences';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfilePhoto from '../../components/ProfilePhoto';
 import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider'
+import { TbUvIndex } from 'react-icons/tb';
+import { Button } from 'react-native-paper';
 export default function EditProfile() {
-  const [newCoverImage, setNeCoverImage] = useState(null);
+  const [newCoverImage, setNewCoverImage] = useState(null);
+  const [Preferences, setPrefernces] = useState({
+    "What is Your Gender": 'Male',
+    "Looking For": 'Female',
+    "Relationship Type": 'Situationship',
+    "Preferred Age Range": "25-30",
+  });
+  const [lifeStyle, setlifeStyle] = useState({
+    "Do you smoke?": 'Yes',
+    "what is your religion?": 'Female',
+    "do you own a pet?": 'Situationship',
+    "do you drink alcohol": "25-30",
+    "How often do you excercise or go to gym?": "25-30",
+    "Your favourite weather?":"Winter"
+  });
+  const[status,setStatus]=useState(false);
+
   return (
+    <View>
     <ScrollView>
       <View className="flex flex-row justify-between pt-7 px-5">
         <Text className="text-defaultText text-3xl"> X</Text>
@@ -18,6 +37,7 @@ export default function EditProfile() {
           Edit Profile
         </Text>
         <Text className="text-defaultText text-2xl">Save</Text>
+        <Button onPress={()=>setStatus(true)}>CLick me</Button>
       </View>
       <Text className='text-defaultText m-2 text-center'>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimo
@@ -26,9 +46,14 @@ export default function EditProfile() {
       <View className="mb-16">
         <ProfilePhoto width={200} ProfileImage={AyushImage} />
       </View>
-
-      <EditPreferences />
-      <BottomToUpSlider width={350}/>
+     
+        <EditPreferences  Preferences={Preferences} setPreferences={setPrefernces} lifeStyle={lifeStyle} setlifeStyle={setlifeStyle}/> 
+      {/* 
+       */}
+     
+     
     </ScrollView>
+    {status &&  <BottomToUpSlider setStatus={setStatus}/>}
+    </View>
   );
 }

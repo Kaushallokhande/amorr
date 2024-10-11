@@ -6,12 +6,11 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import {IoIosArrowForward} from 'react-icons/io';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {Button} from 'react-native-paper';
 import EditPersonalInfo from './EditPersonalInfo';
-import ImagePicker from './ImagePicker';
-import { width } from '@fortawesome/free-solid-svg-icons/fa0';
+import PhotoPicker from './PhotoPicker';
+import BottomToUpSlider from './BottomToUpSlider';
+import EditPrompts from './EditPrompts';
 
 const EditPreferences = ({}) => {
   const [preferences, setPreferences] = useState({
@@ -100,7 +99,7 @@ const EditPreferences = ({}) => {
   const handleRemoveLanguage = languageToRemove => {
     setLanguages(languages.filter(language => language !== languageToRemove));
   };
- //state for changing personal info
+  //state for changing personal info
   const [personalInfo, setPersonalInfo] = useState({
     name: 'Ayush Awasthi',
     age: '20',
@@ -110,20 +109,41 @@ const EditPreferences = ({}) => {
     birthday: '8 Oct, 2005',
     education: 'Higher Education',
   });
-
+  //Arrays of lifestyles
+  const lifestyle = {
+    "Do you smoke?": ['Social smoker','Smoker when drinking','Non-smoker','Smoker','Trying to quit'], 
+    "What is your Religion":['✝️ Christianity','🕉️ Hinduism','🕌 Islam','🌟 Prefer not to say','🚫Atheist','🌍 Other'],
+    "Do You Own a Pet":['🐱 Yes, Cats','🐶 Yes, Dogs','🐰 Yes, Other','🐢 Yes, Exotic Pets','🐾 Yes, Both','❌ No'],
+    "Do You Drink Alcohol":['Never','Occasionally','Socially','Frequently','Prefer not to say'],
+    "How Often do you exercise Or Go To Gym":['Everyday','Often','Sometimes','Never'],
+    "Your ":['Summer','Winter','Rainy'],
+  };
+  const preferenceSelection={
+    Gender:['Male','Female'],
+    "Looking For":['Male','Female'],
+    "Relationship Type":['Life long partner','Long Term Relationship','Short Term Relationship' ,'Friendship && connection','Situationship','Something causal'],
+    "Age Range":["18-25","25-30","30-35","35-40","40-45"],
+  }
   return (
+    <View>
     <ScrollView className="p-3 h-full">
       <EditPersonalInfo
         personalInfo={personalInfo}
         setPersonalInfo={setPersonalInfo}
       />
-      <ImagePicker maxImages={4} layoutStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' ,width: '100%'}} />
-
-      <View className="bg-[#F5E0F7] rounded-2xl p-5">
+      <ScrollView className=" bg-[#F5E0F7] flex-1">
+        <View className="w-[100%] mx-auto p-4">
+          <Text className="text-defaultText font-bold text-xl p-2">
+            Upload your photos:{' '}
+          </Text>
+          <PhotoPicker />
+        </View>
+      </ScrollView>
+      <EditPrompts/>
+      <View className="bg-[#F5E0F7] mt-6 rounded-2xl p-5">
         <Text className="text-lg font-semibold text-defaultText font-bold mb-3">
           Preferences:
         </Text>
-
         {/* Gender Section */}
         <TouchableOpacity
           className="flex-row justify-between p-3 bg-white rounded-lg mb-4"
@@ -157,9 +177,10 @@ const EditPreferences = ({}) => {
           <Text className="text-base text-defaultText">Looking For?</Text>
           {isEditing.lookingFor ? (
             <View>
-              <Button onPress={() => handleChange('lookingFor', 'Male')}>
+              <Button onPress={() => handleChange('lookingFor','Male')}>
                 Male
               </Button>
+             
               <Button onPress={() => handleChange('lookingFor', 'Female')}>
                 Female
               </Button>
@@ -412,6 +433,8 @@ const EditPreferences = ({}) => {
         </View>
       </View>
     </ScrollView>
+     {/* {status &&  <BottomToUpSlider setStatus={setStatus}/>} */}
+    </View>
   );
 };
 

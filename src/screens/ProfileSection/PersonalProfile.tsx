@@ -6,7 +6,7 @@ import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
-import ImagePicker from '../../components/ProfileSection/ImagePicker';
+import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
 
 export default function PersonalProfile({coverImage, PersonalProfile}) {
   // Manage state for the photos array
@@ -56,7 +56,7 @@ export default function PersonalProfile({coverImage, PersonalProfile}) {
       {/* Conditionally render ImagePicker if there are less than 3 photos */}
       {photos.length < 3 && (
         <View className="">
-          <ImagePicker/>
+          <PhotoPicker />
         </View>
       )}
     </ScrollView>
