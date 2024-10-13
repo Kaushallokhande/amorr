@@ -36,6 +36,7 @@ import EditPreferences from './src/components/ProfileSection/EditPreferences';
 import EditProfile from './src/screens/ProfileSection/EditProfile';
 import DirectMessagePage from './src/screens/Main/DirectMessagePage/DirectMessagePage';
 import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
+import NotificationsPage from './src/screens/Main/NotificationsPage/NotificationsPage';
 
 const Stack = createStackNavigator();
 
@@ -61,7 +62,7 @@ const App = () => {
           className="text-defaultText"
         >
           <Stack.Navigator
-            initialRouteName="ChatsPage"
+            initialRouteName="NotificationsPage"
             screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
@@ -87,6 +88,7 @@ const App = () => {
             <Stack.Screen name="EditProfile" component={EditProfile} />
             <Stack.Screen name="ChatsPage" component={ChatsPage} />
             <Stack.Screen name="DirectMessagePage" component={DirectMessagePage} />
+            <Stack.Screen name="NotificationsPage" component={NotificationsPage} />
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
