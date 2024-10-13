@@ -3,8 +3,8 @@ import {
   NavigationContainer,
   useNavigationState,
 } from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
-import {ScrollView, Text, View} from 'react-native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { ScrollView, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Import your Navbar
@@ -35,6 +35,7 @@ import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 import EditPreferences from './src/components/ProfileSection/EditPreferences';
 import EditProfile from './src/screens/ProfileSection/EditProfile';
 import DirectMessagePage from './src/screens/Main/DirectMessagePage/DirectMessagePage';
+import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
 
 const Stack = createStackNavigator();
 
@@ -54,13 +55,14 @@ const App = () => {
     <NavigationContainer>
       <LinearGradient
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView
-          contentContainerStyle={{flexGrow: 1}}
-          className="text-defaultText">
+          contentContainerStyle={{ flexGrow: 1 }}
+          className="text-defaultText"
+        >
           <Stack.Navigator
-            initialRouteName="DirectMessagePage"
-            screenOptions={{headerShown: false}}>
+            initialRouteName="ChatsPage"
+            screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
@@ -71,28 +73,20 @@ const App = () => {
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="Gender" component={InputForm} />
             <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
-            <Stack.Screen
-              name="RelationShipPreferences"
-              component={RelationshipChoice}
-            />
+            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
-            <Stack.Screen
-              name="MultipleInterests"
-              component={MultipleInterests}
-            />
-            <Stack.Screen
-              name="PromptAndAnswers"
-              component={PromptAndAnswers}
-            />
+            <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
+            <Stack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
             <Stack.Screen name="PhotoGallery" component={PhotoGallery} />
             <Stack.Screen name="PersonalProfile" component={PersonalProfile} />
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
-            <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
-            <Stack.Screen name="EditProfile" component={EditProfile}/>
-            <Stack.Screen name="DirectMessagePage" component={DirectMessagePage}/>
+            <Stack.Screen name="ProfileDescription" component={ProfileDescription} />
+            <Stack.Screen name="EditProfile" component={EditProfile} />
+            <Stack.Screen name="ChatsPage" component={ChatsPage} />
+            <Stack.Screen name="DirectMessagePage" component={DirectMessagePage} />
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>

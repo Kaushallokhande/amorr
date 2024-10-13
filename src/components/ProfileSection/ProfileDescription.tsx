@@ -63,4 +63,4 @@ export default function ProfileDescription({ Description, ProfileName, ProfileLo
 
 
 // COMMENTS BY AYUSH
-// Use InterstCapusule everywhere you depict the interests
+// Use InterstCapsule everywhere you depict the interests
