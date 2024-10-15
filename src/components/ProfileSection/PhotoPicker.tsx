@@ -6,7 +6,7 @@ export default function PhotoPicker({ selectedImages, setSelectedImages }) {
  // const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const handleImagePicker = ({onPhotoUpload}) => {
     launchImageLibrary(
-      {mediaType: 'mixed', selectionLimit: 1},
+      { mediaType: 'mixed', selectionLimit: 1 },
       (response: any) => {
         if (response.didCancel) {
           Alert.alert('Cancelled', 'Image selection was cancelled');
@@ -35,8 +35,8 @@ export default function PhotoPicker({ selectedImages, setSelectedImages }) {
           );
           const totalVideos = Math.min(
             2 -
-              selectedImages.filter(asset => asset.type.startsWith('video/'))
-                .length,
+            selectedImages.filter(asset => asset.type.startsWith('video/'))
+              .length,
             videos.length,
           );
 
@@ -55,16 +55,16 @@ export default function PhotoPicker({ selectedImages, setSelectedImages }) {
     setSelectedImages(updatedImages);
   };
   return (
-    <View className=" flex flex-row flex-wrap justify-center ">
-      {Array.from({length: 4}).map((_, index) => {
+    <View className=" flex flex-row flex-wrap justify-center">
+      {Array.from({ length: 6 }).map((_, index) => {
         const image = selectedImages[index];
         return (
           <View key={index} className=" m-1 ml-2 mb-2 w-[45%] h-[150] relative">
             {image ? (
               <>
                 <Image
-                  source={{uri: image.uri}}
-                  style={{width: '100%', height: '100%', borderRadius: 15}}
+                  source={{ uri: image.uri }}
+                  style={{ width: '100%', height: '100%', borderRadius: 15 }}
                   resizeMode="cover"
                 />
                 <TouchableOpacity
@@ -77,7 +77,7 @@ export default function PhotoPicker({ selectedImages, setSelectedImages }) {
               <ScrollView className="border-dashed  border-[2px] border-gray-500">
                 <TouchableOpacity
                   className="w-full h-[145] bg-inputBg2 flex items-center justify-center "
-                  style={{borderRadius: 15, borderStyle: 'dashed'}}
+                  style={{ borderRadius: 15, borderStyle: 'dashed' }}
                   onPress={handleImagePicker}>
                   <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">
                     +
@@ -91,3 +91,9 @@ export default function PhotoPicker({ selectedImages, setSelectedImages }) {
     </View>
   );
 }
+
+
+// COMMENTS BY AYUSH
+// In this, from databse the images will come...
+// If the images are there, don't show the + buttons.. instead show the images from the database
+// If the images are less than 6, then show the + buttons for the remaining images

@@ -29,19 +29,19 @@ export default function ({coverImage}) {
   };
 
   return (
-    <View className="relative h-80 w-full">
+    <View className="relative h-80 w-[100vw]">
       {/* Cover Image */}
       <TouchableOpacity onPress={handleImagePick}>
         <Image className="w-full h-full" source={coverImage || selectedImage} />
       </TouchableOpacity>
       {/* SVG Wave */}
       <Svg
-        height="80"
+        height="100"
         width="100%"
-        viewBox="0 0 1440 320"
+        viewBox="0 0 1440 300"
         className="absolute bottom-0">
         <Path
-          fill="#F7F5FA"
+          fill="#F8F5FB"
           d="M0,224 C480,10 720,600 960,224 C1200,300 1440,32 1440,10 L1440,320 L0,320 Z"
         />
       </Svg>
@@ -65,3 +65,8 @@ export default function ({coverImage}) {
 //   <View className="absolute bottom-[-60] left-[30%] transform -translate-x-[50%]">
 //   </View>
 // </View>
+
+
+// COMMENTS BY AYUSH
+// Color of the svg is not matching the bg of the page.. check and match it...
+// I have fixed the width of the svg wave.

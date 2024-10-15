@@ -6,9 +6,9 @@ import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
-import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
+import ImagePicker from '../../components/ProfileSection/PhotoPicker';
 
-export default function PersonalProfile({coverImage, PersonalProfile}) {
+export default function PersonalProfile({coverImage, PersonalProfile}:any) {
   // Manage state for the photos array
   const [photos, setPhotos] = useState([AyushImage, ]);
 
@@ -30,7 +30,7 @@ export default function PersonalProfile({coverImage, PersonalProfile}) {
   ];
 
   // Function to add a new photo to the photos array
-  const handlePhotoUpload = newPhoto => {
+  const handlePhotoUpload = (newPhoto) => {
     setPhotos([...photos, newPhoto]); // Update the state with the new photo
   };
 
@@ -56,9 +56,16 @@ export default function PersonalProfile({coverImage, PersonalProfile}) {
       {/* Conditionally render ImagePicker if there are less than 3 photos */}
       {photos.length < 3 && (
         <View className="">
-          <PhotoPicker />
+          <ImagePicker/>
         </View>
       )}
     </ScrollView>
   );
 }
+
+
+// COMMENTS FROM AYUSH
+// All the prompts are not being rendered, only mapping is done over photos...
+
+// Consider giving types as it is TypeScript
+// Here the <ImagePicker /> should not be used, we should use a component where the + button is covering whole width
