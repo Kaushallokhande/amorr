@@ -11,6 +11,12 @@ import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider'
 import { TbUvIndex } from 'react-icons/tb';
 import { Button } from 'react-native-paper';
 export default function EditProfile() {
+  const [temp,setTemp]=useState([]);
+  const[status,setStatus]=useState(false); 
+  const handleChildData=(childData)=>{//call back for getting data from child
+    setTemp(childData);
+    //setStatus(childData);
+  }
   const [newCoverImage, setNewCoverImage] = useState(null);
   const [Preferences, setPrefernces] = useState({
     "What is Your Gender": 'Male',
@@ -26,7 +32,7 @@ export default function EditProfile() {
     "How often do you excercise or go to gym?": "25-30",
     "Your favourite weather?":"Winter"
   });
-  const[status,setStatus]=useState(false);
+ 
 
   return (
     <View>
@@ -37,7 +43,6 @@ export default function EditProfile() {
           Edit Profile
         </Text>
         <Text className="text-defaultText text-2xl">Save</Text>
-        <Button onPress={()=>setStatus(true)}>CLick me</Button>
       </View>
       <Text className='text-defaultText m-2 text-center'>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimo
@@ -47,13 +52,13 @@ export default function EditProfile() {
         <ProfilePhoto width={200} ProfileImage={AyushImage} />
       </View>
      
-        <EditPreferences  Preferences={Preferences} setPreferences={setPrefernces} lifeStyle={lifeStyle} setlifeStyle={setlifeStyle}/> 
+        <EditPreferences  sliderData={handleChildData} setSliderStatus={setStatus} Preferences={Preferences} setPreferences={setPrefernces} lifeStyle={lifeStyle} setlifeStyle={setlifeStyle}/> 
       {/* 
        */}
      
      
     </ScrollView>
-    {status &&  <BottomToUpSlider setStatus={setStatus}/>}
+    {status &&  <BottomToUpSlider sliderContent={temp} setStatus={setStatus}/>}
     </View>
   );
 }

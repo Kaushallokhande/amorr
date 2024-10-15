@@ -1,9 +1,9 @@
-import {View, Text,ScrollView,TouchableOpacity,Alert,} from 'react-native';
+import {View, Text,ScrollView,TouchableOpacity,Alert,Image} from 'react-native';
 import React,{useState} from 'react';
 import { launchImageLibrary } from 'react-native-image-picker';
 
-export default function PhotoPicker() {
-  const [selectedImages, setSelectedImages] = useState<any[]>([]);
+export default function PhotoPicker({ selectedImages, setSelectedImages }) {
+ // const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const handleImagePicker = ({onPhotoUpload}) => {
     launchImageLibrary(
       {mediaType: 'mixed', selectionLimit: 1},

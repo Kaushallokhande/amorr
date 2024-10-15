@@ -46,7 +46,7 @@ export default function Adhaar({ navigation }: any) {
           </View>
           <Text className="text-center p-2 text-defaultText">Or</Text>
           <TouchableOpacity className="bg-[#D9D9D9] w-28 items-center rounded-3xl ">
-            <Text className="text-center p-3 text-[#1877F2]" onPress={() => navigation.navigate('SetupInit')}>Verify Later</Text>
+            <Text className="text-center p-3 text-[#1877F2]" onPress={() => navigation.navigate('Otp')}>Verify Later</Text>
           </TouchableOpacity>
         </View>
         <View className="">

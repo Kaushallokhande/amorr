@@ -26,7 +26,7 @@ import RelationshipChoice from './src/components/Preferences/RelationShipPrefere
 import MultipleInterests from './src/screens/auth/register/MultipleInterests';
 import PromptAndAnswers from './src/screens/auth/register/PromptAndAnswers';
 import PhotoGallery from './src/components/ProfileSection/PhotoGallery';
-
+import OtherProfile from './src/screens/ProfileSection/OtherProfile';
 // Main components
 import MatchPage from './src/screens/Main/MatchPage/MatchPage';
 import CoverImage from './src/components/ProfileSection/CoverImage';
@@ -35,6 +35,7 @@ import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 import EditPreferences from './src/components/ProfileSection/EditPreferences';
 import EditProfile from './src/screens/ProfileSection/EditProfile';
 import DirectMessagePage from './src/screens/Main/DirectMessagePage/DirectMessagePage';
+import Main from './src/components/Filter/Main';
 
 const Stack = createStackNavigator();
 
@@ -59,7 +60,7 @@ const App = () => {
           contentContainerStyle={{flexGrow: 1}}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="DirectMessagePage"
+            initialRouteName="OtherProfile"
             screenOptions={{headerShown: false}}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
@@ -77,6 +78,7 @@ const App = () => {
             />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
+            <Stack.Screen name="OtherProfile"  component={OtherProfile} />
             <Stack.Screen
               name="MultipleInterests"
               component={MultipleInterests}
@@ -93,6 +95,7 @@ const App = () => {
             <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
             <Stack.Screen name="EditProfile" component={EditProfile}/>
             <Stack.Screen name="DirectMessagePage" component={DirectMessagePage}/>
+            <Stack.Screen name="Filter" component={Main}/>
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>

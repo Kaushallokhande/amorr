@@ -7,10 +7,14 @@ import { ProgressBar } from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import PromptAndAnswers from './auth/register/PromptAndAnswers';
+import { NavigationAction, useNavigation } from '@react-navigation/native';
+import AuthButton from '../components/AuthButton';
 
-export default function BirthDatePage() {
+
+export default function BirthDatePage({navigation}:any) {
   const [birthDate, setBirthDate] = useState(new Date());
   const [showPicker, setShowPicker] = useState(false);
+  const navigate=useNavigation();
 
   const onDateChange = (event: any, selectedDate: any) => {
     const currentDate = selectedDate || birthDate;
@@ -85,7 +89,7 @@ export default function BirthDatePage() {
         />
       </TouchableOpacity> */}
       <View className="mt-[90px] p-4 w-full">
-        <TouchableOpacity
+        {/* <TouchableOpacity
           className="shadow w-full"
           style={{
             shadowColor: '#7A00E640',
@@ -94,7 +98,7 @@ export default function BirthDatePage() {
             shadowRadius: 10,
             elevation: 8,
           }}
-          onPress={() => { {/* yaha pe dekhlo kya lagana hai Deepak */} }}>
+          onPress={() => navigate('Gender')}>
           <LinearGradient
             className="rounded-xl"
             colors={['#994ECC', '#5108C4']}
@@ -104,8 +108,10 @@ export default function BirthDatePage() {
               Continue
             </Text>
           </LinearGradient>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
+           <AuthButton navigation={navigation} btnLabel="Continue" navTo={'Gender'}/>
       </View>
+   
     </ScrollView>
   );
 }

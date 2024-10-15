@@ -11,7 +11,6 @@ import AboutYourSelf from '../../../../assets/TellUsAboutYourSelf.png';
 import GenderSelector from '../../../components/Preferences/Gender';
 import GenderImage from '../../../../assets/GenderImage.png';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
-
 export default function InputForm() {
   const [selectedGender, setSelectedGender] = useState('');
   const [text, onChangeText] = useState('Write something...');
@@ -25,7 +24,6 @@ export default function InputForm() {
     RelationShipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
-
   // Step information and form elements
   const info = {
     0: {
@@ -82,6 +80,12 @@ export default function InputForm() {
         />
       ),
     },
+    6: {
+      Header: 'Tell us about Your Education',
+      Description: 'Share your location to help find nearby matches.',
+      image: LocationImage,
+      inputForm: null,
+    },
   };
 
   // Handle form input updates
@@ -98,6 +102,7 @@ export default function InputForm() {
       setCurrentStep(currentStep + 1);
     } else {
       submitForm();
+      navigate('KnowYouBetter');
     }
   };
 

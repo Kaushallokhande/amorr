@@ -28,7 +28,7 @@ const Otp = ({navigation}:any) => {
     }
 
     const [moNo, setMoNo] = useState('8303996674');
-
+    const[navToAdhaar,setNavToAdhaar]=useState(true);
     return (
         <View className='flex-1 items-center justify-center'>
             <View className='w-full px-6 h-full py-[60px] flex flex-col justify-between'>
@@ -71,7 +71,7 @@ const Otp = ({navigation}:any) => {
                     </View>
                 </View>
                 <View className="">
-                    <AuthButton btnLabel="Submit" navTo="SetupInit" navigation={navigation} />
+                    <AuthButton btnLabel="Verify" navTo={`SetupInit`} navigation={navigation} />
                 </View>
             </View>
         </View>

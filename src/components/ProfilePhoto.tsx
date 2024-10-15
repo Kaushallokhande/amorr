@@ -3,9 +3,9 @@ import { View, Image, TouchableOpacity, Alert } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import cameraIcon from '../../assets/cameraIcon.png';
 
-export default function ProfilePhoto({ width, ProfileImage }) {
+export default function ProfilePhoto({ width, ProfileImage,editable }) {
   const [selectedImage, setSelectedImage] = useState(ProfileImage);
-  const [flag, setFlag] = useState(false); // Set the flag to control behavior
+  const [flag, setFlag] = useState(true); // Set the flag to control behavior
 
   // Function to handle selecting a new profile image
   const handleImagePick = () => {
@@ -16,7 +16,7 @@ export default function ProfilePhoto({ width, ProfileImage }) {
       quality: 1,
     };
 
-    launchImageLibrary(options, (response) => {
+  editable && launchImageLibrary(options, (response) => {
       if (response.didCancel) {
         Alert.alert('Cancelled image selection.');
       } else if (response.error) {
@@ -37,7 +37,7 @@ export default function ProfilePhoto({ width, ProfileImage }) {
       }}
       className="bottom-[-70] left-[25%] transform -translate-x-[50%]"
     >
-      {flag && (
+      {editable && (
         <TouchableOpacity
           onPress={handleImagePick}
           style={{
@@ -57,7 +57,7 @@ export default function ProfilePhoto({ width, ProfileImage }) {
       <TouchableOpacity
         onPress={flag ? handleImagePick : null}
         activeOpacity={flag ? 0.7 : 1} // Active opacity if clickable
-        style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
+        // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
           source={selectedImage}
