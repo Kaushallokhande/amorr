@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Animated, Image, Keyboard } from 'react-native';
+import { View, Text, ScrollView, TextInput, TouchableOpacity, Animated, Image, Keyboard } from 'react-native';
 import SignupHome from '../../../../assets/SignupHome.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
+//import { ScrollView } from 'react-native-gesture-handler';
 
 
 const SignupForm = ({ navigation }: any) => {
@@ -19,7 +20,7 @@ const SignupForm = ({ navigation }: any) => {
   };
 
   return (
-    <View className="flex-1 py-[60px]">
+    <ScrollView className="flex-1 ">
       {/* Back Arrow */}
       <TouchableOpacity className="absolute top-4 left-4">
         <Text className="text-2xl">{'<'}</Text>
@@ -73,22 +74,22 @@ const SignupForm = ({ navigation }: any) => {
             </Text>
           </View>
         </View>
-        <View>
+        <ScrollView>
           {/* Register Button */}
           <View className="">
             <AuthButton btnLabel="Register" navTo="Adhaar" navigation={navigation} />
           </View>
 
           {/* Sign In Link */}
-          <View className="flex-row justify-center m-4">
+          <View className="flex-row mt-3 justify-center">
             <Text className="text-gray-500">Already have an account?</Text>
             <TouchableOpacity>
-              <Text className="text-indigo-600 ml-1 font-[500]" onPress={() => navigation.navigate('Login')}>Sign in</Text>
+              <Text className="text-[#5108C4] ml-1 font-[500]" onPress={() => navigation.navigate('Login')}>Sign in</Text>
             </TouchableOpacity>
           </View>
-        </View>
+          </ScrollView>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

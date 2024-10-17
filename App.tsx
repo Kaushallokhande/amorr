@@ -35,12 +35,9 @@ import PersonalProfile from './src/screens/ProfileSection/PersonalProfile';
 import EditPreferences from './src/components/ProfileSection/EditPreferences';
 import EditProfile from './src/screens/ProfileSection/EditProfile';
 import DirectMessagePage from './src/screens/Main/DirectMessagePage/DirectMessagePage';
-<<<<<<< HEAD
 import Main from './src/components/Filter/Main';
-=======
 import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
 import NotificationsPage from './src/screens/Main/NotificationsPage/NotificationsPage';
->>>>>>> a7aa19ed85c6da4ffabc350f9943cda9a252c96c
 
 const Stack = createStackNavigator();
 
@@ -66,13 +63,8 @@ const App = () => {
           className="text-defaultText"
         >
           <Stack.Navigator
-<<<<<<< HEAD
-            initialRouteName="OtherProfile"
-            screenOptions={{headerShown: false}}>
-=======
-            initialRouteName="NotificationsPage"
+            initialRouteName="Login"
             screenOptions={{ headerShown: false }}>
->>>>>>> a7aa19ed85c6da4ffabc350f9943cda9a252c96c
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
@@ -82,11 +74,9 @@ const App = () => {
             <Stack.Screen name="SetupInit" component={SetupInit} />
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="Gender" component={InputForm} />
-            <Stack.Screen name="BirthDatePage" component={BirthDatePage} />
             <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
-<<<<<<< HEAD
             <Stack.Screen name="OtherProfile"  component={OtherProfile} />
             <Stack.Screen
               name="MultipleInterests"
@@ -96,27 +86,17 @@ const App = () => {
               name="PromptAndAnswers"
               component={PromptAndAnswers}
             />
-=======
-            <Stack.Screen name="MultipleInterests" component={MultipleInterests} />
-            <Stack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
->>>>>>> a7aa19ed85c6da4ffabc350f9943cda9a252c96c
             <Stack.Screen name="PhotoGallery" component={PhotoGallery} />
             <Stack.Screen name="PersonalProfile" component={PersonalProfile} />
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
-<<<<<<< HEAD
-            <Stack.Screen name="ProfileDescription" component={ProfileDescription}/>
-            <Stack.Screen name="EditProfile" component={EditProfile}/>
             <Stack.Screen name="DirectMessagePage" component={DirectMessagePage}/>
             <Stack.Screen name="Filter" component={Main}/>
-=======
             <Stack.Screen name="ProfileDescription" component={ProfileDescription} />
             <Stack.Screen name="EditProfile" component={EditProfile} />
             <Stack.Screen name="ChatsPage" component={ChatsPage} />
-            <Stack.Screen name="DirectMessagePage" component={DirectMessagePage} />
             <Stack.Screen name="NotificationsPage" component={NotificationsPage} />
->>>>>>> a7aa19ed85c6da4ffabc350f9943cda9a252c96c
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>

@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {View, Image, Text, TouchableOpacity} from 'react-native';
+import {View, Image, Text, ScrollView, TouchableOpacity} from 'react-native';
 import {ProgressBar} from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import LookingFor from '../../../../assets/LookingForImg.png';
@@ -10,6 +10,7 @@ import RelationShipPreferenceImage from '../../../../assets/RelationShipPreferen
 import AboutYourSelf from '../../../../assets/TellUsAboutYourSelf.png';
 import GenderSelector from '../../../components/Preferences/Gender';
 import GenderImage from '../../../../assets/GenderImage.png';
+import HeightSelector from '../../../components/HeightSelector';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
 export default function InputForm() {
   const [selectedGender, setSelectedGender] = useState('');
@@ -52,6 +53,7 @@ export default function InputForm() {
     2: {
       Header: 'What’s your height?',
       Description: 'Your height will be displayed on your profile page.',
+      HeightSelector: <HeightSelector />,
       image: null,
       inputForm: null,
     },
@@ -80,12 +82,12 @@ export default function InputForm() {
         />
       ),
     },
-    6: {
-      Header: 'Tell us about Your Education',
-      Description: 'Share your location to help find nearby matches.',
-      image: LocationImage,
-      inputForm: null,
-    },
+    // 6: {
+    //   Header: 'Tell us about Your Education',
+    //   Description: 'Share your location to help find nearby matches.',
+    //   image: LocationImage,
+    //   inputForm: null,
+    // },
   };
 
   // Handle form input updates
@@ -125,8 +127,8 @@ export default function InputForm() {
           />
         </LinearGradient>
       </View>
-      <View>
-        <View className="mx-auto p-4 items-center">
+      <ScrollView>
+        <View className="mx-auto mt-20 p-4 items-center">
           {info[currentStep].image && (
             <Image source={info[currentStep].image} />
           )}
@@ -139,7 +141,8 @@ export default function InputForm() {
         </Text>
         {/* Form step input */}
         <View>{info[currentStep].inputForm}</View>
-      </View>
+        {info[currentStep].HeightSelector && info[currentStep].HeightSelector}
+      </ScrollView>
       <View className="mb-5 p-4">
         <TouchableOpacity
           className="shadow w-full"
