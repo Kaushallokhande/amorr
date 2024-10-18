@@ -11,10 +11,10 @@ import { NavigationAction, useNavigation } from '@react-navigation/native';
 import AuthButton from '../components/AuthButton';
 
 
-export default function BirthDatePage({navigation}:any) {
+export default function BirthDatePage({ navigation }: any) {
   const [birthDate, setBirthDate] = useState(new Date());
   const [showPicker, setShowPicker] = useState(false);
-  const navigate=useNavigation();
+  const navigate = useNavigation();
 
   const onDateChange = (event: any, selectedDate: any) => {
     const currentDate = selectedDate || birthDate;
@@ -109,9 +109,9 @@ export default function BirthDatePage({navigation}:any) {
             </Text>
           </LinearGradient>
         </TouchableOpacity> */}
-           <AuthButton navigation={navigation} btnLabel="Continue" navTo={'Gender'}/>
+        <AuthButton navigation={navigation} btnLabel="Continue" navTo={'Gender'} />
       </View>
-   
+
     </ScrollView>
   );
 }

@@ -12,9 +12,10 @@ import GenderSelector from '../../../components/Preferences/Gender';
 import GenderImage from '../../../../assets/GenderImage.png';
 import HeightSelector from '../../../components/HeightSelector';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
-export default function InputForm() {
+import HeightSlider from '../../../components/ProfileSection/HeightSlider';
+export default function InputForm({navigate}: any) {
   const [selectedGender, setSelectedGender] = useState('');
-  const [text, onChangeText] = useState('Write something...');
+  const [text, onChangeText] = useState('');
   const [SelectRelationShipPreference, setSelectRelationShipPreference] =
     useState('');
   const [formData, setFormData] = useState({
@@ -76,7 +77,7 @@ export default function InputForm() {
       inputForm: (
         <RelationShipPreferences
           SelectRelationShipPreference={formData.RelationShipPreference}
-          setSelectRelationShipPreference={value =>
+          setSelectRelationShipPreference={(value: any) =>
             handleInputChange('RelationShipPreference', value)
           }
         />
