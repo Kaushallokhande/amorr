@@ -129,7 +129,7 @@ export default function InputForm({navigate}: any) {
         </LinearGradient>
       </View>
       <ScrollView>
-        <View className="mx-auto mt-20 p-4 items-center">
+        <View className="mx-auto mt-20 items-center">
           {info[currentStep].image && (
             <Image source={info[currentStep].image} />
           )}
