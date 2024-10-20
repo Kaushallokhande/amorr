@@ -1,0 +1,79 @@
+// Main.js
+import {View, Text, TouchableOpacity, Switch} from 'react-native';
+import React, {useState} from 'react';
+import {ScrollView} from 'react-native-gesture-handler';
+
+export default function Main({navigation}) {
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  const toggleSwitch = () => setIsDarkMode(previousState => !previousState);
+
+  const options = [
+    {name: 'Notification'},
+    {name:'Dark Mode'},
+    {name: 'Rate App'},
+    {name: 'Share App'},
+    {name: 'Privacy Policy', navigateTo: 'PrivacyPolicy'},
+    {name: 'Terms and Conditions', navigateTo: 'TermsAndConditions'},
+    {name: 'Cookies Policy', navigateTo: 'Cookies'},
+    {name: 'Contact'},
+    {name: 'Feedback'},
+  ];
+
+  return (
+    <ScrollView>
+      {/* Header */}
+      <View className="bg-white">
+        <View className="flex-row space-x-7 m-5 mt-7 mb-1 pt-6">
+          <Text className="text-black text-6xl -translate-y-2">{'<'}</Text>
+          <Text className="text-black text-3xl">Settings</Text>
+        </View>
+      </View>
+
+      {/* Options */}
+      <View className="m-2 space-y-4 p-5">
+        {/* Dark Mode with Switch */}
+        {/* <View className="flex-row justify-between items-center p-3 rounded">
+          <Text className="text-black text-2xl">Dark Mode</Text>
+          <Switch
+            trackColor={{ false: "#C2C2C2", true: "#81b0ff" }}
+            thumbColor={isDarkMode ? "#f5dd4b" : "#f4f3f4"}
+            onValueChange={toggleSwitch}
+            value={isDarkMode}
+          />
+        </View> */}
+
+        {/* Other Options */}
+        {options.map((option, index) => (
+          <TouchableOpacity
+            key={index}
+            onPress={() => {
+              setSelectedOption(option.name);
+              if (option.navigateTo) {
+                navigation.navigate(option.navigateTo);
+              }
+            }}
+            className={`p-3 rounded ${
+              selectedOption === option.name ? 'bg-[#EDEEF3]' : ''
+            }`}>
+            {index != 1 && (
+              <Text className="text-black text-2xl">{option.name}</Text>
+            )}
+            {index == 1 && (
+              <View className="flex flex-row justify-between">
+                <Text className="text-black text-2xl">{option.name}</Text>
+                <Switch
+                  trackColor={{false: '#C2C2C2', true: '#81b0ff'}}
+                  thumbColor={isDarkMode ? '#f5dd4b' : '#f4f3f4'}
+                  onValueChange={toggleSwitch}
+                  value={isDarkMode}
+                />
+              </View>
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}

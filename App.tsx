@@ -3,8 +3,8 @@ import {
   NavigationContainer,
   useNavigationState,
 } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { ScrollView, Text, View } from 'react-native';
+import {createStackNavigator} from '@react-navigation/stack';
+import {ScrollView, Text, View} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Import your Navbar
@@ -36,8 +36,12 @@ import EditPreferences from './src/components/ProfileSection/EditPreferences';
 import EditProfile from './src/screens/ProfileSection/EditProfile';
 import DirectMessagePage from './src/screens/Main/DirectMessagePage/DirectMessagePage';
 import Main from './src/components/Filter/Main';
+import Cookies from './src/screens/Settings/Cookies';
+import PrivacyPolicy from './src/screens/Settings/PrivacyPolicy';
+import TermsAndConditions from './src/screens/Settings/TermsAndConditions';
 import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
 import NotificationsPage from './src/screens/Main/NotificationsPage/NotificationsPage';
+import Settings from './src/screens/Settings/Main';
 
 const Stack = createStackNavigator();
 
@@ -57,14 +61,13 @@ const App = () => {
     <NavigationContainer>
       <LinearGradient
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
-        style={{ flex: 1 }}>
+        style={{flex: 1}}>
         <ScrollView
-          contentContainerStyle={{ flexGrow: 1 }}
-          className="text-defaultText"
-        >
+          contentContainerStyle={{flexGrow: 1}}
+          className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="Login"
-            screenOptions={{ headerShown: false }}>
+            initialRouteName="Settings"
+            screenOptions={{headerShown: false}}>
             {/* Auth Flow */}
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
@@ -74,10 +77,20 @@ const App = () => {
             <Stack.Screen name="SetupInit" component={SetupInit} />
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="Gender" component={InputForm} />
-            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
+            <Stack.Screen
+              name="RelationShipPreferences"
+              component={RelationshipChoice}
+            />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
-            <Stack.Screen name="OtherProfile"  component={OtherProfile} />
+            <Stack.Screen name="OtherProfile" component={OtherProfile} />
+            <Stack.Screen name="Cookies" component={Cookies} />
+            <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+            <Stack.Screen
+              name="TermsAndConditions"
+              component={TermsAndConditions}
+            />
+            <Stack.Screen name="Settings" component={Settings} />
             <Stack.Screen
               name="MultipleInterests"
               component={MultipleInterests}
@@ -91,19 +104,27 @@ const App = () => {
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
-            <Stack.Screen name="DirectMessagePage" component={DirectMessagePage}/>
-            <Stack.Screen name="Filter" component={Main}/>
-            <Stack.Screen name="ProfileDescription" component={ProfileDescription} />
+            <Stack.Screen
+              name="DirectMessagePage"
+              component={DirectMessagePage}
+            />
+            <Stack.Screen name="Filter" component={Main} />
+            <Stack.Screen
+              name="ProfileDescription"
+              component={ProfileDescription}
+            />
             <Stack.Screen name="EditProfile" component={EditProfile} />
             <Stack.Screen name="ChatsPage" component={ChatsPage} />
-            <Stack.Screen name="NotificationsPage" component={NotificationsPage} />
+            <Stack.Screen
+              name="NotificationsPage"
+              component={NotificationsPage}
+            />
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>
     </NavigationContainer>
   );
 };
-
 
 // const MatchFlow = () => {
 //   const MatchStack = createStackNavigator();
