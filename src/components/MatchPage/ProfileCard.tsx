@@ -11,7 +11,7 @@ export default function ProfileCard({ partner }: any) {
     useEffect(() => {
         const intervalId = setInterval(() => {
             setCurImg((prev) => (prev + 1) % partner.images.length)
-        }, 3000)
+        }, 4000)
         return () => clearInterval(intervalId)
     }, [partner.images])
 
@@ -36,30 +36,33 @@ export default function ProfileCard({ partner }: any) {
                         {partner.images.map((img: any, index: any) => (
                             <View
                                 key={index}
-                                className={` h-[12px] rounded-full transition-all ${curImg == index ? "bg-blueText" : "bg-inputBg"}`}
+                                className={` h-[10px] rounded-full transition-all ${curImg == index ? "bg-blueText" : "bg-[#ffffff75]"}`}
                                 style={{ width: `${100 / Math.min(partner.images.length, 6) - 2}%` }}
                             ></View>
                         ))}
                     </View>
                     <LinearGradient
-                        className="h-[23%]"
+                        className="h-[20%]"
                         colors={['#00000095', 'transparent']}
                         start={{ x: 0, y: 1 }}
                         end={{ x: 0, y: 0 }}
                     >
                         <TouchableOpacity className="flex flex-row items-center gap-2 px-3">
                             <Image className="w-[60px] h-[60px] rounded-full" source={partner.profileImg} />
-                            <Text className="font-bold text-[20px] text-white">{partner.name}</Text>
-                            <Text className="font-bold text-[20px] text-white">|</Text>
-                            <Text className="font-bold text-[20px] text-white">{getAge(partner.dob)}</Text>
+                            <View className="flex flex-row">
+                                <View >
+                                    <Text className="font-bold text-[20px] text-white">
+                                        {partner.name}
+                                    </Text>
+                                    <Text className="text-[12px] text-white">
+                                        {partner.currLocation}
+                                    </Text>
+                                </View>
+                                <Text className="font-bold text-[20px] text-white mx-2">|</Text>
+                                <Text className="font-bold text-[20px] text-white">{getAge(partner.dob)}</Text>
+                            </View>
                         </TouchableOpacity>
                         <View className="px-5 flex flex-col gap-2 mt-2">
-                            <View className="flex flex-row items-center">
-                                <Image source={locationIcon} className="mr-2" />
-                                <Text className="text-[14px] text-white">
-                                    {partner.currLocation}
-                                </Text>
-                            </View>
                             <Text className="text-[14px] text-inputBg2">{partner.bio}</Text>
                         </View>
                     </LinearGradient>

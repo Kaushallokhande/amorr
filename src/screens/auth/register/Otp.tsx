@@ -1,40 +1,153 @@
+// import React, { useState } from 'react';
+// import { View, Text, TextInput, TouchableOpacity, Image } from 'react-native';
+// // import { Icon } from 'react-native-vector-icons/MaterialCommunityIcons';
+// import OtpHome from '../../../../assets/OtpHome.png'
+// import leftArrow from '../../../../assets/leftArrow.png'
+// import LinearGradient from 'react-native-linear-gradient';
+// import AuthButton from '../../../components/AuthButton';
+// const Otp = ({navigation}:any) => {
+//     const [Otp, setOtp] = useState(['', '', '', '']);
+//     const [activeInput, setActiveInput] = useState<number>(0);
+//     const handleOtpChange = (value: any, index: any) => {
+//         let otpArray = [...Otp];
+//         otpArray[index] = value;
+//         setOtp(otpArray);
+//         if (value && index < Otp.length - 1) {
+//             setActiveInput(index + 1);
+//         }
+//     }
+//     const KeyPress = (e: any, index: any) => {
+//         if (e.nativeEvent.key === 'Backspace' && Otp[index] === '') {
+//             if (index > 0) {
+//                 setActiveInput(index - 1);
+//             }
+//         }
+//     }
+//     const Focus = (index: any) => {
+//         setActiveInput(index);
+//     }
+
+//     const [email, setMoNo] = useState('ayushawasthicoding@gmail.com');
+//     const [navToAdhaar,setNavToAdhaar]=useState(true);
+//     return (
+//         <View className='flex-1 items-center justify-center'>
+//             <View className='w-full px-6 h-full py-[60px] flex flex-col justify-between'>
+//                 <TouchableOpacity className="absolute top-4 left-4">
+//                     {/* <Text className="text-5xl text-defaultText">{'<'}</Text> */}
+//                     {/* <Icon name="chevron-left" size={20} color="black" /> */}
+//                     <Image source={leftArrow} className='h-9 w-9' resizeMode='contain' />
+//                 </TouchableOpacity>
+//                 <View className='mx-auto'>
+//                     <Image source={OtpHome} className='' />
+//                 </View>
+//                 <View className="pb-[40px]">
+//                     <Text className='text-[35px] font-semibold text-center text-black'>OTP verification</Text>
+//                     <Text className='text-center text-blue-500 mt-2'>
+//                         Enter The OTP Sent on <Text className='font-semibold'>{email.slice(0, 3)}*****{email.slice(8, 10)}</Text>
+//                     </Text>
+//                     <TouchableOpacity>
+//                         <Text className="text-indigo-600 text-center underline">Edit Number</Text>
+//                     </TouchableOpacity>
+//                     <View className="flex flex-row justify-center mt-8 space-x-4">
+//                         {Otp.map((digit: any, index: any) => (
+//                             <TextInput key={index} value={digit} onChangeText={(value) => handleOtpChange(value, index)}
+//                                 keyboardType='numeric' maxLength={1}
+//                                 className="w-12 h-12 text-center border  border-inputBg2 text-xl rounded-xl bg-inputBg2"
+//                                 onKeyPress={(e) => KeyPress(e, index)}
+//                                 onFocus={() => Focus(index)}
+//                                 autoFocus={index === activeInput}
+//                             />
+//                         ))}
+//                     </View>
+//                     <View className='flex flex-row justify-center mt-4'>
+//                         <Text className='flex flex-row justify-center mt-4 text-defaultText'>
+//                             Did't recieve The OTP?
+//                         </Text>
+//                         <TouchableOpacity>
+//                             <Text className='text-indigo-600 ml-2 mt-4'>
+//                                 Resend OTP
+//                             </Text>
+//                         </TouchableOpacity>
+//                     </View>
+//                 </View>
+//                 <View className="">
+//                     <AuthButton btnLabel="Verify" navTo={`SetupInit`} navigation={navigation} />
+//                 </View>
+//             </View>
+//         </View>
+//     );
+// };
+// export default Otp;
+
+// /* COMMENTS BY AYUSH */
+// // color of "Did't recieve The OTP?" shouldn't be white
+// // verify button should be at the bottom
+// // color of "Enter The OTP Sent on 324234234" should be blue as in website (text-blueText)
+// // hide half of the phone number as I did here above
+// // Edit icon besides "Edit Number"
+// // Input box style is diff from figma UI
+
+
+
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Image } from 'react-native';
-// import { Icon } from 'react-native-vector-icons/MaterialCommunityIcons';
-import OtpHome from '../../../../assets/OtpHome.png'
-import leftArrow from '../../../../assets/leftArrow.png'
-import LinearGradient from 'react-native-linear-gradient';
+import { View, Text, TextInput, TouchableOpacity, Image, Alert } from 'react-native';
+import OtpHome from '../../../../assets/OtpHome.png';
+import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
-const Otp = ({navigation}:any) => {
-    const [Otp, setOtp] = useState(['', '', '', '']);
-    const [activeInput, setActiveInput] = useState<number>(0);
+import callApi from '../../../util/api'; // Adjust the import path as needed
+
+const Otp = ({ navigation }: any) => {
+    const [otp, setOtp] = useState(['', '', '', '']);
+    const [activeInput, setActiveInput] = useState(0);
+    const [email, setEmail] = useState('ayushawasthicoding@gmail.com');
+
     const handleOtpChange = (value: any, index: any) => {
-        let otpArray = [...Otp];
+        let otpArray = [...otp];
         otpArray[index] = value;
         setOtp(otpArray);
-        if (value && index < Otp.length - 1) {
+        if (value && index < otp.length - 1) {
             setActiveInput(index + 1);
         }
-    }
-    const KeyPress = (e: any, index: any) => {
-        if (e.nativeEvent.key === 'Backspace' && Otp[index] === '') {
+    };
+
+    const handleKeyPress = (e: any, index: any) => {
+        if (e.nativeEvent.key === 'Backspace' && otp[index] === '') {
             if (index > 0) {
                 setActiveInput(index - 1);
             }
         }
-    }
-    const Focus = (index: any) => {
-        setActiveInput(index);
-    }
+    };
 
-    const [moNo, setMoNo] = useState('8303996674');
-    const[navToAdhaar,setNavToAdhaar]=useState(true);
+    const handleFocus = (index: any) => {
+        setActiveInput(index);
+    };
+
+    const verifyOtp = async () => {
+        const otpValue = otp.join(''); // Combine OTP digits into a single string
+        const payload = {
+            email: email, // Assuming moNo is the email in this context
+            otp: otpValue,
+        };
+
+        try {
+            const response = await callApi('http://192.168.1.34:8005/api/verify-email-otp', payload, 'POST');
+
+            if (response.status === 200) {
+                Alert.alert('Success', 'Email verified successfully');
+                navigation.navigate('SetupInit'); // Navigate to the next screen
+            } else {
+                Alert.alert('Error', response.message || 'Something went wrong');
+            }
+        } catch (error) {
+            console.error(error);
+            Alert.alert('Error', 'Failed to verify OTP. Please try again later.');
+        }
+    };
+
     return (
         <View className='flex-1 items-center justify-center'>
             <View className='w-full px-6 h-full py-[60px] flex flex-col justify-between'>
-                <TouchableOpacity className="absolute top-4 left-4">
-                    {/* <Text className="text-5xl text-defaultText">{'<'}</Text> */}
-                    {/* <Icon name="chevron-left" size={20} color="black" /> */}
+                <TouchableOpacity className="absolute top-4 left-4" onPress={() => navigation.goBack()}>
                     <Image source={leftArrow} className='h-9 w-9' resizeMode='contain' />
                 </TouchableOpacity>
                 <View className='mx-auto'>
@@ -43,25 +156,29 @@ const Otp = ({navigation}:any) => {
                 <View className="pb-[40px]">
                     <Text className='text-[35px] font-semibold text-center text-black'>OTP verification</Text>
                     <Text className='text-center text-blue-500 mt-2'>
-                        Enter The OTP Sent on <Text className='font-semibold'>{moNo.slice(0, 3)}*****{moNo.slice(8, 10)}</Text>
+                        Enter The OTP Sent on <Text className='font-semibold'>{email.slice(0, 3)}*****{email.slice(8, 10)}</Text>
                     </Text>
                     <TouchableOpacity>
                         <Text className="text-indigo-600 text-center underline">Edit Number</Text>
                     </TouchableOpacity>
                     <View className="flex flex-row justify-center mt-8 space-x-4">
-                        {Otp.map((digit: any, index: any) => (
-                            <TextInput key={index} value={digit} onChangeText={(value) => handleOtpChange(value, index)}
-                                keyboardType='numeric' maxLength={1}
-                                className="w-12 h-12 text-center border  border-inputBg2 text-xl rounded-xl bg-inputBg2"
-                                onKeyPress={(e) => KeyPress(e, index)}
-                                onFocus={() => Focus(index)}
+                        {otp.map((digit, index) => (
+                            <TextInput
+                                key={index}
+                                value={digit}
+                                onChangeText={(value) => handleOtpChange(value, index)}
+                                keyboardType='numeric'
+                                maxLength={1}
+                                className="w-12 h-12 text-center border border-inputBg2 text-xl rounded-xl bg-inputBg2"
+                                onKeyPress={(e) => handleKeyPress(e, index)}
+                                onFocus={() => handleFocus(index)}
                                 autoFocus={index === activeInput}
                             />
                         ))}
                     </View>
                     <View className='flex flex-row justify-center mt-4'>
                         <Text className='flex flex-row justify-center mt-4 text-defaultText'>
-                            Did't recieve The OTP?
+                            Didn't receive The OTP?
                         </Text>
                         <TouchableOpacity>
                             <Text className='text-indigo-600 ml-2 mt-4'>
@@ -71,18 +188,11 @@ const Otp = ({navigation}:any) => {
                     </View>
                 </View>
                 <View className="">
-                    <AuthButton btnLabel="Verify" navTo={`SetupInit`} navigation={navigation} />
+                    <AuthButton btnLabel="Verify" onPress={verifyOtp} />
                 </View>
             </View>
         </View>
     );
 };
-export default Otp;
 
-/* COMMENTS BY AYUSH */
-// color of "Did't recieve The OTP?" shouldn't be white
-// verify button should be at the bottom
-// color of "Enter The OTP Sent on 324234234" should be blue as in website (text-blueText)
-// hide half of the phone number as I did here above
-// Edit icon besides "Edit Number"
-// Input box style is diff from figma UI
+export default Otp;

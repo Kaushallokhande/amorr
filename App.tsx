@@ -66,10 +66,10 @@ const App = () => {
             initialRouteName="Login"
             screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
+            <Stack.Screen name="Signup" component={Signup} />
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
-            <Stack.Screen name="Signup" component={Signup} />
             <Stack.Screen name="BirthDate" component={BirthDatePage} />
             <Stack.Screen name="SetupInit" component={SetupInit} />
             <Stack.Screen name="SetupEducation" component={Education} />

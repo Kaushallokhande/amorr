@@ -1,16 +1,37 @@
-import {View, Text, Image, TouchableOpacity, TextInput} from 'react-native';
-import React, {useState} from 'react';
+import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
+import React, { useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
 import addStory from '../../../../assets/addStory.png';
-import {ScrollView} from 'react-native';
+import { ScrollView } from 'react-native';
 import Navbar from '../../../components/Navbar';
 
-export default function ChatsPage({navigation}: any) {
+export default function ChatsPage({ navigation }: any) {
   const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
   const [curCoins, setCurCoins] = useState<any>(208);
   const [chatsTab, setChatsTab] = useState<any>(true);
+  const [requests, setRequests] = useState<any>([
+    {
+      name: 'Ananya Pandey',
+      image:
+        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+      createdAt: "2024-10-18T00:01:00+05:30"
+    },
+    {
+      name: 'Ishita Mehrotra',
+      image:
+        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+      createdAt: "2024-10-18T00:01:00+05:30"
+    },
+    {
+      name: 'Nandini Singh',
+      image:
+        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+      createdAt: "2024-10-06T00:01:00+05:30"
+    },
+
+  ]);
   const [matches, setMatches] = useState<any>([
     {
       name: 'Ananya Pandey',
@@ -339,11 +360,10 @@ export default function ChatsPage({navigation}: any) {
               {stories.map((user: any, index: any) => (
                 <TouchableOpacity
                   key={index}
-                  className={`flex flex-col items-center justify-center rounded-full border-[3px] ${
-                    !user.viewed ? 'border-[#651BC7]' : 'border-gray-400'
-                  }`}>
+                  className={`flex flex-col items-center justify-center rounded-full border-[3px] ${!user.viewed ? 'border-[#651BC7]' : 'border-gray-400'
+                    }`}>
                   <Image
-                    source={{uri: user.image}}
+                    source={{ uri: user.image }}
                     className={`w-[70px] h-[70px] rounded-full`}
                   />
                   {/* <Text className="text-defaultText">{user.userName}</Text> */}
@@ -354,18 +374,16 @@ export default function ChatsPage({navigation}: any) {
         </View>
         <View className="border-2 border-blueText w-[75%] h-[45px] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
-            className={`absolute h-full w-full flex ${
-              chatsTab ? 'flex-row' : 'flex-row-reverse'
-            }`}>
+            className={`absolute h-full w-full flex ${chatsTab ? 'flex-row' : 'flex-row-reverse'
+              }`}>
             <View className="h-full w-1/2 bg-blueText rounded-xl"></View>
           </View>
           <TouchableOpacity
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(true)}>
             <Text
-              className={`${
-                !chatsTab ? 'text-defaultText' : 'text-white'
-              } text-[16px]`}>
+              className={`${!chatsTab ? 'text-defaultText' : 'text-white'
+                } text-[16px]`}>
               Chats
             </Text>
           </TouchableOpacity>
@@ -373,15 +391,14 @@ export default function ChatsPage({navigation}: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(false)}>
             <Text
-              className={`${
-                chatsTab ? 'text-defaultText' : 'text-white'
-              } text-[16px]`}>
+              className={`${chatsTab ? 'text-defaultText' : 'text-white'
+                } text-[16px]`}>
               Matches
             </Text>
           </TouchableOpacity>
         </View>
       </View>
-      <ScrollView className="p-4 pt-0">
+      {chatsTab ? <ScrollView className="p-4 pt-0">
         {matches.map((match: any, index: any) => (
           <TouchableOpacity
             onPress={() => navigation.navigate('DirectMessagePage')}
@@ -389,7 +406,7 @@ export default function ChatsPage({navigation}: any) {
             className="p-4 flex flex-row items-center justify-between">
             <View className="flex flex-row items-center gap-[10px]">
               <Image
-                source={{uri: match.image}}
+                source={{ uri: match.image }}
                 className="w-[60px] h-[60px] rounded-full"
               />
               <View>
@@ -401,15 +418,41 @@ export default function ChatsPage({navigation}: any) {
             </View>
             <View>
               <Text
-                className={`text-defaultText ${
-                  match.msg[0].read ? 'font-[400]' : 'font-[600]'
-                }`}>
+                className={`text-defaultText ${match.msg[0].read ? 'font-[400]' : 'font-[600]'
+                  }`}>
                 {getRelativeTime(match.msg[0].time)}
               </Text>
             </View>
           </TouchableOpacity>
         ))}
-      </ScrollView>
+      </ScrollView> :
+        <ScrollView className="p-4 pt-0">
+          {requests.map((match: any, index: any) => (
+            <TouchableOpacity
+              onPress={() => {/* we will navigate from here to the profile of the user*/ }}
+              key={index}
+              className="p-4 flex flex-row items-center justify-between">
+              <View className="flex flex-row items-center gap-[10px]">
+                <Image
+                  source={{ uri: match.image }}
+                  className="w-[60px] h-[60px] rounded-full"
+                />
+                <View>
+                  <Text className="text-defaultText text-[18px] font-[500]">
+                    {match.name}
+                  </Text>
+                  {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
+                </View>
+              </View>
+              <View>
+                <Text
+                  className={`text-defaultText font-[600]`}>
+                  {getRelativeTime(match.createdAt)}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>}
     </View>
   );
 }

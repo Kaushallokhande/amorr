@@ -55,7 +55,7 @@
 //           <AuthButton btnLabel="Continue" navTo="Otp" navigation={navigation} />
 //       </View>
 //       </View>
-   
+
 //     </ScrollView>
 //   );
 // }
@@ -123,7 +123,7 @@ export default function Adhaar({ navigation }: any) {
 
         <View>
           <AuthButton
-            btnLabel="Continue" // Correct spelling
+            btnLabel="Continue"
             navTo="Otp"
             navigation={navigation}
           />

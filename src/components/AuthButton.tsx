@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-const AuthButton = ({ btnLabel, navTo, navigation }: any) => {
+const AuthButton = ({ btnLabel, navTo, navigation, onPress }: any) => {
     return (
         <View className="w-full">
             {/* <View className='w-full px-6 h-full py-[60px] flex flex-col justify-between'> */}
@@ -14,7 +14,7 @@ const AuthButton = ({ btnLabel, navTo, navigation }: any) => {
                         shadowRadius: 10,
                         elevation: 8,
                     }}
-                    onPress={() => navigation.navigate(navTo)}>
+                    onPress={() => {navTo === "" ? onPress() : navigation.navigate(navTo)}}>
                     <LinearGradient
                         className="rounded-xl"
                         colors={['#994ECC', '#5108C4']}

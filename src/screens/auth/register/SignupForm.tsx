@@ -1,28 +1,56 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, ScrollView, TextInput, TouchableOpacity, Animated, Image, Keyboard } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
 import SignupHome from '../../../../assets/SignupHome.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
-//import { ScrollView } from 'react-native-gesture-handler';
-
+import callApi from '../../../util/api';
 
 const SignupForm = ({ navigation }: any) => {
-  const [checked, setChecked] = React.useState(false);
   const [form, setForm] = useState({
-    fullName: '',
-    phoneNumber: '',
+    username: '',
     email: '',
     password: '',
+    confirmPassword: '',
   });
 
-  const handleInputChange = (name:any, value:any) => {
-    setForm({ ...form, [name]: value });
+  // Function to handle the registration
+  const handleRegister = async () => {
+    const { username, email, password, confirmPassword } = form;
+
+    // Basic validation
+    if (!username || !email || !password || !confirmPassword) {
+      Alert.alert('Error', 'All fields are required!');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      Alert.alert('Error', 'Passwords do not match!');
+      return;
+    }
+
+    try {
+      const result = await callApi('http://192.168.1.34:8005/api/auth/register', {
+        username,
+        email,
+        password,
+      }, 'POST');
+
+      if (result.status === 201) {
+        Alert.alert('Success', 'User registered successfully!');
+        navigation.navigate('Login'); // Navigate to login screen after successful registration
+      } else {
+        Alert.alert('Error', result.message || 'Something went wrong');
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to register. Please try again later.');
+    }
   };
 
   return (
-    <ScrollView className="flex-1 ">
+    <ScrollView className="flex-1">
       {/* Back Arrow */}
-      <TouchableOpacity className="absolute top-4 left-4">
+      <TouchableOpacity className="absolute top-4 left-4" onPress={() => navigation.goBack()}>
         <Text className="text-2xl">{'<'}</Text>
       </TouchableOpacity>
 
@@ -34,60 +62,71 @@ const SignupForm = ({ navigation }: any) => {
       <View className="px-8 flex flex-col justify-between h-[550px]">
         <View>
           {/* Title */}
-          <Text
-            style={{ fontSize: 34 }}
-            className=" text-[#383737] font-semibold text-center mb-2">
+          <Text style={{ fontSize: 34 }} className="text-[#383737] font-semibold text-center mb-2">
             Register Account
           </Text>
-          <Text
-            className="text-center  text-[#383737] mb-8 ml-1"
-            style={{ fontSize: 11.5 }}>
+          <Text className="text-center text-[#383737] mb-8 ml-1" style={{ fontSize: 11.5 }}>
             Register your account to get started with the app
           </Text>
 
           {/* Full Name Input */}
-          <InputField pl="Enter Your Full Name" handleChange={handleInputChange} />
+          <InputField
+            pl="Enter Your Full Name"
+            handleChange={(value: any) => setForm({ ...form, username: value })}
+            value={form.username}
+          />
 
-          <InputField pl="Enter Your Mobile Number" handleChange={handleInputChange} />
-
+          {/* Email Input */}
+          <InputField
+            pl="Enter Your Email"
+            handleChange={(value: any) => setForm({ ...form, email: value })}
+            value={form.email}
+          />
 
           {/* Password Input */}
-          {/* <FloatingLabelInput
-          //className="border border-[#383737] bg-[#FFFFFF] rounded-2xl px-4 py-3 mb-6"
-          label="Create Password"
-          placeholder="Create Password"
-          // placeholderTextColor="gray"
-          value={form.password}
-          onChangeText={(value) => handleInputChange('password', value)}
-        /> */}
-          <InputField pl="Enter Your Password" handleChange={handleInputChange} />
-          <InputField pl="Re-Enter Your Password" handleChange={handleInputChange} />
+          <InputField
+            pl="Enter Your Password"
+            handleChange={(value: any) => setForm({ ...form, password: value })}
+            secureTextEntry
+            value={form.password}
+          />
+
+          {/* Confirm Password Input */}
+          <InputField
+            pl="Re-Enter Your Password"
+            handleChange={(value: any) => setForm({ ...form, confirmPassword: value })}
+            secureTextEntry
+            value={form.confirmPassword}
+          />
 
           {/* Terms and Conditions */}
           <View className="flex-row items-center mb-6">
-
             <Text style={{ fontSize: 12 }} className="text-sm text-gray-600 pl-5">
               By creating an account, you are accepting{' '}
-              <Text className="font-semibold text-indigo-600">
-                Terms & Conditions
-              </Text>
+              <Text className="font-semibold text-indigo-600">Terms & Conditions</Text>
             </Text>
           </View>
         </View>
+
         <ScrollView>
           {/* Register Button */}
           <View className="">
-            <AuthButton btnLabel="Register" navTo="Adhaar" navigation={navigation} />
+            <AuthButton btnLabel="Register" navTo="" onPress={handleRegister} />
           </View>
 
           {/* Sign In Link */}
           <View className="flex-row mt-3 justify-center">
             <Text className="text-gray-500">Already have an account?</Text>
             <TouchableOpacity>
-              <Text className="text-[#5108C4] ml-1 font-[500]" onPress={() => navigation.navigate('Login')}>Sign in</Text>
+              <Text
+                className="text-[#5108C4] ml-1 font-[500]"
+                onPress={() => navigation.navigate('Login')}
+              >
+                Sign in
+              </Text>
             </TouchableOpacity>
           </View>
-          </ScrollView>
+        </ScrollView>
       </View>
     </ScrollView>
   );

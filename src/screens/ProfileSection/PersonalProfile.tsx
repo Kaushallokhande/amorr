@@ -30,9 +30,9 @@ export default function PersonalProfile({coverImage, PersonalProfile}:any) {
   ];
 
   // Function to add a new photo to the photos array
-  const handlePhotoUpload = (newPhoto) => {
-    setPhotos([...photos, newPhoto]); // Update the state with the new photo
-  };
+  // const handlePhotoUpload = (newPhoto) => {
+  //   setPhotos([...photos, newPhoto]); // Update the state with the new photo
+  // };
 
   return (
     <ScrollView className="">
@@ -56,7 +56,7 @@ export default function PersonalProfile({coverImage, PersonalProfile}:any) {
       {/* Conditionally render ImagePicker if there are less than 3 photos */}
       {photos.length < 3 && (
         <View className="">
-          <ImagePicker/>
+          <ImagePicker selectedImages={photos} setSelectedImages={setPhotos}/>
         </View>
       )}
     </ScrollView>

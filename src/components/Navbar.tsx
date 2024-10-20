@@ -22,7 +22,7 @@ const Navbar = ({navigation} : any) => {
                 <Image className="h-full" source={navbarIcon} />
             </TouchableOpacity>
             <View className="bg-white h-[75%] w-[80%] rounded-full flex flex-row items-center justify-around">
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('ChatsPage')}>
                     <Text className="text-defaultText h-full pt-[50%]">
                         <Image className="" source={chatIcon} />
                     </Text>

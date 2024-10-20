@@ -13,7 +13,7 @@ import GenderImage from '../../../../assets/GenderImage.png';
 import HeightSelector from '../../../components/HeightSelector';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
 import HeightSlider from '../../../components/ProfileSection/HeightSlider';
-export default function InputForm({navigate}: any) {
+export default function InputForm({navigation}: any) {
   const [selectedGender, setSelectedGender] = useState('');
   const [text, onChangeText] = useState('');
   const [SelectRelationShipPreference, setSelectRelationShipPreference] =
@@ -105,7 +105,7 @@ export default function InputForm({navigate}: any) {
       setCurrentStep(currentStep + 1);
     } else {
       submitForm();
-      navigate('KnowYouBetter');
+      navigation.navigate('HomeMatchPage');
     }
   };
 
