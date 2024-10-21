@@ -185,30 +185,37 @@ export default function LoginForm({ navigation }: any) {
   const [form, setForm] = useState({ email: '', password: '' });
 
   const handleLogin = async () => {
+    console.log("login init")
     const { email, password } = form;
     if (!email || (!loginWOtp && !password)) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
-
+    console.log("fields checked")
+    
     try {
-      const result = await callApi('http://192.168.1.34:8005/api/auth/login', { email, password }, 'POST');
+      console.log("before callApi")
+      const result = await callApi('/auth/login', { email, password }, 'POST');
+      console.log("after callApi")
       if (result.status === 200) {
+        console.log("200")
         await AsyncStorage.setItem('refreshToken', result.data.refreshToken);
         await AsyncStorage.setItem('accessToken', result.data.accessToken);
         Alert.alert('Success', 'User logged in successfully!');
 
         if (!result.data.emailIsVerified) {
           // Call the sendEmailOtp function here if the email is not verified
-          await callApi('http://192.168.1.34:8005/api/auth/send-email-otp', { email }, 'POST');
+          await callApi('/auth/send-email-otp', { email }, 'POST');
           navigation.navigate('Otp');
         } else {
           navigation.navigate('Home');
         }
       } else {
+        console.log("error "+result)
         Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
+      console.log("error catched "+error)
       console.error(error);
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }
@@ -231,7 +238,7 @@ export default function LoginForm({ navigation }: any) {
           {!loginWOtp && (
             <InputField
               pl="Enter Your Password"
-              handleChange={(value) => setForm({ ...form, password: value })}
+              handleChange={(value: any) => setForm({ ...form, password: value })}
               secureTextEntry
               value={form.password}
             />

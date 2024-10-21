@@ -29,7 +29,7 @@ const SignupForm = ({ navigation }: any) => {
     }
 
     try {
-      const result = await callApi('http://192.168.1.34:8005/api/auth/register', {
+      const result = await callApi('/auth/register', {
         username,
         email,
         password,

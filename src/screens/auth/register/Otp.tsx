@@ -188,7 +188,7 @@ const Otp = ({ navigation }: any) => {
                     </View>
                 </View>
                 <View className="">
-                    <AuthButton btnLabel="Verify" onPress={verifyOtp} />
+                    <AuthButton btnLabel="Verify" onPress={verifyOtp} navTo="" />
                 </View>
             </View>
         </View>
