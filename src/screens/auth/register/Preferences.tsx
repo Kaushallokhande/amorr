@@ -17,14 +17,17 @@ import HeightSlider from '../../../components/ProfileSection/HeightSlider';
 import BirthDatePage from '../../BirthDatePage';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 export default function InputForm({ navigation }: any) {
-  const [selectedGender, setSelectedGender] = useState('');
-  const [text, onChangeText] = useState('');
-  const [SelectRelationShipPreference, setSelectRelationShipPreference] = useState('');
+  // const [selectedGender, setSelectedGender] = useState('');
+  // const [SelectRelationShipPreference, setSelectRelationShipPreference] = useState('');
+  const [userID, setUserID] = useState('6713e6ef4330778b2e5201d8');
+  const [text, setText] = useState('');
+  const [selectedHeight, setSelectedHeight] = useState('5\'6"');
   const [formData, setFormData] = useState({
+    userID: userID,
     dob: '',
     gender: '',
     lookingFor: '',
-    height: '',
+    height: selectedHeight,
     bio: text,
     location: '',
     relationshipPreference: '',
@@ -38,10 +41,6 @@ export default function InputForm({ navigation }: any) {
         'Your Age Information will be Updated On your Profile Page And will be Publicly displayed On your Dashboard',
       image: BirthDateImg,
       inputForm: (
-        // <GenderSelector
-        //   selectedGender={formData.gender}
-        //   setSelectedGender={value => handleInputChange('gender', value)}
-        // />
         <BirthDatePage navigation={navigation} formData={formData} setFormData={setFormData} />
       ),
     },
@@ -53,7 +52,7 @@ export default function InputForm({ navigation }: any) {
       inputForm: (
         <GenderSelector
           selectedGender={formData.gender}
-          setSelectedGender={value => handleInputChange('gender', value)}
+          setSelectedGender={(value: any) => handleInputChange('gender', value)}
         />
       ),
     },
@@ -63,15 +62,15 @@ export default function InputForm({ navigation }: any) {
       image: LookingFor,
       inputForm: (
         <GenderSelector
-          selectedGender={formData.LookingFor}
-          setSelectedGender={value => handleInputChange('LookingFor', value)}
+          selectedGender={formData.lookingFor}
+          setSelectedGender={(value: any) => handleInputChange('lookingFor', value)}
         />
       ),
     },
     3: {
       Header: 'What’s your height?',
       Description: 'Your height will be displayed on your profile page.',
-      HeightSelector: <HeightSelector />,
+      HeightSelector: <HeightSelector selectedHeight={selectedHeight} setSelectedHeight={setSelectedHeight} />,
       image: null,
       inputForm: null,
     },
@@ -79,7 +78,7 @@ export default function InputForm({ navigation }: any) {
       Header: 'Tell us a bit about yourself.',
       Description: 'Your bio will be displayed on your dashboard.',
       image: AboutYourSelf,
-      inputForm: <Textarea text={text} onChangeText={onChangeText} />,
+      inputForm: <Textarea text={text} setText={setText} />,
     },
     5: {
       Header: 'Your Location',
@@ -95,7 +94,7 @@ export default function InputForm({ navigation }: any) {
         <RelationShipPreferences
           SelectRelationShipPreference={formData.relationshipPreference}
           setSelectRelationShipPreference={(value: any) =>
-            handleInputChange('RelationShipPreference', value)
+            handleInputChange('relationshipPreference', value)
           }
         />
       ),
@@ -109,7 +108,7 @@ export default function InputForm({ navigation }: any) {
   };
 
   // Handle form input updates
-  const handleInputChange = (key, value) => {
+  const handleInputChange = (key: any, value: any) => {
     setFormData(prevData => ({
       ...prevData,
       [key]: value,

@@ -4,6 +4,7 @@ import SignupHome from '../../../../assets/SignupHome.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SignupForm = ({ navigation }: any) => {
   const [form, setForm] = useState({
@@ -28,14 +29,17 @@ const SignupForm = ({ navigation }: any) => {
       return;
     }
 
+    const payload = {
+      username,
+      email,
+      password,
+    }
+
     try {
-      const result = await callApi('/auth/register', {
-        username,
-        email,
-        password,
-      }, 'POST');
+      const result = await callApi('/auth/register', payload, 'POST');
 
       if (result.status === 201) {
+        AsyncStorage.setItem('userData', JSON.stringify(result.data));
         Alert.alert('Success', 'User registered successfully!');
         navigation.navigate('Login'); // Navigate to login screen after successful registration
       } else {
