@@ -16,7 +16,7 @@ export default function SetupInit({ navigation } : any) {
                     </Text>
                 </View>
                 <View className="">
-                    <AuthButton btnLabel="Continue" navTo="BirthDate" navigation={navigation} />
+                    <AuthButton btnLabel="Continue" navTo="Preferences" navigation={navigation} />
                 </View>
             </View>
         </View>

@@ -196,26 +196,27 @@ export default function LoginForm({ navigation }: any) {
     try {
       console.log("before callApi")
       const result = await callApi('/auth/login', { email, password }, 'POST');
-      console.log("after callApi")
-      if (result.status === 200) {
+      console.log("api called: "+ JSON.stringify(result))
+      if (result.statusCode === 200) {
         console.log("200")
-        await AsyncStorage.setItem('refreshToken', result.data.refreshToken);
-        await AsyncStorage.setItem('accessToken', result.data.accessToken);
-        Alert.alert('Success', 'User logged in successfully!');
-
-        if (!result.data.emailIsVerified) {
+        // await AsyncStorage.setItem('refreshToken', result.data.refreshToken);
+        // await AsyncStorage.setItem('accessToken', result.data.accessToken);
+        // Alert.alert('Success', 'User logged in successfully!');
+        
+        if (!result.data.isEmailVerified) {
           // Call the sendEmailOtp function here if the email is not verified
           await callApi('/auth/send-email-otp', { email }, 'POST');
           navigation.navigate('Otp');
         } else {
-          navigation.navigate('Home');
+          // navigation.navigate('HomeMatchPage');
+          navigation.navigate('HomeMatchPage');
         }
       } else {
-        console.log("error "+result)
-        Alert.alert('Error', result.message || 'Something went wrong');
+        console.log(result.message)
+        Alert.alert('Err', result.message || 'Something went wrong');
       }
     } catch (error) {
-      console.log("error catched "+error)
+      console.log("error catched "+ error)
       console.error(error);
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }

@@ -1,6 +1,6 @@
-import React, {useState} from 'react';
-import {View, Image, Text, ScrollView, TouchableOpacity} from 'react-native';
-import {ProgressBar} from 'react-native-paper';
+import React, { useState } from 'react';
+import { View, Image, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { ProgressBar } from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import LookingFor from '../../../../assets/LookingForImg.png';
 import LocationImage from '../../../../assets/LocationImg.png';
@@ -12,23 +12,40 @@ import GenderSelector from '../../../components/Preferences/Gender';
 import GenderImage from '../../../../assets/GenderImage.png';
 import HeightSelector from '../../../components/HeightSelector';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
+import BirthDateImg from '../../../../assets/BirthdateImg.png';
 import HeightSlider from '../../../components/ProfileSection/HeightSlider';
-export default function InputForm({navigation}: any) {
+import BirthDatePage from '../../BirthDatePage';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+export default function InputForm({ navigation }: any) {
   const [selectedGender, setSelectedGender] = useState('');
   const [text, onChangeText] = useState('');
-  const [SelectRelationShipPreference, setSelectRelationShipPreference] =
-    useState('');
+  const [SelectRelationShipPreference, setSelectRelationShipPreference] = useState('');
   const [formData, setFormData] = useState({
+    dob: '',
     gender: '',
-    LookingFor: '',
-    location: '',
+    lookingFor: '',
     height: '',
-    RelationShipPreference: '',
+    bio: text,
+    location: '',
+    relationshipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
   // Step information and form elements
   const info = {
     0: {
+      Header: "When's your birthday?",
+      Description:
+        'Your Age Information will be Updated On your Profile Page And will be Publicly displayed On your Dashboard',
+      image: BirthDateImg,
+      inputForm: (
+        // <GenderSelector
+        //   selectedGender={formData.gender}
+        //   setSelectedGender={value => handleInputChange('gender', value)}
+        // />
+        <BirthDatePage navigation={navigation} formData={formData} setFormData={setFormData} />
+      ),
+    },
+    1: {
       Header: 'What’s your gender?',
       Description:
         'Your gender will be displayed publicly on your profile page.',
@@ -40,7 +57,7 @@ export default function InputForm({navigation}: any) {
         />
       ),
     },
-    1: {
+    2: {
       Header: 'Looking For?',
       Description: 'This preference will affect your feed recommendations.',
       image: LookingFor,
@@ -51,32 +68,32 @@ export default function InputForm({navigation}: any) {
         />
       ),
     },
-    2: {
+    3: {
       Header: 'What’s your height?',
       Description: 'Your height will be displayed on your profile page.',
       HeightSelector: <HeightSelector />,
       image: null,
       inputForm: null,
     },
-    3: {
+    4: {
       Header: 'Tell us a bit about yourself.',
       Description: 'Your bio will be displayed on your dashboard.',
       image: AboutYourSelf,
       inputForm: <Textarea text={text} onChangeText={onChangeText} />,
     },
-    4: {
+    5: {
       Header: 'Your Location',
       Description: 'Share your location to help find nearby matches.',
       image: LocationImage,
       inputForm: null,
     },
-    5: {
+    6: {
       Header: 'Your Relationship Preference',
       Description: "Choose the type of connection you're looking for.",
       image: RelationShipPreferenceImage,
       inputForm: (
         <RelationShipPreferences
-          SelectRelationShipPreference={formData.RelationShipPreference}
+          SelectRelationShipPreference={formData.relationshipPreference}
           setSelectRelationShipPreference={(value: any) =>
             handleInputChange('RelationShipPreference', value)
           }
@@ -108,6 +125,11 @@ export default function InputForm({navigation}: any) {
       navigation.navigate('HomeMatchPage');
     }
   };
+  const handlePrevious = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
 
   // Submit form data
   const submitForm = () => {
@@ -119,15 +141,18 @@ export default function InputForm({navigation}: any) {
       <View>
         <LinearGradient
           colors={['#994ECC', '#5108C4']}
-          start={{x: 0, y: 0}}
-          end={{x: 1, y: 0}}
-          style={{flex: 1}}>
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={{ flex: 1 }}>
           <ProgressBar
             progress={(currentStep + 1) / Object.keys(info).length}
             className="h-3"
           />
         </LinearGradient>
       </View>
+      {currentStep > 0 && <TouchableOpacity className="p-4 z-10 absolute" onPress={() => handlePrevious()}>
+        <Icon name="chevron-left" color={'#3B3535'} size={45} />
+      </TouchableOpacity>}
       <ScrollView>
         <View className="mx-auto mt-20 items-center">
           {info[currentStep].image && (
@@ -149,7 +174,7 @@ export default function InputForm({navigation}: any) {
           className="shadow w-full"
           style={{
             shadowColor: '#7A00E640',
-            shadowOffset: {width: 0, height: 4},
+            shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.8,
             shadowRadius: 10,
             elevation: 8,
@@ -158,8 +183,8 @@ export default function InputForm({navigation}: any) {
           <LinearGradient
             className="rounded-xl"
             colors={['#994ECC', '#5108C4']}
-            start={{x: 0, y: 0}}
-            end={{x: 1, y: 0}}>
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}>
             <Text className="p-3 text-xl text-center text-[#FFFFFF]">
               Continue
             </Text>

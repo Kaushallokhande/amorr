@@ -130,7 +130,7 @@ const Otp = ({ navigation }: any) => {
         };
 
         try {
-            const response = await callApi('http://192.168.1.34:8005/api/verify-email-otp', payload, 'POST');
+            const response = await callApi('/auth/verify-email-otp', payload, 'POST');
 
             if (response.status === 200) {
                 Alert.alert('Success', 'Email verified successfully');

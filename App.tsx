@@ -3,8 +3,8 @@ import {
   NavigationContainer,
   useNavigationState,
 } from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
-import {ScrollView, Text, View} from 'react-native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { ScrollView, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Import your Navbar
@@ -61,29 +61,28 @@ const App = () => {
     <NavigationContainer>
       <LinearGradient
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
-        style={{flex: 1}}>
+        style={{ flex: 1 }}>
         <ScrollView
-          contentContainerStyle={{flexGrow: 1}}
+          contentContainerStyle={{ flexGrow: 1 }}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="Login"
-            screenOptions={{headerShown: false}}>
+            initialRouteName="SetupInit"
+            screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Signup" component={Signup} />
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />
             <Stack.Screen name="Adhaar" component={Adhaar} />
-            <Stack.Screen name="BirthDate" component={BirthDatePage} />
             <Stack.Screen name="SetupInit" component={SetupInit} />
+            {/* <Stack.Screen name="BirthDate" component={BirthDatePage} /> */}
+            <Stack.Screen name="Preferences" component={InputForm} />
+            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
             <Stack.Screen name="SetupEducation" component={Education} />
-            <Stack.Screen name="Gender" component={InputForm} />
-            <Stack.Screen
-              name="RelationShipPreferences"
-              component={RelationshipChoice}
-            />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />
             <Stack.Screen name="OtherProfile" component={OtherProfile} />
+
+            {/* Settings */}
             <Stack.Screen name="Cookies" component={Cookies} />
             <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
             <Stack.Screen
