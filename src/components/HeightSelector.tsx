@@ -64,8 +64,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 
-export default function HeightSelector({ navigation }: any) {
-  const [selectedHeight, setSelectedHeight] = useState('5\'6"');
+export default function HeightSelector({ navigation, selectedHeight, setSelectedHeight }: any) {
   const [heightCm, setHeightCm] = useState(167); // Initial height for 5'6"
 
   // Heights from 4'0" to 7'11"
