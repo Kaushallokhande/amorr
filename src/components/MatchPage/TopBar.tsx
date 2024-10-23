@@ -6,7 +6,7 @@ import filterIcon from '../../../assets/filterBtn.png'
 
 export default function TopBar({ profileImg }: any) {
     return (
-        <View className="z-[4] flex-1 h-[10vh] p-5 mt-[1vh] flex-row items-center">
+        <View className="z-[4] w-full p-5 py-3 flex-row items-center">
             <View className="w-[30%]">
                 <TouchableOpacity className="">
                     <Image className="h-[60px] w-[60px] rounded-full object-contain" source={profileImg ? profileImg : userIcon} />

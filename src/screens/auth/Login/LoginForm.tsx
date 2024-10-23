@@ -209,6 +209,10 @@ export default function LoginForm({ navigation }: any) {
           navigation.navigate('Otp');
         } else {
           // navigation.navigate('HomeMatchPage');
+          AsyncStorage.setItem('userData', result.data);
+          console.log("after setItem")
+          console.log(result);
+          
           navigation.navigate('HomeMatchPage');
         }
       } else {

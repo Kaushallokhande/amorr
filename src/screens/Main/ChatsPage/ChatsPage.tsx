@@ -1,11 +1,13 @@
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
 import addStory from '../../../../assets/addStory.png';
 import { ScrollView } from 'react-native';
 import Navbar from '../../../components/Navbar';
+import { getCurUser } from '../../../util/getUser';
+import { set } from 'date-fns';
 
 export default function ChatsPage({ navigation }: any) {
   const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
@@ -30,8 +32,8 @@ export default function ChatsPage({ navigation }: any) {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       createdAt: "2024-10-06T00:01:00+05:30"
     },
-
   ]);
+
   const [matches, setMatches] = useState<any>([
     {
       name: 'Ananya Pandey',
@@ -274,6 +276,13 @@ export default function ChatsPage({ navigation }: any) {
     },
   ]);
 
+  useEffect(() => {
+    const getCurrentUser = () => {
+      setCurUser(getCurUser());
+    }
+    getCurrentUser();
+  }, []);
+
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -324,7 +333,7 @@ export default function ChatsPage({ navigation }: any) {
 
   return (
     <View className="flex-1 pb-[100px]">
-      <Navbar />
+      <Navbar navigation={navigation}/>
       <View className="flex flex-row items-center justify-between p-8 pb-4">
         <Text className="text-defaultText text-[22px] font-[500]">
           {curUser}

@@ -18,7 +18,7 @@ const Navbar = ({navigation} : any) => {
             start={{ x: 0, y: 1 }}
             end={{ x: 0, y: 0 }}
         >
-            <TouchableOpacity className="flex flex-row items-center w-[20%] h-full">
+            <TouchableOpacity className="flex flex-row items-center w-[20%] h-full" onPress={() => navigation?.navigate('HomeMatchPage')}>
                 <Image className="h-full" source={navbarIcon} />
             </TouchableOpacity>
             <View className="bg-white h-[75%] w-[80%] rounded-full flex flex-row items-center justify-around">
