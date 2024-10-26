@@ -3,29 +3,19 @@ import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
-export default function EditPrompts({ prompts }) {
+export default function EditPrompts({ prompts ,setPrompts}) {
     const navigation=useNavigation();
-  const [samplePrompts, setSamplePrompts] = useState([
-    {
-      question: "What's your favorite hobby?",
-      answer: 'I love playing basketball.',
-    },
-    {
-      question: "What's your dream vacation?",
-      answer: 'A trip to Japan to experience the culture and food.',
-    },
-    // Add more sample prompts here if needed
-  ]);
+  
 
   // Function to delete a prompt
   const deletePrompt = (indexToDelete) => {
-    setSamplePrompts(samplePrompts.filter((_, index) => index !== indexToDelete));
+    setPrompts(prompts.filter((_, index) => index !== indexToDelete));
   };
 
   return (
     <View style={{ margin: 10, position: 'relative' }}>
       <Text className="text-defaultText" style={{ fontSize: 20, margin: 8, fontWeight: 'bold' }}>Prompts:</Text>
-      {samplePrompts.map((prompt, index) => (
+      {prompts.map((prompt, index) => (
         <View
           key={index}
           style={{
@@ -56,7 +46,7 @@ export default function EditPrompts({ prompts }) {
       ))}
 
       {/* Show this dotted border if there are less than 3 prompts */}
-      {samplePrompts.length < 3 && (
+      {prompts.length < 3 && (
         <TouchableOpacity onPress={() => navigation.navigate('PromptAndAnswers')} >
           <View
             style={{

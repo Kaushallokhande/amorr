@@ -10,7 +10,7 @@ import {
   ScrollView,
 } from 'react-native';
 
-const BottomToUpSlider = ({sliderContent, setStatus}) => {
+const BottomToUpSlider = ({sliderContent, setStatus}: any) => {
   const slide = React.useRef(new Animated.Value(300)).current;
 
   const slideup = () => {
@@ -37,26 +37,42 @@ const BottomToUpSlider = ({sliderContent, setStatus}) => {
   };
 
   React.useEffect(() => {
+    console.log('Slider Content:', sliderContent);
     slideup();
   }, []);
 
   return (
-
     <Pressable onPress={closeModel} style={styles.backdrop}>
       <Pressable style={{width: '100%', height: '40%'}}>
         <Animated.View
           style={[styles.bottomsheet, {transform: [{translateY: slide}]}]}>
-            <ScrollView>
-          <View style={styles.contentContainer}>
-            {sliderContent &&
-              sliderContent.map((content, index) => {
-                return (
-                  <TouchableOpacity key={index} style={styles.optionButton}>
-                    <Text style={styles.optionText}>{content}</Text>
-                  </TouchableOpacity>
-                );
-              })}
-          </View>
+          <ScrollView>
+            <View style={styles.contentContainer}>
+              {sliderContent &&
+                sliderContent.map(
+                  (
+                    content:
+                      | string
+                      | number
+                      | boolean
+                      | React.ReactElement<
+                          any,
+                          string | React.JSXElementConstructor<any>
+                        >
+                      | Iterable<React.ReactNode>
+                      | React.ReactPortal
+                      | null
+                      | undefined,
+                    index: React.Key | null | undefined,
+                  ) => {
+                    return (
+                      <TouchableOpacity key={index} style={styles.optionButton}>
+                        <Text style={styles.optionText}>{content}</Text>
+                      </TouchableOpacity>
+                    );
+                  },
+                )}
+            </View>
           </ScrollView>
           <TouchableOpacity style={styles.saveButton}>
             <Text style={styles.saveButtonText}>Save</Text>
@@ -64,7 +80,6 @@ const BottomToUpSlider = ({sliderContent, setStatus}) => {
         </Animated.View>
       </Pressable>
     </Pressable>
- 
   );
 };
 
@@ -117,24 +132,23 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   saveButton: {
-    backgroundColor: '#994ECC',  // Blue background
-    paddingVertical: 12,         // Vertical padding for height
-    paddingHorizontal: 20,       // Horizontal padding for width
-    borderRadius: 25,            // Rounded corners
-    alignItems: 'center',        // Center text horizontally
-    justifyContent: 'center',    // Center text vertically
-    shadowColor: '#000',         // Shadow for depth effect
+    backgroundColor: '#994ECC', // Blue background
+    paddingVertical: 12, // Vertical padding for height
+    paddingHorizontal: 20, // Horizontal padding for width
+    borderRadius: 25, // Rounded corners
+    alignItems: 'center', // Center text horizontally
+    justifyContent: 'center', // Center text vertically
+    shadowColor: '#000', // Shadow for depth effect
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.2,
     shadowRadius: 4,
-    elevation: 3,                // Elevation for Android shadow
-    marginTop: 10,               // Space from other elements
+    elevation: 3, // Elevation for Android shadow
+    marginTop: 10, // Space from other elements
   },
   saveButtonText: {
-    color: '#ffffff',            // White text color
-    fontSize: 16,                // Font size
-    fontWeight: 'bold',          // Bold font for emphasis
-    textTransform: 'uppercase',  // Uppercase text for button style
+    color: '#ffffff', // White text color
+    fontSize: 16, // Font size
+    fontWeight: 'bold', // Bold font for emphasis
+    textTransform: 'uppercase', // Uppercase text for button style
   },
-
 });

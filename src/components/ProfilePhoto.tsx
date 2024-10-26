@@ -3,8 +3,8 @@ import { View, Image, TouchableOpacity, Alert } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import cameraIcon from '../../assets/cameraIcon.png';
 
-export default function ProfilePhoto({ width, ProfileImage,editable }) {
-  const [selectedImage, setSelectedImage] = useState(ProfileImage);
+export default function ProfilePhoto({ width, ProfileImage, SetProfileImage ,editable }) {
+  //const [selectedImage, setSelectedImage] = useState(ProfileImage);
   const [flag, setFlag] = useState(true); // Set the flag to control behavior
 
   // Function to handle selecting a new profile image
@@ -16,16 +16,17 @@ export default function ProfilePhoto({ width, ProfileImage,editable }) {
       quality: 1,
     };
 
-  editable && launchImageLibrary(options, (response) => {
-      if (response.didCancel) {
-        Alert.alert('Cancelled image selection.');
-      } else if (response.error) {
-        Alert.alert('Error picking image:', response.error);
-      } else {
-        const { uri } = response.assets[0]; // Get the image URI
-        setSelectedImage({ uri });
-      }
-    });
+    editable &&
+      launchImageLibrary(options, response => {
+        if (response.didCancel) {
+          Alert.alert('Cancelled image selection.');
+        } else if (response.error) {
+          Alert.alert('Error picking image:', response.error);
+        } else {
+          const {uri} = response.assets[0]; // Get the image URI
+          SetProfileImage({uri});
+        }
+      });
   };
 
   return (
@@ -60,7 +61,7 @@ export default function ProfilePhoto({ width, ProfileImage,editable }) {
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
-          source={selectedImage}
+          source={ProfileImage}
           style={{
             width: width - 20, // Adjust based on the strokeWidth
             height: width - 20,

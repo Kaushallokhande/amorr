@@ -1,18 +1,20 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, TextInput, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
-const EditPersonalInfo = ({ personalInfo, setPersonalInfo }) => {
+const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
   const [editingField, setEditingField] = useState(null); // Track which field is being edited
   const [charCount, setcharCount] = useState(0);
   // Function to update specific field value in personalInfo
-  const handleChange = (field, value) => {
+  const handleChange = (field: string, value: string | any[]) => {
     if (field === 'bio' && value.length > 500) {
       return; // Limit to 500 characters for 'bio' field
     }
-    if (field === 'bio' && value.length < 500) setcharCount(value.length);
-    setPersonalInfo(prevInfo => ({
+    if (field === 'bio' && value.length < 500) {
+      setcharCount(value.length);
+    }
+    setPersonalInfo((prevInfo: any) => ({
       ...prevInfo,
       [field]: value, // Update the specific field's value
     }));
@@ -29,27 +31,26 @@ const EditPersonalInfo = ({ personalInfo, setPersonalInfo }) => {
   };
 
   const infoArray = [
-    { label: 'Name', field: 'name', value: personalInfo.name },
-    { label: 'Age', field: 'age', value: personalInfo.age },
-    { label: 'Location', field: 'location', value: personalInfo.location },
-    { label: 'Bio', field: 'bio', value: personalInfo.bio, isTextArea: true },
-    { label: 'Height', field: 'height', value: `${personalInfo.height} Cm` },
-    { label: 'Birthday', field: 'birthday', value: personalInfo.birthday },
-    { label: 'Education', field: 'education', value: personalInfo.education },
+    {label: 'Name', field: 'name', value: personalInfo.name},
+    {label: 'Location', field: 'location', value: personalInfo.location},
+    {label: 'Bio', field: 'bio', value: personalInfo.bio, isTextArea: true},
+    {label: 'Height', field: 'height', value: `${personalInfo.height} Cm`},
+    {label: 'Birthday', field: 'birthday', value: personalInfo.birthday},
+    {label: 'Education', field: 'education', value: personalInfo.education},
   ];
 
   return (
     <View
-      style={{ padding: 10, backgroundColor: '#F5E0F7', borderRadius: 20 }}
-      className="mb-4">
+      style={{padding: 10, backgroundColor: '#F5E0F7', borderRadius: 20}}
+      className="mb-4 mt-6">
       <Text
-        style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 10 }}
+        style={{fontSize: 18, fontWeight: 'bold', marginBottom: 10}}
         className="text-defaultText font-bold">
         Personal Information:
       </Text>
 
       {infoArray.map((info, index) => (
-        <View key={index} style={{ marginBottom: 15 }}>
+        <View key={index} style={{marginBottom: 15}}>
           {editingField === info.field ? (
             <View>
               <TextInput
@@ -68,7 +69,7 @@ const EditPersonalInfo = ({ personalInfo, setPersonalInfo }) => {
                 className="text-defaultText ftext-md"
               />
               {info.isTextArea && (
-                <Text style={{ fontSize: 12, color: 'gray', textAlign: 'right' }}>
+                <Text style={{fontSize: 12, color: 'gray', textAlign: 'right'}}>
                   {charCount}/500 characters
                 </Text>
               )}
@@ -81,26 +82,27 @@ const EditPersonalInfo = ({ personalInfo, setPersonalInfo }) => {
                   alignItems: 'center',
                   marginTop: 10,
                 }}>
-                <Text style={{ color: 'white', fontWeight: 'bold' }}>Save</Text>
+                <Text style={{color: 'white', fontWeight: 'bold'}}>Save</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity
               onPress={() => handleFieldEdit(info.field)} // Trigger edit mode
-              className="flex-row justify-between p-3 bg-white rounded-lg"
-            >
+              className="flex-row justify-between p-3 bg-white rounded-lg">
               <Text className="text-black">{info.label}</Text>
               <Text
-                style={{ color: 'black', fontSize: 16 }}
+                style={{color: 'black', fontSize: 16}}
                 className="text-defaultText flex flex-row items-center">
                 <Text className="text-lightGrayText">
-                  {info.value.length > 25 ? `${info.value.slice(0, 25)}...` : info.value}
+                  {info.value && info.value.length > 25
+                    ? `${info.value.slice(0, 25)}...`
+                    : info.value}
                 </Text>
                 <Icon
                   name="chevron-right"
                   color="black"
                   size={20}
-                  style={{ marginLeft: 5 }}
+                  style={{marginLeft: 5}}
                 />
               </Text>
             </TouchableOpacity>
@@ -112,8 +114,6 @@ const EditPersonalInfo = ({ personalInfo, setPersonalInfo }) => {
 };
 
 export default EditPersonalInfo;
-
-
 
 // COMMENTS BY AYUSH
 // now you can use react-native-vector-icons like I did here in line 105-110...
