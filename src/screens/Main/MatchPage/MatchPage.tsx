@@ -13,7 +13,8 @@ const MatchPage = ({ navigation }: any) => {
 
     const partners = [
         {
-            name: "Ayush Awasthi",
+            _id: "6714ea297edf4246c3e6f4cb",
+            name: "Ayush Awasthi 1",
             profileImg: userIcon,
             dob: "23/08/2004",
             currLocation: "Lucknow, Uttar Pradesh",
@@ -34,6 +35,7 @@ const MatchPage = ({ navigation }: any) => {
             ]
         },
         {
+            _id: "2",
             name: "Ayush",
             profileImg: userIcon,
             dob: "23/08/2004",
@@ -60,10 +62,10 @@ const MatchPage = ({ navigation }: any) => {
     return (
         <View className="flex-1">
             <Navbar navigation={navigation} />
+            <TopBar profileImg={userIcon} />
             <ScrollView>
-                <TopBar profileImg={userIcon} />
                 {partners.map((partner: any, index: any) => (
-                    <View key={index} className={`${partners.length > 1 && "mb-[140px]"}`}>
+                    <View key={index} className={`${partners.length > 1 && "mb-[20px]"}`}>
                         <ProfileCard partner={partner} />
                     </View>
                 ))}

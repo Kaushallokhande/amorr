@@ -103,6 +103,7 @@ const App = () => {
 
             {/* Match and Profile Flow */}
             <Stack.Screen name="HomeMatchPage" component={MatchPage} />
+            <Stack.Screen name="ChatsPage" component={ChatsPage} />
             <Stack.Screen
               name="DirectMessagePage"
               component={DirectMessagePage}
@@ -113,7 +114,6 @@ const App = () => {
               component={ProfileDescription}
             />
             <Stack.Screen name="EditProfile" component={EditProfile} />
-            <Stack.Screen name="ChatsPage" component={ChatsPage} />
             <Stack.Screen
               name="NotificationsPage"
               component={NotificationsPage}

@@ -41,15 +41,19 @@ const SignupForm = ({navigation}: any) => {
     try {
       const result = await callApi('/auth/register', payload, 'POST');
       if (result.status === 201) {
+<<<<<<< HEAD
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data));
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }
+=======
+        AsyncStorage.setItem('userData', result.data);
+>>>>>>> 304771fe375f3fc985aca2faaa04122a86fdae1d
         Alert.alert('Success', 'User registered successfully!');
         navigation.navigate('Login'); // Navigate to login screen after successful registration
       } else {
-        Alert.alert('Error', result.message || 'Something went wrong');
+        Alert.alert('Error', result.message || 'Something went wrong'); 
       }
     } catch (error) {
       console.error(error);

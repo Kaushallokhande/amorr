@@ -1,24 +1,118 @@
-import { View, Text, ImageBackground, TouchableOpacity, Image } from 'react-native'
-import React, { useEffect, useState } from 'react'
-import LinearGradient from 'react-native-linear-gradient'
+// import { View, Text, ImageBackground, TouchableOpacity, Image } from 'react-native'
+// import React, { useEffect, useState } from 'react'
+// import activityIcon from '../../../assets/activityBtn.png'
+// import LinearGradient from 'react-native-linear-gradient'
 
-import locationIcon from '../../../assets/locationIcon.png'
+// import locationIcon from '../../../assets/locationIcon.png'
+
+// export default function ProfileCard({ partner }: any) {
+
+//     const [curImg, setCurImg] = useState(0)
+
+//     useEffect(() => {
+//         const intervalId = setInterval(() => {
+//             setCurImg((prev) => (prev + 1) % partner.images.length)
+//         }, 4000)
+//         return () => clearInterval(intervalId)
+//     }, [partner.images])
+
+//     function getAge(dob: any) {
+//         const [day, month, year] = dob.split('/').map(Number);
+//         const birthDate = new Date(year, month - 1, day);
+//         const today = new Date();
+//         let age = today.getFullYear() - birthDate.getFullYear();
+//         const monthDifference = today.getMonth() - birthDate.getMonth();
+//         if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+//             age--;
+//         }
+//         return age;
+//     }
+
+
+//     return (
+//         <TouchableOpacity onPress={() => setCurImg((prev) => (prev + 1) % partner.images.length)} className="flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[45vh] relative">
+//             <ImageBackground className="w-full h-full" source={partner.images[curImg].src} resizeMode="cover">
+//                 <View className="flex-1 flex-col justify-between">
+//                     <View className="p-4 flex flex-row justify-around">
+//                         {partner.images.map((img: any, index: any) => (
+//                             <View
+//                                 key={index}
+//                                 className={` h-[10px] rounded-full transition-all ${curImg == index ? "bg-blueText" : "bg-[#ffffff75]"}`}
+//                                 style={{ width: `${100 / Math.min(partner.images.length, 6) - 2}%` }}
+//                             ></View>
+//                         ))}
+//                     </View>
+//                     <TouchableOpacity className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]">
+//                         <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
+//                             <Image className="object-contain" source={activityIcon} />
+//                         </View>
+//                     </TouchableOpacity>
+//                     <LinearGradient
+//                         className="h-[20%]"
+//                         colors={['#00000095', 'transparent']}
+//                         start={{ x: 0, y: 1 }}
+//                         end={{ x: 0, y: 0 }}
+//                     >
+//                         <TouchableOpacity className="flex flex-row items-center gap-2 px-3">
+//                             <Image className="w-[60px] h-[60px] rounded-full" source={partner.profileImg} />
+//                             <View className="flex flex-row">
+//                                 <View >
+//                                     <Text className="font-bold text-[20px] text-white">
+//                                         {partner.name}
+//                                     </Text>
+//                                     <Text className="text-[12px] text-white">
+//                                         {partner.currLocation}
+//                                     </Text>
+//                                 </View>
+//                                 <Text className="font-bold text-[20px] text-white mx-2">|</Text>
+//                                 <Text className="font-bold text-[20px] text-white">{getAge(partner.dob)}</Text>
+//                             </View>
+//                         </TouchableOpacity>
+//                         <View className="px-5 flex flex-col gap-2 mt-2">
+//                             <Text className="text-[14px] text-inputBg2">{partner.bio}</Text>
+//                         </View>
+//                     </LinearGradient>
+//                 </View>
+//             </ImageBackground>
+//         </TouchableOpacity>
+//     )
+// }
+
+
+
+
+import { View, Text, ImageBackground, TouchableOpacity, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import activityIcon from '../../../assets/activityBtn.png';
+import LinearGradient from 'react-native-linear-gradient';
+import locationIcon from '../../../assets/locationIcon.png';
+import callApi from '../../util/api'; // Import your callApi function
+import { getCurUser } from '../../util/getUser';
 
 export default function ProfileCard({ partner }: any) {
+    const [curImg, setCurImg] = useState(0);
+    const [curUser, setCurUser] = useState({});
 
-    const [curImg, setCurImg] = useState(0)
+    useEffect(() => {
+        const getCurrentUser = () => {
+            const user = getCurUser();
+            setCurUser(user); 
+        }
+        getCurrentUser(); 
+        console.log((curUser._j._id) +" bkcd"); 
+    }, []);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
-            setCurImg((prev) => (prev + 1) % partner.images.length)
-        }, 4000)
-        return () => clearInterval(intervalId)
-    }, [partner.images])
+            setCurImg((prev) => (prev + 1) % partner.images.length);
+        }, 4000);
+        return () => clearInterval(intervalId);
+    }, [partner.images]);
 
     function getAge(dob: any) {
         const [day, month, year] = dob.split('/').map(Number);
         const birthDate = new Date(year, month - 1, day);
-        const today = new Date();
+        const today = new Date(); 
         let age = today.getFullYear() - birthDate.getFullYear();
         const monthDifference = today.getMonth() - birthDate.getMonth();
         if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
@@ -27,20 +121,43 @@ export default function ProfileCard({ partner }: any) {
         return age;
     }
 
+    // Function to handle liking a profile
+    const likeProfile = async () => {
+        const payload = {
+            userID: curUser?._j?._id, // Pass the logged-in user's ID here
+            profileID: partner._id, // The ID of the profile being liked
+        };
+
+        try {
+            const result = await callApi('/profile/like', payload, 'POST');
+            if (result.ok) {
+                console.log('Profile liked successfully:', result);
+            }
+            console.log('Profile liked successfully:', result);
+            // Handle any UI updates here, e.g., showing a notification
+        } catch (error) {
+            console.error('Error liking profile:', error);
+        }
+    };
 
     return (
-        <TouchableOpacity onPress={() => setCurImg((prev) => (prev + 1) % partner.images.length)} className="flex-1 mx-auto overflow-hidden rounded-[30px] w-[90%] h-[75vh]">
+        <TouchableOpacity onPress={() => setCurImg((prev) => (prev + 1) % partner.images.length)} className="flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[45vh] relative">
             <ImageBackground className="w-full h-full" source={partner.images[curImg].src} resizeMode="cover">
                 <View className="flex-1 flex-col justify-between">
                     <View className="p-4 flex flex-row justify-around">
-                        {partner.images.map((img: any, index: any) => (
+                        {partner.images.map((img, index) => (
                             <View
                                 key={index}
-                                className={` h-[10px] rounded-full transition-all ${curImg == index ? "bg-blueText" : "bg-[#ffffff75]"}`}
+                                className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
                                 style={{ width: `${100 / Math.min(partner.images.length, 6) - 2}%` }}
                             ></View>
                         ))}
                     </View>
+                    <TouchableOpacity className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]" onPress={likeProfile}>
+                        <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
+                            <Image className="object-contain" source={activityIcon} />
+                        </View>
+                    </TouchableOpacity>
                     <LinearGradient
                         className="h-[20%]"
                         colors={['#00000095', 'transparent']}
@@ -50,13 +167,9 @@ export default function ProfileCard({ partner }: any) {
                         <TouchableOpacity className="flex flex-row items-center gap-2 px-3">
                             <Image className="w-[60px] h-[60px] rounded-full" source={partner.profileImg} />
                             <View className="flex flex-row">
-                                <View >
-                                    <Text className="font-bold text-[20px] text-white">
-                                        {partner.name}
-                                    </Text>
-                                    <Text className="text-[12px] text-white">
-                                        {partner.currLocation}
-                                    </Text>
+                                <View>
+                                    <Text className="font-bold text-[20px] text-white">{partner.name}</Text>
+                                    <Text className="text-[12px] text-white">{partner.currLocation}</Text>
                                 </View>
                                 <Text className="font-bold text-[20px] text-white mx-2">|</Text>
                                 <Text className="font-bold text-[20px] text-white">{getAge(partner.dob)}</Text>
@@ -69,5 +182,5 @@ export default function ProfileCard({ partner }: any) {
                 </View>
             </ImageBackground>
         </TouchableOpacity>
-    )
+    );
 }

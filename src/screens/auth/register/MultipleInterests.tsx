@@ -9,7 +9,7 @@ export default function MultipleInterests({ navigation }: any) {
 
     const interestDemo = [
         "🎨 Painting & Drawing",
-        "🎮 Gaming",
+        "🎮 Gaming",    
         "🛼 Roller Skating",
         "🛠️ DIY Projects",
         "🌮 Art/Crafting",
