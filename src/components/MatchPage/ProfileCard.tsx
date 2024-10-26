@@ -91,16 +91,16 @@ import { getCurUser } from '../../util/getUser';
 
 export default function ProfileCard({ partner }: any) {
     const [curImg, setCurImg] = useState(0);
-    const [curUser, setCurUser] = useState({});
+    const [curUser, setCurUser] = useState(getCurUser() || "Ayush Awasthi");
 
-    useEffect(() => {
-        const getCurrentUser = () => {
-            const user = getCurUser();
-            setCurUser(user); 
-        }
-        getCurrentUser(); 
-        console.log((curUser._j._id) +" bkcd"); 
-    }, []);
+    // useEffect(() => {
+    //     const getCurrentUser = () => {
+    //         const user = getCurUser();
+    //         setCurUser(user); 
+    //     }
+    //     getCurrentUser(); 
+    //     console.log((curUser._j._id) +" bkcd"); 
+    // }, []);
 
     useEffect(() => {
         const intervalId = setInterval(() => {

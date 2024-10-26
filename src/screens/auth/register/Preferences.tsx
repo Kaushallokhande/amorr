@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Image, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Image, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { ProgressBar } from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import LookingFor from '../../../../assets/LookingForImg.png';
@@ -15,24 +15,56 @@ import RelationShipPreferences from '../../../components/Preferences/RelationShi
 import BirthDateImg from '../../../../assets/BirthdateImg.png';
 import HeightSlider from '../../../components/ProfileSection/HeightSlider';
 import BirthDatePage from '../../BirthDatePage';
+import LocationInput from '../../../components/Preferences/LocationInput';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-export default function InputForm({ navigation }: any) {
+import callApi from '../../../util/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import LocationSelector from '../../../components/Preferences/LocationPage';
+export default function InputForm({ navigation, route }: any) {
   // const [selectedGender, setSelectedGender] = useState('');
   // const [SelectRelationShipPreference, setSelectRelationShipPreference] = useState('');
+  // const [text, setText] = useState('');
+  // const [selectedHeight, setSelectedHeight] = useState('5\'6"');
   const [userID, setUserID] = useState('6713e6ef4330778b2e5201d8');
-  const [text, setText] = useState('');
-  const [selectedHeight, setSelectedHeight] = useState('5\'6"');
   const [formData, setFormData] = useState({
     userID: userID,
+    profilePic: '',
     dob: '',
     gender: '',
     lookingFor: '',
-    height: selectedHeight,
-    bio: text,
-    location: '',
+    height: '',
+    bio: '',
+    location: 'rendom',
     relationshipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
+
+
+  const handleSubmit = async () => {
+    console.log(formData);
+    const { userID, dob, gender, lookingFor, height, bio, location, relationshipPreference } = formData;
+
+    // Basic validation
+    if (!userID || !dob || !gender || !lookingFor || !height || !bio || !location || !relationshipPreference) {
+      Alert.alert('Error', 'All fields are required!');
+      return;
+    }
+
+    // const payload = formData;
+
+    try {
+      const result = await callApi('/profile/update', formData, 'POST');
+      if (result.statusCode === 201) {
+        navigation.navigate('SetupEducation');
+      } else {
+        Alert.alert('Error', result.message || 'Something went wrong');
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to register. Please try again later.');
+    }
+  };
+
   // Step information and form elements
   const info = {
     0: {
@@ -70,7 +102,10 @@ export default function InputForm({ navigation }: any) {
     3: {
       Header: 'What’s your height?',
       Description: 'Your height will be displayed on your profile page.',
-      HeightSelector: <HeightSelector selectedHeight={selectedHeight} setSelectedHeight={setSelectedHeight} />,
+      HeightSelector: <HeightSelector
+        selectedHeight={formData.height}
+        setSelectedHeight={(value: any) => handleInputChange('height', value)}
+      />,
       image: null,
       inputForm: null,
     },
@@ -78,13 +113,16 @@ export default function InputForm({ navigation }: any) {
       Header: 'Tell us a bit about yourself.',
       Description: 'Your bio will be displayed on your dashboard.',
       image: AboutYourSelf,
-      inputForm: <Textarea text={text} setText={setText} />,
+      inputForm: <Textarea
+        text={formData.bio}
+        setText={(value: any) => handleInputChange('bio', value)}
+      />,
     },
     5: {
       Header: 'Your Location',
       Description: 'Share your location to help find nearby matches.',
       image: LocationImage,
-      inputForm: null,
+      inputForm: <LocationSelector/>,
     },
     6: {
       Header: 'Your Relationship Preference',
@@ -178,14 +216,14 @@ export default function InputForm({ navigation }: any) {
             shadowRadius: 10,
             elevation: 8,
           }}
-          onPress={handleNext}>
+          onPress={currentStep < Object.keys(info).length - 1 ? handleNext : handleSubmit}>
           <LinearGradient
             className="rounded-xl"
             colors={['#994ECC', '#5108C4']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}>
             <Text className="p-3 text-xl text-center text-[#FFFFFF]">
-              Continue
+              {currentStep < Object.keys(info).length - 1 ? "Continue" : "Submit"}
             </Text>
           </LinearGradient>
         </TouchableOpacity>

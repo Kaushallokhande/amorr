@@ -38,11 +38,13 @@ const SignupForm = ({ navigation }: any) => {
     try {
       const result = await callApi('/auth/register', payload, 'POST');
 
-      if (result.status === 201) {
+      if (result.statusCode === 201) {
         AsyncStorage.setItem('userData', result.data);
-        Alert.alert('Success', 'User registered successfully!');
-        navigation.navigate('Login'); // Navigate to login screen after successful registration
+        console.log("201")
+        navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
+        // Alert.alert('Success', 'User registered successfully!');
       } else {
+        console.log("else")
         Alert.alert('Error', result.message || 'Something went wrong'); 
       }
     } catch (error) {
