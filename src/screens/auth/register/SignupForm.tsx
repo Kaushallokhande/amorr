@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  Alert,
+} from 'react-native';
 import SignupHome from '../../../../assets/SignupHome.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
 const SignupForm = ({ navigation }: any) => {
   const [form, setForm] = useState({
     username: '',
@@ -17,46 +23,46 @@ const SignupForm = ({ navigation }: any) => {
   // Function to handle the registration
   const handleRegister = async () => {
     const { username, email, password, confirmPassword } = form;
-
+    // console.log(username);
     // Basic validation
     if (!username || !email || !password || !confirmPassword) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
-
     if (password !== confirmPassword) {
       Alert.alert('Error', 'Passwords do not match!');
       return;
     }
-
     const payload = {
       username,
       email,
       password,
-    }
-
+    };
     try {
       const result = await callApi('/auth/register', payload, 'POST');
-
       if (result.statusCode === 201) {
-        AsyncStorage.setItem('userData', result.data);
-        console.log("201")
-        navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
-        // Alert.alert('Success', 'User registered successfully!');
+        try {
+          await AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          Alert.alert('Success', 'User registered successfully!');
+          navigation.navigate('Login'); // Navigate to login screen after successful registration
+        } catch (e) {
+          console.log('Failed to save user data to AsyncStorage', e);
+        }
       } else {
         console.log("else")
-        Alert.alert('Error', result.message || 'Something went wrong'); 
+        Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to register. Please try again later.');
     }
   };
-
   return (
     <ScrollView className="flex-1">
       {/* Back Arrow */}
-      <TouchableOpacity className="absolute top-4 left-4" onPress={() => navigation.goBack()}>
+      <TouchableOpacity
+        className="absolute top-4 left-4"
+        onPress={() => navigation.goBack()}>
         <Text className="text-2xl">{'<'}</Text>
       </TouchableOpacity>
 
@@ -68,10 +74,14 @@ const SignupForm = ({ navigation }: any) => {
       <View className="px-8 flex flex-col justify-between h-[550px]">
         <View>
           {/* Title */}
-          <Text style={{ fontSize: 34 }} className="text-[#383737] font-semibold text-center mb-2">
+          <Text
+            style={{ fontSize: 34 }}
+            className="text-[#383737] font-semibold text-center mb-2">
             Register Account
           </Text>
-          <Text className="text-center text-[#383737] mb-8 ml-1" style={{ fontSize: 11.5 }}>
+          <Text
+            className="text-center  text-[#383737] mb-8 ml-1"
+            style={{ fontSize: 11.5 }}>
             Register your account to get started with the app
           </Text>
 
@@ -81,7 +91,6 @@ const SignupForm = ({ navigation }: any) => {
             handleChange={(value: any) => setForm({ ...form, username: value })}
             value={form.username}
           />
-
           {/* Email Input */}
           <InputField
             pl="Enter Your Email"
@@ -100,7 +109,9 @@ const SignupForm = ({ navigation }: any) => {
           {/* Confirm Password Input */}
           <InputField
             pl="Re-Enter Your Password"
-            handleChange={(value: any) => setForm({ ...form, confirmPassword: value })}
+            handleChange={(value: any) =>
+              setForm({ ...form, confirmPassword: value })
+            }
             secureTextEntry
             value={form.confirmPassword}
           />
@@ -109,7 +120,9 @@ const SignupForm = ({ navigation }: any) => {
           <View className="flex-row items-center mb-6">
             <Text style={{ fontSize: 12 }} className="text-sm text-gray-600 pl-5">
               By creating an account, you are accepting{' '}
-              <Text className="font-semibold text-indigo-600">Terms & Conditions</Text>
+              <Text className="font-semibold text-indigo-600">
+                Terms & Conditions
+              </Text>
             </Text>
           </View>
         </View>
@@ -126,8 +139,7 @@ const SignupForm = ({ navigation }: any) => {
             <TouchableOpacity>
               <Text
                 className="text-[#5108C4] ml-1 font-[500]"
-                onPress={() => navigation.navigate('Login')}
-              >
+                onPress={() => navigation.navigate('Login')}>
                 Sign in
               </Text>
             </TouchableOpacity>

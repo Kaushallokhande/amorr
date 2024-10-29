@@ -6,8 +6,8 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 // Your Google API key here
 const GOOGLE_API_KEY = process.env.GMAPS_API_KEY;
 
-const LocationSelector = () => {
-    const [location, setLocation] = useState(null);
+const LocationSelector = ({location, setLocation}: any) => {
+    // const [location, setLocation] = useState(null);
 
     useEffect(() => {
         requestLocationPermission();

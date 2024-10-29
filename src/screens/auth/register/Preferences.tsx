@@ -122,7 +122,10 @@ export default function InputForm({ navigation, route }: any) {
       Header: 'Your Location',
       Description: 'Share your location to help find nearby matches.',
       image: LocationImage,
-      inputForm: <LocationSelector/>,
+      inputForm: <LocationSelector
+        location={formData.location}
+        setLocation={(value: any) => handleInputChange('location', value)}
+      />,
     },
     6: {
       Header: 'Your Relationship Preference',
