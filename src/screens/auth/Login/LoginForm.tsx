@@ -179,6 +179,7 @@ import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import SInfo from "react-native-sensitive-info";
 
 export default function LoginForm({ navigation }: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
@@ -192,35 +193,40 @@ export default function LoginForm({ navigation }: any) {
       return;
     }
     console.log("fields checked")
-    
+
     try {
       console.log("before callApi")
       const result = await callApi('/auth/login', { email, password }, 'POST');
-      console.log("api called: "+ JSON.stringify(result))
+      console.log("api called: " + JSON.stringify(result))
       if (result.statusCode === 200) {
         console.log("200")
         // await AsyncStorage.setItem('refreshToken', result.data.refreshToken);
         // await AsyncStorage.setItem('accessToken', result.data.accessToken);
         // Alert.alert('Success', 'User logged in successfully!');
-        
+
         if (!result.data.isEmailVerified) {
           // Call the sendEmailOtp function here if the email is not verified
           await callApi('/auth/send-email-otp', { email }, 'POST');
           navigation.navigate('Otp');
         } else {
           // navigation.navigate('HomeMatchPage');
-          AsyncStorage.setItem('userData', result.data);
+          AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          // const savingFirstData = await SInfo.setItem("userData", result.data, {
+          //   sharedPreferencesName: "user",
+          //   keychainService: "main",
+          // });
           console.log("after setItem")
           console.log(result);
-          
+          console.log(result);
+
           navigation.navigate('HomeMatchPage');
         }
       } else {
         console.log(result.message)
-        Alert.alert('Err', result.message || 'Something went wrong');
+        Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
-      console.log("error catched "+ error)
+      console.log("error catched " + error)
       console.error(error);
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }

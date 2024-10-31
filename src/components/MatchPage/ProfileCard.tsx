@@ -89,18 +89,19 @@ import locationIcon from '../../../assets/locationIcon.png';
 import callApi from '../../util/api'; // Import your callApi function
 import { getCurUser } from '../../util/getUser';
 
-export default function ProfileCard({ partner }: any) {
+export default function ProfileCard({ partner, navigation }: any) {
     const [curImg, setCurImg] = useState(0);
-    const [curUser, setCurUser] = useState(getCurUser() || "Ayush Awasthi");
+    const [curUser, setCurUser] = useState();
 
-    // useEffect(() => {
-    //     const getCurrentUser = () => {
-    //         const user = getCurUser();
-    //         setCurUser(user); 
-    //     }
-    //     getCurrentUser(); 
-    //     console.log((curUser._j._id) +" bkcd"); 
-    // }, []);
+    useEffect(() => {
+        const getCurrentUser = () => {
+            const user = getCurUser();
+            // console.log(user)
+            setCurUser(user);
+        }
+        getCurrentUser(); 
+        console.log(curUser?._j?._id + " bkcd"); 
+    }, []);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
@@ -124,16 +125,19 @@ export default function ProfileCard({ partner }: any) {
     // Function to handle liking a profile
     const likeProfile = async () => {
         const payload = {
-            userID: curUser?._j?._id, // Pass the logged-in user's ID here
-            profileID: partner._id, // The ID of the profile being liked
+            userId: curUser?._j?._id, // Pass the logged-in user's ID here
+            targetUserId: partner._id, // The ID of the profile being liked
+            action: "like"
         };
+        console.log('User:', curUser);
+        console.log('Liking profile:', payload);
 
         try {
-            const result = await callApi('/profile/like', payload, 'POST');
+            const result = await callApi('/swipe/like_dislike', payload, 'POST');
             if (result.ok) {
                 console.log('Profile liked successfully:', result);
             }
-            console.log('Profile liked successfully:', result);
+            // console.log('Profile liked successfully:', result);
             // Handle any UI updates here, e.g., showing a notification
         } catch (error) {
             console.error('Error liking profile:', error);
@@ -145,7 +149,7 @@ export default function ProfileCard({ partner }: any) {
             <ImageBackground className="w-full h-full" source={partner.images[curImg].src} resizeMode="cover">
                 <View className="flex-1 flex-col justify-between">
                     <View className="p-4 flex flex-row justify-around">
-                        {partner.images.map((img, index) => (
+                        {partner.images.map((img:any, index:any) => (
                             <View
                                 key={index}
                                 className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
@@ -164,7 +168,7 @@ export default function ProfileCard({ partner }: any) {
                         start={{ x: 0, y: 1 }}
                         end={{ x: 0, y: 0 }}
                     >
-                        <TouchableOpacity className="flex flex-row items-center gap-2 px-3">
+                        <TouchableOpacity className="flex flex-row items-center gap-2 px-3" onPress={() => navigation.navigate('OtherProfile', { profileId: partner._id })}>
                             <Image className="w-[60px] h-[60px] rounded-full" source={partner.profileImg} />
                             <View className="flex flex-row">
                                 <View>

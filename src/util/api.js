@@ -1,7 +1,7 @@
 async function callApi(route, payload, method) {
     try {
         // const response = await fetch(`http://192.168.129.48/api${route}`, {
-        const response = await fetch(`${process.env.SERVER_URL}/api${route}`, {
+        const response = await fetch(`http://192.168.251.30:8005/api${route}`, {
             method: method,
             headers: {
                 'Content-Type': 'application/json'
@@ -9,9 +9,9 @@ async function callApi(route, payload, method) {
             body: payload ? JSON.stringify(payload) : null
         });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.statusCode}`);
-        }
+        // if (!response.statusCode === 200) {
+        //     throw new Error(`HTTP error! status: ${response.statusCode}`);
+        // }
 
         const data = await response.json();
         return data;
@@ -20,6 +20,5 @@ async function callApi(route, payload, method) {
         throw error;
     }
 }
-
 
 export default callApi;

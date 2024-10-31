@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {View, ScrollView, Image,Text} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, ScrollView, Image, Text } from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
@@ -12,14 +12,29 @@ import Like from '../../../assets/Like.png';
 import BlurredPhoto from '../../../assets/BlurredPhoto.png'
 import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import callApi from '../../util/api';
 
-export default function PersonalProfile({coverImage, PersonalProfile,MyTotalPhotos}) {
+export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
   // Manage state for the photos arrayc
-  const totalPhotos=2;
+  const { profileId } = route.params;
+  const totalPhotos = 2;
   const [photos, setPhotos] = useState([AyushImage, AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
+  const [curProfile, setCurProfile] = useState({});
 
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
+
+  useEffect(() => {
+    console.log(profileId);
+    const getProfile = async () => {
+      const response = callApi(`/profile/fetchById`, { userId: profileId }, 'POST');
+      if(response?.statusCode === 200) {
+        setCurProfile(response?.data);
+      }
+    }
+    getProfile();
+    console.log(curProfile)
+  }, [profileId]);
 
   const pr = [
     {

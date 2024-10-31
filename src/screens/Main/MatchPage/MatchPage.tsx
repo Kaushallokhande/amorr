@@ -35,7 +35,7 @@ const MatchPage = ({ navigation }: any) => {
             ]
         },
         {
-            _id: "2",
+            _id: "671914294ee9dba567597df3",
             name: "Ayush",
             profileImg: userIcon,
             dob: "23/08/2004",
@@ -66,7 +66,7 @@ const MatchPage = ({ navigation }: any) => {
             <ScrollView>
                 {partners.map((partner: any, index: any) => (
                     <View key={index} className={`${partners.length > 1 && "mb-[20px]"}`}>
-                        <ProfileCard partner={partner} />
+                        <ProfileCard partner={partner} navigation={navigation} />
                     </View>
                 ))}
             </ScrollView>

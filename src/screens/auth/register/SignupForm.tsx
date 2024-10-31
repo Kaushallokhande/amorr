@@ -23,7 +23,7 @@ const SignupForm = ({ navigation }: any) => {
   // Function to handle the registration
   const handleRegister = async () => {
     const { username, email, password, confirmPassword } = form;
-    // console.log(username);
+    console.log(username);
     // Basic validation
     if (!username || !email || !password || !confirmPassword) {
       Alert.alert('Error', 'All fields are required!');
@@ -40,11 +40,13 @@ const SignupForm = ({ navigation }: any) => {
     };
     try {
       const result = await callApi('/auth/register', payload, 'POST');
+      console.log(result)
       if (result.statusCode === 201) {
+        console.log("201")
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data));
           Alert.alert('Success', 'User registered successfully!');
-          navigation.navigate('Login'); // Navigate to login screen after successful registration
+          navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }

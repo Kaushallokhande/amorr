@@ -89,17 +89,29 @@
 
 
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Image, Alert } from 'react-native';
 import OtpHome from '../../../../assets/OtpHome.png';
 import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api'; // Adjust the import path as needed
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getCurUser } from '../../../util/getUser';
 
 const Otp = ({ navigation }: any) => {
     const [otp, setOtp] = useState(['', '', '', '']);
     const [activeInput, setActiveInput] = useState(0);
-    const [email, setEmail] = useState('ayushawasthicoding@gmail.com');
+    const [curUser, setCurUser] = useState();
+    const [email, setEmail] = useState("ayushcodes2384@gmail.com");
+
+    useEffect(() => {
+        const getEmail = async () => {
+            const user = await getCurUser();
+            setCurUser(user);
+        }
+        getEmail();
+        console.log("ASYNCSTORAGE USER: "+ (curUser));
+    })
 
     const handleOtpChange = (value: any, index: any) => {
         let otpArray = [...otp];
@@ -156,7 +168,7 @@ const Otp = ({ navigation }: any) => {
                 <View className="pb-[40px]">
                     <Text className='text-[35px] font-semibold text-center text-black'>OTP verification</Text>
                     <Text className='text-center text-blue-500 mt-2'>
-                        Enter The OTP Sent on <Text className='font-semibold'>{email.slice(0, 3)}*****{email.slice(8, 10)}</Text>
+                        Enter The OTP Sent on <Text className='font-semibold'>{email?.slice(0, 3)}*****{email?.slice(-3)}</Text>
                     </Text>
                     <TouchableOpacity>
                         <Text className="text-indigo-600 text-center underline">Edit Number</Text>

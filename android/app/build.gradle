@@ -85,7 +85,7 @@ dependencies {
     // implementation "com.facebook.flipper:flipper:${FLIPPER_VERSION}"
     // implementation "com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}"
     implementation "com.facebook.soloader:soloader:0.10.1"
-    implementation "com.google.android.gms:play-services-location:21.0.1"
+    implementation "com.google.android.gms:play-services-location:21.3.0"
 
 
     // Use Hermes if enabled, else use JSC flavor
