@@ -67,7 +67,7 @@ const App = () => {
           contentContainerStyle={{ flexGrow: 1 }}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="EditProfile"
+            initialRouteName="Login"
             screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Signup" component={Signup} />
@@ -77,7 +77,7 @@ const App = () => {
             <Stack.Screen name="SetupInit" component={SetupInit} />
             {/* <Stack.Screen name="BirthDate" component={BirthDatePage} /> */}
             <Stack.Screen name="Preferences" component={InputForm} />
-            <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} />
+            {/* <Stack.Screen name="RelationShipPreferences" component={RelationshipChoice} /> */}
             <Stack.Screen name="SetupEducation" component={Education} />
             <Stack.Screen name="KnowYouBetter" component={KnowYouBetter} />
             <Stack.Screen name="YourBestShots" component={YourBestShots} />

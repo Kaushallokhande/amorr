@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // import { View, Text, Image,ScrollView, TextInput, TouchableOpacity } from 'react-native';
 // import React, { useState } from 'react';
 // import LoginImage from '../../../../assets/LoginImage.png';
@@ -158,11 +159,16 @@ import {
   Alert,
 } from 'react-native';
 import React, {useState} from 'react';
+=======
+import { View, Text, Image, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';
+import React, { useState } from 'react';
+>>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
 import LoginImage from '../../../../assets/LoginImage.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import SInfo from "react-native-sensitive-info";
 
 export default function LoginForm({navigation}: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
@@ -177,6 +183,7 @@ export default function LoginForm({navigation}: any) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
+<<<<<<< HEAD
     console.log('fields checked');
 
     try {
@@ -198,15 +205,43 @@ export default function LoginForm({navigation}: any) {
           AsyncStorage.setItem('userData', result.data);
           console.log('after setItem');
           console.log(result);
+=======
+    console.log("fields checked")
+
+    try {
+      console.log("before callApi")
+      const result = await callApi('/auth/login', { email, password }, 'POST');
+      console.log("api called: " + JSON.stringify(result))
+      if (result.statusCode === 200) {
+        console.log("200");
+
+        if (!result.data.isEmailVerified) {
+          await callApi('/auth/send-email-otp', { email }, 'POST');
+          navigation.navigate('Otp');
+        } else {
+          AsyncStorage.setItem('userData', JSON.stringify(result.data));
+
+          console.log("after setItem")
+          console.log(result);
+          console.log(result);
+>>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
 
           navigation.navigate('HomeMatchPage');
         }
       } else {
+<<<<<<< HEAD
         console.log(result.message);
         Alert.alert('Err', result.message || 'Something went wrong');
       }
     } catch (error) {
       console.log('error catched ' + error);
+=======
+        console.log(result.message)
+        Alert.alert('Error', result.message || 'Something went wrong');
+      }
+    } catch (error) {
+      console.log("error catched " + error)
+>>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
       console.error(error);
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }

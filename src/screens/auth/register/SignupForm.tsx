@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-const SignupForm = ({navigation}: any) => {
+const SignupForm = ({ navigation }: any) => {
   const [form, setForm] = useState({
     username: '',
     email: '',
@@ -22,8 +22,8 @@ const SignupForm = ({navigation}: any) => {
 
   // Function to handle the registration
   const handleRegister = async () => {
-    const {username, email, password, confirmPassword} = form;
-    // console.log(username);
+    const { username, email, password, confirmPassword } = form;
+    console.log(username);
     // Basic validation
     if (!username || !email || !password || !confirmPassword) {
       Alert.alert('Error', 'All fields are required!');
@@ -40,12 +40,26 @@ const SignupForm = ({navigation}: any) => {
     };
     try {
       const result = await callApi('/auth/register', payload, 'POST');
+<<<<<<< HEAD
       if (result.status === 201) {
         AsyncStorage.setItem('userData', result.data);
         Alert.alert('Success', 'User registered successfully!');
         navigation.navigate('Login'); // Navigate to login screen after successful registration
+=======
+      console.log(result)
+      if (result.statusCode === 201) {
+        console.log("201")
+        try {
+          await AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          Alert.alert('Success', 'User registered successfully!');
+          navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
+        } catch (e) {
+          console.log('Failed to save user data to AsyncStorage', e);
+        }
+>>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
       } else {
-        Alert.alert('Error', result.message || 'Something went wrong'); 
+        console.log("else")
+        Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
       console.error(error);
@@ -70,33 +84,33 @@ const SignupForm = ({navigation}: any) => {
         <View>
           {/* Title */}
           <Text
-            style={{fontSize: 34}}
+            style={{ fontSize: 34 }}
             className="text-[#383737] font-semibold text-center mb-2">
             Register Account
           </Text>
           <Text
             className="text-center  text-[#383737] mb-8 ml-1"
-            style={{fontSize: 11.5}}>
+            style={{ fontSize: 11.5 }}>
             Register your account to get started with the app
           </Text>
 
           {/* Full Name Input */}
           <InputField
             pl="Enter Your Full Name"
-            handleChange={(value: any) => setForm({...form, username: value})}
+            handleChange={(value: any) => setForm({ ...form, username: value })}
             value={form.username}
           />
           {/* Email Input */}
           <InputField
             pl="Enter Your Email"
-            handleChange={(value: any) => setForm({...form, email: value})}
+            handleChange={(value: any) => setForm({ ...form, email: value })}
             value={form.email}
           />
 
           {/* Password Input */}
           <InputField
             pl="Enter Your Password"
-            handleChange={(value: any) => setForm({...form, password: value})}
+            handleChange={(value: any) => setForm({ ...form, password: value })}
             secureTextEntry
             value={form.password}
           />
@@ -105,7 +119,7 @@ const SignupForm = ({navigation}: any) => {
           <InputField
             pl="Re-Enter Your Password"
             handleChange={(value: any) =>
-              setForm({...form, confirmPassword: value})
+              setForm({ ...form, confirmPassword: value })
             }
             secureTextEntry
             value={form.confirmPassword}
@@ -113,7 +127,7 @@ const SignupForm = ({navigation}: any) => {
 
           {/* Terms and Conditions */}
           <View className="flex-row items-center mb-6">
-            <Text style={{fontSize: 12}} className="text-sm text-gray-600 pl-5">
+            <Text style={{ fontSize: 12 }} className="text-sm text-gray-600 pl-5">
               By creating an account, you are accepting{' '}
               <Text className="font-semibold text-indigo-600">
                 Terms & Conditions

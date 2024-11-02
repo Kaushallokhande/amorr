@@ -9,7 +9,7 @@ export default function ProfileDescription({
   Bluetick,
   Personalinfo,
   LookingFor,
-}) {
+}: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
   const a = ['deepak', 'atul', 'aryan', 'ayan', 'Kaluu', 'paisa'];
   return (
