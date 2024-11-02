@@ -1,17 +1,15 @@
 async function callApi(route, payload, method) {
   try {
-    const response = await fetch(`http://192.168.0.186:8005/api${route}`, {
+    const response = await fetch(`http://backend.amorr.in/api${route}`, {
       method: method,
       headers: {
         'Content-Type': 'application/json',
       },
       body: payload ? JSON.stringify(payload) : null,
     });
-
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-
     const data = await response.json();
     return data;
   } catch (error) {

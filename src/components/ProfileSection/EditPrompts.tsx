@@ -1,69 +1,99 @@
-import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import React from 'react';
 import { useNavigation } from '@react-navigation/native';
-export default function EditPrompts({ prompts ,setPrompts}) {
-    const navigation=useNavigation();
-  
+
+export default function EditPrompts({ finalData, setFinalData }) {
+  const { prompts } = finalData;
+  const navigation = useNavigation();
 
   // Function to delete a prompt
   const deletePrompt = (indexToDelete) => {
-    setPrompts(prompts.filter((_, index) => index !== indexToDelete));
+    const updatedPrompts = prompts.filter((_, index) => index !== indexToDelete);
+    setFinalData({ ...finalData, prompts: updatedPrompts });
   };
 
   return (
-    <View style={{ margin: 10, position: 'relative' }}>
-      <Text className="text-defaultText" style={{ fontSize: 20, margin: 8, fontWeight: 'bold' }}>Prompts:</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Prompts:</Text>
+
       {prompts.map((prompt, index) => (
-        <View
-          key={index}
-          style={{
-            marginBottom: 10,
-            backgroundColor: '#F5E0F7',
-            padding: 10,
-            borderRadius: 10,
-            position: 'relative',
-          }}>
-          <Text style={{ fontWeight: 'bold', color: '#000' }}>{prompt.question}</Text>
-          <Text style={{ color: '#000' }}>{prompt.answer}</Text>
-          <TouchableOpacity
-            onPress={() => deletePrompt(index)}
-            className="bg-slate-300"
-            style={{
-              position: 'absolute',
-              top: 1,
-              right: 1,
-              width: 20,
-              height: 20,
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderRadius: 10,
-            }}>
-            <Text style={{ color: '#000' }}>X</Text>
+        <View key={index} style={styles.promptContainer}>
+          <Text style={styles.promptQuestion}>{prompt.question}</Text>
+          <Text style={styles.promptAnswer}>{prompt.answer}</Text>
+
+          <TouchableOpacity onPress={() => deletePrompt(index)} style={styles.deleteButton}>
+            <Text style={styles.deleteButtonText}>X</Text>
           </TouchableOpacity>
         </View>
       ))}
 
-      {/* Show this dotted border if there are less than 3 prompts */}
       {prompts.length < 3 && (
-        <TouchableOpacity onPress={() => navigation.navigate('PromptAndAnswers')} >
-          <View
-            style={{
-              borderStyle: 'dotted',
-              borderWidth: 3,
-              borderColor: '#E9A8F2',
-              backgroundColor: '#F0F0F0',
-              padding: 20,
-              borderRadius: 10,
-              marginTop: 10,
-            }}>
-            <Text style={{ color: '#111', textAlign: 'center' }}>
-              Click here to add more prompts
-            </Text>
+        <TouchableOpacity onPress={() => navigation.navigate('PromptAndAnswers')}>
+          <View style={styles.addPromptContainer}>
+            <Text style={styles.addPromptText}>Click here to add more prompts</Text>
           </View>
         </TouchableOpacity>
       )}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    margin: 10,
+    paddingBottom: 20,
+  },
+  title: {
+    fontSize: 20,
+    margin: 8,
+    fontWeight: 'bold',
+    color: '#4A4A4A',
+  },
+  promptContainer: {
+    backgroundColor: '#F5E0F7',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 10,
+    position: 'relative',
+  },
+  promptQuestion: {
+    fontWeight: 'bold',
+    color: '#333',
+    fontSize: 16,
+    marginBottom: 5,
+  },
+  promptAnswer: {
+    color: '#555',
+    fontSize: 14,
+  },
+  deleteButton: {
+    position: 'absolute',
+    top: 5,
+    right: 5,
+    width: 24,
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 12,
+    backgroundColor: '#FF6B6B',
+  },
+  deleteButtonText: {
+    color: '#FFF',
+    fontWeight: 'bold',
+  },
+  addPromptContainer: {
+    borderStyle: 'dotted',
+    borderWidth: 2,
+    borderColor: '#E9A8F2',
+    backgroundColor: '#F0F0F0',
+    padding: 20,
+    borderRadius: 10,
+    marginTop: 10,
+    alignItems: 'center',
+  },
+  addPromptText: {
+    color: '#555',
+    textAlign: 'center',
+    fontSize: 16,
+  },
+});

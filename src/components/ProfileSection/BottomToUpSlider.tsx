@@ -1,18 +1,27 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
-  Modal,
   TouchableOpacity,
   StyleSheet,
   Animated,
   Pressable,
   ScrollView,
 } from 'react-native';
+import InterestSection from '../InterestSection/InterestSection';
+import InterestCapsule from '../InterestSection/InterestCapsule';
 
-const BottomToUpSlider = ({sliderContent, setStatus}: any) => {
+const BottomToUpSlider = ({
+  finalData,
+  setFinalData,
+  sliderContent,
+  setStatus,
+  topPosition = 200,
+}: any) => {
   const slide = React.useRef(new Animated.Value(300)).current;
 
+  const [data, setData] = useState('');
+  const[selectedInterest,setSelectedInterest]=useState([]);
   const slideup = () => {
     Animated.timing(slide, {
       toValue: 0,
@@ -23,7 +32,7 @@ const BottomToUpSlider = ({sliderContent, setStatus}: any) => {
 
   const slideDown = () => {
     Animated.timing(slide, {
-      toValue: 300,
+      toValue: topPosition,
       duration: 800,
       useNativeDriver: true,
     }).start();
@@ -40,45 +49,36 @@ const BottomToUpSlider = ({sliderContent, setStatus}: any) => {
     console.log('Slider Content:', sliderContent);
     slideup();
   }, []);
+  const finalSave = (field : data) => {
+    setFinalData({...finalData, [field]: data});
+  }
 
   return (
     <Pressable onPress={closeModel} style={styles.backdrop}>
-      <Pressable style={{width: '100%', height: '40%'}}>
+      <View style={{width: '100%', height: '10%'}}>
         <Animated.View
           style={[styles.bottomsheet, {transform: [{translateY: slide}]}]}>
           <ScrollView>
-            <View style={styles.contentContainer}>
-              {sliderContent &&
-                sliderContent.map(
-                  (
-                    content:
-                      | string
-                      | number
-                      | boolean
-                      | React.ReactElement<
-                          any,
-                          string | React.JSXElementConstructor<any>
-                        >
-                      | Iterable<React.ReactNode>
-                      | React.ReactPortal
-                      | null
-                      | undefined,
-                    index: React.Key | null | undefined,
-                  ) => {
-                    return (
-                      <TouchableOpacity key={index} style={styles.optionButton}>
-                        <Text style={styles.optionText}>{content}</Text>
-                      </TouchableOpacity>
-                    );
-                  },
-                )}
+            <View className="flex flex-row flex-wrap">
+              {sliderContent.options?.map((content: any, index: any) => (
+                <InterestCapsule
+                  key={index}
+                  interest={content}
+                  data={data}
+                  setData={setData}
+                  selectedInterest={selectedInterest}
+                  setSelectedInterest={setSelectedInterest}
+                />
+              ))}
             </View>
           </ScrollView>
-          <TouchableOpacity style={styles.saveButton}>
+          <TouchableOpacity
+            style={styles.saveButton}
+            onPress={finalSave(sliderContent.field, data)}>
             <Text style={styles.saveButtonText}>Save</Text>
           </TouchableOpacity>
         </Animated.View>
-      </Pressable>
+      </View>
     </Pressable>
   );
 };

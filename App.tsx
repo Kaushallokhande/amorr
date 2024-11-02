@@ -42,6 +42,7 @@ import TermsAndConditions from './src/screens/Settings/TermsAndConditions';
 import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
 import NotificationsPage from './src/screens/Main/NotificationsPage/NotificationsPage';
 import Settings from './src/screens/Settings/Main';
+import SplashScreen from './src/screens/auth/SplashScreen';
 
 const Stack = createStackNavigator();
 
@@ -118,6 +119,8 @@ const App = () => {
               name="NotificationsPage"
               component={NotificationsPage}
             />
+            <Stack.Screen name='SplashScreen' component={SplashScreen} />
+
           </Stack.Navigator>
         </ScrollView>
       </LinearGradient>

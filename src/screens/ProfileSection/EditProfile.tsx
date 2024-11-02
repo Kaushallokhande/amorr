@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, ScrollView, Text } from 'react-native';
+import React, {useState} from 'react';
+import {View, ScrollView, Text} from 'react-native';
 import CoverImage from '../../components/ProfileSection/CoverImage';
 import EditPreferences from '../../components/ProfileSection/EditPreferences';
 import AyushImage from '../../../assets/AyushProfile.png';
@@ -7,66 +7,59 @@ import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfilePhoto from '../../components/ProfilePhoto';
 import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider';
 import Icon from 'react-native-vector-icons/Entypo';
-import { Button } from 'react-native-paper';
+import {Button} from 'react-native-paper';
 
 export default function EditProfile() {
-  const [temp, setTemp] = useState([]);
- // const [coverImage, setCoverImage] = useState(null);
-  const [Preferences, setPreferences] = useState({
-    "What is Your Gender": 'Male',
-    "Looking For": 'Female',
-    "Relationship Type": 'Situationship',
-    "Preferred Age Range": "25-30",
+  const [temp, setTemp] = useState({
+    field: '',
+    options: [],
   });
-  const [lifeStyle, setLifeStyle] = useState({
-    "Do you smoke?": 'Yes',
-    "What is your religion?": 'None',
-    "Do you own a pet?": 'No',
-    "Do you drink alcohol?": "Occasionally",  
-    "How often do you exercise or go to gym?": "Regularly",
-    "Your favourite weather?": "Winter",
+  const [finalData, setFinalData] = useState({
+    profileVerify: 'false',
+    profilePic: AyushImage,
+    name: 'Deepak kumar shah',
+    coverPic: AyushImage,
+    bio: 'i am a good boy',
+    gender: '',
+    lookingFor: '',
+    location: 'indore madhyaPradesh',
+    dob: '28 august 2003',
+    height: '6 foot',
+    relationshipPreference: '',
+    education: 'dav school',
+    userPhotos: [AyushImage, AyushImage, AyushImage],
+    prompts: [
+      {
+        question: "What's your favorite hobby?",
+        answer: 'I love playing basketball.',
+      },
+      {
+        question: "What's your dream vacation?",
+        answer: 'A trip to Japan to experience the culture and food.',
+      },
+    ],
+    smoke: '',
+    religion: '',
+    pet: '',
+    alcohol: '',
+    gym: '',
+    wheather: '',
+    interests: [],
+    language: [],
   });
   const [status, setStatus] = useState(false);
-  const [coverImage, setCoverImage] = useState(AyushImage);
-  const [ProfileImage, setProfileImage] = useState(AyushImage);
-  const [personalInfo,setPersonalInfo]=useState({
-    name: 'Deepak kumar shah',
-    location: 'indore madhya pradesh',
-    bio: 'i am a good boy',
-    height: '6 foot',
-    dob: '28/08/2003',
-    education: 'dav school',
-  });
-  const [prompts, setPrompts] = useState([
-    {
-      question: "What's your favorite hobby?",
-      answer: 'I love playing basketball.',
-    },
-    {
-      question: "What's your dream vacation?",
-      answer: 'A trip to Japan to experience the culture and food.',
-    },
-    // Add more sample prompts here if needed
-  ]);
-  const[uploadedImages,setUploadedImages]=useState(null);
-  const preferenceOptions = {
-    ' What is your Gender?': ['Male', 'Female'],
-    'Looking For': ['Male', 'Female'],
-    'Relationship Type?': ['Casual', 'Serious', 'Situationship'],
-  };
-  console.log(personalInfo);
-  const handleChildData = ({childData}: any) => {
-    setTemp(childData);
-    console.log(childData);
+  const handleChildData = (field, options) => {
+    console.log(field + options);
+    setTemp({field: field, options: options});
   };
   return (
-   
     <View>
-       
       <ScrollView>
         <View className="flex flex-row justify-between pt-7 px-5">
           <Icon name="cross" size={30} onPress={() => {}} />
-          <Text className="text-defaultText font-bold text-2xl">Edit Profile</Text>
+          <Text className="text-defaultText font-bold text-2xl">
+            Edit Profile
+          </Text>
           <Button onPress={() => setStatus(true)} className="w-20">
             <Text className="text-xl">Save</Text>
           </Button>
@@ -76,28 +69,27 @@ export default function EditProfile() {
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
-        <CoverImage coverImage={coverImage} setCoverImage={setCoverImage} />
-        
+        <CoverImage finalData={finalData} setFinalData={finalData} />
         <View className="mb-16">
-          <ProfilePhoto width={200} ProfileImage={ProfileImage} SetProfileImage={setProfileImage} />
+          <ProfilePhoto
+            width={200}
+            finalData={finalData}
+            setFinalData={setFinalData}
+          />
         </View>
-
         <EditPreferences
-        preferenceOptions={preferenceOptions}
-          personalInfo={personalInfo}
-          setPersonalInfo={setPersonalInfo}
-          prompts={prompts}
-          setPrompts={setPrompts}
-          sliderData={handleChildData}
+          finalData={finalData}
+          setFinalData={setFinalData}
+          handleChildData={handleChildData}
           setSliderStatus={setStatus}
-          Preferences={Preferences}
-          setPreferences={setPreferences}
-          lifeStyle={lifeStyle}
-          setLifeStyle={setLifeStyle}
         />
-
         {status && (
-          <BottomToUpSlider sliderContent={temp} setStatus={setStatus} />
+          <BottomToUpSlider
+            finalData={finalData}
+            setFinalData={setFinalData}
+            sliderContent={temp}
+            setStatus={setStatus}
+          />
         )}
       </ScrollView>
     </View>
