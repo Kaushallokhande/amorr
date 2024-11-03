@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import {Button} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import EditPersonalInfo from './EditPersonalInfo';
 import PhotoPicker from './PhotoPicker';
 import EditPrompts from './EditPrompts';
@@ -126,62 +127,93 @@ const EditPreferences = ({
   return (
     <View>
       <ScrollView className="p-3 h-full">
-        <TouchableOpacity className="flex-row p-3 rounded-2xl bg-[#F5E0F7]">
+        <TouchableOpacity className="flex-row justify-between p-3 rounded-2xl border border-[#878A93]">
           <Image source={PremiumIcon} className="w-6 h-6 translate-y-1" />
           <Text className="text-lg ml-5 text-defaultText">
             Verify Your Profile
           </Text>
+          <Icon
+            name="chevron-right"
+            color="black"
+            size={20}
+            style={{marginLeft: 5}}
+          />
         </TouchableOpacity>
-
-        <EditPersonalInfo
-          personalInfo={personalInfo}
-          finalData={finalData}
-          setFinalData={setFinalData}
-          setPersonalInfo={setPersonalInfo}
-        />
-
-        <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
-
+        <View
+          style={{elevation: 3}}
+          className="bg-[#FFFFFF]   rounded-2xl mt-4 mb-4">
+          <EditPersonalInfo
+            personalInfo={personalInfo}
+            finalData={finalData}
+            setFinalData={setFinalData}
+            setPersonalInfo={setPersonalInfo}
+          />
+        </View>
+        <View className='bg-[#FFFFFF]'>
+          <Text className='text-defaultText font-bold text-xl m-2 pl-2'>Upload Your Photos</Text>
+          <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
+        </View>
         <EditPrompts finalData={finalData} setFinalData={setFinalData} />
 
         {/* Preferences Section */}
-        <View className="mt-6 p-5 bg-[#F5E0F7] rounded-2xl">
+        <View
+          style={{elevation: 3}}
+          className="mt-6 p-2 bg-[#FFFFFF] rounded-3xl">
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Preferences:
           </Text>
           {Preferences.map(preference => (
             <TouchableOpacity
               key={preference.field}
-              className="m-2 p-2 rounded-lg bg-white"
+              className="m-2 p-4 rounded-2xl flex flex-row justify-between border border-[#878A93]"
               onPress={() =>
                 handleFieldClick(preference.field, preference.options)
               }>
               <Text className="text-defaultText">{preference.label}</Text>
+              <Text className="text-defaultText">{preference.value}</Text>
+
+              <Icon
+                name="chevron-right"
+                color="black"
+                size={20}
+                style={{marginLeft: 5}}
+              />
             </TouchableOpacity>
           ))}
         </View>
 
         {/* Lifestyle Section */}
-        <View className="mt-5 p-2 bg-[#F5E0F7] rounded-2xl">
+        <View
+          style={{elevation: 3}}
+          className="mt-5 p-2  bg-[#FFFFFF] rounded-2xl">
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Lifestyle:
           </Text>
           {lifestyle.map(item => (
             <TouchableOpacity
               key={item.field}
-              className="m-2 p-2 rounded-lg bg-white"
+              className="m-2 flex flex-row justify-between p-4 rounded-lg border border-[#878A93]"
               onPress={() => handleFieldClick(item.field, item.options)}>
               <Text className="text-defaultText">{item.label}</Text>
+              <Text className="text-defaultText">{item.value}</Text>
+              <Icon
+                name="chevron-right"
+                color="black"
+                size={20}
+                style={{marginLeft: 5}}
+              />
             </TouchableOpacity>
           ))}
         </View>
 
         {/* Interests Section */}
-        <View className="mt-5 p-5 bg-[#F5E0F7] rounded-2xl">
+        <View
+          style={{elevation: 3}}
+          className="mt-5 p-5 bg-[#FFFFFF] rounded-2xl">
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Interests:
           </Text>
-          <View className="flex-row flex-wrap">
+          <View className="flex-row  flex-wrap">
             {interest?.map((item, index) => (
               <TouchableOpacity
                 key={index}
@@ -191,28 +223,26 @@ const EditPreferences = ({
               </TouchableOpacity>
             ))}
           </View>
-          <View className="flex-row mt-4">
-            <TextInput
-              value={newInterest}
-              onChangeText={setNewInterest}
-              placeholder="Add a new interest"
-              placeholderTextColor={'black'}
-              className="flex-grow mr-2 p-2 border rounded-lg"
-            />
-            <Button
-              mode="contained"
-              onPress={() => navigation.navigate('MultipleInterests')}>
-              Add
-            </Button>
-          </View>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('MultipleInterests')}
+            className="flex-row mt-4">
+            <Text className="flex-grow mr-2 p-3 border border-[#878A93] rounded-xl">
+              Add new interest
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {/* Languages Section */}
-        <View className="mt-5 p-5 mb-9 bg-[#F5E0F7] rounded-2xl">
+        <View
+          style={{elevation: 3}}
+          className="mt-5 bg-[#FFFFFF] p-5 mb-9 rounded-2xl">
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Languages:
           </Text>
-          <View className="flex-row flex-wrap">
+          <Text className="border border-[#878A93] p-3 rounded-2xl">
+            English,Hindi
+          </Text>
+          {/* <View className="flex-row flex-wrap">
             {languages.map((Language, index) => (
               <TouchableOpacity
                 key={index}
@@ -221,13 +251,13 @@ const EditPreferences = ({
                 <Text className="text-gray-500">{Language} ✖️</Text>
               </TouchableOpacity>
             ))}
-          </View>
-          <TouchableOpacity
+          </View> */}
+          {/* <TouchableOpacity
             onPress={() =>
               handleFieldClick(languages.field, languages.options)
             }>
             <Text className="text-defaultText">Add</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </ScrollView>
     </View>

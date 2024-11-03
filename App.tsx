@@ -67,7 +67,7 @@ const App = () => {
           contentContainerStyle={{ flexGrow: 1 }}
           className="text-defaultText">
           <Stack.Navigator
-            initialRouteName="Login"
+            initialRouteName="EditProfile"
             screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
             <Stack.Screen name="Signup" component={Signup} />

@@ -41,9 +41,10 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   ];
 
   return (
+
     <View
-      style={{padding: 10, backgroundColor: '#F5E0F7', borderRadius: 20}}
-      className="mb-4 mt-6">
+      style={{padding: 10, borderRadius: 20}}
+      className="mb-4 mt-6 ">
       <Text
         style={{fontSize: 18, fontWeight: 'bold', marginBottom: 10}}
         className="text-defaultText font-bold">
@@ -67,7 +68,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                   height: info.isTextArea ? 100 : 40,
                   textAlignVertical: 'top',
                 }}
-                className="text-defaultText ftext-md"
+                className="text-defaultText border border-[#878A93] text-md"
               />
               {info.isTextArea && (
                 <Text style={{fontSize: 12, color: 'gray', textAlign: 'right'}}>
@@ -89,7 +90,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
           ) : (
             <TouchableOpacity
               onPress={() => handleFieldEdit(info.field)} // Trigger edit mode
-              className="flex-row justify-between p-3 bg-white rounded-lg">
+              className="flex-row justify-between border border-[#878A93] p-3 bg-white rounded-lg">
               <Text className="text-black">{info.label}</Text>
               <Text
                 style={{color: 'black', fontSize: 16}}

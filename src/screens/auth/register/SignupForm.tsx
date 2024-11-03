@@ -40,12 +40,6 @@ const SignupForm = ({ navigation }: any) => {
     };
     try {
       const result = await callApi('/auth/register', payload, 'POST');
-<<<<<<< HEAD
-      if (result.status === 201) {
-        AsyncStorage.setItem('userData', result.data);
-        Alert.alert('Success', 'User registered successfully!');
-        navigation.navigate('Login'); // Navigate to login screen after successful registration
-=======
       console.log(result)
       if (result.statusCode === 201) {
         console.log("201")
@@ -56,7 +50,6 @@ const SignupForm = ({ navigation }: any) => {
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }
->>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
       } else {
         console.log("else")
         Alert.alert('Error', result.message || 'Something went wrong');

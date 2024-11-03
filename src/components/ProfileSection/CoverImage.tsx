@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React, {useState} from 'react';
 import {Image, View, TouchableOpacity, Alert} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
@@ -7,18 +6,6 @@ import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile 
 
 export default function ({finalData, setFinalData}: any) {
   const {coverPic} = finalData;
-=======
-import React, { useState } from 'react';
-import { Image, View, TouchableOpacity, Alert } from 'react-native';
-import { launchImageLibrary } from 'react-native-image-picker';
-import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
-import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
-
-export default function ({ coverImage, setCoverImage }) {
-  // const [selectedImage, setSelectedImage] = useState(AyushProfile); // Initialize with default profile image
-
-  // Function to handle image picking
->>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
   const handleImagePick = () => {
     const options = {
       mediaType: 'photo',
@@ -33,13 +20,8 @@ export default function ({ coverImage, setCoverImage }) {
       } else if (response.error) {
         Alert.alert('Error selecting image:', response.error);
       } else {
-<<<<<<< HEAD
         const {uri} = response.assets[0]; // Get the image URI
         setFinalData({...finalData, coverPic: uri}); // Update the selected image
-=======
-        const { uri } = response.assets[0]; // Get the image URI
-        setCoverImage({ uri }); // Update the selected image
->>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
       }
     });
   };
@@ -47,13 +29,8 @@ export default function ({ coverImage, setCoverImage }) {
   return (
     <View className="relative h-80 w-[100vw]">
       {/* Cover Image */}
-<<<<<<< HEAD
       <TouchableOpacity className="" onPress={handleImagePick}>
         <Image className="w-full rounded-t-2xl h-full" source={coverPic} />
-=======
-      <TouchableOpacity className="">
-        <Image className="w-full rounded-t-2xl h-full" source={coverImage} />
->>>>>>> ef63ae3d3f72cc28f6ec4f15d3b9d513a11652a8
       </TouchableOpacity>
       {/* SVG Wave */}
       <Svg
