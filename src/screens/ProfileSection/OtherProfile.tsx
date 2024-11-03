@@ -8,16 +8,17 @@ import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
 import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
 import ProfilePhoto from '../../components/ProfilePhoto';
-import Like from '../../../assets/Like.png';
 import BlurredPhoto from '../../../assets/BlurredPhoto.png'
 import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import callApi from '../../util/api';
+import { getCurUser } from '../../util/getUser';
 
 export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
   // Manage state for the photos arrayc
   const { profileId } = route.params;
-  const totalPhotos = 2;
+  const totalPhotos = 4;
+  const [curUser, setCurUser] = useState(getCurUser());
   const [photos, setPhotos] = useState([AyushImage, AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
   const [curProfile, setCurProfile] = useState({});
@@ -25,10 +26,10 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
 
   useEffect(() => {
-    console.log(profileId);
+    console.log(profileId + " other profile");
     const getProfile = async () => {
       const response = callApi(`/profile/fetchById`, { userId: profileId }, 'POST');
-      if(response?.statusCode === 200) {
+      if (response?.statusCode === 200) {
         setCurProfile(response?.data);
       }
     }
@@ -51,7 +52,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
     },
   ];
   return (
-    <ScrollView className="">
+    <ScrollView className="bg-white">
       <View className="relative">
         <CoverImage coverImage={coverImage} />
         <ProfilePhoto width={200} editable={false} ProfileImage={AyushImage} />
@@ -68,16 +69,16 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
 
         return (
           <View key={index} className="relative">
-            <Image source={Like} />
             <View>
-              <PhotoGallery ph={displayImage} pr={pr[index]} />
+              <PhotoGallery ph={displayImage} pr={pr[index]} profileId={profileId} curUser={curUser} />
             </View>
           </View>
         );
       })}
-      <TouchableOpacity className='border p-3 m-4 rounded-xl border-[#5108C4]'>
-        <Text className='text-defaultText text-center text-[#5108C4]'>Recommend Them to a friend</Text>
-      </TouchableOpacity>
+      {/* <TouchableOpacity className='border p-3 m-4 rounded-xl border-[#5108C4]'>
+      <Text className='text-defaultText text-center text-[#5108C4]'>Recommend Them to a friend</Text>
+      </TouchableOpacity> */}
+      <Text className='text-[#999] text-center mb-4'>Joined Amorr on 30th May 2024</Text>
     </ScrollView>
   );
 }

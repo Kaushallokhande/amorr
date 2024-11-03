@@ -1,7 +1,7 @@
-import React,{useState} from 'react';
-import {View, Text} from 'react-native';
+import React, { useState } from 'react';
+import { View, Text } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
-import InterestCapsule from '../InterestSection/InterestCapsule';
+import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
 export default function ProfileDescription({
   Description,
   ProfileName,
@@ -11,7 +11,7 @@ export default function ProfileDescription({
   LookingFor,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const a = ['deepak', 'atul', 'aryan', 'ayan', 'Kaluu', 'paisa'];
+  const a = ['📏 157 cm', '🍷 No', '🚬 No', '♀️ Women', '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
   return (
     <View>
       <View className="">
@@ -25,7 +25,7 @@ export default function ProfileDescription({
       </Text>
 
       <View className="m-2 p-1">
-        <Text className="text-defaultText">
+        <Text className="text-defaultText text-center">
           Lorem ipsum dolor sit amet consectetur, adipisicing elit. Mollitia ad
           explicabo laborum, dolorem incidunt nesciunt at ea sint illo ut?
           Recusandae est eveniet et, quam nesciunt iure hic officia quaerat!
@@ -44,25 +44,29 @@ export default function ProfileDescription({
             ))}
           </View>
         )} */}
-        <View className='m-3'>
-        <InterestCapsule interest={a} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />
+        <View className='m-3 flex flex-row flex-wrap'>
+          {/* <InterestCapsule interest={a} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} /> */}
+          {a.map((info: any, index: any) => <InterestCapsule interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />)}
         </View>
       </View>
       <View className="">
-        <CompatibilityScore name={'ananya'} score={50} />
+        <CompatibilityScore name={'Ananya'} score={50} />
       </View>
       <View>
         <Text className="text-defaultText p-2 ml-2 text-2xl">
           I'm Looking For
         </Text>
         {a && a.length > 0 && (
-          <View className="flex m-3 bg-[#F5E0F7] rounded-lg flex-row flex-wrap p-2">
+          <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
             {a.map((info: Any, index: Any) => (
-              <Text
+              <View
                 key={index}
-                className="text-defaultText  bg-white border-violet-600 p-2 m-1 rounded-2xl border ">
-                {info}
-              </Text>
+                className={`bg-[#fff] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}
+              >
+                <Text className={`text-black`}>
+                  {info}
+                </Text>
+              </View>
             ))}
           </View>
         )}
@@ -71,12 +75,8 @@ export default function ProfileDescription({
         <Text className="text-defaultText ml-2 p-2 text-2xl">My Interest</Text>
         {a && a.length > 0 && (
           <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
-            {a.map((info: Any, index: Any) => (
-              <Text
-                key={index}
-                className="text-defaultText  bg-white border-violet-600 p-2 m-1 rounded-2xl border ">
-                {info}
-              </Text>
+            {a.map((info: any, index: any) => (
+              <InterestCapsule interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />
             ))}
           </View>
         )}

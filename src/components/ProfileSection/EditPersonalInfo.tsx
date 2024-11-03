@@ -3,7 +3,8 @@ import {View, Text, TextInput, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
-const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
+const EditPersonalInfo = ({finalData, setFinalData}: any) => {
+  const {name, bio, location, height, dob, education} = finalData;
   const [editingField, setEditingField] = useState(null); // Track which field is being edited
   const [charCount, setcharCount] = useState(0);
   // Function to update specific field value in personalInfo
@@ -14,9 +15,9 @@ const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
     if (field === 'bio' && value.length < 500) {
       setcharCount(value.length);
     }
-    setPersonalInfo((prevInfo: any) => ({
+    setFinalData((prevInfo: any) => ({
       ...prevInfo,
-      [field]: value, // Update the specific field's value
+      [field]: value,
     }));
   };
 
@@ -31,18 +32,19 @@ const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
   };
 
   const infoArray = [
-    {label: 'Name', field: 'name', value: personalInfo.name},
-    {label: 'Location', field: 'location', value: personalInfo.location},
-    {label: 'Bio', field: 'bio', value: personalInfo.bio, isTextArea: true},
-    {label: 'Height', field: 'height', value: `${personalInfo.height} Cm`},
-    {label: 'Birthday', field: 'birthday', value: personalInfo.birthday},
-    {label: 'Education', field: 'education', value: personalInfo.education},
+    {label: 'Name', field: 'name', value: name},
+    {label: 'Location', field: 'location', value: location},
+    {label: 'Bio', field: 'bio', value: bio, isTextArea: true},
+    {label: 'Height', field: 'height', value: height},
+    {label: 'Birthday', field: 'birthday', value: dob},
+    {label: 'Education', field: 'education', value: education},
   ];
 
   return (
+
     <View
-      style={{padding: 10, backgroundColor: '#F5E0F7', borderRadius: 20}}
-      className="mb-4 mt-6">
+      style={{padding: 10, borderRadius: 20}}
+      className="mb-4 mt-6 ">
       <Text
         style={{fontSize: 18, fontWeight: 'bold', marginBottom: 10}}
         className="text-defaultText font-bold">
@@ -57,7 +59,7 @@ const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
                 multiline={info.isTextArea}
                 numberOfLines={info.isTextArea ? 4 : 1}
                 maxLength={info.isTextArea ? 500 : undefined}
-                value={personalInfo[info.field]}
+                value={finalData[info.field]}
                 onChangeText={text => handleChange(info.field, text)}
                 style={{
                   padding: 10,
@@ -66,7 +68,7 @@ const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
                   height: info.isTextArea ? 100 : 40,
                   textAlignVertical: 'top',
                 }}
-                className="text-defaultText ftext-md"
+                className="text-defaultText border border-[#878A93] text-md"
               />
               {info.isTextArea && (
                 <Text style={{fontSize: 12, color: 'gray', textAlign: 'right'}}>
@@ -88,7 +90,7 @@ const EditPersonalInfo = ({personalInfo, setPersonalInfo}: any) => {
           ) : (
             <TouchableOpacity
               onPress={() => handleFieldEdit(info.field)} // Trigger edit mode
-              className="flex-row justify-between p-3 bg-white rounded-lg">
+              className="flex-row justify-between border border-[#878A93] p-3 bg-white rounded-lg">
               <Text className="text-black">{info.label}</Text>
               <Text
                 style={{color: 'black', fontSize: 16}}

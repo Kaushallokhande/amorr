@@ -1,14 +1,14 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-const CompatibilityScore = ({ name, score }:any) => {
+const CompatibilityScore = ({ name, score }: any) => {
   return (
-    <View style={styles.container} className="mt-16">
+    <View style={styles.container} className="">
       <Text style={styles.title}>Your Compatibility Score With {name} Is</Text>
+      <Text className={`l-[4rem]`} style={styles.score}>{score}%</Text>
       <View style={styles.progressBarContainer}>
         <View style={[styles.progressBar, { width: `${score}%` }]} />
       </View>
-      <Text style={styles.score}>{score}%</Text>
     </View>
   );
 };
@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#8a2be2', // Match the color with the progress bar
+    position: 'relative',
   },
 });
 

@@ -2,9 +2,16 @@ import React, { useState } from 'react';
 import { View, Image, TouchableOpacity, Alert } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import cameraIcon from '../../assets/cameraIcon.png';
+import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
 
-export default function ProfilePhoto({ width, ProfileImage, SetProfileImage ,editable }: any) {
-  //const [selectedImage, setSelectedImage] = useState(ProfileImage);
+export default function ProfilePhoto({ width, finalData, setFinalData ,editable }: any) {
+  const [profilePic, setProfilePic] = useState();
+  
+  if (finalData?.profilePic) {
+    setProfilePic(finalData?.profilePic);
+  }
+
+
   const [flag, setFlag] = useState(true); // Set the flag to control behavior
 
   // Function to handle selecting a new profile image
@@ -16,7 +23,7 @@ export default function ProfilePhoto({ width, ProfileImage, SetProfileImage ,edi
       quality: 1,
     };
 
-    editable &&
+    flag &&
       launchImageLibrary(options, response => {
         if (response.didCancel) {
           Alert.alert('Cancelled image selection.');
@@ -24,7 +31,7 @@ export default function ProfilePhoto({ width, ProfileImage, SetProfileImage ,edi
           Alert.alert('Error picking image:', response.error);
         } else {
           const {uri} = response.assets[0]; // Get the image URI
-          SetProfileImage({uri});
+          setFinalData({...finalData, profilePic: uri});
         }
       });
   };
@@ -61,7 +68,7 @@ export default function ProfilePhoto({ width, ProfileImage, SetProfileImage ,edi
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
-          source={ProfileImage}
+          source={profilePic ? { uri: profilePic } : AyushProfile}
           style={{
             width: width - 20, // Adjust based on the strokeWidth
             height: width - 20,

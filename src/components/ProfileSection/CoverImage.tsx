@@ -3,11 +3,14 @@ import { Image, View, TouchableOpacity, Alert } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
+import { useNavigation } from '@react-navigation/native';
 
-export default function ({ coverImage, setCoverImage }) {
-  // const [selectedImage, setSelectedImage] = useState(AyushProfile); // Initialize with default profile image
-
-  // Function to handle image picking
+export default function ({ coverImage, finalData, setFinalData }: any) {
+  const navigation = useNavigation();
+  const [coverPic, setCoverPic] = useState();
+  if (finalData?.coverPic) {
+    setCoverPic(finalData?.coverPic);
+  }
   const handleImagePick = () => {
     const options = {
       mediaType: 'photo',
@@ -23,7 +26,7 @@ export default function ({ coverImage, setCoverImage }) {
         Alert.alert('Error selecting image:', response.error);
       } else {
         const { uri } = response.assets[0]; // Get the image URI
-        setCoverImage({ uri }); // Update the selected image
+        setFinalData({ ...finalData, coverPic: uri }); // Update the selected image
       }
     });
   };
@@ -31,8 +34,8 @@ export default function ({ coverImage, setCoverImage }) {
   return (
     <View className="relative h-80 w-[100vw]">
       {/* Cover Image */}
-      <TouchableOpacity className="">
-        <Image className="w-full rounded-t-2xl h-full" source={coverImage} />
+      <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
+        <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-t-2xl"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />
       </TouchableOpacity>
       {/* SVG Wave */}
       <Svg
@@ -42,9 +45,9 @@ export default function ({ coverImage, setCoverImage }) {
         className="absolute bottom-0">
         <Defs>
           <LinearGradient id="gradient" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="100%" stopColor="#F7F5FA" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#FAF4FD" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#EFCDFF" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
           </LinearGradient>
         </Defs>
         <Path
@@ -72,7 +75,6 @@ export default function ({ coverImage, setCoverImage }) {
 //   <View className="absolute bottom-[-60] left-[30%] transform -translate-x-[50%]">
 //   </View>
 // </View>
-
 
 // COMMENTS BY AYUSH
 // Color of the svg is not matching the bg of the page.. check and match it...

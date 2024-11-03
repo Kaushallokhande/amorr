@@ -9,7 +9,8 @@ import {
 import React from 'react';
 import {launchImageLibrary} from 'react-native-image-picker';
 
-export default function PhotoPicker({ childData,UploadedImages, setUploadedImages}) {
+export default function PhotoPicker({ finalData,setFinalData, childData,UploadedImages, setUploadedImages}) {
+  const{userPhotos} = finalData;
   const handleImagePicker = () => {
     launchImageLibrary({mediaType: 'mixed', selectionLimit: 1}, response => {
       if (response.didCancel) {
@@ -26,11 +27,8 @@ export default function PhotoPicker({ childData,UploadedImages, setUploadedImage
         const images = newAssets.filter(asset =>
           asset.type.startsWith('image/'),
         );
-        // const videos = newAssets.filter(asset =>
-        //   asset.type.startsWith('video/'),
-        // );
 
-        const totalImages = Math.min(6 - UploadedImages.length, images.length);
+        const totalImages = Math.min(6 - userPhotos.length, images.length);
         // const totalVideos = Math.min(
         //   2 -
         //     UploadedImages.filter(asset => asset.type.startsWith('video/'))
@@ -38,32 +36,29 @@ export default function PhotoPicker({ childData,UploadedImages, setUploadedImage
         //   videos.length,
         // );
 
-        const updatedImages = [
-          ...UploadedImages,
+        const updatedPhotos = [
+          ...userPhotos,
           ...images.slice(0, totalImages),
           // ...videos.slice(0, totalVideos),
         ].slice(0, 6);
-        childData(updatedImages);
-       // setUploadedImages(updatedImages);
+        setFinalData({...finalData, userPhotos: updatedPhotos});
       }
     });
   };
 
   const handleDelete = (index: any) => {
-    const updatedImages = UploadedImages.filter(
-      (_: any, i: any) => i !== index,
-    );
-    setUploadedImages(updatedImages);
+    const updatedImages = userPhotos.filter((_: any, i: any) => i !== index);
+    setFinalData({...finalData, userPhotos: updatedImages});
   };
 
   return (
     <View className="flex flex-row flex-wrap justify-center">
-      {UploadedImages.map((image, index) => (
+      {userPhotos.map((image, index) => (
         <View key={index} className="m-1 ml-2 mb-2 w-[45%] h-[150] relative">
           {image ? (
             <>
               <Image
-                source={image.uri}
+                source={image}
                 style={{width: '100%', height: '100%', borderRadius: 15}}
                 resizeMode="cover"
               />
@@ -78,7 +73,7 @@ export default function PhotoPicker({ childData,UploadedImages, setUploadedImage
       ))}
 
       {/* Show "+" button if the number of uploaded images is less than 6 */}
-      {UploadedImages.length < 6 && (
+      {userPhotos.length < 6 && (
         <View className="m-1 ml-2 mb-2 w-[45%] h-[150] relative">
           <ScrollView className="border-dashed border-[2px] border-gray-500">
             <TouchableOpacity
