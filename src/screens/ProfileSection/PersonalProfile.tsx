@@ -1,16 +1,17 @@
 import React, {useState} from 'react';
-import {View, ScrollView} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
+import {useNavigation} from '@react-navigation/native';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
 import ImagePicker from '../../components/ProfileSection/PhotoPicker';
 
-export default function PersonalProfile({coverImage, PersonalProfile}:any) {
+export default function PersonalProfile({coverImage, PersonalProfile}: any) {
   // Manage state for the photos array
-  const [photos, setPhotos] = useState([AyushImage, ]);
+  const [photos, setPhotos] = useState([AyushImage]);
 
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
 
@@ -28,16 +29,10 @@ export default function PersonalProfile({coverImage, PersonalProfile}:any) {
       answer: 'Blue',
     },
   ];
-
-  // Function to add a new photo to the photos array
-  // const handlePhotoUpload = (newPhoto) => {
-  //   setPhotos([...photos, newPhoto]); // Update the state with the new photo
-  // };
-
   return (
     <ScrollView className="">
       <View className="relative">
-        <CoverImage coverImage={coverImage} />
+        <CoverImage CoverImage={CoverImage} />
         <CircularProgressBar
           width={150}
           progress={60}
@@ -49,20 +44,26 @@ export default function PersonalProfile({coverImage, PersonalProfile}:any) {
       </View>
 
       {/* Render PhotoGallery for each photo */}
-      {photos.map((item, index) => (
-        <PhotoGallery key={index} ph={item} pr={pr[index]} />
+      {pr.map((item, index) => (
+        <PhotoGallery key={index} ph={photos[index]} pr={item} />
       ))}
 
-      {/* Conditionally render ImagePicker if there are less than 3 photos */}
       {photos.length < 3 && (
-        <View className="">
-          <ImagePicker selectedImages={photos} setSelectedImages={setPhotos}/>
+        <View className="m-5   relative">
+          <ScrollView className="border-dashed border-[2px] border-gray-500">
+            <TouchableOpacity
+              className="w-full h-[280] bg-inputBg2 flex items-center justify-center"
+              style={{borderRadius: 15, borderStyle: 'dashed'}}>
+              <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">
+                +
+              </Text>
+            </TouchableOpacity>
+          </ScrollView>
         </View>
       )}
     </ScrollView>
   );
 }
-
 
 // COMMENTS FROM AYUSH
 // All the prompts are not being rendered, only mapping is done over photos...

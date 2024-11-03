@@ -11,7 +11,6 @@ export default function InterestCapsule({ index,data, setData, interest, setSele
             updatedInterests = [...selectedInterest, interest];
         }
        setSelectedInterest(updatedInterests);
-   
     };
 
     return (

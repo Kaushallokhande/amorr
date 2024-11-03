@@ -16,7 +16,7 @@ import callApi from '../../util/api';
 
 export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
   // Manage state for the photos arrayc
-  const { profileId } = route.params;
+  const {profileId} = route.params;
   const totalPhotos = 2;
   const [photos, setPhotos] = useState([AyushImage, AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);

@@ -4,7 +4,7 @@ import {launchImageLibrary} from 'react-native-image-picker';
 import Svg, {Path, Defs, LinearGradient, Stop} from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 
-export default function ({finalData, setFinalData}: any) {
+export default function ({coverImage, finalData, setFinalData}: any) {
   const {coverPic} = finalData;
   const handleImagePick = () => {
     const options = {
@@ -30,7 +30,7 @@ export default function ({finalData, setFinalData}: any) {
     <View className="relative h-80 w-[100vw]">
       {/* Cover Image */}
       <TouchableOpacity className="" onPress={handleImagePick}>
-        <Image className="w-full rounded-t-2xl h-full" source={coverPic} />
+        <Image className="w-full rounded-t-2xl h-full" source={coverImage==="" ? coverPic : coverImage} />
       </TouchableOpacity>
       {/* SVG Wave */}
       <Svg
