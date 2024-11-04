@@ -36,9 +36,8 @@ const MainStack = createStackNavigator();
 
 export const AuthStackScreen = () => (
     <AuthStack.Navigator screenOptions={{ headerShown: false }}>
-        <AuthStack.Screen name="SplashScreen" component={SplashScreen} />
-        <AuthStack.Screen name="Signup" component={Signup} />
         <AuthStack.Screen name="Login" component={LoginForm} />
+        <AuthStack.Screen name="Signup" component={Signup} />
         <AuthStack.Screen name="Otp" component={Otp} />
         <AuthStack.Screen name="Adhaar" component={Adhaar} />
         <AuthStack.Screen name="SetupInit" component={SetupInit} />

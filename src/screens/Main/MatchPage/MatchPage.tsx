@@ -13,7 +13,8 @@ const MatchPage = ({ navigation }: any) => {
   const partners = [
     {
       _id: '671f0dfff79901a60b9970e8',
-      name: 'Deepak kumar shah',
+      profileID: '671bf00ce8f01669ad68c561',
+      name: 'Ayush Awasthi',
       profileImg: userIcon,
       dob: '23/08/2004',
       currLocation: 'Lucknow, Uttar Pradesh',
@@ -35,6 +36,7 @@ const MatchPage = ({ navigation }: any) => {
     },
     {
       _id: '671f0dfff79901a60b9970e8',
+      profileID: '671bf00ce8f01669ad68c561',
       name: 'Ayush',
       profileImg: userIcon,
       dob: '23/08/2004',

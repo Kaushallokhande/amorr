@@ -28,13 +28,13 @@ export default function PhotoGallery({ ph, pr, bgPr, profileId, curUser }: any) 
       <View className="relative">
         {ph && (
           <Image
-            className=" w-[100%] h-96 mb-5  rounded-lg" // Adjust height as needed
+            className=" w-[100%] mb-5  rounded-lg"
             source={ph}
             style={{}}
             resizeMode="cover" // Cover the area
           />
         )}
-        <Image className=" w-90 h-90 mb-5  rounded-full absolute bottom-2 left-2" source={Like} />
+        {ph !== null && <Image className=" w-90 h-90 mb-5  rounded-full absolute bottom-2 left-2" source={Like} />}
       </View>
       <View className="">
         {pr && (

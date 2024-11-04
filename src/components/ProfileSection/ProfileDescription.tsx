@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useReducer, useState } from 'react';
 import { View, Text } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
@@ -9,9 +9,10 @@ export default function ProfileDescription({
   Bluetick,
   Personalinfo,
   LookingFor,
+  user
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const a = ['📏 157 cm', '🍷 No', '🚬 No', '♀️ Women', '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
+  const a = [`📏 ${user.height} cm`, '🍷 No', '🚬 No', `${user.gender === 'f' ? '♀️ Women' : user.gender === 'm' ? '♂️ Man' : user.gender === 'o' ? 'Non-Binary' : null}`, '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
   return (
     <View>
       <View className="">
@@ -21,14 +22,12 @@ export default function ProfileDescription({
       </View>
 
       <Text className="text-center pt-1 text-defaultText">
-        Location, Uttar Pradesh
+        {user.location}
       </Text>
 
       <View className="m-2 p-1">
         <Text className="text-defaultText text-center">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Mollitia ad
-          explicabo laborum, dolorem incidunt nesciunt at ea sint illo ut?
-          Recusandae est eveniet et, quam nesciunt iure hic officia quaerat!
+          {user?.bio || "Bio not available"}
         </Text>
       </View>
 
@@ -58,7 +57,7 @@ export default function ProfileDescription({
         </Text>
         {a && a.length > 0 && (
           <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
-            {a.map((info: Any, index: Any) => (
+            {a.map((info: any, index: any) => (
               <View
                 key={index}
                 className={`bg-[#fff] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}
@@ -76,7 +75,7 @@ export default function ProfileDescription({
         {a && a.length > 0 && (
           <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
             {a.map((info: any, index: any) => (
-              <InterestCapsule interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />
+              <InterestCapsule index={index} interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />
             ))}
           </View>
         )}

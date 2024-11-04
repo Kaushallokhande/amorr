@@ -7,12 +7,12 @@ import { getCurUser } from '../../util/getUser';
 import { useNavigation } from '@react-navigation/native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const SWIPE_THRESHOLD = SCREEN_WIDTH / 2;
+const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 export default function ProfileCard({ partner }: any) {
   const navigation = useNavigation();
   const [curImg, setCurImg] = useState(0);
-  const [curUser, setCurUser] = useState();
+  const [curUser, setCurUser] = useState(getCurUser());
   const [popupText, setPopupText] = useState('');
 
   const position = useRef(new Animated.ValueXY()).current;
@@ -59,10 +59,10 @@ export default function ProfileCard({ partner }: any) {
         if (gestureState.dx > SWIPE_THRESHOLD) {
           // Swiped right
           likeProfile();
+          // console.log("like swiped")
         } else if (gestureState.dx < -SWIPE_THRESHOLD) {
           // Swiped left
           dislikeProfile();
-          resetPosition();
         } else {
           // Reset position if not swiped far enough
           resetPosition();
@@ -82,34 +82,43 @@ export default function ProfileCard({ partner }: any) {
     setPopupText(text);
     setTimeout(() => setPopupText(''), 1000);
   };
-
-  // Function to handle liking a profile
+  
   const likeProfile = async () => {
     showPopup('Liked');
+    if (!curUser?._j?.profileID || !partner.profileID) {
+      console.error("Missing required IDs:", {
+        profileId: curUser?._j?.profileID,
+        targetUserId: partner.profileID,
+      });
+      return;
+    }
     const payload = {
       profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
-      targetUserId: partner._id, // The ID of the profile being liked
+      targetUserId: partner.profileID, // The ID of the profile being liked
       action: "like"
     };
-
     try {
       const result = await callApi('/swipe/like_dislike', payload, 'POST');
-      if (result.statusCode === 200) {
+      if (result && result.statusCode === 200) {
         console.log('Profile liked successfully:', result);
+      } else {
+        console.error('Unexpected status code or response:', result);
       }
     } catch (error) {
       console.error('Error liking profile:', error);
     } finally {
       resetPosition();
+      console.log("like over");
     }
   };
+  
 
   // Function to handle disliking a profile
   const dislikeProfile = async () => {
     showPopup('Disliked');
     const payload = {
       profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
-      targetUserId: partner._id, // The ID of the profile being disliked
+      targetUserId: partner.profileID, // The ID of the profile being disliked
       action: "dislike"
     };
 
@@ -159,7 +168,7 @@ export default function ProfileCard({ partner }: any) {
                 start={{ x: 0, y: 1 }}
                 end={{ x: 0, y: 0 }}
               >
-                <TouchableOpacity className="flex flex-row items-center gap-2 px-3" onPress={() => navigation.navigate('OtherProfile', { profileId: partner._id })}>
+                <TouchableOpacity className="flex flex-row items-center gap-2 px-3" onPress={() => navigation.navigate('OtherProfile', { profileId: partner?.profileID })}>
                   <Image className="w-[60px] h-[60px] rounded-full" source={partner.profileImg} />
                   <View className="flex flex-row">
                     <View>
