@@ -7,13 +7,13 @@ import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SInfo from "react-native-sensitive-info";
 
-export default function LoginForm({navigation}: any) {
+export default function LoginForm({ navigation }: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
-  const [form, setForm] = useState({email: '', password: ''});
+  const [form, setForm] = useState({ email: '', password: '' });
 
   const handleLogin = async () => {
     console.log('login init');
-    const {email, password} = form;
+    const { email, password } = form;
     console.log(email);
     console.log(password);
     if (!email || (!loginWOtp && !password)) {
@@ -39,7 +39,7 @@ export default function LoginForm({navigation}: any) {
           console.log(result);
           console.log(result);
 
-          navigation.navigate('HomeMatchPage');
+          navigation.navigate('MainStack');
         }
       } else {
         console.log(result.message)
@@ -70,13 +70,13 @@ export default function LoginForm({navigation}: any) {
         <View className="w-[80%]">
           <InputField
             pl="Enter Your Email ID"
-            handleChange={(value: any) => setForm({...form, email: value})}
+            handleChange={(value: any) => setForm({ ...form, email: value })}
             value={form.email}
           />
           {!loginWOtp && (
             <InputField
               pl="Enter Your Password"
-              handleChange={(value: any) => setForm({...form, password: value})}
+              handleChange={(value: any) => setForm({ ...form, password: value })}
               secureTextEntry
               value={form.password}
             />

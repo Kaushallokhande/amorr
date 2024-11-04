@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, ScrollView} from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
@@ -9,11 +9,12 @@ import partnerImg1 from '../../../../assets/partner1.jpeg';
 import partnerImg2 from '../../../../assets/partner2.jpg';
 import partnerImg3 from '../../../../assets/partner3.jpg';
 
-const MatchPage = ({navigation}: any) => {
+const MatchPage = ({ navigation }: any) => {
   const partners = [
     {
       _id: '671f0dfff79901a60b9970e8',
-      name: 'Deepak kumar shah',
+      profileID: '671bf00ce8f01669ad68c561',
+      name: 'Ayush Awasthi',
       profileImg: userIcon,
       dob: '23/08/2004',
       currLocation: 'Lucknow, Uttar Pradesh',
@@ -35,6 +36,7 @@ const MatchPage = ({navigation}: any) => {
     },
     {
       _id: '671f0dfff79901a60b9970e8',
+      profileID: '671bf00ce8f01669ad68c561',
       name: 'Ayush',
       profileImg: userIcon,
       dob: '23/08/2004',

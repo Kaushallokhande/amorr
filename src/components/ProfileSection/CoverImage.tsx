@@ -1,11 +1,16 @@
-import React, {useState} from 'react';
-import {Image, View, TouchableOpacity, Alert} from 'react-native';
-import {launchImageLibrary} from 'react-native-image-picker';
-import Svg, {Path, Defs, LinearGradient, Stop} from 'react-native-svg';
+import React, { useState } from 'react';
+import { Image, View, TouchableOpacity, Alert } from 'react-native';
+import { launchImageLibrary } from 'react-native-image-picker';
+import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
+import { useNavigation } from '@react-navigation/native';
 
-export default function ({coverImage, finalData, setFinalData}: any) {
-  // const {coverPic} = finalData;
+export default function ({ coverImage, finalData, setFinalData }: any) {
+  const navigation = useNavigation();
+  const [coverPic, setCoverPic] = useState();
+  if (finalData?.coverPic) {
+    setCoverPic(finalData?.coverPic);
+  }
   const handleImagePick = () => {
     const options = {
       mediaType: 'photo',
@@ -20,8 +25,8 @@ export default function ({coverImage, finalData, setFinalData}: any) {
       } else if (response.error) {
         Alert.alert('Error selecting image:', response.error);
       } else {
-        const {uri} = response.assets[0]; // Get the image URI
-        setFinalData({...finalData, coverPic: uri}); // Update the selected image
+        const { uri } = response.assets[0]; // Get the image URI
+        setFinalData({ ...finalData, coverPic: uri }); // Update the selected image
       }
     });
   };
@@ -29,11 +34,8 @@ export default function ({coverImage, finalData, setFinalData}: any) {
   return (
     <View className="relative h-80 w-[100vw]">
       {/* Cover Image */}
-      <TouchableOpacity className="" onPress={handleImagePick}>
-        <Image
-          className="w-full rounded-t-2xl h-full"
-          source={AyushProfile}
-        />
+      <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
+        <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-t-2xl"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />
       </TouchableOpacity>
       {/* SVG Wave */}
       <Svg
@@ -43,9 +45,9 @@ export default function ({coverImage, finalData, setFinalData}: any) {
         className="absolute bottom-0">
         <Defs>
           <LinearGradient id="gradient" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="100%" stopColor="#F7F5FA" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#FAF4FD" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#EFCDFF" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
           </LinearGradient>
         </Defs>
         <Path

@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Animated, Text, ScrollView } from 'react-native';
-import { NavigationAction } from '@react-navigation/native';
+import { View, Animated, Text, ScrollView, Image } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import splash1 from '../../../assets/splash1.png';
 import splash2 from '../../../assets/splash2.png';
 import splash3 from '../../../assets/splash3.png';
 import splash4 from '../../../assets/splash4.png';
-import AuthButton from '../../components/AuthButton';
+import { getCurUser } from '../../util/getUser';
 
-const SplashScreen = () => {
+const SplashScreen = ({ navigation }: any) => {
   const animatedValues = useRef([
     new Animated.Value(0),
     new Animated.Value(0),
@@ -20,7 +20,7 @@ const SplashScreen = () => {
       Animated.loop(
         Animated.sequence([
           Animated.timing(animatedValue, {
-            toValue: index % 2 === 0 ? -40 : 40, 
+            toValue: index % 2 === 0 ? -40 : 40,
             duration: 1500,
             useNativeDriver: true,
           }),
@@ -35,6 +35,23 @@ const SplashScreen = () => {
 
     Animated.stagger(300, animations).start();
   }, []);
+
+  useEffect(() => {
+    const checkUserStatus = async () => {
+      const user = await getCurUser();
+      const timeout = setTimeout(() => {
+        if (user) {
+          navigation.replace('MainStack'); // Navigate to MainStack if user is logged in
+        } else {
+          navigation.replace('AuthStack'); // Navigate to AuthStack if user is not logged in
+        }
+      }, 1500); // Ensure splash screen is shown for at least 2 seconds
+
+      return () => clearTimeout(timeout);
+    };
+
+    checkUserStatus();
+  }, [navigation]);
 
   return (
     <ScrollView className="flex-1">
@@ -56,9 +73,6 @@ const SplashScreen = () => {
           Weaving timeless romance into every meeting, embracing love's journey
           with a modern flair.
         </Text>
-      </View>
-      <View className="m-5">
-        <AuthButton btnLabel={'Get Started'} navTo='Login' />
       </View>
     </ScrollView>
   );

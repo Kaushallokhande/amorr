@@ -4,7 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        defaultText: '#3B3535',
+        defaultText: '#1D252C',
         blueText: '#651BC7',
 
         lightBlue: '#F5E0F7',
