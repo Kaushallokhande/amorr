@@ -18,7 +18,7 @@ export default function PhotoGallery({ph, pr, bgPr}) {
       </View>
       <View className="">
         {pr && (
-          <View className={`bg-[#F5E0F7] p-4  rounded-lg`}>
+          <View className={`bg-[#F3F3F3] p-4  rounded-lg`}>
             <Text className="text-lg font-semibold text-gray-800">
               {pr.prompt}
             </Text>

@@ -43,6 +43,8 @@ import ChatsPage from './src/screens/Main/ChatsPage/ChatsPage';
 import NotificationsPage from './src/screens/Main/NotificationsPage/NotificationsPage';
 import Settings from './src/screens/Settings/Main';
 import SplashScreen from './src/screens/auth/SplashScreen';
+//import Game from './src/components/Games/Basketball.tsx';
+import UnityApp from './src/components/Games/UnityApp';
 
 const Stack = createStackNavigator();
 
@@ -70,6 +72,7 @@ const App = () => {
             initialRouteName="PersonalProfile"
             screenOptions={{ headerShown: false }}>
             {/* Auth Flow */}
+            <Stack.Screen name="UnityApp" component={UnityApp} />
             <Stack.Screen name="Signup" component={Signup} />
             <Stack.Screen name="Login" component={LoginForm} />
             <Stack.Screen name="Otp" component={Otp} />

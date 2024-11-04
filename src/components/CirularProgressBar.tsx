@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Image} from 'react-native';
+import {View,Text, Image} from 'react-native';
 import Svg, {Circle} from 'react-native-svg';
 
 export default function CircularProgressBar({width, progress, ProfileImage}) {
@@ -8,14 +8,19 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <View style={{position: 'absolute', width: width, height: width}} className=" bottom-[-40] left-[30%] transform -translate-x-[50%]">
+    <View
+      style={{position: 'absolute', width: width, height: width}}
+      className="m-36">
       {/* SVG for Progress Circle */}
-      <Svg height={width} width={width} viewBox={`0 0 ${width} ${width}`} style={{position: 'absolute'}}>
+      <Svg
+        height={width}
+        width={width}
+        viewBox={`0 0 ${width} ${width}`}
+        style={{position: 'absolute'}}>
         {/* Background Circle */}
         <Circle
           cx={width / 2}
           cy={width / 2}
-          r={radius}
           stroke="#e6e6e6"
           strokeWidth="10"
           fill="none"
@@ -24,9 +29,9 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
         <Circle
           cx={width / 2}
           cy={width / 2}
-          r={radius}
+          r={radius-1}
           stroke="#651BC7" // Progress color
-          strokeWidth="10"
+          strokeWidth="7"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
@@ -35,19 +40,20 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
       </Svg>
       {/* Profile Image */}
       <Image
-      className="relative"
+        className="relative"
         source={ProfileImage}
         style={{
           width: width - 20, // Adjust based on the strokeWidth
           height: width - 20,
           borderRadius: (width - 20) / 2,
-          borderWidth: 4,
-          borderColor: 'white',
           position: 'relative',
           top: 10,
           left: 10,
         }}
       />
+      <View className='p-1 bg-[#5108C4] mx-auto rounded-2xl'>
+        <Text className='text-white text-center p-1 '> 60Percent</Text>
+      </View>
     </View>
   );
 }
