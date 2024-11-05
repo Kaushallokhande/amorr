@@ -10,6 +10,15 @@ def hermesEnabled = project.hasProperty('hermesEnabled') ? project.hermesEnabled
 /**
  * React Native configuration block.
  */
+
+configurations.all {
+    resolutionStrategy {
+        force 'com.google.android.gms:play-services-location:17.0.0' // Ensure all parts of the app use the same version
+    }
+}
+
+
+
 react {
     // Uncomment the following and adjust paths if custom configuration is needed
     // root = file("../")
@@ -85,7 +94,7 @@ dependencies {
     // implementation "com.facebook.flipper:flipper:${FLIPPER_VERSION}"
     // implementation "com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}"
     implementation "com.facebook.soloader:soloader:0.10.1"
-    implementation "com.google.android.gms:play-services-location:21.3.0"
+    implementation ("com.google.android.gms:play-services-location:17.0.0")
 
 
     // Use Hermes if enabled, else use JSC flavor

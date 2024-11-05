@@ -12,6 +12,8 @@ import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+
 const SignupForm = ({ navigation }: any) => {
   const [form, setForm] = useState({
     username: '',
@@ -23,13 +25,15 @@ const SignupForm = ({ navigation }: any) => {
   // Function to handle the registration
   const handleRegister = async () => {
     const { username, email, password, confirmPassword } = form;
-    console.log(username);
+    console.log('username:', username);
     // Basic validation
     if (!username || !email || !password || !confirmPassword) {
+      console.log('Form incomplete');
       Alert.alert('Error', 'All fields are required!');
       return;
     }
     if (password !== confirmPassword) {
+      console.log('Passwords do not match');
       Alert.alert('Error', 'Passwords do not match!');
       return;
     }
@@ -38,20 +42,22 @@ const SignupForm = ({ navigation }: any) => {
       email,
       password,
     };
+    console.log('Payload:', payload);
     try {
       const result = await callApi('/auth/register', payload, 'POST');
-      console.log(result)
+      console.log('Result:', result);
       if (result.statusCode === 201) {
-        console.log("201")
+        console.log('201');
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          console.log('User data saved to AsyncStorage');
           Alert.alert('Success', 'User registered successfully!');
           navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }
       } else {
-        console.log("else")
+        console.log("else");
         Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
@@ -65,7 +71,9 @@ const SignupForm = ({ navigation }: any) => {
       <TouchableOpacity
         className="absolute top-4 left-4"
         onPress={() => navigation.goBack()}>
-        <Text className="text-2xl">{'<'}</Text>
+        <Text className="text-defaultText text-[25px]">
+          <Icon name="chevron-left" color={'#000'} size={45} />
+        </Text>
       </TouchableOpacity>
 
       {/* Illustration */}

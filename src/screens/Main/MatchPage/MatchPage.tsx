@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
@@ -8,6 +8,7 @@ import userIcon from '../../../../assets/AyushProfile.png';
 import partnerImg1 from '../../../../assets/partner1.jpeg';
 import partnerImg2 from '../../../../assets/partner2.jpg';
 import partnerImg3 from '../../../../assets/partner3.jpg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MatchPage = ({ navigation }: any) => {
   const partners = [
@@ -58,6 +59,10 @@ const MatchPage = ({ navigation }: any) => {
       ],
     },
   ];
+
+  useEffect(() => {
+    AsyncStorage.clear();
+  }, []);
 
   return (
     <View className="flex-1">

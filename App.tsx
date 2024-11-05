@@ -14,7 +14,7 @@ const App = () => {
       <LinearGradient
         colors={['#F7F5FA', '#FAF4FD', '#EFCDFF']}
         style={{ flex: 1 }}>
-        <RootStack.Navigator screenOptions={{ headerShown: false }} initialRouteName="AuthStack">
+        <RootStack.Navigator screenOptions={{ headerShown: false }}>
           <RootStack.Screen name="SplashScreen" component={SplashScreen} />
           <RootStack.Screen name="AuthStack" component={AuthStackScreen} />
           <RootStack.Screen name="MainStack" component={MainStackScreen} />
