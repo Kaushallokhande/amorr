@@ -106,7 +106,7 @@ import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 
 export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
-  const { profileId } = route.params;
+  const {profileId} = route.params;
   const totalPhotos = 4;
   const [curUser, setCurUser] = useState(getCurUser());
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);

@@ -30,17 +30,17 @@ export default function PersonalProfile({coverImage, PersonalProfile}: any) {
     },
   ];
   return (
-    <ScrollView className="">
+    <ScrollView className="bg-[#FFFFFF]">
       <View className="relative">
         <CoverImage CoverImage={CoverImage} />
         <CircularProgressBar
-          width={150}
+          width={180}
           progress={60}
           ProfileImage={ProfileImage}
         />
       </View>
       <View className="translate-y-12 m-2">
-        <ProfileDescription />
+        <ProfileDescription PartnerProfile={false} />
       </View>
 
       {/* Render PhotoGallery for each photo */}
@@ -61,6 +61,9 @@ export default function PersonalProfile({coverImage, PersonalProfile}: any) {
           </ScrollView>
         </View>
       )}
+      <TouchableOpacity className='p-3 border justify-center m-5 rounded-xl border-violet-600'>
+        <Text className='text-violet-600 text-center'>Share your Profile</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }

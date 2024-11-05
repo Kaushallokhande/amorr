@@ -1,7 +1,8 @@
 import React, { useReducer, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text,Image } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
+import PremiumBtn from '../../../assets/PremiumIcon.png'
 export default function ProfileDescription({
   Description,
   ProfileName,
@@ -12,17 +13,19 @@ export default function ProfileDescription({
   user
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const a = [`📏 ${user.height} cm`, '🍷 No', '🚬 No', `${user.gender === 'f' ? '♀️ Women' : user.gender === 'm' ? '♂️ Man' : user.gender === 'o' ? 'Non-Binary' : null}`, '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
+  //const a = [`📏 ${user.height} cm`, '🍷 No', '🚬 No', `${user.gender === 'f' ? '♀️ Women' : user.gender === 'm' ? '♂️ Man' : user.gender === 'o' ? 'Non-Binary' : null}`, '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
   return (
     <View>
-      <View className="">
+      <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          Deepak kumar shah | 21 🌟{' '}
+          Deepak kumar shah | 21 
         </Text>
+        <Image className='ml-2 w-8 h-8' source={PremiumBtn}/>
+
       </View>
 
       <Text className="text-center pt-1 text-defaultText">
-        {user.location}
+        {/* {user.location} */}
       </Text>
 
       <View className="m-2 p-1">
@@ -32,12 +35,12 @@ export default function ProfileDescription({
       </View>
 
       <View className=" m-1">
-        {/* {a && a.length > 0 && (
+        {/* {a1 && a1.length > 0 && (
           <View className="flex m-2 flex-row flex-wrap p-1">
-            {a.map((info: Any, index: Any) => (
+            {a1.map((info: Any, index: Any) => (
               <Text
                 key={index}
-                className="text-defaultText border-violet-600 p-2 m-1 rounded-2xl border ">
+                className="text-defaultText bg-[#F3F3F3] p-2 m-1 rounded-2xl ">
                 {info}
               </Text>
             ))}
