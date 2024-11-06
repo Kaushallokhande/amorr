@@ -162,15 +162,20 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
       </View>
 
       {/* Render PhotoGallery for each photo */}
-      {Array.from({ length: maxLength }).map((_, index) => {
+      {Array.from({length: maxLength}).map((_, index) => {
         // Use BlurredPhoto based on conditions
         const displayImage = index < photos.length ? photos[index] : null;
-        const displayPr = pr[index] || { prompt: '', answer: '' };
+        const displayPr = pr[index] || {prompt: '', answer: ''};
 
         return (
           <View key={index} className="relative">
             <View>
-              <PhotoGallery ph={displayImage} pr={displayPr} profileId={profileId} curUser={curUser} />
+              <PhotoGallery
+                ph={displayImage}
+                pr={displayPr}
+                profileId={profileId}
+                curUser={curUser}
+              />
             </View>
           </View>
         );
