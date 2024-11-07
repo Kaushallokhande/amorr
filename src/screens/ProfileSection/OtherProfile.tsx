@@ -90,7 +90,7 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Image, Text } from 'react-native';
+import { View, ScrollView, Image,ImageBackground, Text } from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
@@ -102,6 +102,7 @@ import ProfilePhoto from '../../components/ProfilePhoto';
 import BlurredPhoto from '../../../assets/BlurredPhoto.png'
 import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { BlurView } from '@react-native-community/blur';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 
@@ -171,10 +172,13 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
           <View key={index} className="relative">
             <View>
               <PhotoGallery
+                key={index}
+                PersonalUserPhotos={2}
                 ph={displayImage}
                 pr={displayPr}
                 profileId={profileId}
                 curUser={curUser}
+                PartnerProfile={true}
               />
             </View>
           </View>
@@ -184,7 +188,9 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
       {/* <TouchableOpacity className='border p-3 m-4 rounded-xl border-[#5108C4]'>
       <Text className='text-defaultText text-center text-[#5108C4]'>Recommend Them to a friend</Text>
       </TouchableOpacity> */}
-      <Text className='text-[#999] text-center mb-4'>Joined Amorr on 30th May 2024</Text>
+      <Text className="text-[#999] text-center mb-4">
+        Joined Amorr on 30th May 2024
+      </Text>
     </ScrollView>
   );
 }

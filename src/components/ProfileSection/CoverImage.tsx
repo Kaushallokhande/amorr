@@ -32,7 +32,7 @@ export default function ({ coverImage, finalData, setFinalData }: any) {
   };
 
   return (
-    <View className="relative h-80 w-[100vw]">
+    <View className="h-80 w-[100vw]">
       {/* Cover Image */}
       <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
         <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-t-2xl"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />

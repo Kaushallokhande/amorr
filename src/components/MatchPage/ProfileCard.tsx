@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
-export default function ProfileCard({ partner }: any) {
+export default function ProfileCard({partner}: any) {
   const navigation = useNavigation();
   const [curImg, setCurImg] = useState(0);
   const [curUser, setCurUser] = useState(getCurUser());

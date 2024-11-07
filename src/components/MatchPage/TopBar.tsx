@@ -3,12 +3,16 @@ import React from 'react';
 import userIcon from '../../../assets/userIcon.jpeg';
 import activityIcon from '../../../assets/activityBtn.png';
 import filterIcon from '../../../assets/filterBtn.png';
+import { useNavigation } from '@react-navigation/native';
 
 export default function TopBar({profileImg}: any) {
+  const Navigation = useNavigation();
   return (
     <View className="z-[4] w-full p-5 py-3 flex-row items-center">
       <View className="w-[30%]">
-        <TouchableOpacity className="">
+        <TouchableOpacity
+          className=""
+          onPress={() => Navigation.navigate('PersonalProfile')}>
           <Image
             className="h-[60px] w-[60px] rounded-full object-contain"
             source={profileImg ? profileImg : userIcon}

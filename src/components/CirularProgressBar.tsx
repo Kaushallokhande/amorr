@@ -1,6 +1,7 @@
 import React from 'react';
-import {View,Text, Image} from 'react-native';
-import Svg, {Circle} from 'react-native-svg';
+import {View, Text, Image} from 'react-native';
+import Svg, {Circle, Defs, Stop, LinearGradient} from 'react-native-svg';
+import GradientBackground from './GradientBackground';
 
 export default function CircularProgressBar({width, progress, ProfileImage}) {
   const radius = (width - 10) / 2; // Adjust to fit the image size, 10 for strokeWidth
@@ -10,7 +11,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
   return (
     <View
       style={{position: 'absolute', width: width, height: width}}
-      className="m-36">
+      className="m-32 -translate-x-12 translate-y-14">
       {/* SVG for Progress Circle */}
       <Svg
         height={width}
@@ -18,24 +19,30 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
         viewBox={`0 0 ${width} ${width}`}
         style={{position: 'absolute'}}>
         {/* Background Circle */}
-        <Circle
-          cx={width / 2}
-          cy={width / 2}
-          stroke="#e6e6e6"
-          strokeWidth="10"
-          fill="none"
-        />
+        <Defs>
+          <LinearGradient
+            id="progressGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%">
+            <Stop offset="0%" stopColor="#994ECC" />
+            <Stop offset="100%" stopColor="#5108C4" />
+          </LinearGradient>
+        </Defs>
+        <Circle cx={width / 2} cy={width / 2} strokeWidth="10" fill="none" />
         {/* Progress Circle */}
         <Circle
           cx={width / 2}
           cy={width / 2}
-          r={radius-1}
-          stroke="#651BC7" // Progress color
+          r={radius - 1}
+          stroke="url(#progressGradient)" // Progress color
           strokeWidth="7"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
           fill="none"
+          transform={`rotate(90 ${width / 2} ${width / 2})`}
         />
       </Svg>
       {/* Profile Image */}
@@ -51,9 +58,11 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
           left: 10,
         }}
       />
-      <View className='p-1 bg-[#5108C4] mx-auto rounded-2xl'>
-        <Text className='text-white text-center p-1 '> 60Percent</Text>
-      </View>
+      <GradientBackground className="p-1 bg-gradient-purple mx-auto -translate-y-3 rounded-xl">
+        <Text className="text-white text-center p-1 ">
+          {progress}% Completed
+        </Text>
+      </GradientBackground>
     </View>
   );
 }
