@@ -7,10 +7,14 @@ import addStory from '../../../../assets/addStory.png';
 import { ScrollView } from 'react-native';
 import Navbar from '../../../components/Navbar';
 import { getCurUser } from '../../../util/getUser';
-import { set } from 'date-fns';
+import { isDate, set } from 'date-fns';
+import getProfile from '../../../util/getProfile';
+import callApi from '../../../util/api';
+import MatchCard from './MatchCard';
 
 export default function ChatsPage({ navigation }: any) {
-  const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
+  const [curUser, setCurUser] = useState<any>(getCurUser());
+  const [curProfile, setCurProfile] = useState<any>({});
   const [curCoins, setCurCoins] = useState<any>(208);
   const [chatsTab, setChatsTab] = useState<any>(true);
   const [requests, setRequests] = useState<any>([
@@ -26,13 +30,31 @@ export default function ChatsPage({ navigation }: any) {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       createdAt: "2024-10-18T00:01:00+05:30"
     },
-    {
-      name: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      createdAt: "2024-10-06T00:01:00+05:30"
-    },
   ]);
+
+  useEffect(() => {
+    getProfile(curUser?.profileID).then((data: any) => {
+      setCurProfile(data);
+    })
+    const getRequests = async () => {
+      const payload = {
+        profileId: curUser?._j?.profileID,
+        status: "pending"
+      };
+      try {
+        const response = await callApi(`/swipe/get_matches_by_status`, payload, 'POST')
+        if (response?.statusCode === 200) {
+          console.log(response?.data);
+          setRequests(response?.data)
+        }
+      } catch (error) {
+        console.error('Error making API request:', error);
+        throw error;
+      }
+    }
+    getRequests(); 
+  }, []);
+
 
   const [matches, setMatches] = useState<any>([
     {
@@ -314,7 +336,7 @@ export default function ChatsPage({ navigation }: any) {
         </Text>
       );
     } else {
-      if (msg[0].sender === curUser) {
+      if (msg[0].sender === curUser?.username) {
         return 'You: ' + msg[0].message;
       } else {
         if (!msg[0].read) {
@@ -333,10 +355,10 @@ export default function ChatsPage({ navigation }: any) {
 
   return (
     <View className="flex-1 pb-[100px]">
-      <Navbar navigation={navigation}/>
+      <Navbar navigation={navigation} />
       <View className="flex flex-row items-center justify-between p-8 pb-4">
         <Text className="text-defaultText text-[22px] font-[500]">
-          {curUser}
+          {curUser?.username}
         </Text>
         <View className="flex flex-row items-center gap-[10px]">
           <Icon name="information" color={'#3B3535'} size={30} />
@@ -353,7 +375,7 @@ export default function ChatsPage({ navigation }: any) {
             className="text-black p-1 ml-3 justify-center w-full"
           />
         </View>
-        <View className="">
+        {/* <View className="">
           <ScrollView
             horizontal={true}
             showsHorizontalScrollIndicator={false}
@@ -375,12 +397,11 @@ export default function ChatsPage({ navigation }: any) {
                     source={{ uri: user.image }}
                     className={`w-[70px] h-[70px] rounded-full`}
                   />
-                  {/* <Text className="text-defaultText">{user.userName}</Text> */}
                 </TouchableOpacity>
               ))}
             </View>
           </ScrollView>
-        </View>
+        </View> */}
         <View className="border-2 border-blueText w-[75%] h-[45px] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${chatsTab ? 'flex-row' : 'flex-row-reverse'
@@ -402,7 +423,7 @@ export default function ChatsPage({ navigation }: any) {
             <Text
               className={`${chatsTab ? 'text-defaultText' : 'text-white'
                 } text-[16px]`}>
-              Matches
+              Requests
             </Text>
           </TouchableOpacity>
         </View>
@@ -437,29 +458,7 @@ export default function ChatsPage({ navigation }: any) {
       </ScrollView> :
         <ScrollView className="p-4 pt-0">
           {requests.map((match: any, index: any) => (
-            <TouchableOpacity
-              onPress={() => {/* we will navigate from here to the profile of the user*/ }}
-              key={index}
-              className="p-4 flex flex-row items-center justify-between">
-              <View className="flex flex-row items-center gap-[10px]">
-                <Image
-                  source={{ uri: match.image }}
-                  className="w-[60px] h-[60px] rounded-full"
-                />
-                <View>
-                  <Text className="text-defaultText text-[18px] font-[500]">
-                    {match.name}
-                  </Text>
-                  {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
-                </View>
-              </View>
-              <View>
-                <Text
-                  className={`text-defaultText font-[600]`}>
-                  {getRelativeTime(match.createdAt)}
-                </Text>
-              </View>
-            </TouchableOpacity>
+            <MatchCard key={index} index={index} match={match} />
           ))}
         </ScrollView>}
     </View>

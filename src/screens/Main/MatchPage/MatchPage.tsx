@@ -60,9 +60,9 @@ const MatchPage = ({ navigation }: any) => {
     },
   ];
 
-  useEffect(() => {
-    AsyncStorage.clear();
-  }, []);
+  // useEffect(() => {
+  //   AsyncStorage.clear();
+  // }, []);
 
   return (
     <View className="flex-1">

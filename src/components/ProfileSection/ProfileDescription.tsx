@@ -13,7 +13,7 @@ export default function ProfileDescription({
   user
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  //const a = [`📏 ${user.height} cm`, '🍷 No', '🚬 No', `${user.gender === 'f' ? '♀️ Women' : user.gender === 'm' ? '♂️ Man' : user.gender === 'o' ? 'Non-Binary' : null}`, '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
+  const a = [`📏 ${user.height} cm`, '🍷 No', '🚬 No', `${user.gender === 'f' ? '♀️ Women' : user.gender === 'm' ? '♂️ Man' : user.gender === 'o' ? 'Non-Binary' : null}`, '👶 Not Sure', '👨‍👩‍👧‍👦 Dont have kids', '🕉️ Hindu'];
   return (
     <View>
       <View className=" flex flex-row justify-center">
@@ -48,7 +48,7 @@ export default function ProfileDescription({
         )} */}
         <View className='m-3 flex flex-row flex-wrap'>
           {/* <InterestCapsule interest={a} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} /> */}
-          {a.map((info: any, index: any) => <InterestCapsule interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />)}
+          {a.map((info: any, index: any) => <InterestCapsule key={index} interest={info} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} />)}
         </View>
       </View>
       <View className="">
