@@ -177,7 +177,9 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({ location, setLocati
         <View style={{ flex: 1, padding: 10 }}>
             <Text style={{ fontSize: 18, marginBottom: 10 }}>
                 {location
-                    ? `Your Location: (${location.latitude.toFixed(4)}, ${location.longitude.toFixed(4)})`
+          ? `Your Location: (${location.latitude.toFixed(
+              4,
+            )}, ${location.longitude.toFixed(4)})`
                     : 'Fetching your location...'}
             </Text>
 

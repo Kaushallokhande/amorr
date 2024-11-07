@@ -18,5 +18,14 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    function ({addUtilities}) {
+      addUtilities({
+        // Gradient utility class
+        '.bg-gradient-purple': {
+          backgroundImage: 'linear-gradient(45deg, #994ECC, #5108C4)',
+        },
+      });
+    },
+  ],
 };
