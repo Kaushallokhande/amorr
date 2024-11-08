@@ -90,7 +90,7 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Image,ImageBackground, Text } from 'react-native';
+import { View, ScrollView, Image, ImageBackground, Text } from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
@@ -100,6 +100,7 @@ import ProfileIcon from '../../../assets/ProfileIcon.png';
 import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
 import ProfilePhoto from '../../components/ProfilePhoto';
 import BlurredPhoto from '../../../assets/BlurredPhoto.png'
+import activityIcon from '../../../assets/activityBtn.png';
 import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BlurView } from '@react-native-community/blur';
@@ -107,14 +108,37 @@ import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 
 export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
-  const {profileId} = route.params;
+  const { profileId } = route.params;
   const totalPhotos = 4;
-  const [curUser, setCurUser] = useState(getCurUser());
+  const [curUser, setCurUser] = useState<any>();
+  const [user, setUser] = useState<any>();
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
   const [curProfile, setCurProfile] = useState({});
 
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
+
+  useEffect(() => {
+    setUser(getCurUser());
+    console.log(user, "userwa");
+  },[])
+
+  useEffect(() => {
+    const getUserName = async (id: any) => {
+      console.log("call")
+      try {
+        const response = await callApi(`/auth/get_user`, { userId: id }, 'POST');
+        if (response?.statusCode === 200) {
+          console.log(response?.data, "user");
+          setCurUser(response?.data);
+        }
+      } catch (error) {
+        console.error('Error making API request:', error, "h")
+        throw error;
+      }
+    }
+    getUserName(curProfile?.userID);
+  }, [curProfile]);
 
   useEffect(() => {
     console.log(profileId + " other profile");
@@ -151,6 +175,42 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
   // Calculate the maximum length between the photos and pr arrays
   const maxLength = Math.max(photos.length, pr.length);
 
+  // const handleAccept = async () => {
+  //   console.log('Accept button clicked');
+  //   try {
+  //     const payload = {
+  //       profileId: curUser?._j?.profileID,
+  //       targetUserId: profileId,
+  //       newStatus: "accepted"
+  //     };
+  //     const response = await callApi('/swipe/update_match_status', payload, 'POST');
+  //     if (response.statusCode === 200) {
+  //       console.log(response.data);
+  //     }
+  //   } catch (error) {
+  //     console.error('Error making API request:', error);
+  //   }
+  // }
+
+  const handleLike = async () => {
+    const payload = {
+      profileID: user?._j?.profileID, // Pass the logged-in user's ID here
+      targetUserId: profileId, // The ID of the profile being liked
+      action: "like"
+    };
+    console.log(payload, "like payload");
+    console.log(user)
+
+    try {
+      const result = await callApi('/swipe/like_dislike', payload, 'POST');
+      if (result.statusCode === 200) {
+        console.log('Profile liked successfully:', result);
+      }
+    } catch (error) {
+      console.error('Error liking profile:', error);
+    }
+  };
+
   return (
     <ScrollView className="bg-white">
       <View className="relative">
@@ -159,20 +219,19 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
       </View>
 
       <View className="translate-y-12 m-2">
-        <ProfileDescription user={curProfile} />
+        <ProfileDescription user={curProfile} userr={curUser} />
       </View>
 
       {/* Render PhotoGallery for each photo */}
-      {Array.from({length: maxLength}).map((_, index) => {
+      {Array.from({ length: maxLength }).map((_, index) => {
         // Use BlurredPhoto based on conditions
         const displayImage = index < photos.length ? photos[index] : null;
-        const displayPr = pr[index] || {prompt: '', answer: ''};
+        const displayPr = pr[index] || { prompt: '', answer: '' };
 
         return (
           <View key={index} className="relative">
             <View>
               <PhotoGallery
-                key={index}
                 PersonalUserPhotos={2}
                 ph={displayImage}
                 pr={displayPr}
@@ -191,6 +250,18 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
       <Text className="text-[#999] text-center mb-4">
         Joined Amorr on 30th May 2024
       </Text>
+      <View className="flex-row items-center justify-around m-8">
+        <View>
+          <TouchableOpacity
+            onPress={() => handleLike()}
+          >
+            <Image className="object-contain" source={activityIcon} />
+          </TouchableOpacity>
+        </View>
+        <View>
+
+        </View>
+      </View>
     </ScrollView>
   );
 }

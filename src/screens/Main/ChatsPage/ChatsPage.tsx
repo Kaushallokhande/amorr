@@ -17,23 +17,15 @@ export default function ChatsPage({ navigation }: any) {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curCoins, setCurCoins] = useState<any>(208);
   const [chatsTab, setChatsTab] = useState<any>(true);
-  const [requests, setRequests] = useState<any>([
-    {
-      name: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      createdAt: "2024-10-18T00:01:00+05:30"
-    },
-    {
-      name: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      createdAt: "2024-10-18T00:01:00+05:30"
-    },
-  ]);
+  const [requests, setRequests] = useState<any>([]);
 
   useEffect(() => {
-    getProfile(curUser?.profileID).then((data: any) => {
+    setCurUser(getCurUser())
+  }, []);
+  console.log(curUser, "curuser");
+
+  useEffect(() => {
+    getProfile(curUser?._j?.profileID).then((data: any) => {
       setCurProfile(data);
     })
     const getRequests = async () => {
@@ -42,18 +34,20 @@ export default function ChatsPage({ navigation }: any) {
         status: "pending"
       };
       try {
-        const response = await callApi(`/swipe/get_matches_by_status`, payload, 'POST')
+        const response = await callApi(`/swipe/get_matches_by_status`, payload, 'POST');
         if (response?.statusCode === 200) {
-          console.log(response?.data);
+          console.log(response?.data, "user match req");
           setRequests(response?.data)
         }
       } catch (error) {
-        console.error('Error making API request:', error);
+        console.error('Error making API request:', error)
         throw error;
       }
     }
-    getRequests(); 
-  }, []);
+    getRequests();
+    console.log(requests)
+
+  }, [curUser]);
 
 
   const [matches, setMatches] = useState<any>([
@@ -298,12 +292,12 @@ export default function ChatsPage({ navigation }: any) {
     },
   ]);
 
-  useEffect(() => {
-    const getCurrentUser = () => {
-      setCurUser(getCurUser());
-    }
-    getCurrentUser();
-  }, []);
+  // useEffect(() => {
+  //   const getCurrentUser = () => {
+  //     setCurUser(getCurUser());
+  //   }
+  //   getCurrentUser();
+  // }, []);
 
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
@@ -456,11 +450,13 @@ export default function ChatsPage({ navigation }: any) {
           </TouchableOpacity>
         ))}
       </ScrollView> :
-        <ScrollView className="p-4 pt-0">
+        (requests.length > 0 ? (<ScrollView className="p-4 pt-0">
           {requests.map((match: any, index: any) => (
-            <MatchCard key={index} index={index} match={match} />
+            <MatchCard key={index} index={index} match={match} navigation={navigation} />
           ))}
-        </ScrollView>}
+        </ScrollView>) : (<View className="w-full h-1/2 flex items-center justify-center">
+          <Text className="text-defaultText font-bold">No requests to show</Text>
+        </View>))}
     </View>
   );
 }

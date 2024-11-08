@@ -93,7 +93,7 @@ export default function ProfileCard({partner}: any) {
       return;
     }
     const payload = {
-      profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
+      profileID: curUser?._j?.profileID, // Pass the logged-in user's ID here
       targetUserId: partner.profileID, // The ID of the profile being liked
       action: "like"
     };

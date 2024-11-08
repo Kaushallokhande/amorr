@@ -51,7 +51,7 @@ export const AuthStackScreen = () => (
 );
 
 export const MainStackScreen = () => (
-    <MainStack.Navigator screenOptions={{ headerShown: false }}>
+    <MainStack.Navigator screenOptions={{ headerShown: false }} >
         <MainStack.Screen name="HomeMatchPage" component={MatchPage} />
         <MainStack.Screen name="ChatsPage" component={ChatsPage} />
         <MainStack.Screen name="DirectMessagePage" component={DirectMessagePage} />

@@ -11,6 +11,7 @@ export default function ProfileDescription({
   Personalinfo,
   PartnerProfile,
   user,
+  userr,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
   const { LookingFor, MyInterest } = user;
@@ -34,7 +35,7 @@ export default function ProfileDescription({
     <View>
       <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          {user.name}
+          {userr?.username}
         </Text>
         <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
       </View>
@@ -108,9 +109,7 @@ export default function ProfileDescription({
           </View>
         )}
       </View>
+      <View></View>
     </View>
   );
 }
-
-// COMMENTS BY AYUSH
-// Use InterstCapusule everywhere you depict the interests

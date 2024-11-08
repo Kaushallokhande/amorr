@@ -1,20 +1,35 @@
 import { View, Text, TouchableOpacity, Image } from 'react-native'
 import React, { useEffect } from 'react'
 import callApi from '../../../util/api';
-import getProfile from '../../../util/getProfile';
+import userIcon from '../../../../assets/userIcon.jpeg';
+import { useNavigation } from '@react-navigation/native';
 
 export default function MatchCard({ index, match }: any) {
-    const [userName, setUserName] = React.useState<any>();
+    const navigation = useNavigation();
+    const [user, setUser] = React.useState<any>();
     const [curProfile, setCurProfile] = React.useState<any>({});
 
     useEffect(() => {
-        const getUserName = async (id: any) => {
-            const profile = await getProfile(id);
-            setCurProfile(profile);
+        const getProfile = async (id: any) => {
+            // const profile = await getProfile(id);
+            // setUserName(profile?.userName);
+            // setCurProfile(profile);
+
+            try {
+                const response = await callApi(`/profile/fetch/id`, { profileID: id }, 'POST');
+                if (response?.statusCode === 200) {
+                    // console.log(response?.data, "get profile");
+                    return response?.data;
+                }
+            } catch (error) {
+                console.error('Error making API request:', error, "h")
+                throw error;
+            }
         }
-        getUserName(match?.senderID);
+        setCurProfile(getProfile(match?.senderID));
+        console.log(match, "matchwa")
+        console.log(curProfile?._j, "sender profile");
         console.log(match);
-        console.log(curProfile);
     }, []);
 
     useEffect(() => {
@@ -23,16 +38,16 @@ export default function MatchCard({ index, match }: any) {
             try {
                 const response = await callApi(`/auth/get_user`, { userId: id }, 'POST');
                 if (response?.statusCode === 200) {
-                    console.log(response?.data);
-                    setUserName(response?.data?.username);
+                    console.log(response?.data, "user");
+                    setUser(response?.data);
                 }
             } catch (error) {
                 console.error('Error making API request:', error, "h")
                 throw error;
             }
         }
-        getUserName(curProfile?.userID);
-    }, []);
+        getUserName(curProfile?._j?.userID);
+    }, [curProfile]);
 
     const getRelativeTime = (dateTimeString: string) => {
         const date = new Date(dateTimeString);
@@ -57,20 +72,19 @@ export default function MatchCard({ index, match }: any) {
     };
 
 
-
     return (
         <TouchableOpacity
-            onPress={() => {/* we will navigate from here to the profile of the user*/ }}
+            onPress={() => navigation.navigate('OtherProfile', { profileId: match?.senderID })}
             key={index}
             className="p-4 flex flex-row items-center justify-between">
             <View className="flex flex-row items-center gap-[10px]">
                 <Image
-                    source={{ uri: match.image }}
-                    className="w-[60px] h-[60px] rounded-full"
+                    source={match?.profilePic || userIcon}
+                    className="w-[60px] h-[60px] rounded-full object-cover border border-black"
                 />
                 <View>
                     <Text className="text-defaultText text-[18px] font-[500]">
-                        {userName || "no name"}
+                        {user?.username || "no name"}
                     </Text>
                     {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
                 </View>
@@ -78,7 +92,7 @@ export default function MatchCard({ index, match }: any) {
             <View>
                 <Text
                     className={`text-defaultText font-[600]`}>
-                    {getRelativeTime(match.createdAt)}
+                    {getRelativeTime(match?.createdAt)}
                 </Text>
             </View>
         </TouchableOpacity>
