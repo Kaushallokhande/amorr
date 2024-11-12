@@ -97,7 +97,11 @@ export default function EditProfile() {
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
+<<<<<<< HEAD
         <CoverImage editable={true} finalData={finalData} setFinalData={setFinalData} />
+=======
+        <CoverImage finalData={finalData} setFinalData={setFinalData} />
+>>>>>>> 0f3d552ee9b011bcff6ba3d839357d8ad3cdcfe8
         <View className="mb-16">
           <ProfilePhoto
             width={200}

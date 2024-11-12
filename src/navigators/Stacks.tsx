@@ -51,6 +51,7 @@ export const AuthStackScreen = () => (
 );
 
 export const MainStackScreen = () => (
+<<<<<<< HEAD
   <MainStack.Navigator screenOptions={{headerShown: false}}>
     <MainStack.Screen name="HomeMatchPage" component={MatchPage} />
     <MainStack.Screen name="ChatsPage" component={ChatsPage} />
@@ -69,4 +70,21 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
     <MainStack.Screen name="OtherProfile" component={OtherProfile} />
   </MainStack.Navigator>
+=======
+    <MainStack.Navigator screenOptions={{ headerShown: false }} >
+        <MainStack.Screen name="HomeMatchPage" component={MatchPage} />
+        <MainStack.Screen name="ChatsPage" component={ChatsPage} />
+        <MainStack.Screen name="DirectMessagePage" component={DirectMessagePage} />
+        <MainStack.Screen name="Filter" component={Main} />
+        <MainStack.Screen name="NotificationsPage" component={NotificationsPage} />
+        <MainStack.Screen name="Settings" component={Settings} />
+        <MainStack.Screen name="Cookies" component={Cookies} />
+        <MainStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+        <MainStack.Screen name="TermsAndConditions" component={TermsAndConditions} />
+        <MainStack.Screen name="PersonalProfile" component={PersonalProfile} />
+        <MainStack.Screen name="EditProfile" component={EditProfile} />
+        <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
+        <MainStack.Screen name="OtherProfile" component={OtherProfile} />
+    </MainStack.Navigator>
+>>>>>>> 0f3d552ee9b011bcff6ba3d839357d8ad3cdcfe8
 );

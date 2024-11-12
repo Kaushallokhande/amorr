@@ -1,7 +1,7 @@
 async function callApi(route, payload, method) {
   try {
     // const response = await fetch(`http://192.168.129.48/api${route}`, {
-    const response = await fetch(`http://backend.amorr.in/api${route}`, {
+    const response = await fetch(`http://192.168.1.14:8005/api${route}`, {
       method: method,
       headers: {
         'Content-Type': 'application/json'
@@ -16,7 +16,7 @@ async function callApi(route, payload, method) {
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error('Error making API request:', error);
+    console.error('Error making API request:', error, "hh");
     throw error;
   }
 }

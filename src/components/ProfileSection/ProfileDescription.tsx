@@ -1,5 +1,5 @@
-import React, {useReducer, useState} from 'react';
-import {View, Text, Image} from 'react-native';
+import React, { useReducer, useState } from 'react';
+import { View, Text, Image } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
 import PremiumBtn from '../../../assets/PremiumIcon.png';
@@ -11,21 +11,21 @@ export default function ProfileDescription({
   Personalinfo,
   PartnerProfile,
   user,
+  userr,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const {LookingFor,MyInterest}=user;
+  const { LookingFor, MyInterest } = user;
   const a = [
     `📏 ${user.height} cm`,
     '🍷 No',
     '🚬 No',
-    `${
-      user.gender === 'f'
-        ? '♀️ Women'
-        : user.gender === 'm'
+    `${user.gender === 'f'
+      ? '♀️ Women'
+      : user.gender === 'm'
         ? '♂️ Man'
         : user.gender === 'o'
-        ? 'Non-Binary'
-        : null
+          ? 'Non-Binary'
+          : null
     }`,
     '👶 Not Sure',
     '👨‍👩‍👧‍👦 Dont have kids',
@@ -35,7 +35,7 @@ export default function ProfileDescription({
     <View>
       <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          {user.name}
+          {userr?.username}
         </Text>
         <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
       </View>
@@ -109,9 +109,7 @@ export default function ProfileDescription({
           </View>
         )}
       </View>
+      <View></View>
     </View>
   );
 }
-
-// COMMENTS BY AYUSH
-// Use InterstCapusule everywhere you depict the interests
