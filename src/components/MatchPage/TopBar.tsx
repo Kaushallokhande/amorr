@@ -27,7 +27,9 @@ export default function TopBar({profileImg}: any) {
           <TouchableOpacity className="">
             <Image className="object-contain" source={activityIcon} />
           </TouchableOpacity>
-          <TouchableOpacity className="">
+          <TouchableOpacity
+            className=""
+            onPress={() => Navigation.navigate('MainFilter')}>
             <Image className="object-contain" source={filterIcon} />
           </TouchableOpacity>
         </View>

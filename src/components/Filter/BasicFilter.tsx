@@ -1,8 +1,9 @@
 import {View, ScrollView, Image, Text, TextInput} from 'react-native';
-import React,{useState} from 'react';
+import React, {useState} from 'react';
 import MaxDistance from './MaxDistance';
 import AgeRange from './AgeRange';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AuthButton from '../AuthButton';
 import Switch from '../Switch';
 
@@ -23,12 +24,14 @@ export default function BasicFilter({
       contentContainerStyle={{flexGrow: 1}} // Ensures ScrollView takes available space
     >
       {/* Show Verified Profiles Only */}
-      <View className="flex-row rounded-2xl bg-[#F5E0F7] p-3 justify-between items-center mb-4">
-        <Image className="" source={PremiumIcon} />
-        <Text className="text-base pl-3 text-defaultText">
-          Show Verified Profiles Only
-        </Text>
-        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+      <View className="flex-row rounded-2xl bg-[] border border-[#CACACA] p-3 justify-bet items-center mb-4">
+        <View className="fle flex-row">
+          <Image className="w-6 h-6" source={PremiumIcon} />
+          <Text className="text-base pl-1 text-[#1D252C]">
+            Show Verified Profiles Only
+          </Text>
+        </View>
+        <View style={{flex: 1, alignItems: 'center'}}>
           <Switch value={isEnabled} onValueChange={setIsEnabled} />
         </View>
       </View>
@@ -45,28 +48,45 @@ export default function BasicFilter({
         <Text className="text-base text-defaultText mb-2">
           Who's Your Vibe?
         </Text>
-        <TextInput
-          value="Interested In Women"
-          editable={false}
-          className="bg-white p-2 rounded"
-        />
+        <View className=" border p-3 rounded-2xl bg-[#F5E0F7] border-[#E9A8F2]">
+          <Text className="text-[#1D252C] mb-3">Interested In</Text>
+          <View className="flex flex-row justify-between">
+            <Text className="text-gray-500">Woman</Text>
+            <Icon
+              name="chevron-right"
+              color="black"
+              size={25}
+              // style={{marginLeft: 5}}
+            />
+          </View>
+        </View>
       </View>
 
       {/* Perfect Age Match */}
-
-      <AgeRange />
+      <View className="mb-4 mt-3">
+        <Text className="text-base text-defaultText mb-2">
+          What’s your perfect age match?
+        </Text>
+        <AgeRange />
+      </View>
 
       {/* Neighborhood/Location */}
       <View className="mb-4">
         <Text className="text-base text-defaultText mb-2">
           Got A Neighborhood In Mind?
         </Text>
-        <TextInput
-          value={location}
-          onChangeText={setLocation}
-          className="bg-[#F5E0F7] p-2 rounded"
-          style={{color: 'black'}}
-        />
+        <View className="bg-[#F5E0F7] p-3 rounded-2xl border  border-[#E9A8F2]">
+          <Text className="text-[#1D252C]">Neighborhood/Location</Text>
+          <View className="flex justify-between mt-3 flex-row">
+            <Text className="text-defaultText">Jankipuram</Text>
+            <Icon
+              name="chevron-right"
+              color="black"
+              size={30}
+              // style={{marginLeft: 5}}
+            />
+          </View>
+        </View>
       </View>
 
       {/* Preferred Language */}
@@ -74,14 +94,15 @@ export default function BasicFilter({
         <Text className="text-base text-defaultText mb-2">
           What's The Language Of Love For You?
         </Text>
-        <TextInput
-          value="Preferred Language"
-          placeholder="deepak"
-          placeholderTextColor={'gray'}
-          editable={false}
-          style={{color: 'black'}}
-          className="bg-[#F5E0F7] p-2 rounded"
-        />
+        <View className='bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]'>
+          <Text className='text-defaultText justify-center mt-1'>Preferred Language</Text>
+          <Icon
+              name="chevron-right"
+              color="black"
+              size={30}
+              // style={{marginLeft: 5}}
+            />
+        </View>
       </View>
     </View>
   );

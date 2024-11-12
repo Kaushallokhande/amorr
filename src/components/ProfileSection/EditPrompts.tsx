@@ -3,7 +3,8 @@ import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 
 export default function EditPrompts({ finalData, setFinalData }) {
-  const { prompts } = finalData;
+  const { promptsAnswers } = finalData;
+ // console.log(promptsAnswers);
   const navigation = useNavigation();
 
   // Function to delete a prompt
@@ -16,19 +17,23 @@ export default function EditPrompts({ finalData, setFinalData }) {
     <View style={styles.container}>
       <Text style={styles.title}>Prompts:</Text>
 
-      {prompts.map((prompt, index) => (
+      {promptsAnswers.map((prompt, index) => (
+        //console.log(prompt.prompt);
         <View key={index} style={styles.promptContainer}>
-          <Text style={styles.promptQuestion}>{prompt.question}</Text>
-          <Text style={styles.promptAnswer}>{prompt.answer}</Text>
+          <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
+          <Text  style={styles.promptAnswer}>{prompt.ans}</Text>
 
-          <TouchableOpacity onPress={() => deletePrompt(index)} style={styles.deleteButton}>
+          <TouchableOpacity
+            onPress={() => deletePrompt(index)}
+            style={styles.deleteButton}>
             <Text style={styles.deleteButtonText}>X</Text>
           </TouchableOpacity>
         </View>
       ))}
 
-      {prompts.length < 3 && (
-        <TouchableOpacity onPress={() => navigation.navigate('PromptAndAnswers')}>
+      {promptsAnswers.length < 3 && (
+        <TouchableOpacity
+          onPress={() => navigation.navigate('PromptAndAnswers')}>
           <View style={styles.addPromptContainer}>
             <Text style={styles.addPromptText}>Click here to add more prompts</Text>
           </View>

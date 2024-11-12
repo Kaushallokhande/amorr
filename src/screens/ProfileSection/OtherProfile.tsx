@@ -162,9 +162,9 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
         <ProfileDescription user={curProfile} />
       </View>
 
-      {/* Render PhotoGallery for each photo */}
+   
       {Array.from({length: maxLength}).map((_, index) => {
-        // Use BlurredPhoto based on conditions
+       
         const displayImage = index < photos.length ? photos[index] : null;
         const displayPr = pr[index] || {prompt: '', answer: ''};
 

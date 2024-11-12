@@ -2,6 +2,7 @@ import {View, ScrollView, Text} from 'react-native';
 import React, {useState} from 'react';
 import BasicFilter from './BasicFilter';
 import AdvancedFilter from './AdvancedFilter';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AuthButton from '../AuthButton';
 
 import {TouchableOpacity} from 'react-native-gesture-handler';
@@ -25,15 +26,20 @@ export default function Main() {
 
   return (
     <ScrollView
-      className="p-2 first-letter"
+      className="p-2 bg-[#FFFFFF] first-letter"
       contentContainerStyle={{flexGrow: 1}}>
       <View className=" mb-5 h-[150]">
-        <View className="flex-1 m-3 justify-between flex-row">
+        <View className="flex-1 mt-4 justify-between flex-row">
+          <Icon
+            name="chevron-right"
+            color="black"
+            size={50}
+            style={{marginLeft: 5}} 
+          />
           <View>
-            <Text className="text-defaultText text-6xl">{"<"}</Text>
-          </View>
-          <View>
-            <Text className="text-defaultText translate-y-2 text-2xl pr-16 ">Refine your match</Text>
+            <Text className="text-defaultText font-semibold translate-y-2 text-2xl pr-16 ">
+              Refine your match
+            </Text>
           </View>
         </View>
 
@@ -91,8 +97,9 @@ export default function Main() {
             <AdvancedFilter />
           )}
         </View>
-
+        <View className='m-2 p-2'>
         <AuthButton btnLabel={'Apply'} />
+        </View>
       </View>
     </ScrollView>
   );

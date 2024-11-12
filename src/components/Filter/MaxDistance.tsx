@@ -8,7 +8,7 @@ const MaxDistance = () => {
   const [expandSearch, setExpandSearch] = useState(true);
   const [isEnabled,setIsEnabled]=useState(false);
   return (
-    <View className="p-3 mt-3 bg-white rounded-xl border border-purple-300">
+    <View className="p-3 mt-1 bg-white rounded-xl border border-purple-300">
       {/* Maximum Distance */}
       <View className="flex-row justify-between mb-2">
         <Text className="text-sm text-defaultText">Maximum Distance</Text>
@@ -26,7 +26,7 @@ const MaxDistance = () => {
         minimumTrackTintColor="purple" // Color for the filled portion
         maximumTrackTintColor="gray" // Color for the unfilled portion
         thumbTintColor="blue"
-        style={{height: 40}} // Increase the height of the track
+        style={{height:25}} // Increase the height of the track
         
         thumbStyle={{
           width: 30, // Increase the thumb width
@@ -36,8 +36,8 @@ const MaxDistance = () => {
       />
 
       {/* Show Profiles Further Away Toggle */}
-      <View className="flex-row justify-between items-center m-4">
-        <Text className="text-xs text-defaultText">
+      <View className="flex-row justify-between items-center">
+        <Text className=" w-[80%] text-defaultText">
           Show Profiles Further Away If I Run Out Of Matches.
         </Text>
         <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>

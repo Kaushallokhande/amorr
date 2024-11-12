@@ -7,13 +7,10 @@ import ProfileDescription from '../../components/ProfileSection/ProfileDescripti
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
 import amorrCoin from '../../../assets/amorrCoin.png';
-//import settingsIcon from '../../../assets/settingsIcon.png';
+// import settingsIcon from '../../../assets/settingsIcon.png';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import EditIcon from '../../../assets/EditIcon.png';
-
-interface PersonalProfileProps {
-  coverImage?: any;
-  PersonalProfile?: any;
-}
+import { useNavigation } from '@react-navigation/native';
 
 interface UserProfile {
   name: string;
@@ -22,7 +19,7 @@ interface UserProfile {
   location: string;
   bio: string;
   profileCompletion: number;
-  profileImage: any;
+  profilePic: any;
   CoverImage: any;
   height: number;
   gender: string;
@@ -32,18 +29,17 @@ interface UserProfile {
   questions: {prompts: string; answer: string}[];
 }
 
-export default function PersonalProfile({
-  coverImage,
-  PersonalProfile,
-}: PersonalProfileProps) {
-  const userProfile: UserProfile = {
+export default function PersonalProfile() {
+  const userProfile = {
+    userId: 'f0982308121308',
     name: 'Deepak Kumar Shah',
     age: 20,
-    amorrcoins:5,
+    dob: '28/08/2003',
+    amorrcoins: 5,
     location: 'Indore, Madhya Pradesh',
     bio: 'Lorem ipsum',
     profileCompletion: 30,
-    profileImage: AyushImage || ProfileIcon,
+    profilePic: AyushImage || ProfileIcon,
     CoverImage: AyushImage,
     height: 20,
     gender: 'F',
@@ -62,19 +58,30 @@ export default function PersonalProfile({
       {prompts: 'Lorem ipsum', answer: 'Lorem ipsum'},
     ],
   };
+  const Navigation=useNavigation();
 
   return (
     <ScrollView className="bg-[#FFFFFF]">
-      <View className="relative">
+      <View className="relative ">
         <CoverImage coverImage={userProfile.CoverImage} />
-        <View className="absolute flex flex-row  p-3">
-          <Image source={amorrCoin} />
-          <Text className="ml-2">{userProfile.amorrcoins}</Text>
+        <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
+          <View className="flex flex-row">
+            <Image source={amorrCoin} />
+            <Text className="ml-2">{userProfile.amorrcoins}</Text>
+          </View>
+          <View className="flex m-2 w-[25%] justify-between flex-row">
+            <TouchableOpacity className='' onPress={()=>Navigation.navigate('EditProfile')}>
+              <Icon name="edit" size={30} color="#fff" />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={()=>Navigation.navigate('Settings')}>
+              <Icon name="settings" size={30} color="#fff" />
+            </TouchableOpacity>
+          </View>
         </View>
         <CircularProgressBar
           width={180}
           progress={userProfile.profileCompletion}
-          ProfileImage={userProfile.profileImage}
+          ProfileImage={userProfile.profilePic}
         />
       </View>
       <View className="translate-y-12 m-2">
