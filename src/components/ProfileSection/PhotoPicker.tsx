@@ -55,10 +55,10 @@ export default function PhotoPicker({ finalData,setFinalData, childData,Uploaded
     <View className="flex flex-row flex-wrap justify-center">
       {userPhotos.map((image, index) => (
         <View key={index} className="m-1 ml-2 mb-2 w-[45%] h-[150] relative">
-          {image ? (
+          {image.url ? (
             <>
               <Image
-                source={image}
+                source={image.url}
                 style={{width: '100%', height: '100%', borderRadius: 15}}
                 resizeMode="cover"
               />

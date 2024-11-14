@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { TouchableOpacity, View, Animated, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
-export default function CustomSwitch({ value, onValueChange }) {
+export default function CustomSwitch({value, onValueChange}:any ) {
   const [switchAnim] = useState(new Animated.Value(value ? 1 : 0));
 
   const toggleSwitch = () => {
@@ -25,18 +25,21 @@ export default function CustomSwitch({ value, onValueChange }) {
       {/* Add gradient border */}
       <LinearGradient
         colors={['#994ECC', '#5108C4']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
+        start={{x: 0, y: 0}}
+        end={{x: 1, y: 0}}
         style={styles.gradientBorder}>
         {/* Inner switch container with white background */}
         <View style={styles.switchContainer}>
           <Animated.View
-            style={[styles.switchKnobContainer, { transform: [{ translateX: switchTranslate }] }]}>
+            style={[
+              styles.switchKnobContainer,
+              {transform: [{translateX: switchTranslate}]},
+            ]}>
             {/* Apply gradient to the knob */}
             <LinearGradient
               colors={['#994ECC', '#5108C4']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 0}}
               style={styles.switchKnob}
             />
           </Animated.View>

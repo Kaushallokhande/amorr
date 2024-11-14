@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import InterestSection from '../InterestSection/InterestSection';
 import InterestCapsule from '../InterestSection/InterestCapsule';
+import SingleSelectionCapsule from '../SingleSelectionCapsule';
 
 const BottomToUpSlider = ({
   finalData,
@@ -17,12 +18,17 @@ const BottomToUpSlider = ({
   sliderContent,
   setStatus,
   topPosition = 200,
-}: any) => {
-  const slide = React.useRef(new Animated.Value(300)).current;
+}) => {
+  const slide = useRef(new Animated.Value(300)).current;
+  const [select, setSelect] = useState('');
+  const [selectedInterest, setSelectedInterest] = useState([]);
 
-  const [data, setData] = useState('');
-  const[selectedInterest,setSelectedInterest]=useState([]);
-  const slideup = () => {
+  useEffect(() => {
+    console.log('Slider Content:', sliderContent);
+    slideUp();
+  }, []);
+
+  const slideUp = () => {
     Animated.timing(slide, {
       toValue: 0,
       duration: 800,
@@ -45,36 +51,35 @@ const BottomToUpSlider = ({
     }, 800);
   };
 
-  React.useEffect(() => {
-    console.log('Slider Content:', sliderContent);
-    slideup();
-  }, []);
-  const finalSave = (field : data) => {
-    setFinalData({...finalData, [field]: data});
-  }
+  const finalSave = (field, select) => {
+    const shortSelect = select === "male" ? 'm' : select === "female" ? 'f' : select;
+    setFinalData((prevData) => {
+      const updatedData = { ...prevData, [field]: shortSelect };
+      console.log(updatedData);  // Immediate access to updated data
+      return updatedData;
+    });
+    closeModel();
+  };
+  
 
   return (
     <Pressable onPress={closeModel} style={styles.backdrop}>
-      <View style={{width: '100%', height: '10%'}}>
-        <Animated.View
-          style={[styles.bottomsheet, {transform: [{translateY: slide}]}]}>
+      <View style={{ width: '100%', height: '10%' }}>
+        <Animated.View style={[styles.bottomSheet, { transform: [{ translateY: slide }] }]}>
           <ScrollView>
-            <View className="flex flex-row flex-wrap">
-              {sliderContent.options?.map((content: any, index: any) => (
-                <InterestCapsule
+            <View style={styles.contentContainer}>
+              {sliderContent.options?.map((content, index) => (
+                <SingleSelectionCapsule
                   key={index}
-                  interest={content}
-                  data={data}
-                  setData={setData}
-                  selectedInterest={selectedInterest}
-                  setSelectedInterest={setSelectedInterest}
+                  index={index}
+                  select={select}
+                  setSelect={setSelect}
+                  options={content}
                 />
               ))}
             </View>
           </ScrollView>
-          <TouchableOpacity
-            style={styles.saveButton}
-            onPress={finalSave(sliderContent.field, data)}>
+          <TouchableOpacity style={styles.saveButton} onPress={() => finalSave(sliderContent.field, select)}>
             <Text style={styles.saveButtonText}>Save</Text>
           </TouchableOpacity>
         </Animated.View>
@@ -96,7 +101,7 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'flex-end',
   },
-  bottomsheet: {
+  bottomSheet: {
     width: '100%',
     height: '100%',
     backgroundColor: '#f9f9f9',
@@ -111,44 +116,43 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   optionButton: {
-    //position:'absolute',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 25,
     borderWidth: 2,
-    borderColor: '#994ECC', // Blue
+    borderColor: '#994ECC',
     backgroundColor: '#ffffff',
     margin: 5,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 3,
   },
   optionText: {
     fontSize: 16,
-    color: '#3b82f6', // Blue text
+    color: '#3b82f6',
     fontWeight: 'bold',
     textAlign: 'center',
   },
   saveButton: {
-    backgroundColor: '#994ECC', // Blue background
-    paddingVertical: 12, // Vertical padding for height
-    paddingHorizontal: 20, // Horizontal padding for width
-    borderRadius: 25, // Rounded corners
-    alignItems: 'center', // Center text horizontally
-    justifyContent: 'center', // Center text vertically
-    shadowColor: '#000', // Shadow for depth effect
-    shadowOffset: {width: 0, height: 2},
+    backgroundColor: '#994ECC',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
-    elevation: 3, // Elevation for Android shadow
-    marginTop: 10, // Space from other elements
+    elevation: 3,
+    marginTop: 10,
   },
   saveButtonText: {
-    color: '#ffffff', // White text color
-    fontSize: 16, // Font size
-    fontWeight: 'bold', // Bold font for emphasis
-    textTransform: 'uppercase', // Uppercase text for button style
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
   },
 });

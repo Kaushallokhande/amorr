@@ -4,10 +4,9 @@ import {
   Text,
   Image,
   TouchableOpacity,
-  TextInput,
   ScrollView,
+  Alert,
 } from 'react-native';
-import {Button} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import EditPersonalInfo from './EditPersonalInfo';
@@ -23,11 +22,9 @@ const EditPreferences = ({
   personalInfo,
   setPersonalInfo,
   handleChildData,
-  setSliderStatus,
+
 }: any) => {
   const navigation = useNavigation();
-  const [newInterest, setNewInterest] = useState('');
-  const [languages, setLanguages] = useState(['English', 'Hindi']);
   const {
     gender,
     lookingFor,
@@ -37,19 +34,29 @@ const EditPreferences = ({
     pet,
     alcohol,
     gym,
-    wheather,
+    weather,
     interest,
     language,
   } = finalData;
 
   const handleFieldClick = (field: string, options: any) => {
-    console.log(field + options);
+    console.log(field,options);
     handleChildData(field, options);
-    setSliderStatus(true);
   };
 
-  const handleRemove = (setState, state, itemToRemove) =>
-    setState(state.filter(item => item !== itemToRemove));
+  const handleRemoveInterest = (itemToRemove: any) => {
+    setFinalData((prevData: {interest: any[]}) => ({
+      ...prevData,
+      interest: prevData.interest.filter(item => item !== itemToRemove),
+    }));
+  };
+
+  const handleRemoveLanguage = (languageToRemove: string) => {
+    setFinalData((prevData: {language: any[]}) => ({
+      ...prevData,
+      language: prevData.language.filter(item => item != languageToRemove),
+    }));
+  };
 
   const Preferences = [
     {
@@ -66,7 +73,7 @@ const EditPreferences = ({
     },
     {
       label: 'Relationship Type',
-      field: 'relationPreference',
+      field: 'relationshipPreference',
       options: ['Casual', 'Serious', 'Situationship'],
       value: relationshipPreference,
     },
@@ -107,26 +114,14 @@ const EditPreferences = ({
       label: 'Favorite Weather',
       field: 'weather',
       options: ['Summer', 'Winter', 'Rainy'],
-      value: wheather,
+      value: weather,
     },
   ];
-
-  const interests = {
-    label: 'Select your Interests',
-    field: 'interest',
-    value: interest,
-  };
-
-  const LanguageOptions = {
-    label: 'Select Your Language',
-    field: 'language',
-    options: ['English', 'Hindi'],
-    value: language,
-  };
 
   return (
     <View>
       <ScrollView className="p-3 h-full">
+        {/* Premium Section */}
         <TouchableOpacity className="flex-row justify-between p-3 rounded-2xl border border-[#878A93]">
           <Image source={PremiumIcon} className="w-6 h-6 translate-y-1" />
           <Text className="text-lg ml-5 text-defaultText">
@@ -139,9 +134,11 @@ const EditPreferences = ({
             style={{marginLeft: 5}}
           />
         </TouchableOpacity>
+
+        {/* Personal Info Section */}
         <View
           style={{elevation: 3}}
-          className="bg-[#FFFFFF]   rounded-2xl mt-4 mb-4">
+          className="bg-[#FFFFFF] rounded-2xl mt-4 mb-4">
           <EditPersonalInfo
             personalInfo={personalInfo}
             finalData={finalData}
@@ -149,10 +146,16 @@ const EditPreferences = ({
             setPersonalInfo={setPersonalInfo}
           />
         </View>
-        <View className='bg-[#FFFFFF]'>
-          <Text className='text-defaultText font-bold text-xl m-2 pl-2'>Upload Your Photos</Text>
+
+        {/* Photo Upload Section */}
+        <View className="bg-[#FFFFFF]">
+          <Text className="text-defaultText font-bold text-xl m-2 pl-2">
+            Upload Your Photos
+          </Text>
           <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
         </View>
+
+        {/* Prompts Section */}
         <EditPrompts finalData={finalData} setFinalData={setFinalData} />
 
         {/* Preferences Section */}
@@ -171,7 +174,6 @@ const EditPreferences = ({
               }>
               <Text className="text-defaultText">{preference.label}</Text>
               <Text className="text-defaultText">{preference.value}</Text>
-
               <Icon
                 name="chevron-right"
                 color="black"
@@ -185,7 +187,7 @@ const EditPreferences = ({
         {/* Lifestyle Section */}
         <View
           style={{elevation: 3}}
-          className="mt-5 p-2  bg-[#FFFFFF] rounded-2xl">
+          className="mt-5 p-2 bg-[#FFFFFF] rounded-2xl">
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Lifestyle:
           </Text>
@@ -213,11 +215,11 @@ const EditPreferences = ({
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Interests:
           </Text>
-          <View className="flex-row  flex-wrap">
+          <View className="flex-row flex-wrap">
             {interest?.map((item, index) => (
               <TouchableOpacity
                 key={index}
-                onPress={() => handleRemove(setNewInterest, interest, item)}
+                onPress={() => handleRemoveInterest(item)}
                 className="m-1 p-1 bg-white rounded-lg">
                 <Text className="text-gray-500">{item} ✖️</Text>
               </TouchableOpacity>
@@ -239,25 +241,16 @@ const EditPreferences = ({
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Languages:
           </Text>
-          <Text className="border border-[#878A93] p-3 rounded-2xl">
-            English,Hindi
-          </Text>
-          {/* <View className="flex-row flex-wrap">
-            {languages.map((Language, index) => (
+          <View className="flex-row flex-wrap">
+            {language.map((language, index) => (
               <TouchableOpacity
                 key={index}
-                onPress={() => handleRemove(setLanguages, languages, language)}
+                onPress={() => handleRemoveLanguage(language)}
                 className="m-1 p-1 bg-white rounded-lg">
-                <Text className="text-gray-500">{Language} ✖️</Text>
+                <Text className="text-gray-500">{language} ✖️</Text>
               </TouchableOpacity>
             ))}
-          </View> */}
-          {/* <TouchableOpacity
-            onPress={() =>
-              handleFieldClick(languages.field, languages.options)
-            }>
-            <Text className="text-defaultText">Add</Text>
-          </TouchableOpacity> */}
+          </View>
         </View>
       </ScrollView>
     </View>

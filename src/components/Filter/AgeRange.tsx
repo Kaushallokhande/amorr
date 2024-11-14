@@ -13,7 +13,7 @@ const AgeRange= () => {
   };
 
   return (
-    <View className=" bg-[#F5E0F7] rounded-2xl p-4 ">
+    <View className=" bg-[#F5E0F7] rounded-2xl p-3 ">
       {/* Age Range Text */}
       <View className="flex-row justify-between items-center mb-3">
         <Text className="text-base font-medium text-gray-800">Age Range</Text>
@@ -37,12 +37,12 @@ const AgeRange= () => {
           height: 3, // Track height
         }}
         markerStyle={{
-          height: 15,
-          width: 15,
+          height: 20,
+          width: 20,
           borderRadius: 12.5,
           backgroundColor: '#5108C4', // Thumb color
         }}
-        className=''
+        className='translate-x-4'
       />
 
       {/* Toggle Switch */}

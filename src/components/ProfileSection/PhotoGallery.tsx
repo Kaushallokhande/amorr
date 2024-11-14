@@ -43,7 +43,7 @@ export default function PhotoGallery({
             resizeMode="cover" // Cover the area
           />
         )}
-        {ph && PersonalUserPhotos < 3 && key > 0 && (
+        {ph&&PersonalUserPhotos<3&&key>0&&(
           <BlurredImagePlaceholder uri={ph}/>  
         )}
         

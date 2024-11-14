@@ -1,13 +1,13 @@
-import React, {useState} from 'react';
-import {View, ScrollView, Text} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {View, ScrollView, Text, Alert} from 'react-native';
 import CoverImage from '../../components/ProfileSection/CoverImage';
 import EditPreferences from '../../components/ProfileSection/EditPreferences';
 import AyushImage from '../../../assets/AyushProfile.png';
-import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfilePhoto from '../../components/ProfilePhoto';
 import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider';
 import Icon from 'react-native-vector-icons/Entypo';
 import {Button} from 'react-native-paper';
+import callApi from '../../util/api';
 
 export default function EditProfile() {
   const [temp, setTemp] = useState({
@@ -15,27 +15,37 @@ export default function EditProfile() {
     options: [],
   });
   const [finalData, setFinalData] = useState({
+    userID: '6714ea297edf4246c3e6f4cb',
     profileVerify: 'false',
     profilePic: AyushImage,
     name: 'Deepak kumar shah',
     coverPic: AyushImage,
     bio: 'i am a good boy',
-    gender: '',
-    lookingFor: '',
+    gender: 'm',
+    lookingFor: 'f',
     location: 'indore madhyaPradesh',
-    dob: '28 august 2003',
+    dob: '28 August 2003',
     height: '6 foot',
-    relationshipPreference: '',
+    relationshipPreference: 'Life Long partner',
     education: 'dav school',
-    userPhotos: [AyushImage, AyushImage, AyushImage],
-    prompts: [
+    userPhotos: [
       {
-        question: "What's your favorite hobby?",
-        answer: 'I love playing basketball.',
+        label: 'Vacation',
+        url: AyushImage,
       },
       {
-        question: "What's your dream vacation?",
-        answer: 'A trip to Japan to experience the culture and food.',
+        label: 'Profile Pic',
+        url: AyushImage,
+      },
+    ],
+    promptsAnswers: [
+      {
+        prompt: "What's your favorite hobby?",
+        ans: 'I love playing basketball.',
+      },
+      {
+        prompt: "What's your dream vacation?",
+        ans: 'A trip to Japan to experience the culture and food.',
       },
     ],
     smoke: '',
@@ -48,9 +58,27 @@ export default function EditProfile() {
     language: [],
   });
   const [status, setStatus] = useState(false);
-  const handleChildData = (field, options) => {
+  const handleChildData = useCallback((field, options) => {
     console.log(field + options);
     setTemp({field: field, options: options});
+    setStatus(true);
+  },[]);
+
+  const FinalSave = async () => {
+    console.log(finalData);
+    try {
+      const response = await callApi('/profile/update', finalData, 'POST');
+   console.log(response);
+      if (response.statusCode===200) {
+        console.log('User updated successfully');
+        Alert.alert('Success', 'Profile updated successfully');
+      } else {
+        Alert.alert('Update Failed', 'Could not update profile');
+      }
+    } catch (error) {
+      console.error('Error making API request:', error);
+      Alert.alert('Error', 'An error occurred while updating your profile.');
+    }
   };
   return (
     <View>
@@ -60,37 +88,41 @@ export default function EditProfile() {
           <Text className="text-defaultText font-bold text-2xl">
             Edit Profile
           </Text>
-          <Button onPress={() => setStatus(true)} className="w-20">
+          <Button onPress={() => FinalSave()} className="w-20">
             <Text className="text-xl">Save</Text>
           </Button>
-        </View>
+        </View> 
 
         <Text className="text-lightGrayText m-2 text-center">
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
+<<<<<<< HEAD
+        <CoverImage editable={true} finalData={finalData} setFinalData={setFinalData} />
+=======
         <CoverImage finalData={finalData} setFinalData={setFinalData} />
+>>>>>>> 0f3d552ee9b011bcff6ba3d839357d8ad3cdcfe8
         <View className="mb-16">
           <ProfilePhoto
             width={200}
             finalData={finalData}
             setFinalData={setFinalData}
+            editable={true}
           />
         </View>
         <EditPreferences
           finalData={finalData}
           setFinalData={setFinalData}
           handleChildData={handleChildData}
-          setSliderStatus={setStatus}
         />
         {status && (
           <BottomToUpSlider
             finalData={finalData}
             setFinalData={setFinalData}
             sliderContent={temp}
-            setStatus={setStatus}
+            setStatus={() => setStatus(false)}
           />
-        )}
+        ) }
       </ScrollView>
     </View>
   );
