@@ -13,11 +13,6 @@ const MatchPage = ({ navigation }: any) => {
   const [partners, setPartners] = useState<any>([]);
   const [error, setError] = useState<string | null>(null);
 
-<<<<<<< HEAD
-  // useEffect(() => {
-  //   AsyncStorage.clear();
-  // }, []);
-=======
   useEffect(() => {
     const fetchPartners = async () => {
       try {
@@ -54,7 +49,6 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
->>>>>>> 0f3d552ee9b011bcff6ba3d839357d8ad3cdcfe8
 
   useEffect(() => {
     AsyncStorage.removeItem('userData');
