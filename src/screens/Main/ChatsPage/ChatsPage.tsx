@@ -10,237 +10,59 @@ import { getCurUser } from '../../../util/getUser';
 import { isDate, set } from 'date-fns';
 import getProfile from '../../../util/getProfile';
 import callApi from '../../../util/api';
+import RequestCard from './RequestCard';
 import MatchCard from './MatchCard';
 
 export default function ChatsPage({ navigation }: any) {
-  const [curUser, setCurUser] = useState<any>(getCurUser());
+  const [curUser, setCurUser] = useState<any>();
   const [curProfile, setCurProfile] = useState<any>({});
   const [curCoins, setCurCoins] = useState<any>(208);
   const [chatsTab, setChatsTab] = useState<any>(true);
   const [requests, setRequests] = useState<any>([]);
+  const [loading, setLoading] = useState(true);
+  const [matches, setMatches] = useState<any>([]);
 
   useEffect(() => {
-    setCurUser(getCurUser())
-  }, []);
-  console.log(curUser, "curuser");
-
-  useEffect(() => {
-    getProfile(curUser?._j?.profileID).then((data: any) => {
-      setCurProfile(data);
-    })
-    const getRequests = async () => {
-      const payload = {
-        profileId: curUser?._j?.profileID,
-        status: "pending"
-      };
+    const fetchData = async () => {
+      setLoading(true);
       try {
-        const response = await callApi(`/swipe/get_matches_by_status`, payload, 'POST');
-        if (response?.statusCode === 200) {
-          console.log(response?.data, "user match req");
-          setRequests(response?.data)
+        const user = await getCurUser();
+        console.log("curUser:", user);
+        setCurUser(user);
+  
+        if (user && user?.profileID) {
+          const profileData = await getProfile(user.profileID);
+          console.log("curProfile:", profileData);
+          setCurProfile(profileData);
+  
+          const pendingPayload = { profileId: user.profileID, status: "pending" };
+          const pendingResponse = await callApi(`/swipe/get_matches_by_status`, pendingPayload, 'POST');
+          if (pendingResponse?.statusCode === 200) {
+            console.log("user match requests:", pendingResponse.data);
+            setRequests(pendingResponse.data);
+          }
+  
+          const acceptedPayload = { profileId: user.profileID, status: "accepted" };
+          const acceptedResponse = await callApi(`/swipe/get_matches_by_status`, acceptedPayload, 'POST');
+          if (acceptedResponse?.statusCode === 200) {
+            console.log("User matches received:", acceptedResponse.data);
+            setMatches(acceptedResponse.data);
+          }
         }
       } catch (error) {
-        console.error('Error making API request:', error)
-        throw error;
+        console.error("Error in fetching data:", error);
+      } finally {
+        setLoading(false);
       }
-    }
-    getRequests();
-    console.log(requests)
+    };
+  
+    fetchData();
+  }, []);
+  
+  
 
-  }, [curUser]);
 
 
-  const [matches, setMatches] = useState<any>([
-    {
-      name: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Ananya Pandey',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-13T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Ayush Awasthi',
-          message: "Oh, that's so sweet of you!",
-          reciever: 'Ishita Mehrotra',
-          read: true,
-          time: '2024-10-13T14:05:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Nandini Singh',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-        {
-          sender: 'Nandini Singh',
-          message: "I'm from Lucknow",
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Kanishtha Mishra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Kanishtha Mishra',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-08T00:01:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Ananya Pandey',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-13T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Ayush Awasthi',
-          message: "Oh, that's so sweet of you!",
-          reciever: 'Ishita Mehrotra',
-          read: true,
-          time: '2024-10-13T14:05:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Nandini Singh',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-        {
-          sender: 'Nandini Singh',
-          message: "I'm from Lucknow",
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Kanishtha Mishra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Kanishtha Mishra',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-08T00:01:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Ananya Pandey',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-13T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Ayush Awasthi',
-          message: "Oh, that's so sweet of you!",
-          reciever: 'Ishita Mehrotra',
-          read: true,
-          time: '2024-10-13T14:05:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      msg: [
-        {
-          sender: 'Nandini Singh',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-        {
-          sender: 'Nandini Singh',
-          message: "I'm from Lucknow",
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-12T00:00:00+05:30',
-        },
-      ],
-    },
-    {
-      name: 'Kanishtha Mishra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      msg: [
-        {
-          sender: 'Kanishtha Mishra',
-          message: 'Where are you from?',
-          reciever: 'Ayush Awasthi',
-          read: false,
-          time: '2024-10-08T00:01:00+05:30',
-        },
-      ],
-    },
-  ]);
   const [stories, setStories] = useState<any>([
     {
       userName: 'Ananya Pandey',
@@ -322,7 +144,7 @@ export default function ChatsPage({ navigation }: any) {
   };
 
   const checkMsg = (msg: any) => {
-    if (msg.length > 1) {
+    if (msg?.length > 1) {
       return (
         <Text className="text-defaultText flex flex-row items-center">
           <Icon2 name="dot-fill" color={'#651BC7'} size={12} /> {msg.length} new
@@ -330,7 +152,7 @@ export default function ChatsPage({ navigation }: any) {
         </Text>
       );
     } else {
-      if (msg[0].sender === curUser?.username) {
+      if (msg[0]?.sender === curUser?.username) {
         return 'You: ' + msg[0].message;
       } else {
         if (!msg[0].read) {
@@ -422,41 +244,44 @@ export default function ChatsPage({ navigation }: any) {
           </TouchableOpacity>
         </View>
       </View>
-      {chatsTab ? <ScrollView className="p-4 pt-0">
+      {/* {chatsTab ? <ScrollView className="p-4 pt-0">
         {matches.map((match: any, index: any) => (
-          <TouchableOpacity
-            onPress={() => navigation.navigate('DirectMessagePage')}
-            key={index}
-            className="p-4 flex flex-row items-center justify-between">
-            <View className="flex flex-row items-center gap-[10px]">
-              <Image
-                source={{ uri: match.image }}
-                className="w-[60px] h-[60px] rounded-full"
-              />
-              <View>
-                <Text className="text-defaultText text-[18px] font-[500]">
-                  {match.name}
-                </Text>
-                <Text className="text-defaultText">{checkMsg(match.msg)}</Text>
-              </View>
-            </View>
-            <View>
-              <Text
-                className={`text-defaultText ${match.msg[0].read ? 'font-[400]' : 'font-[600]'
-                  }`}>
-                {getRelativeTime(match.msg[0].time)}
-              </Text>
-            </View>
-          </TouchableOpacity>
+          <MatchCard key={index} index={index} match={match} navigation={navigation} /> 
         ))}
       </ScrollView> :
-        (requests.length > 0 ? (<ScrollView className="p-4 pt-0">
+        (requests?.length > 0 ? (<ScrollView className="p-4 pt-0">
           {requests.map((match: any, index: any) => (
-            <MatchCard key={index} index={index} match={match} navigation={navigation} />
-          ))}
+            <RequestCard key={index} index={index} match={match} navigation={navigation} />
+          ))} 
         </ScrollView>) : (<View className="w-full h-1/2 flex items-center justify-center">
           <Text className="text-defaultText font-bold">No requests to show</Text>
-        </View>))}
+        </View>))} */}
+
+      <View className="flex-1 p-4">
+        {chatsTab ? (
+          // Display Matches
+          <ScrollView>
+            {matches.length > 0 ? (
+              matches.map((match: any, index: any) => (
+                <MatchCard key={index} match={match} navigation={navigation} />
+              ))
+            ) : (
+              <Text className="text-gray-500 text-center mt-4">No matches yet.</Text>
+            )}
+          </ScrollView>
+        ) : (
+          // Display Requests
+          <ScrollView>
+            {requests.length > 0 ? (
+              requests.map((request: any, index: any) => (
+                <RequestCard key={index} match={request} navigation={navigation} />
+              ))
+            ) : (
+              <Text className="text-gray-500 text-center mt-4">No requests at the moment.</Text>
+            )}
+          </ScrollView>
+        )}
+      </View>
     </View>
   );
 }

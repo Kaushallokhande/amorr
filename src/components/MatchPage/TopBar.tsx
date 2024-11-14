@@ -15,7 +15,7 @@ export default function TopBar({profileImg}: any) {
           onPress={() => Navigation.navigate('PersonalProfile')}>
           <Image
             className="h-[60px] w-[60px] rounded-full object-contain"
-            source={profileImg ? profileImg : userIcon}
+            source={profileImg || userIcon}
           />
         </TouchableOpacity>
       </View>
