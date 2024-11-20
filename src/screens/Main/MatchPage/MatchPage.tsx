@@ -34,9 +34,9 @@ const MatchPage = ({ navigation }: any) => {
 
         if (data) {
           // console.log('Data is an array:', data.data);
-          const validPartners = data.data.filter((partner: any) => typeof partner === 'object' && partner !== null);
-          
-          if (validPartners.length > 0) {
+          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
+          console.log(data, "partners")
+          if (validPartners?.length > 0) {
             setPartners(validPartners || []);
           } else {
             setError('No valid partners found.');
@@ -53,6 +53,13 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
+<<<<<<< HEAD
+=======
+
+  useEffect(() => {
+    AsyncStorage.removeItem('userData');
+  }, []);
+>>>>>>> 4be15e2e4c7e4a469576e3610b9437af7f41595a
 
   return (
     <View className="flex-1">
