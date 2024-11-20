@@ -21,10 +21,6 @@ import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LocationSelector from '../../../components/Preferences/LocationPage';
 export default function InputForm({ navigation, route }: any) {
-  // const [selectedGender, setSelectedGender] = useState('');
-  // const [SelectRelationShipPreference, setSelectRelationShipPreference] = useState('');
-  // const [text, setText] = useState('');
-  // const [selectedHeight, setSelectedHeight] = useState('5\'6"');
   const [userID, setUserID] = useState('6713e6ef4330778b2e5201d8');
   const [formData, setFormData] = useState({
     userID: userID,
@@ -34,12 +30,10 @@ export default function InputForm({ navigation, route }: any) {
     lookingFor: '',
     height: '',
     bio: '',
-    location: 'rendom',
+    location: {latitude: 22.681435, longitude: 75.8826237},
     relationshipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
-
-
   const handleSubmit = async () => {
     console.log(formData);
     const { userID, dob, gender, lookingFor, height, bio, location, relationshipPreference } = formData;
@@ -49,9 +43,6 @@ export default function InputForm({ navigation, route }: any) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
-
-    // const payload = formData;
-
     try {
       const result = await callApi('/profile/update', formData, 'POST');
       if (result.statusCode === 201) {
@@ -172,8 +163,20 @@ export default function InputForm({ navigation, route }: any) {
   };
 
   // Submit form data
-  const submitForm = () => {
+  const submitForm = async () => {
     console.log('Final form data:', formData);
+    try{
+      const response = await callApi('/profile/update', formData, 'POST'); 
+      console.log(response);
+      if (response.statusCode === 200) {
+        console.log('User updated successfully');
+        Alert.alert('Success', 'Profile completed successfully');
+      } else {
+        Alert.alert('Update Failed', 'Could not complete profile');
+      }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (

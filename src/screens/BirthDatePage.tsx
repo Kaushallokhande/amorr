@@ -8,14 +8,14 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 export default function BirthDatePage({ formData, setFormData }: any) {
   const [birthDate, setBirthDate] = useState(new Date());
   const [showPicker, setShowPicker] = useState(false);
-
+ 
   const onDateChange = (event: any, selectedDate: any) => {
     const currentDate = selectedDate || birthDate;
     setShowPicker(false);
     setBirthDate(currentDate);
-    setFormData({ ...formData, dob: currentDate });
+    setFormData({...formData, dob: currentDate});
   };
-
+ 
   const resetHandler = () => {
     setBirthDate(new Date());
   };
