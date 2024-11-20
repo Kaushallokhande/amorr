@@ -208,7 +208,6 @@ const EditPreferences = ({
           ))}
         </View>
 
-        {/* Interests Section */}
         <View
           style={{elevation: 3}}
           className="mt-5 p-5 bg-[#FFFFFF] rounded-2xl">
@@ -228,7 +227,7 @@ const EditPreferences = ({
           <TouchableOpacity
             onPress={() => navigation.navigate('MultipleInterests')}
             className="flex-row mt-4">
-            <Text className="flex-grow mr-2 p-3 border border-[#878A93] rounded-xl">
+            <Text className="flex-grow mr-2 p-3 text-defaultText border border-[#878A93] rounded-xl">
               Add new interest
             </Text>
           </TouchableOpacity>
@@ -241,16 +240,13 @@ const EditPreferences = ({
           <Text className="text-lg font-bold mb-3 text-defaultText">
             Languages:
           </Text>
-          <View className="flex-row flex-wrap">
-            {language.map((language, index) => (
-              <TouchableOpacity
-                key={index}
-                onPress={() => handleRemoveLanguage(language)}
-                className="m-1 p-1 bg-white rounded-lg">
-                <Text className="text-gray-500">{language} ✖️</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('MultipleInterests')}
+            className="flex-row mt-4">
+            <Text className="flex-grow text-defaultText mr-2 p-3 border border-[#878A93] rounded-xl">
+              Current language
+            </Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </View>

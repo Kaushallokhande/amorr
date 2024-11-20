@@ -14,27 +14,23 @@ export default function EditPrompts({ finalData, setFinalData }) {
   };
 
   return (
-    <View style={styles.container}>
+    <View className='bg-white p-1 elevated rounded-2xl' style={styles.container}>
       <Text style={styles.title}>Prompts:</Text>
 
       {promptsAnswers.map((prompt, index) => (
         //console.log(prompt.prompt);
-        <View key={index} style={styles.promptContainer}>
+        <View key={index} style={styles.promptContainer} className='bg-[#F0F0F0] rounded-2xl p-3 m-3'>
           <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
           <Text  style={styles.promptAnswer}>{prompt.ans}</Text>
 
-          <TouchableOpacity
-            onPress={() => deletePrompt(index)}
-            style={styles.deleteButton}>
-            <Text style={styles.deleteButtonText}>X</Text>
-          </TouchableOpacity>
+  
         </View>
       ))}
 
       {promptsAnswers.length < 3 && (
         <TouchableOpacity
-          onPress={() => navigation.navigate('PromptAndAnswers')}>
-          <View style={styles.addPromptContainer}>
+          onPress={() => navigation.navigate('PromptAndAnswers')} className='p-3'>
+          <View style={styles.addPromptContainer} >
             <Text style={styles.addPromptText}>Click here to add more prompts</Text>
           </View>
         </TouchableOpacity>
@@ -45,7 +41,7 @@ export default function EditPrompts({ finalData, setFinalData }) {
 
 const styles = StyleSheet.create({
   container: {
-    margin: 10,
+    marginTop: 10,
     paddingBottom: 20,
   },
   title: {
@@ -55,8 +51,6 @@ const styles = StyleSheet.create({
     color: '#4A4A4A',
   },
   promptContainer: {
-    backgroundColor: '#F5E0F7',
-    padding: 15,
     borderRadius: 10,
     marginBottom: 10,
     position: 'relative',

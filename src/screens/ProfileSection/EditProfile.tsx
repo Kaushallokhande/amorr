@@ -18,7 +18,7 @@ export default function EditProfile() {
     userID: '6714ea297edf4246c3e6f4cb',
     profileVerify: 'false',
     profilePic: AyushImage,
-    name: 'Deepak kumar shah',
+    username: 'Deepak kumar shah',
     coverPic: AyushImage,
     bio: 'i am a good boy',
     gender: 'm',
@@ -62,14 +62,14 @@ export default function EditProfile() {
     console.log(field + options);
     setTemp({field: field, options: options});
     setStatus(true);
-  },[]);
+  }, []);
 
   const FinalSave = async () => {
     console.log(finalData);
     try {
       const response = await callApi('/profile/update', finalData, 'POST');
-   console.log(response);
-      if (response.statusCode===200) {
+      console.log(response);
+      if (response.statusCode === 200) {
         console.log('User updated successfully');
         Alert.alert('Success', 'Profile updated successfully');
       } else {
@@ -91,17 +91,17 @@ export default function EditProfile() {
           <Button onPress={() => FinalSave()} className="w-20">
             <Text className="text-xl">Save</Text>
           </Button>
-        </View> 
+        </View>
 
         <Text className="text-lightGrayText m-2 text-center">
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
-<<<<<<< HEAD
-        <CoverImage editable={true} finalData={finalData} setFinalData={setFinalData} />
-=======
-        <CoverImage finalData={finalData} setFinalData={setFinalData} />
->>>>>>> 0f3d552ee9b011bcff6ba3d839357d8ad3cdcfe8
+        <CoverImage
+          editable={true}
+          finalData={finalData}
+          setFinalData={setFinalData}
+        />
         <View className="mb-16">
           <ProfilePhoto
             width={200}
@@ -122,7 +122,8 @@ export default function EditProfile() {
             sliderContent={temp}
             setStatus={() => setStatus(false)}
           />
-        ) }
+        )}
+        <Text className='text-defaultText'>Joined On 23rd September,2024</Text>
       </ScrollView>
     </View>
   );

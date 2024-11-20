@@ -23,8 +23,12 @@ const MatchPage = ({ navigation }: any) => {
           return;
         }
 
-        const payload = { userID: user?._id };
-        const data = await callApi('/profile/fetch/by-preference', payload, 'POST');
+        const payload = {userID: user?._id};
+        const data = await callApi(
+          '/profile/fetch/by-preference',
+          payload,
+          'POST',
+        );
 
         // console.log('API response:', data)
 
@@ -49,10 +53,13 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
+<<<<<<< HEAD
+=======
 
   useEffect(() => {
     AsyncStorage.removeItem('userData');
   }, []);
+>>>>>>> 4be15e2e4c7e4a469576e3610b9437af7f41595a
 
   return (
     <View className="flex-1">
