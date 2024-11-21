@@ -7,17 +7,11 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AuthButton from '../AuthButton';
 import Switch from '../Switch';
 
-export default function BasicFilter({
-  verified,
-  setVerified,
-  expandSearch,
-  setExpandSearch,
-  interested,
-  setInterested,
-  location,
-  setLocation,
-}) {
+export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
   const [isEnabled, setIsEnabled] = useState(false);
+  const {verified, expandSearch, preferredGender, location, ageRange} =
+    finalFilterdata||{};
+    console.log(verified);
   return (
     <View
       className=" flex-1"
@@ -32,7 +26,15 @@ export default function BasicFilter({
           </Text>
         </View>
         <View style={{flex: 1, alignItems: 'center'}}>
-          <Switch value={isEnabled} onValueChange={setIsEnabled} />
+          <Switch
+            value={verified}
+            onValueChange={() =>
+              setFinalFilterData(prevState => ({
+                ...prevState,
+                verified: false,
+              }))
+            }
+          />
         </View>
       </View>
 
@@ -41,7 +43,10 @@ export default function BasicFilter({
       <Text className="text-defaultText">
         How Far Would You Go To Find The One?
       </Text>
-      <MaxDistance />
+      <MaxDistance
+        finalFilterdata={finalFilterdata}
+        setFinalFilterData={setFinalFilterData}
+      />
 
       {/* Interested In */}
       <View className="mb-4 mt-3">
@@ -94,14 +99,16 @@ export default function BasicFilter({
         <Text className="text-base text-defaultText mb-2">
           What's The Language Of Love For You?
         </Text>
-        <View className='bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]'>
-          <Text className='text-defaultText justify-center mt-1'>Preferred Language</Text>
+        <View className="bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]">
+          <Text className="text-defaultText justify-center mt-1">
+            Preferred Language
+          </Text>
           <Icon
-              name="chevron-right"
-              color="black"
-              size={30}
-              // style={{marginLeft: 5}}
-            />
+            name="chevron-right"
+            color="black"
+            size={30}
+            // style={{marginLeft: 5}}
+          />
         </View>
       </View>
     </View>

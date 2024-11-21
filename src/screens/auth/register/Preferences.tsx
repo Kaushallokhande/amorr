@@ -21,7 +21,7 @@ import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LocationSelector from '../../../components/Preferences/LocationPage';
 export default function InputForm({ navigation, route }: any) {
-  const [userID, setUserID] = useState('6713e6ef4330778b2e5201d8');
+  const [userID, setUserID] = useState('673f497b69ad4548a9eaa681');
   const [formData, setFormData] = useState({
     userID: userID,
     profilePic: '',
@@ -30,22 +30,29 @@ export default function InputForm({ navigation, route }: any) {
     lookingFor: '',
     height: '',
     bio: '',
-    location: {latitude: 22.681435, longitude: 75.8826237},
     relationshipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
   const handleSubmit = async () => {
     console.log(formData);
-    const { userID, dob, gender, lookingFor, height, bio, location, relationshipPreference } = formData;
+    const {
+      userID,
+      dob,
+      gender,
+      lookingFor,
+      height,
+      bio,
+      relationshipPreference,
+    } = formData;
 
     // Basic validation
-    if (!userID || !dob || !gender || !lookingFor || !height || !bio || !location || !relationshipPreference) {
+    if (!userID || !dob || !gender || !lookingFor || !height || !bio || !relationshipPreference) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
     try {
       const result = await callApi('/profile/update', formData, 'POST');
-      if (result.statusCode === 201) {
+      if (result.statusCode === 200) {
         navigation.navigate('SetupEducation');
       } else {
         Alert.alert('Error', result.message || 'Something went wrong');
@@ -109,16 +116,16 @@ export default function InputForm({ navigation, route }: any) {
         setText={(value: any) => handleInputChange('bio', value)}
       />,
     },
+    // 5: {
+    //   Header: 'Your Location',
+    //   Description: 'Share your location to help find nearby matches.',
+    //   image: LocationImage,
+    //   inputForm: <LocationSelector
+    //     location={formData.location}
+    //     setLocation={(value: any) => handleInputChange('location', value)}
+    //   />,
+    // },
     5: {
-      Header: 'Your Location',
-      Description: 'Share your location to help find nearby matches.',
-      image: LocationImage,
-      inputForm: <LocationSelector
-        location={formData.location}
-        setLocation={(value: any) => handleInputChange('location', value)}
-      />,
-    },
-    6: {
       Header: 'Your Relationship Preference',
       Description: "Choose the type of connection you're looking for.",
       image: RelationShipPreferenceImage,
