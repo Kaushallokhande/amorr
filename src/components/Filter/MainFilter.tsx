@@ -13,6 +13,18 @@ export default function Main() {
   const [expandSearch, setExpandSearch] = useState(true);
   const [interested, setInterested] = useState('Female');
   const [location, setLocation] = useState('India');
+
+  const [finalFilterdata, setFinalFilterData] = useState({
+    userID:"",
+    verified: false,
+    expandSearch: true,
+    preferredGender: 'Female',
+    location: 'India',
+    ageRange: {
+      min: 0,
+      max: 0,
+    },
+  });
   const [viewBasicFilter, setViewBasicFilter] = useState(true); // Default to basic filters
   //const [bg, setBg] = useState('white');
 
@@ -34,7 +46,7 @@ export default function Main() {
             name="chevron-right"
             color="black"
             size={50}
-            style={{marginLeft: 5}} 
+            style={{marginLeft: 5}}
           />
           <View>
             <Text className="text-defaultText font-semibold translate-y-2 text-2xl pr-16 ">
@@ -84,21 +96,23 @@ export default function Main() {
         <View className="mt-4 p-2">
           {viewBasicFilter ? (
             <BasicFilter
-              verified={verified}
-              setVerified={setVerified}
-              expandSearch={expandSearch}
-              setExpandSearch={setExpandSearch}
-              interested={interested}
-              setInterested={setInterested}
-              location={location}
-              setLocation={setLocation}
+              // verified={verified}
+              // setVerified={setVerified}
+              // expandSearch={expandSearch}
+              // setExpandSearch={setExpandSearch}
+              // interested={interested}
+              // setInterested={setInterested}
+              // location={location}
+              // setLocation={setLocation}
+              finalfilterData={finalFilterdata}
+              setFinalFilterData={setFinalFilterData}
             />
           ) : (
             <AdvancedFilter />
           )}
         </View>
-        <View className='m-2 p-2'>
-        <AuthButton btnLabel={'Apply'} />
+        <View className="m-2 p-2">
+          <AuthButton btnLabel={'Apply'} />
         </View>
       </View>
     </ScrollView>

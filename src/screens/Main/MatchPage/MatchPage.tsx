@@ -53,13 +53,10 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
-<<<<<<< HEAD
-=======
 
   useEffect(() => {
     AsyncStorage.removeItem('userData');
   }, []);
->>>>>>> 4be15e2e4c7e4a469576e3610b9437af7f41595a
 
   return (
     <View className="flex-1">

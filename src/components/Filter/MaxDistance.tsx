@@ -2,10 +2,9 @@ import Slider from '@react-native-community/slider';
 import React, {useState} from 'react';
 import {View, Text} from 'react-native';
 import Switch from '../Switch';
-const MaxDistance = () => {
+const MaxDistance = (finalFilterdata,setFinalFilterData) => {
   // State for the slider and the toggle
   const [distance, setDistance] = useState(5);
-  const [expandSearch, setExpandSearch] = useState(true);
   const [isEnabled,setIsEnabled]=useState(false);
   return (
     <View className="p-3 mt-1 bg-white rounded-xl border border-purple-300">
