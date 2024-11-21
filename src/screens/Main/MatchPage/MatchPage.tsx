@@ -17,6 +17,7 @@ const MatchPage = ({ navigation }: any) => {
     const fetchPartners = async () => {
       try {
         const user = await getCurUser();
+        console.log(user, "user")
 
         if (!user?._id) {
           setError('User ID not found.');
@@ -53,13 +54,10 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
-<<<<<<< HEAD
-=======
 
   useEffect(() => {
-    AsyncStorage.removeItem('userData');
+    AsyncStorage.clear();
   }, []);
->>>>>>> 4be15e2e4c7e4a469576e3610b9437af7f41595a
 
   return (
     <View className="flex-1">

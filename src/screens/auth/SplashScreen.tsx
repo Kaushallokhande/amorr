@@ -41,12 +41,11 @@ const SplashScreen = ({ navigation }: any) => {
       const user = await getCurUser();
       const timeout = setTimeout(() => {
         if (!user) {
-          navigation.replace('MainStack'); // Navigate to MainStack if user is logged in
+          navigation.replace('MainStack');
         } else {
-          navigation.replace('AuthStack'); // Navigate to AuthStack if user is not logged in
+          navigation.replace('AuthStack');
         }
       }, 1500); // Ensure splash screen is shown for at least 2 seconds
-
       return () => clearTimeout(timeout);
     };
 
