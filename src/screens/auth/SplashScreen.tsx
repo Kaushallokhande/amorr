@@ -15,6 +15,8 @@ const SplashScreen = ({ navigation }: any) => {
     new Animated.Value(0)
   ]).current;
 
+  console.log("helo bhai")
+
   useEffect(() => {
     const animations = animatedValues.map((animatedValue, index) =>
       Animated.loop(
@@ -39,8 +41,9 @@ const SplashScreen = ({ navigation }: any) => {
   useEffect(() => {
     const checkUserStatus = async () => {
       const user = await getCurUser();
+      console.log(user);
       const timeout = setTimeout(() => {
-        if (!user) {
+        if (user !== "nan") {
           navigation.replace('MainStack');
         } else {
           navigation.replace('AuthStack');
