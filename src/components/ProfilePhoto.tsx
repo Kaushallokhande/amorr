@@ -10,10 +10,10 @@ export default function ProfilePhoto({
   setFinalData,
   editable,
 }: any) {
-  const [profilePic, setProfilePic] = useState(finalData.profilePic);
+  const [profilePic, setProfilePic] = useState(finalData?.profilePic);
   useEffect(() => {
     if (finalData?.profilePic) {
-      setProfilePic(finalData.profilePic);
+      setProfilePic(finalData?.profilePic);
     }
   }, [finalData]);
 

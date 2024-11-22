@@ -185,7 +185,7 @@ export default function ProfileCard({ partn }: any) {
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}
         >
-          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className="flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[77vh] relative">
+          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className="flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[76vh] relative">
             <ImageBackground className="w-full h-full" source={partner?.userPhotos[curImg] || defaultProfile} resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">

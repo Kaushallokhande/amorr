@@ -17,7 +17,6 @@ const MatchPage = ({ navigation }: any) => {
     const fetchPartners = async () => {
       try {
         const user = await getCurUser();
-        console.log(user, "user")
 
         if (!user?._id) {
           setError('User ID not found.');
@@ -25,11 +24,12 @@ const MatchPage = ({ navigation }: any) => {
         }
 
         const payload = {userID: user?._id};
+        console.log(payload, "payload")
         const data = await callApi(
           '/profile/fetch/by-preference',
           payload,
           'POST',
-        );
+        )
 
         console.log(data, "partners")
         // console.log('API response:', data)
