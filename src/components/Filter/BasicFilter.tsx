@@ -5,11 +5,13 @@ import AgeRange from './AgeRange';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AuthButton from '../AuthButton';
+import PrefferedLanguage from './PrefferedLanguage';
 import Switch from '../Switch';
+import InterestedIn from './InterestedIn';
 
 export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
   const [isEnabled, setIsEnabled] = useState(false);
-  const {verified, expandSearch, preferredGender, location, ageRange} =
+  const {verified,preferredGender, location, ageRange} =
     finalFilterdata||{};
     console.log(verified);
   return (
@@ -50,7 +52,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
 
       {/* Interested In */}
       <View className="mb-4 mt-3">
-        <Text className="text-base text-defaultText mb-2">
+        {/* <Text className="text-base text-defaultText mb-2">
           Who's Your Vibe?
         </Text>
         <View className=" border p-3 rounded-2xl bg-[#F5E0F7] border-[#E9A8F2]">
@@ -64,7 +66,8 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
               // style={{marginLeft: 5}}
             />
           </View>
-        </View>
+        </View> */}
+        <InterestedIn finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData}/>
       </View>
 
       {/* Perfect Age Match */}
@@ -72,7 +75,10 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
         <Text className="text-base text-defaultText mb-2">
           What’s your perfect age match?
         </Text>
-        <AgeRange />
+        <AgeRange
+          finalFilterdata={finalFilterdata}
+          setFinalFilterData={setFinalFilterData}
+        />
       </View>
 
       {/* Neighborhood/Location */}
@@ -88,7 +94,6 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
               name="chevron-right"
               color="black"
               size={30}
-              // style={{marginLeft: 5}}
             />
           </View>
         </View>
@@ -96,7 +101,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
 
       {/* Preferred Language */}
       <View className="mb-4">
-        <Text className="text-base text-defaultText mb-2">
+        {/* <Text className="text-base text-defaultText mb-2">
           What's The Language Of Love For You?
         </Text>
         <View className="bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]">
@@ -109,7 +114,8 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
             size={30}
             // style={{marginLeft: 5}}
           />
-        </View>
+        </View> */}
+        <PrefferedLanguage finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData} />
       </View>
     </View>
   );

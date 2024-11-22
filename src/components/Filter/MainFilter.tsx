@@ -1,4 +1,4 @@
-import {View, ScrollView, Text} from 'react-native';
+import {View, ScrollView, Text, Alert} from 'react-native';
 import React, {useState} from 'react';
 import BasicFilter from './BasicFilter';
 import AdvancedFilter from './AdvancedFilter';
@@ -7,6 +7,8 @@ import AuthButton from '../AuthButton';
 
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import LinearGradient from 'react-native-linear-gradient';
+import callApi from '../../util/api';
+import GradientBackground from '../GradientBackground';
 
 export default function Main() {
   const [verified, setVerified] = useState(false);
@@ -15,19 +17,43 @@ export default function Main() {
   const [location, setLocation] = useState('India');
 
   const [finalFilterdata, setFinalFilterData] = useState({
-    userID:"",
+    userID: '6713e6ef4330778b2e5201d8',
     verified: false,
     expandSearch: true,
     preferredGender: 'Female',
     location: 'India',
     ageRange: {
-      min: 0,
-      max: 0,
+      min: 18,
+      max: 100,
     },
+    somkinghabits: '',
+    religion: '',
+    petPreference: '',
+    alcohol: '',
   });
+
+  const applyPreference = async () => {
+    try {
+      const Response = await callApi('/preference', finalFilterdata, 'POST');
+      console.log(Response.data);
+      if (Response.statusCode === 200) {
+        console.log('Applied preference successfully');
+        Alert.alert('Success', 'Preferences applied');
+      } else {
+        Alert.alert('could not updated the preference');
+      }
+    } catch (error) {
+      console.log(error);
+      console.error('Error making API request:', error);
+      Alert.alert(
+        'Error',
+        'An error occurred while updating your preferences.',
+      );
+    }
+  };
   const [viewBasicFilter, setViewBasicFilter] = useState(true); // Default to basic filters
   //const [bg, setBg] = useState('white');
-
+  console.log(finalFilterdata);
   const toggleBasicFilter = () => {
     setViewBasicFilter(true);
   };
@@ -96,24 +122,18 @@ export default function Main() {
         <View className="mt-4 p-2">
           {viewBasicFilter ? (
             <BasicFilter
-              // verified={verified}
-              // setVerified={setVerified}
-              // expandSearch={expandSearch}
-              // setExpandSearch={setExpandSearch}
-              // interested={interested}
-              // setInterested={setInterested}
-              // location={location}
-              // setLocation={setLocation}
-              finalfilterData={finalFilterdata}
+              finalFilterdata={finalFilterdata}
               setFinalFilterData={setFinalFilterData}
             />
           ) : (
             <AdvancedFilter />
           )}
         </View>
-        <View className="m-2 p-2">
-          <AuthButton btnLabel={'Apply'} />
-        </View>
+        <GradientBackground className='rounded-2xl m-3 mb-4'>
+          <TouchableOpacity className="m-2  p-2" onPress={applyPreference}>
+            <Text className="text-black text-center">Apply</Text>
+          </TouchableOpacity>
+        </GradientBackground>
       </View>
     </ScrollView>
   );
