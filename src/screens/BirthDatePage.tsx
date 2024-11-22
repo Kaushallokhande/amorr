@@ -26,25 +26,7 @@ export default function BirthDatePage({ formData, setFormData }: any) {
 
   return (
     <ScrollView className="flex-1">
-      {/* <View>
-        <LinearGradient
-          colors={['#994ECC', '#5108C4']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={{ flex: 1 }}>
-          <ProgressBar progress={0.15} className="h-3" />
-        </LinearGradient>
-      </View>
-      <View className="items-center m-8 mt-[50px]">
-        <Image className="w-full m-3" source={BirthDateImg} />
-      </View>
-      <Text className="text-defaultText text-center text-3xl font-bold">
-        When's your Birthday?
-      </Text>
-      <Text className="text-defaultText opacity-50 text-center text-sm mb-8 w-[80%] mx-auto">
-        Your Age Information will be Updated On your Profile Page And will be
-        Publicaly displayed On your Dashboard
-      </Text> */}
+
 
       <View className="px-[30px]">
         <TouchableOpacity onPress={showDatePicker} className="border-2 border-blueText p-4 rounded-3xl text-center">

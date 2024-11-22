@@ -15,6 +15,8 @@ const SplashScreen = ({ navigation }: any) => {
     new Animated.Value(0)
   ]).current;
 
+  console.log("helo bhai")
+
   useEffect(() => {
     const animations = animatedValues.map((animatedValue, index) =>
       Animated.loop(
@@ -39,14 +41,14 @@ const SplashScreen = ({ navigation }: any) => {
   useEffect(() => {
     const checkUserStatus = async () => {
       const user = await getCurUser();
+      console.log(user);
       const timeout = setTimeout(() => {
-        if (!user) {
-          navigation.replace('MainStack'); // Navigate to MainStack if user is logged in
+        if (user !== "nan") {
+          navigation.replace('MainStack');
         } else {
-          navigation.replace('AuthStack'); // Navigate to AuthStack if user is not logged in
+          navigation.replace('AuthStack');
         }
       }, 1500); // Ensure splash screen is shown for at least 2 seconds
-
       return () => clearTimeout(timeout);
     };
 

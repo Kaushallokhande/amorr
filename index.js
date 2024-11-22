@@ -1,5 +1,5 @@
 if (__DEV__) {
-    require("./ReactotronConfig");
+    import("./ReactotronConfig").then(() => console.log("Reactotron Configured"));
 }
 
 import { AppRegistry } from 'react-native';

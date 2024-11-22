@@ -17,6 +17,7 @@ const MatchPage = ({ navigation }: any) => {
     const fetchPartners = async () => {
       try {
         const user = await getCurUser();
+        console.log(user, "user")
 
         if (!user?._id) {
           setError('User ID not found.');
@@ -30,12 +31,12 @@ const MatchPage = ({ navigation }: any) => {
           'POST',
         );
 
+        console.log(data, "partners")
         // console.log('API response:', data)
 
         if (data) {
           // console.log('Data is an array:', data.data);
           const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
-          console.log(data, "partners")
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
           } else {
@@ -54,9 +55,9 @@ const MatchPage = ({ navigation }: any) => {
     fetchPartners()
   }, []);
 
-  useEffect(() => {
-    AsyncStorage.removeItem('userData');
-  }, []);
+  // useEffect(() => {
+  //   AsyncStorage.setItem('userData', "nan");
+  // }, []);
 
   return (
     <View className="flex-1">

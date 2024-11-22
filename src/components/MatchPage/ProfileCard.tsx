@@ -20,7 +20,7 @@ export default function ProfileCard({ partn }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
-  const [curUser, setCurUser] = useState(getCurUser());
+  const [curUser, setCurUser] = useState(getCurUser())
   const [popupText, setPopupText] = useState('');
 
   const position = useRef(new Animated.ValueXY()).current;
@@ -35,7 +35,7 @@ export default function ProfileCard({ partn }: any) {
       // }
       console.log(partn)
       try {
-        const response = await callApi(`/profile/fetch/id`, { profileID: partn }, 'POST');
+        const response = await callApi(`/profile/fetch/id`, { profileID: partn }, 'POST')
         if (response?.statusCode === 200) {
           setPartner(response?.data);
           console.log(partner, "partner")
@@ -191,7 +191,7 @@ export default function ProfileCard({ partn }: any) {
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
-                      key={index}
+                      key={index} 
                       className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
                       style={{ width: `${100 / Math.min(partner.userPhotos.length, 6) - 2}%` }}
                     ></View>
