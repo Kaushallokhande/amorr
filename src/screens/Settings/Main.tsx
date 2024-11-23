@@ -1,25 +1,31 @@
 // Main.js
-import {View, Text, TouchableOpacity, Switch} from 'react-native';
-import React, {useState} from 'react';
-import {ScrollView} from 'react-native-gesture-handler';
+import { View, Text, TouchableOpacity, Switch } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView } from 'react-native-gesture-handler';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function Main({navigation}) {
+export default function Main({ navigation }: any) {
   const [selectedOption, setSelectedOption] = useState(null);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const toggleSwitch = () => setIsDarkMode(previousState => !previousState);
 
   const options = [
-    {name: 'Notification'},
-    {name:'Dark Mode'},
-    {name: 'Rate App'},
-    {name: 'Share App'},
-    {name: 'Privacy Policy', navigateTo: 'PrivacyPolicy'},
-    {name: 'Terms and Conditions', navigateTo: 'TermsAndConditions'},
-    {name: 'Cookies Policy', navigateTo: 'Cookies'},
-    {name: 'Contact'},
-    {name: 'Feedback'},
+    { name: 'Notification' },
+    { name: 'Dark Mode' },
+    { name: 'Rate App' },
+    { name: 'Share App' },
+    { name: 'Privacy Policy', navigateTo: 'PrivacyPolicy' },
+    { name: 'Terms and Conditions', navigateTo: 'TermsAndConditions' },
+    { name: 'Cookies Policy', navigateTo: 'Cookies' },
+    { name: 'Contact' },
+    { name: 'Feedback' },
   ];
+
+  const handleLogout = () => {
+    AsyncStorage.setItem('userData', "nan");
+    navigation.navigate('SplashScreen');
+  }
 
   return (
     <ScrollView>
@@ -54,9 +60,8 @@ export default function Main({navigation}) {
                 navigation.navigate(option.navigateTo);
               }
             }}
-            className={`p-3 rounded ${
-              selectedOption === option.name ? 'bg-[#EDEEF3]' : ''
-            }`}>
+            className={`p-3 rounded ${selectedOption === option.name ? 'bg-[#EDEEF3]' : ''
+              }`}>
             {index != 1 && (
               <Text className="text-black text-2xl">{option.name}</Text>
             )}
@@ -64,7 +69,7 @@ export default function Main({navigation}) {
               <View className="flex flex-row justify-between">
                 <Text className="text-black text-2xl">{option.name}</Text>
                 <Switch
-                  trackColor={{false: '#C2C2C2', true: '#81b0ff'}}
+                  trackColor={{ false: '#C2C2C2', true: '#81b0ff' }}
                   thumbColor={isDarkMode ? '#f5dd4b' : '#f4f3f4'}
                   onValueChange={toggleSwitch}
                   value={isDarkMode}
@@ -73,6 +78,15 @@ export default function Main({navigation}) {
             )}
           </TouchableOpacity>
         ))}
+        <TouchableOpacity
+          onPress={() => {
+            handleLogout();
+          }}
+          className={`p-3 rounded`}>
+          <View className="flex flex-row justify-between">
+            <Text className="text-black text-2xl">Logout</Text>
+          </View>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );

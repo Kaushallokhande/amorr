@@ -31,7 +31,7 @@ const MatchPage = ({ navigation }: any) => {
           'POST',
         )
 
-        console.log(data, "partners")
+        console.log(data, "partnerwa")
         // console.log('API response:', data)
 
         if (data) {
