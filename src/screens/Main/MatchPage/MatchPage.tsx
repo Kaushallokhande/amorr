@@ -65,10 +65,10 @@ const MatchPage = ({ navigation }: any) => {
       <TopBar profileImg={userIcon} /> 
       <ScrollView>
         {error ? (
-          <Text>{error}</Text>
+          <Text className='text-defaultText'>{error}</Text>
         ) : (
           partners.length === 0 ? (
-            <Text>No matching profiles found.</Text>
+            <Text className='text-defaultText'>No matching profiles found.</Text>
           ) : (
             partners.map((partner: any, index: any) => (
               <View key={index} className={`${partners.length > 1 && 'mb-[20px]'}`}>
