@@ -235,7 +235,7 @@ export default function ProfileCard({ partn }: any) {
 const styles = StyleSheet.create({
   cardContainer: {
     width: '95%',
-    height: '45vh',
+    height: '40%',
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',
