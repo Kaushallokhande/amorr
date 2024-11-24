@@ -35,12 +35,17 @@ export default function ProfileCard({ partn }: any) {
       // }
       console.log(partn)
       try {
-        const response = await callApi(`/profile/fetch/id`, { profileID: partn }, 'POST')
+        const response = await callApi(
+          '/profile/fetch/id',
+          {profileID: partn},
+          'POST',
+        );
         if (response?.statusCode === 200) {
           setPartner(response?.data);
           console.log(partner, "partner")
         }
       } catch (error) {
+        
         console.error('Error making API request:', error);
         throw error;
       }
@@ -235,7 +240,7 @@ export default function ProfileCard({ partn }: any) {
 const styles = StyleSheet.create({
   cardContainer: {
     width: '95%',
-    height: '40%',
+    height: '45vh',
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',
