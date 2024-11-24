@@ -38,7 +38,7 @@ export default function ChatsPage({ navigation }: any) {
           const pendingPayload = { profileId: user.profileID, status: "pending" };
           const pendingResponse = await callApi(`/swipe/get_matches_by_status`, pendingPayload, 'POST');
           if (pendingResponse?.statusCode === 200) {
-            console.log("user match requests:", pendingResponse.data);
+            console.log("user match requests:", pendingResponse.data)
             setRequests(pendingResponse.data);
           }
   
@@ -59,10 +59,6 @@ export default function ChatsPage({ navigation }: any) {
     fetchData();
   }, []);
   
-  
-
-
-
   const [stories, setStories] = useState<any>([
     {
       userName: 'Ananya Pandey',
