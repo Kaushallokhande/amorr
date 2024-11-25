@@ -41,9 +41,8 @@ const SplashScreen = ({ navigation }: any) => {
   useEffect(() => {
     const checkUserStatus = async () => {
       const user = await getCurUser();
-      console.log(user);
       const timeout = setTimeout(() => {
-        if (user !== "nan") {
+        if (user !== 'nan') {
           navigation.replace('MainStack');
         } else {
           navigation.replace('AuthStack');
@@ -63,7 +62,7 @@ const SplashScreen = ({ navigation }: any) => {
             key={index}
             source={imageSource}
             className="m-3 mt-0"
-            style={{ transform: [{ translateY: animatedValues[index] }] }}
+            style={{transform: [{translateY: animatedValues[index]}]}}
           />
         ))}
       </View>

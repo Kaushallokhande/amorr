@@ -35,7 +35,7 @@ export default function ProfilePhoto({
       } else {
         const uri = Response.assets[0] || AyushProfile; // Get the image URI
         setFinalData({...finalData, profilePic: uri});
-        console.log(finalData);
+        console.log(finalData.profilePic);
       }
     });
   };

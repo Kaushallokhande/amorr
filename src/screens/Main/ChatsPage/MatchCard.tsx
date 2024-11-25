@@ -1,48 +1,30 @@
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import React, { useEffect } from 'react';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
+import React, {useEffect} from 'react';
 import callApi from '../../../util/api';
 import userIcon from '../../../../assets/userIcon.jpeg';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
-export default function MatchCard({ index, match }: any) {
-    const navigation = useNavigation();
-    const [curProfile, setCurProfile] = React.useState<any>({});
+export default function MatchCard({index, match}: any) {
+  const navigation = useNavigation();
+  const [curProfile, setCurProfile] = React.useState<any>({});
 
-    useEffect(() => {
-        const fetchProfile = async () => { 
-            try {
-                const response = await callApi(`/profile/fetch/id`, { profileID: match?.senderID }, 'POST');
-                if (response?.statusCode === 200) {
-                    setCurProfile(response.data);
-                }
-            } catch (error) {
-                console.error('Error making API request:', error, "h");
-            }
-        };
-        fetchProfile();
-    }, [match?.senderID]);
-
-    const getRelativeTime = (dateTimeString: string) => {
-        const date = new Date(dateTimeString);
-        const today = new Date();
-        const yesterday = new Date(today);
-        yesterday.setDate(yesterday.getDate() - 1);
-
-        if (date.toDateString() === today.toDateString()) {
-            return date.toLocaleTimeString('en-US', {
-                hour: '2-digit',
-                minute: '2-digit',
-            });
-        } else if (date.toDateString() === yesterday.toDateString()) {
-            return 'Yesterday';
-        } else {
-            return `${date.toLocaleString('default', {
-                month: '2-digit',
-            })}/${date.toLocaleString('default', {
-                day: '2-digit',
-            })}/${date.getFullYear()}`;
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await callApi(
+          `/profile/fetch/id`,
+          {profileID: match?.senderID},
+          'POST',
+        );
+        if (response?.statusCode === 200) {
+          setCurProfile(response.data);
         }
+      } catch (error) {
+        console.error('Error making API request:', error, 'h');
+      }
     };
+    fetchProfile();
+  }, [match?.senderID]);
 
     return (
         <TouchableOpacity
