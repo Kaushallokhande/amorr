@@ -29,8 +29,10 @@ export default function InputForm({ navigation, route }: any) {
     gender: '',
     lookingFor: '',
     height: '',
+    location: {},
     bio: '',
     relationshipPreference: '',
+    edu: ''
   });
   const [currentStep, setCurrentStep] = useState(0);
   const handleSubmit = async () => {
@@ -43,10 +45,12 @@ export default function InputForm({ navigation, route }: any) {
       height,
       bio,
       relationshipPreference,
+      edu,
+      location
     } = formData;
 
     // Basic validation
-    if (!userID || !dob || !gender || !lookingFor || !height || !bio || !relationshipPreference) {
+    if (!userID || !dob || !gender || !lookingFor || !height || !bio || !relationshipPreference|| !edu) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
@@ -116,16 +120,16 @@ export default function InputForm({ navigation, route }: any) {
         setText={(value: any) => handleInputChange('bio', value)}
       />,
     },
-    // 5: {
-    //   Header: 'Your Location',
-    //   Description: 'Share your location to help find nearby matches.',
-    //   image: LocationImage,
-    //   inputForm: <LocationSelector
-    //     location={formData.location}
-    //     setLocation={(value: any) => handleInputChange('location', value)}
-    //   />,
-    // },
     5: {
+      Header: 'Your Location',
+      Description: 'Share your location to help find nearby matches.',
+      image: LocationImage,
+      inputForm: <LocationSelector
+        location={formData.location}
+        setLocation={(value: any) => handleInputChange('location', value)}
+      />,
+    },
+    6: {
       Header: 'Your Relationship Preference',
       Description: "Choose the type of connection you're looking for.",
       image: RelationShipPreferenceImage,
@@ -138,12 +142,15 @@ export default function InputForm({ navigation, route }: any) {
         />
       ),
     },
-    // 6: {
-    //   Header: 'Tell us about Your Education',
-    //   Description: 'Share your location to help find nearby matches.',
-    //   image: LocationImage,
-    //   inputForm: null,
-    // },
+    7: {
+      Header: 'Tell us about Your Education',
+      Description: 'Share your location to help find nearby matches.',
+      image: LocationImage,
+      inputForm: <Textarea
+        text={formData.edu}
+        setText={(value: any) => handleInputChange('edu', value)}
+      />,
+    },
   };
 
   // Handle form input updates
@@ -172,8 +179,8 @@ export default function InputForm({ navigation, route }: any) {
   // Submit form data
   const submitForm = async () => {
     console.log('Final form data:', formData);
-    try{
-      const response = await callApi('/profile/update', formData, 'POST'); 
+    try {
+      const response = await callApi('/profile/update', formData, 'POST');
       console.log(response);
       if (response.statusCode === 200) {
         console.log('User updated successfully');

@@ -5,52 +5,108 @@ import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SInfo from "react-native-sensitive-info";
 
 export default function LoginForm({ navigation }: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
 
+
+  const sendOtp = async (userEmail: any) => {
+    try {
+      const response = await callApi('/auth/send-email-otp', { email: userEmail }, 'POST');
+      if (response.status === 200) {
+        console.log('OTP sent successfully');
+      } else {
+        Alert.alert('Error', response.message || 'Failed to send OTP');
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to send OTP. Please try again later.');
+    }
+  };
+
+  // const handleLogin = async () => {
+  //   console.log('login init');
+  //   const { email, password } = form;
+  //   console.log(email);
+  //   console.log(password);
+  //   if (!email || (!loginWOtp && !password)) {
+  //     Alert.alert('Error', 'All fields are required!');
+  //     return;
+  //   }
+  //   console.log("fields checked")
+
+  //   try {
+  //     console.log("before callApi")
+  //     const result = await callApi('/auth/login', { email, password }, 'POST');
+  //     console.log("api called: " + JSON.stringify(result))
+  //     if (result.statusCode === 200) {
+  //       console.log("200");
+  //       AsyncStorage.setItem('userData', JSON.stringify(result.data));
+
+  //       if (!result.data?.isEmailVerified) {
+  //         sendOtp(email);
+  //         navigation.navigate('Otp');
+  //       } else {
+  //         console.log("after setItem")
+  //         console.log(result);
+  //         console.log(result);
+
+  //         navigation.navigate('MainStack');
+  //       }
+  //     } else {
+  //       console.log(result.message)
+  //       Alert.alert('Error', result.message || 'Something went wrong');
+  //     }
+  //   } catch (error) {
+  //     console.log("error catched " + error)
+  //     console.error(error);
+  //     Alert.alert('Error', 'Failed to login. Please try again later.');
+  //   }
+  // };
+
   const handleLogin = async () => {
-    console.log('login init');
     const { email, password } = form;
-    console.log(email);
-    console.log(password);
+
     if (!email || (!loginWOtp && !password)) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
-    console.log("fields checked")
 
     try {
-      console.log("before callApi")
       const result = await callApi('/auth/login', { email, password }, 'POST');
-      console.log("api called: " + JSON.stringify(result))
       if (result.statusCode === 200) {
-        console.log("200");
+        AsyncStorage.setItem('userData', JSON.stringify(result.data));
 
-        if (!result.data.isEmailVerified) {
-          await callApi('/auth/send-email-otp', { email }, 'POST');
+        if (!result.data?.isEmailVerified) {
+          sendOtp(email);
           navigation.navigate('Otp');
         } else {
-          AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          const userID = result.data._id;
+          console.log(userID, "userID");
+          const profileResponse = await callApi('/profile/fetch/id', { profileID: userID }, 'POST');
+          console.log(profileResponse);
 
-          console.log("after setItem")
-          console.log(result);
-          console.log(result);
+          if (profileResponse.statusCode === 200) {
+            const profile = profileResponse.data;
 
-          navigation.navigate('MainStack');
+            if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor) {
+              navigation.navigate('SetupInit');
+            } else {
+              navigation.navigate('MainStack');
+            }
+          } else {
+            Alert.alert('Error', 'Failed to fetch profile details.');
+          }
         }
       } else {
-        console.log(result.message)
         Alert.alert('Error', result.message || 'Something went wrong');
       }
     } catch (error) {
-      console.log("error catched " + error)
-      console.error(error);
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }
   };
+
 
   return (
     <ScrollView className="flex-1">

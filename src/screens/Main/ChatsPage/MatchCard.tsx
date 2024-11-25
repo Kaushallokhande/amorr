@@ -58,6 +58,9 @@ export default function MatchCard({ index, match }: any) {
                     <Text className="text-defaultText text-[18px] font-[500]">
                         {curProfile?.userName || "no name"}
                     </Text>
+                    <Text className="text-defaultText text-[14px] font-[500]">
+                        New Match
+                    </Text>
                     {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
                 </View>
             </View>

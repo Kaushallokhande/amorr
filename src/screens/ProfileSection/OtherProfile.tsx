@@ -15,6 +15,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BlurView } from '@react-native-community/blur';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
+import { useNavigation } from '@react-navigation/native';
 
 export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
   const { profileId } = route.params;
@@ -26,6 +27,8 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
   const [curProfile, setCurProfile] = useState({});
 
   const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
+
+  const navigation = useNavigation();
 
   useEffect(() => {
     setUser(getCurUser());
@@ -121,6 +124,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
         if (result.data.message === "matched") {
           createOrGetChat();
         }
+        navigation.navigate("HomeMatchPage");
       }
     } catch (error) {
       console.error('Error liking profile:', error);

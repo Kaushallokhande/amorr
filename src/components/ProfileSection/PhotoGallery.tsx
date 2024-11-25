@@ -33,7 +33,7 @@ export default function PhotoGallery({
   };
   //ph=Arrays of photo pr->Arrays of promts and answer and bgpr->background color of prompts and answer as it's different for recciver and sender
   return (
-    <View className="mb-4 mx-3 p-2">
+    <View className="my-4 mx-3 p-2">
       <View className="relative">
         {ph  && PersonalUserPhotos>=3 &&  (
           <Image
