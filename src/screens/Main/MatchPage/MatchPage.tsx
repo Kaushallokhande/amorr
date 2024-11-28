@@ -18,7 +18,7 @@ const MatchPage = ({ navigation }: any) => {
       try {
         const user = await getCurUser();
 
-        if (!user?._id) {
+        if (!user) {
           setError('User ID not found.');
           return;
         }
@@ -56,9 +56,9 @@ const MatchPage = ({ navigation }: any) => {
     fetchPartners()
   }, []);
 
-  useEffect(() => {
-    AsyncStorage.setItem('userData', "nan");
-  }, []);
+  // useEffect(() => {
+  //   AsyncStorage.setItem('userData', "nan");
+  // }, []);
 
   return (
     <View className="flex-1">
