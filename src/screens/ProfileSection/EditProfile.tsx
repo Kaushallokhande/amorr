@@ -63,7 +63,7 @@ export default function EditProfile() {
     setTemp({field: field, options: options});
     setStatus(true);
   }, []);
-
+  console.log(finalData.profilePic);
   const FinalSave = async () => {
     console.log(finalData);
     try {

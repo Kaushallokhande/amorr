@@ -6,16 +6,16 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 
 
 export default function BirthDatePage({ formData, setFormData }: any) {
-  const [birthDate, setBirthDate] = useState(new Date());
+  const [birthDate, setBirthDate] = useState<any>();
   const [showPicker, setShowPicker] = useState(false);
- 
+
   const onDateChange = (event: any, selectedDate: any) => {
     const currentDate = selectedDate || birthDate;
     setShowPicker(false);
     setBirthDate(currentDate);
-    setFormData({...formData, dob: currentDate});
+    setFormData({ ...formData, dob: currentDate });
   };
- 
+
   const resetHandler = () => {
     setBirthDate(new Date());
   };
@@ -30,7 +30,7 @@ export default function BirthDatePage({ formData, setFormData }: any) {
 
       <View className="px-[30px]">
         <TouchableOpacity onPress={showDatePicker} className="border-2 border-blueText p-4 rounded-3xl text-center">
-          <Text className="text-defaultText text-center">Select Birthdate</Text>
+          <Text className="text-defaultText text-center">{ birthDate.toLocaleDateString() || "Select Birthdate"}</Text>
         </TouchableOpacity>
 
         {showPicker && (
@@ -65,7 +65,7 @@ export default function BirthDatePage({ formData, setFormData }: any) {
         />
       </TouchableOpacity> */}
       {/* <View className="mt-[90px] p-4 w-full"> */}
-        {/* <TouchableOpacity
+      {/* <TouchableOpacity
           className="shadow w-full"
           style={{
             shadowColor: '#7A00E640',
@@ -85,7 +85,7 @@ export default function BirthDatePage({ formData, setFormData }: any) {
             </Text>
           </LinearGradient>
         </TouchableOpacity> */}
-        {/* <AuthButton navigation={navigation} btnLabel="Continue" navTo={'Gender'} />
+      {/* <AuthButton navigation={navigation} btnLabel="Continue" navTo={'Gender'} />
       </View> */}
 
     </ScrollView >

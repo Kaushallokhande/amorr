@@ -16,12 +16,20 @@ const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 type ProfileCardScreenNavigationProp = StackNavigationProp<RootStackParamList, 'ProfileCard'>;
 type OtherProfileScreenNavigationProp = StackNavigationProp<RootStackParamList, 'OtherProfile'>;
 
-export default function ProfileCard({ partn }: any) {
+export default function ProfileCard({ key, partn }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
   const [curUser, setCurUser] = useState(getCurUser())
   const [popupText, setPopupText] = useState('');
+  const [cardHt, setCardHt] = useState(77);
+
+  useEffect(() => {
+    if (cardHt === 77)
+      setCardHt(76);
+    else
+      setCardHt(77);
+  }, []);
 
   const position = useRef(new Animated.ValueXY()).current;
 
@@ -35,12 +43,17 @@ export default function ProfileCard({ partn }: any) {
       // }
       console.log(partn)
       try {
-        const response = await callApi(`/profile/fetch/id`, { profileID: partn }, 'POST')
+        const response = await callApi(
+          '/profile/fetch/id',
+          {profileID: partn},
+          'POST',
+        );
         if (response?.statusCode === 200) {
           setPartner(response?.data);
           console.log(partner, "partner")
         }
       } catch (error) {
+        
         console.error('Error making API request:', error);
         throw error;
       }
@@ -173,8 +186,10 @@ export default function ProfileCard({ partn }: any) {
     navigation.navigate('OtherProfile', { profileId: partner?._id });
   };
 
+
+
   return (
-    <View>
+    <View key={key} className="mb-6">
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -185,13 +200,13 @@ export default function ProfileCard({ partn }: any) {
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}
         >
-          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className="flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[76vh] relative">
+          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
             <ImageBackground className="w-full h-full" source={partner?.userPhotos[curImg] || defaultProfile} resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
-                      key={index} 
+                      key={index}
                       className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
                       style={{ width: `${100 / Math.min(partner.userPhotos.length, 6) - 2}%` }}
                     ></View>
@@ -235,7 +250,6 @@ export default function ProfileCard({ partn }: any) {
 const styles = StyleSheet.create({
   cardContainer: {
     width: '95%',
-    height: '45vh',
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',

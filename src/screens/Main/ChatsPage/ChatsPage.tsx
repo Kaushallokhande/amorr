@@ -38,7 +38,7 @@ export default function ChatsPage({ navigation }: any) {
           const pendingPayload = { profileId: user.profileID, status: "pending" };
           const pendingResponse = await callApi(`/swipe/get_matches_by_status`, pendingPayload, 'POST');
           if (pendingResponse?.statusCode === 200) {
-            console.log("user match requests:", pendingResponse.data);
+            console.log("user match requests:", pendingResponse.data)
             setRequests(pendingResponse.data);
           }
   
@@ -59,10 +59,6 @@ export default function ChatsPage({ navigation }: any) {
     fetchData();
   }, []);
   
-  
-
-
-
   const [stories, setStories] = useState<any>([
     {
       userName: 'Ananya Pandey',
@@ -113,14 +109,7 @@ export default function ChatsPage({ navigation }: any) {
       viewed: false,
     },
   ]);
-
-  // useEffect(() => {
-  //   const getCurrentUser = () => {
-  //     setCurUser(getCurUser());
-  //   }
-  //   getCurrentUser();
-  // }, []);
-
+  
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -268,9 +257,9 @@ export default function ChatsPage({ navigation }: any) {
             ) : (
               <Text className="text-gray-500 text-center mt-4">No matches yet.</Text>
             )}
+            {/* show chats here */}
           </ScrollView>
         ) : (
-          // Display Requests
           <ScrollView>
             {requests.length > 0 ? (
               requests.map((request: any, index: any) => (
