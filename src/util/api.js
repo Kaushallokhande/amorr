@@ -1,6 +1,6 @@
 async function callApi(route, payload, method) {
   try {
-   const response = await fetch(`http://192.168.14.48:8005/api${route}`, {
+    const response = await fetch(`http://192.168.218.48:8005/api${route}`, {
     //const response = await fetch(`https://backend.amorr.in/api${route}`, {
       method: method,
       headers: {
@@ -8,10 +8,6 @@ async function callApi(route, payload, method) {
       },
       body: payload ? JSON.stringify(payload) : null,
     });
-
-    // if (!response.statusCode === 200) {
-    //     throw new Error(`HTTP error! status: ${response.statusCode}`);
-    // }
     if (!response.ok) {
       // Log and throw a detailed error if the response is not OK
       const errorText = await response.text(); // Get raw response

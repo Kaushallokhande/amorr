@@ -58,11 +58,12 @@ const MatchPage = ({ navigation }: any) => {
   // useEffect(() => {
   //   AsyncStorage.setItem('userData', "nan");
   // }, []);
-
+  //console.log(partners.length);
   return (
     <View className="flex-1">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} /> 
+      
       <ScrollView>
         {error ? (
           <Text className='text-defaultText'>{error}</Text>

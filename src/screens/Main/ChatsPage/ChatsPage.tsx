@@ -1,19 +1,19 @@
-import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import {View, Text, Image, TouchableOpacity, TextInput} from 'react-native';
+import React, {useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
 import addStory from '../../../../assets/addStory.png';
-import { ScrollView } from 'react-native';
+import {ScrollView} from 'react-native';
 import Navbar from '../../../components/Navbar';
-import { getCurUser } from '../../../util/getUser';
-import { isDate, set } from 'date-fns';
+import {getCurUser} from '../../../util/getUser';
+import {isDate, set} from 'date-fns';
 import getProfile from '../../../util/getProfile';
 import callApi from '../../../util/api';
 import RequestCard from './RequestCard';
 import MatchCard from './MatchCard';
 
-export default function ChatsPage({ navigation }: any) {
+export default function ChatsPage({navigation}: any) {
   const [curUser, setCurUser] = useState<any>();
   const [curProfile, setCurProfile] = useState<any>({});
   const [curCoins, setCurCoins] = useState<any>(208);
@@ -27,38 +27,48 @@ export default function ChatsPage({ navigation }: any) {
       setLoading(true);
       try {
         const user = await getCurUser();
-        console.log("curUser:", user);
+        console.log('curUser:', user);
         setCurUser(user);
-  
         if (user && user?.profileID) {
           const profileData = await getProfile(user.profileID);
-          console.log("curProfile:", profileData);
+          console.log('curProfile:', profileData);
           setCurProfile(profileData);
-  
-          const pendingPayload = { profileId: user.profileID, status: "pending" };
-          const pendingResponse = await callApi(`/swipe/get_matches_by_status`, pendingPayload, 'POST');
+
+          const pendingPayload = {profileId: user.profileID, status: 'pending'};
+          const pendingResponse = await callApi(
+            `/swipe/get_matches_by_status`,
+            pendingPayload,
+            'POST',
+          );
           if (pendingResponse?.statusCode === 200) {
-            console.log("user match requests:", pendingResponse.data)
+            console.log('user match requests:', pendingResponse.data);
             setRequests(pendingResponse.data);
           }
-  
-          const acceptedPayload = { profileId: user.profileID, status: "accepted" };
-          const acceptedResponse = await callApi(`/swipe/get_matches_by_status`, acceptedPayload, 'POST');
+
+          const acceptedPayload = {
+            profileId: user.profileID,
+            status: 'accepted',
+          };
+          const acceptedResponse = await callApi(
+            `/swipe/get_matches_by_status`,
+            acceptedPayload,
+            'POST',
+          );
           if (acceptedResponse?.statusCode === 200) {
-            console.log("User matches received:", acceptedResponse.data);
+            console.log('User matches received:', acceptedResponse.data);
             setMatches(acceptedResponse.data);
           }
         }
       } catch (error) {
-        console.error("Error in fetching data:", error);
+        console.error('Error in fetching data:', error);
       } finally {
         setLoading(false);
       }
     };
-  
+
     fetchData();
   }, []);
-  
+
   const [stories, setStories] = useState<any>([
     {
       userName: 'Ananya Pandey',
@@ -216,16 +226,18 @@ export default function ChatsPage({ navigation }: any) {
         </View> */}
         <View className="border-2 border-blueText w-[75%] h-[45px] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
-            className={`absolute h-full w-full flex ${chatsTab ? 'flex-row' : 'flex-row-reverse'
-              }`}>
+            className={`absolute h-full w-full flex ${
+              chatsTab ? 'flex-row' : 'flex-row-reverse'
+            }`}>
             <View className="h-full w-1/2 bg-blueText rounded-xl"></View>
           </View>
           <TouchableOpacity
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(true)}>
             <Text
-              className={`${!chatsTab ? 'text-defaultText' : 'text-white'
-                } text-[16px]`}>
+              className={`${
+                !chatsTab ? 'text-defaultText' : 'text-white'
+              } text-[16px]`}>
               Chats
             </Text>
           </TouchableOpacity>
@@ -233,8 +245,9 @@ export default function ChatsPage({ navigation }: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(false)}>
             <Text
-              className={`${chatsTab ? 'text-defaultText' : 'text-white'
-                } text-[16px]`}>
+              className={`${
+                chatsTab ? 'text-defaultText' : 'text-white'
+              } text-[16px]`}>
               Requests
             </Text>
           </TouchableOpacity>
@@ -262,7 +275,9 @@ export default function ChatsPage({ navigation }: any) {
                 <MatchCard key={index} match={match} navigation={navigation} />
               ))
             ) : (
-              <Text className="text-gray-500 text-center mt-4">No matches yet.</Text>
+              <Text className="text-gray-500 text-center mt-4">
+                No matches yet.
+              </Text>
             )}
           </ScrollView>
         ) : (
@@ -270,10 +285,16 @@ export default function ChatsPage({ navigation }: any) {
           <ScrollView>
             {requests.length > 0 ? (
               requests.map((request: any, index: any) => (
-                <RequestCard key={index} match={request} navigation={navigation} />
+                <RequestCard
+                  key={index}
+                  match={request}
+                  navigation={navigation}
+                />
               ))
             ) : (
-              <Text className="text-gray-500 text-center mt-4">No requests at the moment.</Text>
+              <Text className="text-gray-500 text-center mt-4">
+                No requests at the moment.
+              </Text>
             )}
           </ScrollView>
         )}

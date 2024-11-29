@@ -12,7 +12,7 @@ export default function MatchCard({index, match}: any) {
     const fetchProfile = async () => {
       try {
         const response = await callApi(
-          `/profile/fetch/id`,
+          '/profile/fetch/id',
           {profileID: match?.senderID},
           'POST',
         );
@@ -25,7 +25,8 @@ export default function MatchCard({index, match}: any) {
     };
     fetchProfile();
   }, [match?.senderID]);
-
+  console.log('this is', match?.recieverID);
+  // console.log('This is profile id', currofile);
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -47,10 +48,30 @@ export default function MatchCard({index, match}: any) {
       })}/${date.getFullYear()}`;
     }
   };
-
+  const createChat = async () => {
+    try {
+      const response = await callApi(
+        '/chat/oneOnone',
+        {receiverProfileID: match?.recieverID, userProfileID: match?.senderID},
+        'POST',
+      );
+      if (response?.statusCode === 200) {
+        navigation.navigate('DirectMessagePage', {
+          chatId: response.data._id,
+          senderID: match.senderID,
+          recieverID: match.recieverID,
+          curProfile,
+        });
+      } else {
+        console.error('Error creating or retrieving chat:', response.message);
+      }
+    } catch (error) {
+      console.error('Error calling create-or-get chat API:', error);
+    }
+  };
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('DirectMessagePage')}
+      onPress={createChat}
       key={index}
       className="p-4 flex flex-row items-center justify-between">
       <View className="flex flex-row items-center gap-[10px]">
@@ -66,7 +87,7 @@ export default function MatchCard({index, match}: any) {
         </View>
       </View>
       <View>
-        <Text className={`text-defaultText font-[600]`}>
+        <Text className={'text-defaultText font-[600]'}>
           {getRelativeTime(match?.createdAt)}
         </Text>
       </View>
