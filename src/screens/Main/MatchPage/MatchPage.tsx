@@ -60,31 +60,6 @@ const MatchPage = ({ navigation }: any) => {
   // }, []);
 
   return (
-<<<<<<< HEAD
-//     <View className="flex-1">
-//       <Navbar navigation={navigation} />
-//       <TopBar profileImg={userIcon} />
-//       <ScrollView>
-//         {error ? (
-//           <Text>{error}</Text>
-//         ) : (
-//           partners.length === 0 ? (
-//             <Text>No matching profiles found.</Text>
-//           ) : (
-//             partners.map((partner: any, index: any) => (
-//               <View key={index} className={`${partners.length > 1 && 'mb-[20px]'}`}>
-//                 {partner ? (
-//                   <ProfileCard partn={partner?.match} />
-//                 ) : (
-//                   <Text>Invalid partner data.</Text>
-//                 )}
-//               </View>
-//             ))
-//           )
-//         )}
-//       </ScrollView>
-//     </View>
-=======
     <View className="flex-1">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
@@ -102,7 +77,6 @@ const MatchPage = ({ navigation }: any) => {
         )}
       </ScrollView>
     </View>
->>>>>>> e29140d0176975145024a507067fcfa676e186a1
   );
 };
 
