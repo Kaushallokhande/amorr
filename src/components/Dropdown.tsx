@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, FlatList} from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 
 interface DropdownMenuProps {
   items: string[];
@@ -9,7 +9,7 @@ interface DropdownMenuProps {
 
 const DropdownMenu: React.FC<DropdownMenuProps> = ({
   items,
-  placeholder = "What's your education level?",
+  placeholder = "Select your profession",
   onSelect,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,10 +37,11 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({
       {isOpen && (
         <View className="bg-white mt-2 border border-gray-300 rounded-lg">
           <FlatList
+            className="h-[20vh]"
             data={items}
             keyExtractor={(item, index) => index.toString()}
-            scrollEnabled={false}
-            renderItem={({item}) => (
+            scrollEnabled={true}
+            renderItem={({ item }) => (
               <TouchableOpacity
                 className="p-3 hover:bg-gray-100"
                 onPress={() => handleSelect(item)}>

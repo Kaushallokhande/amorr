@@ -201,9 +201,9 @@ export default function ProfileCard({ key, partn }: any) {
   return (
     <View key={key} className="mb-6">
       {popupText ? (
-        <View style={styles.popupContainer}>
+        <View style={styles.popupContainer}> 
           <Text style={styles.popupText}>{popupText}</Text>
-        </View>
+        </View> 
       ) : null}
       {partner && (
         <Animated.View

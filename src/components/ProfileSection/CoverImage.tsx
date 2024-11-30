@@ -37,7 +37,7 @@ export default function ({coverImage,editable, finalData, setFinalData}: any) {
     <View className="h-80 w-[100vw]">
       {/* Cover Image */}
       <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
-        <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-t-2xl"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />
+        <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-none"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />
       </TouchableOpacity>
      {/* SVG Wave */}
       <Svg

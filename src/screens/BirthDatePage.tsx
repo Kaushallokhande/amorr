@@ -6,7 +6,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 
 
 export default function BirthDatePage({ formData, setFormData }: any) {
-  const [birthDate, setBirthDate] = useState<any>();
+  const [birthDate, setBirthDate] = useState<any>(new Date());
   const [showPicker, setShowPicker] = useState(false);
 
   const onDateChange = (event: any, selectedDate: any) => {
@@ -30,7 +30,7 @@ export default function BirthDatePage({ formData, setFormData }: any) {
 
       <View className="px-[30px]">
         <TouchableOpacity onPress={showDatePicker} className="border-2 border-blueText p-4 rounded-3xl text-center">
-          <Text className="text-defaultText text-center">{ birthDate.toLocaleDateString() || "Select Birthdate"}</Text>
+          <Text className="text-defaultText text-center">{ birthDate?.toLocaleDateString() || "Select Birthdate"}</Text>
         </TouchableOpacity>
 
         {showPicker && (

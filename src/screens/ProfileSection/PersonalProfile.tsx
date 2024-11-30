@@ -238,7 +238,7 @@ export default function PersonalProfile() {
       </View>
 
       {/* Photo Gallery */}
-      {profile.questions?.map((item, index) => (
+      {profile.questions?.map((item: any, index: any) => (
         <PhotoGallery
           PartnerProfile={false}
           key={index}
@@ -249,7 +249,7 @@ export default function PersonalProfile() {
 
       {/* Add Photo Button */}
       {profile.userPhotos?.length < 3 && (
-        <View className="m-5 relative">
+        <View className="m-5 my-8 relative">
           <TouchableOpacity
             className="w-full h-[280px] bg-inputBg2 flex items-center justify-center border-dashed border-2 border-gray-500"
             style={{ borderRadius: 15 }}>

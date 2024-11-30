@@ -56,7 +56,8 @@ const MatchPage = ({ navigation }: any) => {
   }, []);
 
   // useEffect(() => {
-  //   AsyncStorage.setItem('userData', "nan");
+  //   // AsyncStorage.setItem('userData', "nan");
+  //   AsyncStorage.clear();
   // }, []);
   //console.log(partners.length);
   return (

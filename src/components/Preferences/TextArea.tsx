@@ -8,7 +8,7 @@ export default function TextArea({text, setText}: any) {
         className="rounded-lg border border-violet-600 text-defaultText px-4"
         onChangeText={value => setText(value)}
         value={text}
-        placeholder="Write something about yourself"
+        placeholder="Write here"
         placeholderTextColor="black"
       />
     </SafeAreaView>
