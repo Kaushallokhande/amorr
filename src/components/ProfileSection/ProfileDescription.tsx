@@ -35,13 +35,13 @@ export default function ProfileDescription({
     <View>
       <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          {userr?.username || user?.userName}
+          {userr?.username || user?.userName || user?.username}
         </Text>
         <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
       </View>
 
       <Text className="text-center pt-1 text-defaultText">
-        {user.location}
+        {user?.city}
       </Text>
 
       <View className="m-2 p-1">

@@ -78,7 +78,7 @@ export default function MultipleInterests({ navigation }: any) {
                 </View>
             </ScrollView>
             <View className="w-[95%] mx-auto p-4">
-                <AuthButton btnLabel="Next" navTo="YourBestShots" navigation={navigation} />
+                <AuthButton btnLabel="Next" navTo="MainStack" navigation={navigation} />
             </View>
         </View>
     )

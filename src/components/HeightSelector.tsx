@@ -98,7 +98,7 @@ export default function HeightSelector({ navigation, selectedHeight, setSelected
             selectedValue={selectedHeight}
             style={{ width: 200, color: '#666' }}
             onValueChange={(itemValue) => {
-              setSelectedHeight(itemValue);
+              setSelectedHeight(heightCm);
               convertToCm(itemValue);
             }}
           >

@@ -23,8 +23,9 @@ export default function Main({ navigation }: any) {
   ];
 
   const handleLogout = () => {
+    AsyncStorage.clear();
     AsyncStorage.setItem('userData', "nan");
-    navigation.navigate('SplashScreen');
+    navigation.replace('SplashScreen');
   }
 
   return (
@@ -63,11 +64,11 @@ export default function Main({ navigation }: any) {
             className={`p-3 rounded ${selectedOption === option.name ? 'bg-[#EDEEF3]' : ''
               }`}>
             {index != 1 && (
-              <Text className="text-black text-md">{option.name}</Text>
+              <Text className="text-black text-xl">{option.name}</Text>
             )}
             {index == 1 && (
               <View className="flex flex-row justify-between">
-                <Text className="text-black text-2xl">{option.name}</Text>
+                <Text className="text-black text-xl">{option.name}</Text>
                 <Switch
                   trackColor={{ false: '#C2C2C2', true: '#81b0ff' }}
                   thumbColor={isDarkMode ? '#f5dd4b' : '#f4f3f4'}
@@ -84,7 +85,7 @@ export default function Main({ navigation }: any) {
           }}
           className={`p-3 rounded`}>
           <View className="flex flex-row justify-between">
-            <Text className="text-black text-2xl">Logout</Text>
+            <Text className="text-black text-xl">Logout</Text>
           </View>
         </TouchableOpacity>
       </View>

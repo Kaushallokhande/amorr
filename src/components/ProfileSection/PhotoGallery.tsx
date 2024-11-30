@@ -35,7 +35,7 @@ export default function PhotoGallery({
   return (
     <View className="my-4 mx-3 p-2">
       <View className="relative">
-        {ph  && PersonalUserPhotos>=3 &&  (
+        {ph && PersonalUserPhotos >= 3 && (
           <Image
             className=" w-[100%] mb-5  rounded-lg"
             source={ph}
@@ -43,11 +43,11 @@ export default function PhotoGallery({
             resizeMode="cover" // Cover the area
           />
         )}
-        {ph&&PersonalUserPhotos<3&&key>0&&(
-          <BlurredImagePlaceholder uri={ph}/>  
+        {ph && PersonalUserPhotos < 3 && key > 0 && (
+          <BlurredImagePlaceholder uri={ph} />
         )}
-        
-        {ph !== null && PersonalUserPhotos>=3 && PartnerProfile && (
+
+        {ph !== null && PersonalUserPhotos >= 3 && PartnerProfile && (
           <Image
             className=" w-90 h-90 mb-5  rounded-full absolute bottom-2 left-2"
             source={Like}

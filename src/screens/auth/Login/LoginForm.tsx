@@ -82,15 +82,15 @@ export default function LoginForm({ navigation }: any) {
           sendOtp(email);
           navigation.navigate('Otp');
         } else {
-          const userID = result.data._id;
+          const userID = result.data.profileID;
           console.log(userID, "userID");
           const profileResponse = await callApi('/profile/fetch/id', { profileID: userID }, 'POST');
-          console.log(profileResponse);
+          console.log(profileResponse, "profile");
 
           if (profileResponse.statusCode === 200) {
             const profile = profileResponse.data;
 
-            if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor) {
+            if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
               navigation.navigate('SetupInit');
             } else {
               navigation.navigate('MainStack');
