@@ -1,21 +1,40 @@
-import React from 'react';
-import {View} from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
-import {Progressbar} from 'react-native-paper';
+import React from "react";
+import { View } from "react-native";
+import Svg, { Circle } from "react-native-svg";
 
-export default function ProgressBar({progress}) {
+export default function ProgressBar({ progress = 75 }) {
+  const strokeWidth = 10; // Thickness of the circular border
+  const radius = 30; // Radius of the circle
+  const circumference = 2 * Math.PI * radius; // Total circumference of the circle
+  const progressStroke = (progress / 100) * circumference; // Stroke length for the progress
+
   return (
-    <View>
-      <LinearGradient
-        colors={['#994ECC', '#5108C4']}
-        start={{x: 0, y: 0}}
-        end={{x: 1, y: 0}}
-        style={{flex: 1}}>
-        <ProgressBar
-          progress={20}
-          className="h-3"
+    <View className="flex justify-center items-center bg-gray-100">
+      <Svg width={100} height={100} viewBox="0 0 120 120">
+        {/* Background Circle */}
+        <Circle
+          cx="60"
+          cy="60"
+          r={radius}
+          stroke="#d1d5db" // Light gray for background
+          strokeWidth={strokeWidth}
+          fill="none"
         />
-      </LinearGradient>
+        {/* Progress Circle */}
+        <Circle
+          cx="60"
+          cy="60"
+          r={radius}
+          stroke="#7c3aed" // Purple color
+          strokeWidth={strokeWidth}
+          strokeDasharray={`${circumference} ${circumference}`}
+          strokeDashoffset={circumference - progressStroke} // Dynamic offset for progress
+          strokeLinecap="round"
+          fill="none"
+          rotation="-90"
+          origin="60, 60"
+        />
+      </Svg>
     </View>
   );
 }

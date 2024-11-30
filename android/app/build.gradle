@@ -35,7 +35,7 @@ react {
 }
 
 // ProGuard setting for release builds
-def enableProguardInReleaseBuilds = false
+def enableProguardInReleaseBuilds = true
 
 // Set JSC flavor if Hermes is disabled
 def jscFlavor = 'org.webkit:android-jsc:+'
@@ -80,6 +80,7 @@ android {
         release {
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources true
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }

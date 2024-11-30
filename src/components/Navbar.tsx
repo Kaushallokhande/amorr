@@ -32,7 +32,7 @@ const Navbar = ({navigation} : any) => {
                         <Image className="" source={vibesIcon} />
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('TaskOverview')}>
                     <Text className="text-defaultText h-full pt-[50%]">
                         <Image className="" source={premiumIcon} />
                     </Text>

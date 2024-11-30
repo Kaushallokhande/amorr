@@ -30,6 +30,9 @@ import PersonalProfile from '../screens/ProfileSection/PersonalProfile';
 import EditProfile from '../screens/ProfileSection/EditProfile';
 import PhotoGallery from '../components/ProfileSection/PhotoGallery';
 import OtherProfile from '../screens/ProfileSection/OtherProfile';
+import TodayTask        from '../screens/Tasks/TodayTask';
+import TaskOverview    from '../screens/Tasks/TaskOverview';
+import GamePage from '../screens/Tasks/GamePage';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
@@ -60,13 +63,13 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="Settings" component={Settings} />
     <MainStack.Screen name="Cookies" component={Cookies} />
     <MainStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
-    <MainStack.Screen
-      name="TermsAndConditions"
-      component={TermsAndConditions}
-    />
+    <MainStack.Screen name="TermsAndConditions" component={TermsAndConditions} />
     <MainStack.Screen name="PersonalProfile" component={PersonalProfile} />
     <MainStack.Screen name="EditProfile" component={EditProfile} />
     <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
     <MainStack.Screen name="OtherProfile" component={OtherProfile} />
+    <MainStack.Screen name="TaskOverview" component={TaskOverview} />
+    <MainStack.Screen name="TodayTask" component={TodayTask} />
+    <MainStack.Screen name="GamePage" component={GamePage} />
   </MainStack.Navigator>
 );

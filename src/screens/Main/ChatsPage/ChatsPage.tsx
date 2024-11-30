@@ -119,14 +119,7 @@ export default function ChatsPage({navigation}: any) {
       viewed: false,
     },
   ]);
-
-  // useEffect(() => {
-  //   const getCurrentUser = () => {
-  //     setCurUser(getCurUser());
-  //   }
-  //   getCurrentUser();
-  // }, []);
-
+  
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -279,9 +272,9 @@ export default function ChatsPage({navigation}: any) {
                 No matches yet.
               </Text>
             )}
+            {/* show chats here */}
           </ScrollView>
         ) : (
-          // Display Requests
           <ScrollView>
             {requests.length > 0 ? (
               requests.map((request: any, index: any) => (

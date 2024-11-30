@@ -35,7 +35,7 @@ export default function ProfileDescription({
     <View>
       <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          {userr?.username}
+          {userr?.username || user?.userName}
         </Text>
         <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
       </View>

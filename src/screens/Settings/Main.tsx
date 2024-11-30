@@ -63,7 +63,7 @@ export default function Main({ navigation }: any) {
             className={`p-3 rounded ${selectedOption === option.name ? 'bg-[#EDEEF3]' : ''
               }`}>
             {index != 1 && (
-              <Text className="text-black text-2xl">{option.name}</Text>
+              <Text className="text-black text-md">{option.name}</Text>
             )}
             {index == 1 && (
               <View className="flex flex-row justify-between">

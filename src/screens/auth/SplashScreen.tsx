@@ -42,7 +42,7 @@ const SplashScreen = ({ navigation }: any) => {
     const checkUserStatus = async () => {
       const user = await getCurUser();
       const timeout = setTimeout(() => {
-        if (user !== 'nan') {
+        if (user !== 'nan' || !user) {
           navigation.replace('MainStack');
         } else {
           navigation.replace('AuthStack');
