@@ -59,7 +59,7 @@ const MatchPage = ({ navigation }: any) => {
   //   // AsyncStorage.setItem('userData', "nan");
   //   AsyncStorage.clear();
   // }, []);
-
+  //console.log(partners.length);
   return (
     <View className="flex-1">
       <Navbar navigation={navigation} />

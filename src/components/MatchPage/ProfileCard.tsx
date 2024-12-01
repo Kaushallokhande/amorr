@@ -1,26 +1,42 @@
-import { View, Text, ImageBackground, TouchableOpacity, Image, Animated, PanResponder, StyleSheet, Dimensions } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
+import {
+  View,
+  Text,
+  ImageBackground,
+  TouchableOpacity,
+  Image,
+  Animated,
+  PanResponder,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
+import React, {useEffect, useState, useRef} from 'react';
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
-import { getCurUser } from '../../util/getUser';
-import { useNavigation } from '@react-navigation/native';
+import {getCurUser} from '../../util/getUser';
+import {useNavigation} from '@react-navigation/native';
 import getProfile from '../../util/getProfile';
 import defaultProfile from '../../../assets/partner1.jpeg';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../navigators/types';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {RootStackParamList} from '../../navigators/types';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const {width: SCREEN_WIDTH} = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
-type ProfileCardScreenNavigationProp = StackNavigationProp<RootStackParamList, 'ProfileCard'>;
-type OtherProfileScreenNavigationProp = StackNavigationProp<RootStackParamList, 'OtherProfile'>;
+type ProfileCardScreenNavigationProp = StackNavigationProp<
+  RootStackParamList,
+  'ProfileCard'
+>;
+type OtherProfileScreenNavigationProp = StackNavigationProp<
+  RootStackParamList,
+  'OtherProfile'
+>;
 
 export default function ProfileCard({ key, partn }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
-  const [curUser, setCurUser] = useState(getCurUser())
+  const [curUser, setCurUser] = useState(getCurUser());
   const [popupText, setPopupText] = useState('');
   const [cardHt, setCardHt] = useState(77);
 
@@ -41,7 +57,7 @@ export default function ProfileCard({ key, partn }: any) {
       // } catch (error) {
       //   console.error('Error fetching partner profile:', error);
       // }
-      console.log(partn)
+      console.log(partn);
       try {
         const response = await callApi(
           '/profile/fetch/id',
@@ -50,10 +66,9 @@ export default function ProfileCard({ key, partn }: any) {
         );
         if (response?.statusCode === 200) {
           setPartner(response?.data);
-          console.log(partner, "partner")
+          console.log(partner, 'partner');
         }
       } catch (error) {
-        
         console.error('Error making API request:', error);
         throw error;
       }
@@ -94,17 +109,12 @@ export default function ProfileCard({ key, partn }: any) {
     return age;
   }
 
-
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: Animated.event(
-        [
-          null,
-          { dx: position.x }
-        ],
-        { useNativeDriver: false }
-      ),
+      onPanResponderMove: Animated.event([null, {dx: position.x}], {
+        useNativeDriver: false,
+      }),
       onPanResponderRelease: (e, gestureState) => {
         if (gestureState.dx > SWIPE_THRESHOLD) {
           // Swiped right
@@ -117,12 +127,12 @@ export default function ProfileCard({ key, partn }: any) {
           resetPosition();
         }
       },
-    })
+    }),
   ).current;
 
   const resetPosition = () => {
     Animated.spring(position, {
-      toValue: { x: 0, y: 0 },
+      toValue: {x: 0, y: 0},
       useNativeDriver: false,
     }).start();
   };
@@ -134,9 +144,9 @@ export default function ProfileCard({ key, partn }: any) {
 
   const likeProfile = async () => {
     showPopup('Liked');
-    console.log(partn)
+    console.log(partn);
     if (!curUser?._j?.profileID || !partn) {
-      console.error("Missing required IDs:", {
+      console.error('Missing required IDs:', {
         profileId: curUser?._j?.profileID,
         targetUserId: partner?._id,
       });
@@ -145,7 +155,7 @@ export default function ProfileCard({ key, partn }: any) {
     const payload = {
       profileID: curUser?._j?.profileID, // Pass the logged-in user's ID here
       targetUserId: partn, // The ID of the profile being liked
-      action: "like"
+      action: 'like',
     };
     try {
       const result = await callApi('/swipe/like_dislike', payload, 'POST');
@@ -167,7 +177,7 @@ export default function ProfileCard({ key, partn }: any) {
     const payload = {
       profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
       targetUserId: partn, // The ID of the profile being disliked
-      action: "dislike"
+      action: 'dislike',
     };
 
     try {
@@ -183,7 +193,7 @@ export default function ProfileCard({ key, partn }: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', { profileId: partner?._id });
+    navigation.navigate('OtherProfile', {profileId: partner?._id});
   };
 
 
@@ -212,7 +222,9 @@ export default function ProfileCard({ key, partn }: any) {
                     ></View>
                   ))}
                 </View>
-                <TouchableOpacity className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]" onPress={likeProfile}>
+                <TouchableOpacity
+                  className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]"
+                  onPress={likeProfile}>
                   <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
                     <Image className="object-contain" source={activityIcon} />
                   </View>
@@ -220,22 +232,36 @@ export default function ProfileCard({ key, partn }: any) {
                 <LinearGradient
                   className="h-[20%]"
                   colors={['#00000095', 'transparent']}
-                  start={{ x: 0, y: 1 }}
-                  end={{ x: 0, y: 0 }}
-                >
-                  <TouchableOpacity className="flex flex-row items-center gap-2 px-3" onPress={navigateToOtherProfile}>
-                    <Image className="w-[60px] h-[60px] rounded-full" source={partner?.profilePic || defaultProfile} />
+                  start={{x: 0, y: 1}}
+                  end={{x: 0, y: 0}}>
+                  <TouchableOpacity
+                    className="flex flex-row items-center gap-2 px-3"
+                    onPress={navigateToOtherProfile}>
+                    <Image
+                      className="w-[60px] h-[60px] rounded-full"
+                      source={partner?.profilePic || defaultProfile}
+                    />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
-                        <Text className="font-bold text-[20px] text-white">{partner?.userName}</Text>
-                        <Text className="text-[12px] text-white">{partner?.location}</Text>
+                        <Text className="font-bold text-[20px] text-white">
+                          {partner?.userName}
+                        </Text>
+                        <Text className="text-[12px] text-white">
+                          {partner?.location}
+                        </Text>
                       </View>
-                      <Text className="font-bold text-[20px] text-white mx-2">|</Text>
-                      <Text className="font-bold text-[20px] text-white">{getAge(partner?.dob)}</Text>
+                      <Text className="font-bold text-[20px] text-white mx-2">
+                        |
+                      </Text>
+                      <Text className="font-bold text-[20px] text-white">
+                        {getAge(partner?.dob)}
+                      </Text>
                     </View>
                   </TouchableOpacity>
                   <View className="px-5 flex flex-col gap-2 mt-2">
-                    <Text className="text-[14px] text-inputBg2">{partner?.bio}</Text>
+                    <Text className="text-[14px] text-inputBg2">
+                      {partner?.bio}
+                    </Text>
                   </View>
                 </LinearGradient>
               </View>

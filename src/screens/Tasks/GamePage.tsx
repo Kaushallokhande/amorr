@@ -21,7 +21,6 @@ const tasksData = [
   { id: '4', title: 'Task 4', description: 'Lorem Ipsum Dolor Sit Amet,Consectetur Adipisicing Elit.' },
   { id: '5', title: 'Task 5', description: 'Lorem Ipsum Dolor Sit Amet,Consectetur Adipisicing Elit.' },
 ];
-
 const GamePage = () => {
   const navigation = useNavigation();
   const [activeTabFlag, setActiveTabFlag] = useState("Games");

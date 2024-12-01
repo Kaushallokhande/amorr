@@ -8,12 +8,7 @@ async function callApi(route, payload, method) {
       },
       body: payload ? JSON.stringify(payload) : null,
     });
-
-    // if (!response.statusCode === 200) {
-    //     throw new Error(`HTTP error! status: ${response.statusCode}`);
-    // }
     if (!response.ok) {
-      // Log and throw a detailed error if the response is not OK
       const errorText = await response.text(); // Get raw response
       console.error(
         `API Error: ${response.status} - ${response.statusText}`,
