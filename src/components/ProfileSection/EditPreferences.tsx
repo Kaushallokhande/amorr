@@ -1,11 +1,10 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {
   View,
   Text,
   Image,
   TouchableOpacity,
   ScrollView,
-  Alert,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -13,9 +12,6 @@ import EditPersonalInfo from './EditPersonalInfo';
 import PhotoPicker from './PhotoPicker';
 import EditPrompts from './EditPrompts';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
-import AyushProfile from '../../../assets/AyushProfile.png';
-import MultipleInterests from '../../screens/auth/register/MultipleInterests';
-
 const EditPreferences = ({
   finalData,
   setFinalData,
@@ -51,12 +47,6 @@ const EditPreferences = ({
     }));
   };
 
-  const handleRemoveLanguage = (languageToRemove: string) => {
-    setFinalData((prevData: {language: any[]}) => ({
-      ...prevData,
-      language: prevData.language.filter(item => item != languageToRemove),
-    }));
-  };
 
   const Preferences = [
     {

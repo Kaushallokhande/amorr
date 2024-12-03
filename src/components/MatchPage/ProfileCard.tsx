@@ -15,7 +15,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
 import {getCurUser} from '../../util/getUser';
 import {useNavigation} from '@react-navigation/native';
-import getProfile from '../../util/getProfile';
 import defaultProfile from '../../../assets/partner1.jpeg';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {RootStackParamList} from '../../navigators/types';
@@ -32,7 +31,7 @@ type OtherProfileScreenNavigationProp = StackNavigationProp<
   'OtherProfile'
 >;
 
-export default function ProfileCard({ key, partn }: any) {
+export default function ProfileCard({key, partn}: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
@@ -41,22 +40,14 @@ export default function ProfileCard({ key, partn }: any) {
   const [cardHt, setCardHt] = useState(77);
 
   useEffect(() => {
-    if (cardHt === 77)
-      setCardHt(76);
-    else
-      setCardHt(77);
+    if (cardHt === 77) setCardHt(76);
+    else setCardHt(77);
   }, []);
 
   const position = useRef(new Animated.ValueXY()).current;
 
   useEffect(() => {
     const getPartnerProfile = async () => {
-      // try {
-      //   const partnerProfile = await getProfile(partn.profileID);
-      //   setPartner(partnerProfile);
-      // } catch (error) {
-      //   console.error('Error fetching partner profile:', error);
-      // }
       console.log(partn);
       try {
         const response = await callApi(
@@ -196,30 +187,39 @@ export default function ProfileCard({ key, partn }: any) {
     navigation.navigate('OtherProfile', {profileId: partner?._id});
   };
 
-
-
   return (
     <View key={key} className="mb-6">
       {popupText ? (
-        <View style={styles.popupContainer}> 
+        <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
-        </View> 
+        </View>
       ) : null}
       {partner && (
         <Animated.View
           {...panResponder.panHandlers}
-          style={[position.getLayout(), styles.cardContainer]}
-        >
-          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
-            <ImageBackground className="w-full h-full" source={partner?.userPhotos[curImg] || defaultProfile} resizeMode="cover">
+          style={[position.getLayout(), styles.cardContainer]}>
+          <View
+            onPress={() =>
+              setCurImg(prev => (prev + 1) % partner.userPhotos.length)
+            }
+            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
+            <ImageBackground
+              className="w-full h-full"
+              source={partner?.userPhotos[curImg] || defaultProfile}
+              resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
                       key={index}
-                      className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
-                      style={{ width: `${100 / Math.min(partner.userPhotos.length, 6) - 2}%` }}
-                    ></View>
+                      className={`h-[10px] rounded-full transition-all ${
+                        curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
+                      }`}
+                      style={{
+                        width: `${
+                          100 / Math.min(partner.userPhotos.length, 6) - 2
+                        }%`,
+                      }}></View>
                   ))}
                 </View>
                 <TouchableOpacity

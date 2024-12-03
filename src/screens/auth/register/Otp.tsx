@@ -11,7 +11,6 @@ import OtpHome from '../../../../assets/OtpHome.png';
 import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api'; // Adjust the import path as needed
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getCurUser } from '../../../util/getUser';
 
 const Otp = ({ navigation }: any) => {

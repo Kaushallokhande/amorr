@@ -1,37 +1,43 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
-export default function EditPrompts({ finalData, setFinalData }) {
-  const { promptsAnswers } = finalData;
- // console.log(promptsAnswers);
+export default function EditPrompts({finalData, setFinalData}) {
+  const {promptsAnswers} = finalData;
+
   const navigation = useNavigation();
 
-  // Function to delete a prompt
-  const deletePrompt = (indexToDelete) => {
-    const updatedPrompts = prompts.filter((_, index) => index !== indexToDelete);
-    setFinalData({ ...finalData, prompts: updatedPrompts });
+  const deletePrompt = indexToDelete => {
+    const updatedPrompts = prompts.filter(
+      (_, index) => index !== indexToDelete,
+    );
+    setFinalData({...finalData, prompts: updatedPrompts});
   };
 
   return (
-    <View className='bg-white p-1 elevated rounded-2xl' style={styles.container}>
+    <View
+      className="bg-white p-1 elevated rounded-2xl"
+      style={styles.container}>
       <Text style={styles.title}>Prompts:</Text>
 
       {promptsAnswers.map((prompt, index) => (
-        //console.log(prompt.prompt);
-        <View key={index} style={styles.promptContainer} className='bg-[#F0F0F0] rounded-2xl p-3 m-3'>
+        <View
+          key={index}
+          style={styles.promptContainer}
+          className="bg-[#F0F0F0] rounded-2xl p-3 m-3">
           <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
-          <Text  style={styles.promptAnswer}>{prompt.ans}</Text>
-
-  
+          <Text style={styles.promptAnswer}>{prompt.ans}</Text>
         </View>
       ))}
 
       {promptsAnswers.length < 3 && (
         <TouchableOpacity
-          onPress={() => navigation.navigate('PromptAndAnswers')} className='p-3'>
-          <View style={styles.addPromptContainer} >
-            <Text style={styles.addPromptText}>Click here to add more prompts</Text>
+          onPress={() => navigation.navigate('PromptAndAnswers')}
+          className="p-3">
+          <View style={styles.addPromptContainer}>
+            <Text style={styles.addPromptText}>
+              Click here to add more prompts
+            </Text>
           </View>
         </TouchableOpacity>
       )}

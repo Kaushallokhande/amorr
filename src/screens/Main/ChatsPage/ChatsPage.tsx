@@ -3,11 +3,11 @@ import React, {useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
-import addStory from '../../../../assets/addStory.png';
+
 import {ScrollView} from 'react-native';
 import Navbar from '../../../components/Navbar';
 import {getCurUser} from '../../../util/getUser';
-import {isDate, set} from 'date-fns';
+
 import getProfile from '../../../util/getProfile';
 import callApi from '../../../util/api';
 import RequestCard from './RequestCard';
@@ -119,7 +119,7 @@ export default function ChatsPage({navigation}: any) {
       viewed: false,
     },
   ]);
-  
+
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -190,33 +190,6 @@ export default function ChatsPage({navigation}: any) {
             className="text-black p-1 ml-3 justify-center w-full"
           />
         </View>
-        {/* <View className="">
-          <ScrollView
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            className="pt-4">
-            <View className="flex flex-row items-center justify-between p-4 gap-[20px]">
-              <TouchableOpacity className=" border-gray-400 flex items-center justify-center w-[70px] h-[70px]">
-                <Icon name="plus" color={'#3B3535'} size={30} />
-                <Image
-                  source={addStory}
-                  className="w-[70px] h-[70px] absolute rounded-full"
-                />
-              </TouchableOpacity>
-              {stories.map((user: any, index: any) => (
-                <TouchableOpacity
-                  key={index}
-                  className={`flex flex-col items-center justify-center rounded-full border-[3px] ${!user.viewed ? 'border-[#651BC7]' : 'border-gray-400'
-                    }`}>
-                  <Image
-                    source={{ uri: user.image }}
-                    className={`w-[70px] h-[70px] rounded-full`}
-                  />
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-        </View> */}
         <View className="border-2 border-blueText w-[75%] h-[45px] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${
@@ -246,18 +219,6 @@ export default function ChatsPage({navigation}: any) {
           </TouchableOpacity>
         </View>
       </View>
-      {/* {chatsTab ? <ScrollView className="p-4 pt-0">
-        {matches.map((match: any, index: any) => (
-          <MatchCard key={index} index={index} match={match} navigation={navigation} /> 
-        ))}
-      </ScrollView> :
-        (requests?.length > 0 ? (<ScrollView className="p-4 pt-0">
-          {requests.map((match: any, index: any) => (
-            <RequestCard key={index} index={index} match={match} navigation={navigation} />
-          ))} 
-        </ScrollView>) : (<View className="w-full h-1/2 flex items-center justify-center">
-          <Text className="text-defaultText font-bold">No requests to show</Text>
-        </View>))} */}
 
       <View className="flex-1 p-4">
         {chatsTab ? (

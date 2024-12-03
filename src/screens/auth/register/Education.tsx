@@ -1,7 +1,7 @@
 import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native'
 import React, { useState } from 'react'
 import EducationImg from '../../../../assets/EducationImg.png';
-import InputField from '../../../components/InputField';
+
 import AuthButton from '../../../components/AuthButton';
 import DropdownMenu from '../../../components/Dropdown';
 import callApi from '../../../util/api';
@@ -10,15 +10,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export default function Education({ navigation }: any) {
 
     const [selectedProfession, setSelectedProfession] = useState('');
-    // const formData = { profession: selectedProfession };
+
     const [formData, setFormData] = useState({
         profession: '',
         userID: ''
     });
-    // async function updateProfession() {
-    //     return callApi('/profile/update', formData, 'POST');
-    // }
-
+   
     const handleSubmit = async () => {
         navigation.navigate('MainStack');
         const user = await AsyncStorage.getItem('userData');

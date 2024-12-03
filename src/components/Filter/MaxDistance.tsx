@@ -4,12 +4,9 @@ import {View, Text} from 'react-native';
 import Switch from '../Switch';
 
 const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
-  // State for the slider and the toggle
-  const {expandSearch} = finalFilterdata;
   const [distance, setDistance] = useState(5);
   const [isEnabled, setIsEnabled] = useState(false);
 
-  // Function to handle slider completion
   const handleSliderComplete = value => {
     setFinalFilterData(prevState => ({
       ...prevState,
@@ -32,18 +29,17 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
         maximumValue={100}
         step={1}
         className="mb-2"
-        minimumTrackTintColor="purple" // Color for the filled portion
-        maximumTrackTintColor="gray" // Color for the unfilled portion
+        minimumTrackTintColor="purple"
+        maximumTrackTintColor="gray"
         thumbTintColor="blue"
-        style={{height: 25}} // Increase the height of the track
+        style={{height: 25}}
         thumbStyle={{
-          width: 30, // Increase the thumb width
-          height: 30, // Increase the thumb height
-          borderRadius: 15, // Make the thumb circular
+          width: 30,
+          height: 30,
+          borderRadius: 15,
         }}
       />
 
-      {/* Show Profiles Further Away Toggle */}
       <View className="flex-row justify-between items-center">
         <Text className="w-[80%] text-defaultText">
           Show Profiles Further Away If I Run Out Of Matches.

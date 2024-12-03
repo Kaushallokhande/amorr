@@ -51,19 +51,9 @@ export default function ProfileDescription({
       </View>
 
       <View className=" m-1">
-        {/* {a1 && a1.length > 0 && (
-          <View className="flex m-2 flex-row flex-wrap p-1">
-            {a1.map((info: Any, index: Any) => (
-              <Text
-                key={index}
-                className="text-defaultText bg-[#F3F3F3] p-2 m-1 rounded-2xl ">
-                {info}
-              </Text>
-            ))}
-          </View>
-        )} */}
+       
         <View className="m-3 flex flex-row flex-wrap">
-          {/* <InterestCapsule interest={a} selectedInterest={selectedInterest} setSelectedInterest={setSelectedInterest} /> */}
+        
           {a.map((info: any, index: any) => (
             <InterestCapsule
               interest={info}

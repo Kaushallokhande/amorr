@@ -29,12 +29,7 @@ export default function PhotoPicker({ finalData,setFinalData, childData,Uploaded
         );
 
         const totalImages = Math.min(6 - userPhotos.length, images.length);
-        // const totalVideos = Math.min(
-        //   2 -
-        //     UploadedImages.filter(asset => asset.type.startsWith('video/'))
-        //       .length,
-        //   videos.length,
-        // );
+  
 
         const updatedPhotos = [
           ...userPhotos,

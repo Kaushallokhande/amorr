@@ -164,9 +164,6 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
         );
       })}
 
-      {/* <TouchableOpacity className='border p-3 m-4 rounded-xl border-[#5108C4]'>
-      <Text className='text-defaultText text-center text-[#5108C4]'>Recommend Them to a friend</Text>
-      </TouchableOpacity> */}
       <Text className="text-[#999] text-center mb-4">
         Joined Amorr on 30th May 2024
       </Text>

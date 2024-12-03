@@ -17,7 +17,7 @@ export default function CustomSwitch({value, onValueChange}:any ) {
 
   const switchTranslate = switchAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 15], // Adjust the output range based on the size of your switch
+    outputRange: [0, 15], 
   });
 
   return (
@@ -28,14 +28,14 @@ export default function CustomSwitch({value, onValueChange}:any ) {
         start={{x: 0, y: 0}}
         end={{x: 1, y: 0}}
         style={styles.gradientBorder}>
-        {/* Inner switch container with white background */}
+      
         <View style={styles.switchContainer}>
           <Animated.View
             style={[
               styles.switchKnobContainer,
               {transform: [{translateX: switchTranslate}]},
             ]}>
-            {/* Apply gradient to the knob */}
+         
             <LinearGradient
               colors={['#994ECC', '#5108C4']}
               start={{x: 0, y: 0}}
@@ -51,25 +51,23 @@ export default function CustomSwitch({value, onValueChange}:any ) {
 
 const styles = StyleSheet.create({
   gradientBorder: {
-    width: 40, // Adjust the width of the border container
-    height: 20, // Adjust the height of the border container
+    width: 40, 
+    height: 20, 
     borderRadius: 20,
-    padding: 2, // Space between the gradient border and the inner white container
-  },
+    padding: 2, 
   switchContainer: {
     flex: 1,
     borderRadius: 20,
-    backgroundColor: '#fff', // White background inside the border
+    backgroundColor: '#fff', 
     justifyContent: 'center',
   },
   switchKnobContainer: {
-    width: 20, // Adjust the knob size
+    width: 20, 
     height: 15,
     borderRadius: 20,
-    overflow: 'hidden', // Ensure the gradient stays within the circle
-  },
+    overflow: 'hidden',
   switchKnob: {
-    flex: 1, // Takes up the entire knob container
+    flex: 1, 
     borderRadius: 20,
   },
 });
