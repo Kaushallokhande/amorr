@@ -44,7 +44,7 @@ export default function ProfileCard({ key, partn }: any) {
     if (cardHt === 77)
       setCardHt(76);
     else
-      setCardHt(77);
+      setCardHt(77)
   }, []);
 
   const position = useRef(new Animated.ValueXY()).current;
@@ -199,18 +199,18 @@ export default function ProfileCard({ key, partn }: any) {
 
 
   return (
-    <View key={key} className="mb-6">
+    <View key={key} className="mb-6"> 
       {popupText ? (
         <View style={styles.popupContainer}> 
           <Text style={styles.popupText}>{popupText}</Text>
-        </View> 
+        </View>  
       ) : null}
       {partner && (
         <Animated.View
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}
         >
-          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
+          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] relative`} style={[styles.cardMainContainer]}>
             <ImageBackground className="w-full h-full" source={partner?.userPhotos[curImg] || defaultProfile} resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
@@ -279,6 +279,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',
+  },
+  cardMainContainer:{
+    height: '77%',
   },
   popupContainer: {
     position: 'absolute',

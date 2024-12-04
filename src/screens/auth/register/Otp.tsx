@@ -23,7 +23,7 @@ const Otp = ({ navigation }: any) => {
   useEffect(() => {
     const getEmail = async () => {
       const user = await getCurUser();
-      setCurUser(user);
+      setCurUser(user.user);
       setEmail(user?.email);
     };
     getEmail();
@@ -79,8 +79,8 @@ const Otp = ({ navigation }: any) => {
       const response = await callApi('/auth/verify-email-otp', payload, 'POST');
       console.log(response);
       if (response.statusCode === 200) {
-        navigation.navigate('SetupInit');
         Alert.alert('Success', 'Email verified successfully');
+        navigation.navigate('SetupInit');
       } else {
         Alert.alert('Error', response.message || 'Something went wrong');
       }

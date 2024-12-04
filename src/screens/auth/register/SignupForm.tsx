@@ -22,6 +22,20 @@ const SignupForm = ({ navigation }: any) => {
     confirmPassword: '',
   });
 
+  const sendOtp = async (userEmail: any) => {
+    try {
+      const response = await callApi('/auth/send-email-otp', { email: userEmail }, 'POST');
+      if (response.status === 200) {
+        console.log('OTP sent successfully');
+      } else {
+        Alert.alert('Error', response.message || 'Failed to send OTP');
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to send OTP. Please try again later.');
+    }
+  };
+
   // Function to handle the registration
   const handleRegister = async () => {
     const { username, email, password, confirmPassword } = form;
@@ -48,18 +62,22 @@ const SignupForm = ({ navigation }: any) => {
       console.log('Result:', result);
       if (result.statusCode === 201) {
         console.log('201');
+        console.log(result);
+        
+        // navigation.navigate('SetupInit');
         try {
-          await AsyncStorage.setItem('userData', JSON.stringify(result.data));
+          await AsyncStorage.setItem('userData', JSON.stringify(result.data.user));
           console.log('User data saved to AsyncStorage');
+          sendOtp(email);
+          navigation.navigate('Otp');
           Alert.alert('Success', 'User registered successfully!');
-          navigation.navigate('SetupInit'); // Navigate to login screen after successful registration
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }
       } else {
         console.log("else");
         Alert.alert('Error', result.message || 'Something went wrong');
-      }
+      } 
     } catch (error) {
       console.error(error);
       Alert.alert('Error', 'Failed to register. Please try again later.');

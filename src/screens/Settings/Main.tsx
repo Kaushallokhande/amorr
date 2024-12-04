@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, Switch } from 'react-native';
 import React, { useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export default function Main({ navigation }: any) {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -23,8 +24,8 @@ export default function Main({ navigation }: any) {
   ];
 
   const handleLogout = () => {
-    AsyncStorage.clear();
     AsyncStorage.setItem('userData', "nan");
+    AsyncStorage.clear();
     navigation.replace('SplashScreen');
   }
 
@@ -32,8 +33,10 @@ export default function Main({ navigation }: any) {
     <ScrollView>
       {/* Header */}
       <View className="bg-white">
-        <View className="flex-row space-x-7 m-5 mt-7 mb-1 pt-6">
-          <Text className="text-black text-6xl -translate-y-2">{'<'}</Text>
+        <View className="flex-row items-center space-x-4 m-3 mt-4 mb-1 pt-6">
+          <TouchableOpacity className=" " onPress={() => navigation.goBack()}>
+            <Icon name="chevron-left" color={'#3B3535'} size={45} />
+          </TouchableOpacity>
           <Text className="text-black text-3xl">Settings</Text>
         </View>
       </View>
