@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
-import InterestSection from '../InterestSection/InterestSection';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import InterestCapsule from '../InterestSection/InterestCapsule';
 

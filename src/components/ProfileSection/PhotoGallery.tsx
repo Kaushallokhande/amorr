@@ -10,15 +10,14 @@ export default function PhotoGallery({
   PersonalUserPhotos,
   ph,
   pr,
-  bgPr,
   profileId,
   curUser,
   PartnerProfile,
 }: any) {
   const likeProfile = async () => {
     const payload = {
-      profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
-      targetUserId: profileId, // The ID of the profile being liked
+      profileId: curUser?._j?.profileID, 
+      targetUserId: profileId, 
       action: "like"
     };
 
@@ -31,7 +30,7 @@ export default function PhotoGallery({
       console.error('Error liking profile:', error);
     }
   };
-  //ph=Arrays of photo pr->Arrays of promts and answer and bgpr->background color of prompts and answer as it's different for recciver and sender
+ 
   return (
     <View className="my-4 mx-3 p-2">
       <View className="relative">

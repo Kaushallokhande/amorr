@@ -24,47 +24,6 @@ export default function LoginForm({ navigation }: any) {
       Alert.alert('Error', 'Failed to send OTP. Please try again later.');
     }
   };
-
-  // const handleLogin = async () => {
-  //   console.log('login init');
-  //   const { email, password } = form;
-  //   console.log(email);
-  //   console.log(password);
-  //   if (!email || (!loginWOtp && !password)) {
-  //     Alert.alert('Error', 'All fields are required!');
-  //     return;
-  //   }
-  //   console.log("fields checked")
-
-  //   try {
-  //     console.log("before callApi")
-  //     const result = await callApi('/auth/login', { email, password }, 'POST');
-  //     console.log("api called: " + JSON.stringify(result))
-  //     if (result.statusCode === 200) {
-  //       console.log("200");
-  //       AsyncStorage.setItem('userData', JSON.stringify(result.data));
-
-  //       if (!result.data?.isEmailVerified) {
-  //         sendOtp(email);
-  //         navigation.navigate('Otp');
-  //       } else {
-  //         console.log("after setItem")
-  //         console.log(result);
-  //         console.log(result);
-
-  //         navigation.navigate('MainStack');
-  //       }
-  //     } else {
-  //       console.log(result.message)
-  //       Alert.alert('Error', result.message || 'Something went wrong');
-  //     }
-  //   } catch (error) {
-  //     console.log("error catched " + error)
-  //     console.error(error);
-  //     Alert.alert('Error', 'Failed to login. Please try again later.');
-  //   }
-  // };
-
   const handleLogin = async () => {
     const { email, password } = form;
 

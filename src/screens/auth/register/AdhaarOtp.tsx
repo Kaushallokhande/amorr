@@ -78,11 +78,3 @@ const Otp = ({navigation}:any) => {
     );
 };
 export default Otp;
-
-/* COMMENTS BY AYUSH */
-// color of "Did't recieve The OTP?" shouldn't be white
-// verify button should be at the bottom
-// color of "Enter The OTP Sent on 324234234" should be blue as in website (text-blueText)
-// hide half of the phone number as I did here above
-// Edit icon besides "Edit Number"
-// Input box style is diff from figma UI

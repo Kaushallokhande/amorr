@@ -9,18 +9,17 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
-import {getCurUser} from '../../util/getUser';
-import {useNavigation} from '@react-navigation/native';
-import getProfile from '../../util/getProfile';
+import { getCurUser } from '../../util/getUser';
+import { useNavigation } from '@react-navigation/native';
 import defaultProfile from '../../../assets/partner1.jpeg';
-import {StackNavigationProp} from '@react-navigation/stack';
-import {RootStackParamList} from '../../navigators/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../navigators/types';
 
-const {width: SCREEN_WIDTH} = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 type ProfileCardScreenNavigationProp = StackNavigationProp<
@@ -51,17 +50,11 @@ export default function ProfileCard({ key, partn }: any) {
 
   useEffect(() => {
     const getPartnerProfile = async () => {
-      // try {
-      //   const partnerProfile = await getProfile(partn.profileID);
-      //   setPartner(partnerProfile);
-      // } catch (error) {
-      //   console.error('Error fetching partner profile:', error);
-      // }
       console.log(partn);
       try {
         const response = await callApi(
           '/profile/fetch/id',
-          {profileID: partn},
+          { profileID: partn },
           'POST',
         );
         if (response?.statusCode === 200) {
@@ -112,7 +105,7 @@ export default function ProfileCard({ key, partn }: any) {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: Animated.event([null, {dx: position.x}], {
+      onPanResponderMove: Animated.event([null, { dx: position.x }], {
         useNativeDriver: false,
       }),
       onPanResponderRelease: (e, gestureState) => {
@@ -132,7 +125,7 @@ export default function ProfileCard({ key, partn }: any) {
 
   const resetPosition = () => {
     Animated.spring(position, {
-      toValue: {x: 0, y: 0},
+      toValue: { x: 0, y: 0 },
       useNativeDriver: false,
     }).start();
   };
@@ -193,33 +186,40 @@ export default function ProfileCard({ key, partn }: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', {profileId: partner?._id});
+    navigation.navigate('OtherProfile', { profileId: partner?._id });
   };
 
-
-
   return (
-    <View key={key} className="mb-6"> 
+    <View key={key} className="mb-6">
       {popupText ? (
-        <View style={styles.popupContainer}> 
+        <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
-        </View>  
+        </View>
       ) : null}
       {partner && (
         <Animated.View
           {...panResponder.panHandlers}
-          style={[position.getLayout(), styles.cardContainer]}
-        >
-          <View onPress={() => setCurImg((prev) => (prev + 1) % partner.userPhotos.length)} className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] relative`} style={[styles.cardMainContainer]}>
-            <ImageBackground className="w-full h-full" source={partner?.userPhotos[curImg] || defaultProfile} resizeMode="cover">
+          style={[position.getLayout(), styles.cardContainer]}>
+          <View
+            onPress={() =>
+              setCurImg(prev => (prev + 1) % partner.userPhotos.length)
+            }
+            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
+            <ImageBackground
+              className="w-full h-full"
+              source={partner?.userPhotos[curImg] || defaultProfile}
+              resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
                       key={index}
-                      className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'}`}
-                      style={{ width: `${100 / Math.min(partner.userPhotos.length, 6) - 2}%` }}
-                    ></View>
+                      className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
+                        }`}
+                      style={{
+                        width: `${100 / Math.min(partner.userPhotos.length, 6) - 2
+                          }%`,
+                      }}></View>
                   ))}
                 </View>
                 <TouchableOpacity
@@ -232,8 +232,8 @@ export default function ProfileCard({ key, partn }: any) {
                 <LinearGradient
                   className="h-[20%]"
                   colors={['#00000095', 'transparent']}
-                  start={{x: 0, y: 1}}
-                  end={{x: 0, y: 0}}>
+                  start={{ x: 0, y: 1 }}
+                  end={{ x: 0, y: 0 }}>
                   <TouchableOpacity
                     className="flex flex-row items-center gap-2 px-3"
                     onPress={navigateToOtherProfile}>
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
   },
-  cardMainContainer:{
+  cardMainContainer: {
     height: '77%',
   },
   popupContainer: {

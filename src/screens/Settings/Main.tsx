@@ -43,16 +43,7 @@ export default function Main({ navigation }: any) {
 
       {/* Options */}
       <View className="m-2 space-y-4 p-5">
-        {/* Dark Mode with Switch */}
-        {/* <View className="flex-row justify-between items-center p-3 rounded">
-          <Text className="text-black text-2xl">Dark Mode</Text>
-          <Switch
-            trackColor={{ false: "#C2C2C2", true: "#81b0ff" }}
-            thumbColor={isDarkMode ? "#f5dd4b" : "#f4f3f4"}
-            onValueChange={toggleSwitch}
-            value={isDarkMode}
-          />
-        </View> */}
+      
 
         {/* Other Options */}
         {options.map((option, index) => (

@@ -5,12 +5,11 @@ import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
 const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   const {name, bio, location, height, dob, education} = finalData;
-  const [editingField, setEditingField] = useState(null); // Track which field is being edited
+  const [editingField, setEditingField] = useState(null);
   const [charCount, setcharCount] = useState(0);
-  // Function to update specific field value in personalInfo
   const handleChange = (field: string, value: string | any[]) => {
     if (field === 'bio' && value.length > 500) {
-      return; // Limit to 500 characters for 'bio' field
+      return;
     }
     if (field === 'bio' && value.length < 500) {
       setcharCount(value.length);
@@ -21,14 +20,12 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
     }));
   };
 
-  // Handle field editing mode
   const handleFieldEdit = (field: any) => {
-    setEditingField(field); // Set the field to be editable
+    setEditingField(field);
   };
 
-  // Save the field and exit editing mode
   const handleSave = () => {
-    setEditingField(null); // Exit editing mode
+    setEditingField(null);
   };
 
   const infoArray = [
@@ -41,10 +38,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   ];
 
   return (
-
-    <View
-      style={{padding: 10, borderRadius: 20}}
-      className="mb-4 mt-6 ">
+    <View style={{padding: 10, borderRadius: 20}} className="mb-4 mt-6 ">
       <Text
         style={{fontSize: 18, fontWeight: 'bold', marginBottom: 10}}
         className="text-defaultText font-bold">
@@ -116,6 +110,3 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
 };
 
 export default EditPersonalInfo;
-
-// COMMENTS BY AYUSH
-// now you can use react-native-vector-icons like I did here in line 105-110...

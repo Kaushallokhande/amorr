@@ -8,8 +8,6 @@ import {
   Pressable,
   ScrollView,
 } from 'react-native';
-import InterestSection from '../InterestSection/InterestSection';
-import InterestCapsule from '../InterestSection/InterestCapsule';
 import SingleSelectionCapsule from '../SingleSelectionCapsule';
 
 const BottomToUpSlider = ({
