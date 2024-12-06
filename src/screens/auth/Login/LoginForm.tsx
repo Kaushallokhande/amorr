@@ -1,21 +1,32 @@
-import { View, Text, Image, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';
-import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
+import React, {useState} from 'react';
 import LoginImage from '../../../../assets/LoginImage.png';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function LoginForm({ navigation }: any) {
+export default function LoginForm({navigation}: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
-  const [form, setForm] = useState({ email: '', password: '' });
-
+  const [form, setForm] = useState({email: '', password: ''});
 
   const sendOtp = async (userEmail: any) => {
     try {
-      const response = await callApi('/auth/send-email-otp', { email: userEmail }, 'POST');
-      if (response.status === 200) {
+      const response = await callApi(
+        '/auth/send-email-otp',
+        {email: userEmail},
+        'POST',
+      );
+      if (response.statusCode === 200) {
         console.log('OTP sent successfully');
+        navigation.navigate('Otp', {email: userEmail});
       } else {
         Alert.alert('Error', response.message || 'Failed to send OTP');
       }
@@ -25,47 +36,64 @@ export default function LoginForm({ navigation }: any) {
     }
   };
   const handleLogin = async () => {
-    const { email, password } = form;
+    const {email, password} = form;
 
     if (!email || (!loginWOtp && !password)) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
+    if (!loginWOtp) {
+      try {
+        const result = await callApi('/auth/login', {email, password}, 'POST');
+        if (result.statusCode === 200) {
+          AsyncStorage.setItem('userData', JSON.stringify(result.data));
 
-    try {
-      const result = await callApi('/auth/login', { email, password }, 'POST');
-      if (result.statusCode === 200) {
-        AsyncStorage.setItem('userData', JSON.stringify(result.data));
-
-        if (!result.data?.isEmailVerified) {
-          sendOtp(email);
-          navigation.navigate('Otp');
-        } else {
-          const userID = result.data.profileID;
-          console.log(userID, "userID");
-          const profileResponse = await callApi('/profile/fetch/id', { profileID: userID }, 'POST');
-          console.log(profileResponse, "profile");
-
-          if (profileResponse.statusCode === 200) {
-            const profile = profileResponse.data;
-
-            if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
-              navigation.navigate('SetupInit');
-            } else {
-              navigation.navigate('MainStack');
-            }
+          if (!result.data?.isEmailVerified) {
+            sendOtp(email);
+            navigation.navigate('Otp');
           } else {
-            Alert.alert('Error', 'Failed to fetch profile details.');
+            const userID = result.data.profileID;
+            console.log(userID, 'userID');
+            const profileResponse = await callApi(
+              '/profile/fetch/id',
+              {profileID: userID},
+              'POST',
+            );
+            console.log(profileResponse, 'profile');
+
+            if (profileResponse.statusCode === 200) {
+              const profile = profileResponse.data;
+
+              if (
+                !profile.dob ||
+                !profile.height ||
+                !profile.location ||
+                !profile.gender ||
+                !profile.lookingFor ||
+                profile.dob === '' ||
+                profile.bio === '' ||
+                profile.height === '' ||
+                profile.location === '' ||
+                profile.gender === '' ||
+                profile.lookingFor === ''
+              ) {
+                navigation.navigate('SetupInit');
+              } else {
+                navigation.navigate('MainStack');
+              }
+            } else {
+              Alert.alert('Error', 'Failed to fetch profile details.');
+            }
           }
+        } else {
+          Alert.alert('Error', result.message || 'Something went wrong');
         }
-      } else {
-        Alert.alert('Error', result.message || 'Something went wrong');
+      } catch (error) {
+        Alert.alert('Error', 'Failed to login. Please try again later.');
       }
-    } catch (error) {
-      Alert.alert('Error', 'Failed to login. Please try again later.');
+    } else {
     }
   };
-
 
   return (
     <ScrollView className="flex-1">
@@ -85,13 +113,13 @@ export default function LoginForm({ navigation }: any) {
         <View className="w-[80%]">
           <InputField
             pl="Enter Your Email ID"
-            handleChange={(value: any) => setForm({ ...form, email: value })}
+            handleChange={(value: any) => setForm({...form, email: value})}
             value={form.email}
           />
           {!loginWOtp && (
             <InputField
               pl="Enter Your Password"
-              handleChange={(value: any) => setForm({ ...form, password: value })}
+              handleChange={(value: any) => setForm({...form, password: value})}
               secureTextEntry
               value={form.password}
             />
@@ -113,7 +141,7 @@ export default function LoginForm({ navigation }: any) {
           <AuthButton
             btnLabel={loginWOtp ? 'Continue' : 'Login'}
             navTo=""
-            onPress={handleLogin}
+            onPress={!loginWOtp ? handleLogin : () => sendOtp(form.email)}
           />
         </View>
         <View className="flex-row mt-2 justify-center">

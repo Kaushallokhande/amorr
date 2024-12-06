@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { TouchableOpacity, View, Animated, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {TouchableOpacity, View, Animated, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
-export default function CustomSwitch({value, onValueChange}:any ) {
+export default function CustomSwitch({value, onValueChange}: any) {
   const [switchAnim] = useState(new Animated.Value(value ? 1 : 0));
 
   const toggleSwitch = () => {
@@ -17,7 +17,7 @@ export default function CustomSwitch({value, onValueChange}:any ) {
 
   const switchTranslate = switchAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 15], 
+    outputRange: [0, 15],
   });
 
   return (
@@ -28,14 +28,12 @@ export default function CustomSwitch({value, onValueChange}:any ) {
         start={{x: 0, y: 0}}
         end={{x: 1, y: 0}}
         style={styles.gradientBorder}>
-      
         <View style={styles.switchContainer}>
           <Animated.View
             style={[
               styles.switchKnobContainer,
               {transform: [{translateX: switchTranslate}]},
             ]}>
-         
             <LinearGradient
               colors={['#994ECC', '#5108C4']}
               start={{x: 0, y: 0}}
@@ -51,23 +49,25 @@ export default function CustomSwitch({value, onValueChange}:any ) {
 
 const styles = StyleSheet.create({
   gradientBorder: {
-    width: 40, 
-    height: 20, 
+    width: 40,
+    height: 20,
     borderRadius: 20,
-    padding: 2, 
+    padding: 2,
+  },
   switchContainer: {
     flex: 1,
     borderRadius: 20,
-    backgroundColor: '#fff', 
+    backgroundColor: '#fff',
     justifyContent: 'center',
   },
   switchKnobContainer: {
-    width: 20, 
+    width: 20,
     height: 15,
     borderRadius: 20,
     overflow: 'hidden',
+  },
   switchKnob: {
-    flex: 1, 
+    flex: 1,
     borderRadius: 20,
   },
 });
