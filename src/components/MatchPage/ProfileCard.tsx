@@ -9,17 +9,17 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
-import {getCurUser} from '../../util/getUser';
-import {useNavigation} from '@react-navigation/native';
+import { getCurUser } from '../../util/getUser';
+import { useNavigation } from '@react-navigation/native';
 import defaultProfile from '../../../assets/partner1.jpeg';
-import {StackNavigationProp} from '@react-navigation/stack';
-import {RootStackParamList} from '../../navigators/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../navigators/types';
 
-const {width: SCREEN_WIDTH} = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 type ProfileCardScreenNavigationProp = StackNavigationProp<
@@ -31,7 +31,7 @@ type OtherProfileScreenNavigationProp = StackNavigationProp<
   'OtherProfile'
 >;
 
-export default function ProfileCard({key, partn}: any) {
+export default function ProfileCard({ key, partn }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
@@ -40,8 +40,10 @@ export default function ProfileCard({key, partn}: any) {
   const [cardHt, setCardHt] = useState(77);
 
   useEffect(() => {
-    if (cardHt === 77) setCardHt(76);
-    else setCardHt(77);
+    if (cardHt === 77)
+      setCardHt(76);
+    else
+      setCardHt(77)
   }, []);
 
   const position = useRef(new Animated.ValueXY()).current;
@@ -52,7 +54,7 @@ export default function ProfileCard({key, partn}: any) {
       try {
         const response = await callApi(
           '/profile/fetch/id',
-          {profileID: partn},
+          { profileID: partn },
           'POST',
         );
         if (response?.statusCode === 200) {
@@ -103,7 +105,7 @@ export default function ProfileCard({key, partn}: any) {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: Animated.event([null, {dx: position.x}], {
+      onPanResponderMove: Animated.event([null, { dx: position.x }], {
         useNativeDriver: false,
       }),
       onPanResponderRelease: (e, gestureState) => {
@@ -123,7 +125,7 @@ export default function ProfileCard({key, partn}: any) {
 
   const resetPosition = () => {
     Animated.spring(position, {
-      toValue: {x: 0, y: 0},
+      toValue: { x: 0, y: 0 },
       useNativeDriver: false,
     }).start();
   };
@@ -184,7 +186,7 @@ export default function ProfileCard({key, partn}: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', {profileId: partner?._id});
+    navigation.navigate('OtherProfile', { profileId: partner?._id });
   };
 
   return (
@@ -212,13 +214,11 @@ export default function ProfileCard({key, partn}: any) {
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
                       key={index}
-                      className={`h-[10px] rounded-full transition-all ${
-                        curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
-                      }`}
+                      className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
+                        }`}
                       style={{
-                        width: `${
-                          100 / Math.min(partner.userPhotos.length, 6) - 2
-                        }%`,
+                        width: `${100 / Math.min(partner.userPhotos.length, 6) - 2
+                          }%`,
                       }}></View>
                   ))}
                 </View>
@@ -232,8 +232,8 @@ export default function ProfileCard({key, partn}: any) {
                 <LinearGradient
                   className="h-[20%]"
                   colors={['#00000095', 'transparent']}
-                  start={{x: 0, y: 1}}
-                  end={{x: 0, y: 0}}>
+                  start={{ x: 0, y: 1 }}
+                  end={{ x: 0, y: 0 }}>
                   <TouchableOpacity
                     className="flex flex-row items-center gap-2 px-3"
                     onPress={navigateToOtherProfile}>
@@ -279,6 +279,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',
+  },
+  cardMainContainer: {
+    height: '77%',
   },
   popupContainer: {
     position: 'absolute',

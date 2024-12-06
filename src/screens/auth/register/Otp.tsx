@@ -239,15 +239,9 @@ const Otp = ({navigation, route}) => {
 
   useEffect(() => {
     const getEmail = async () => {
-      try {
-        const user = await getCurUser();
-        if (user) {
-          setCurUser(user);
-          setEmail(user?.email);
-        }
-      } catch (error) {
-        console.error('Failed to fetch current user:', error);
-      }
+      const user = await getCurUser();
+      setCurUser(user);
+      setEmail(user?.email);
     };
     getEmail();
   }, []);
@@ -368,6 +362,28 @@ const Otp = ({navigation, route}) => {
 
   const handleFocus = index => {
     setActiveInput(index);
+  };
+
+  const verifyOtp = async () => {
+    const otpValue = otp.join('');
+    const payload = {
+      email: email,
+      otp: otpValue,
+    };
+
+    try {
+      const response = await callApi('/auth/verify-email-otp', payload, 'POST');
+      console.log(response);
+      if (response.statusCode === 200) {
+        navigation.navigate('SetupInit');
+        Alert.alert('Success', 'Email verified successfully');
+      } else {
+        Alert.alert('Error', response.message || 'Something went wrong');
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Failed to verify OTP. Please try again later.');
+    }
   };
 
   return (
