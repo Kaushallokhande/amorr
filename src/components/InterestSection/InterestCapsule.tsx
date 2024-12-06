@@ -1,25 +1,47 @@
-import { Text, TouchableOpacity } from 'react-native'
-import React from 'react'
+import React from 'react';
+import { TouchableOpacity, Text } from 'react-native';
 
-export default function InterestCapsule({ index, data, setData, interest, setSelectedInterest, selectedInterest }: any) {
+export default function InterestCapsule({
+    interest,
+    selectedInterest,
+    setSelectedInterest
+}: any) {
 
+    // Check if this interest is already selected
+    const isSelected = selectedInterest.includes(interest);
+
+    // Toggle selection of the interest
     const handlePress = () => {
-        let updatedInterests;
-        if (selectedInterest && selectedInterest.includes(interest)) {
-            updatedInterests = selectedInterest.filter(item => item !== interest);
+        if (isSelected) {
+            // If already selected, remove from the selected list
+            setSelectedInterest(prevState => prevState.filter(item => item !== interest));
         } else {
-            updatedInterests = [...selectedInterest, interest];
+            // If not selected, add to the selected list
+            setSelectedInterest(prevState => [...prevState, interest]);
         }
-        setSelectedInterest(updatedInterests);
     };
 
     return (
         <TouchableOpacity
-            key={index}
             onPress={handlePress}
-            className={`${selectedInterest.includes(interest) ? "bg-blueText" : "text-blueText"} m-1 p-3 py-1 rounded-full border-[2px] border-blueText flex flex-row justify-between items-center`}
-        >
-            <Text className={`${selectedInterest.includes(interest) ? "text-white" : "text-blueText"}`}>
+            style={{
+                backgroundColor: isSelected ? '#651BC7' : 'transparent', // 'bg-blueText' equivalent
+                borderColor: '#651BC7', // 'border-blueText' equivalent
+                borderWidth: 2,
+                paddingHorizontal: 12,
+                paddingVertical: 6,
+                marginHorizontal: 4,
+                marginVertical: 6,
+                borderRadius: 50,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+            }}>
+            <Text
+                style={{
+                    color: isSelected ? 'white' : '#651BC7', // 'text-white' and 'text-blueText' equivalent
+                    fontFamily: 'Satoshi', // Optional font family
+                }}>
                 {interest}
             </Text>
         </TouchableOpacity>

@@ -51,6 +51,14 @@ export default function LoginForm({ navigation }: any) {
 
             if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
               navigation.navigate('SetupInit');
+            } else if(!profile.specInterests || profile.specInterests.length === 0) {
+              navigation.navigate('KnowYouBetter');
+            } else if(!profile.promptsAnswers || profile.promptsAnswers.length === 0) {
+              navigation.navigate('PromptAndAnswers');
+            } else if(!profile.interests || profile.interests.length === 0) {
+              navigation.navigate('MultipleInterests');
+            } else if(!profile.userPhotos || profile.userPhotos.length === 0) {
+              navigation.navigate('YourBestShots');
             } else {
               navigation.navigate('MainStack');
             }

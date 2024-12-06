@@ -1,15 +1,16 @@
-import { View, Text } from 'react-native'
-import React, { useState } from 'react'
-import InterestSection from '../../../components/InterestSection/InterestSection'
-import { ScrollView } from 'react-native-gesture-handler'
-import AuthButton from '../../../components/AuthButton'
-import InterestCapsule from '../../../components/InterestSection/InterestCapsule'
+import { View, Text, Alert } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import InterestCapsule from '../../../components/InterestSection/InterestCapsule';
+import { ScrollView } from 'react-native-gesture-handler';
+import AuthButton from '../../../components/AuthButton';
+import callApi from '../../../util/api';
+import { getCurUser } from '../../../util/getUser';
 
 export default function MultipleInterests({ navigation }: any) {
 
-    const interestDemo = [
+    const interests = [
         "🎨 Painting & Drawing",
-        "🎮 Gaming",    
+        "🎮 Gaming",
         "🛼 Roller Skating",
         "🛠️ DIY Projects",
         "🌮 Art/Crafting",
@@ -52,6 +53,47 @@ export default function MultipleInterests({ navigation }: any) {
     ];
 
     const [selectedInterest, setSelectedInterest] = useState([]);
+    const [curUser, setCurUser] = useState<any>();
+
+    useEffect(() => {
+        const fetchCurUser = async () => {
+            const user = await getCurUser();
+            console.log("user:", user);
+            setCurUser(user);
+        };
+        fetchCurUser();
+    }, []);
+
+    const handleSubmit = async () => {
+        const userID = curUser?._id;
+        const profileData = {
+            userID,
+            interests: selectedInterest,
+        };
+
+        try {
+            const response = await callApi('/profile/update', profileData, 'POST');
+            if (response.statusCode === 200) {
+                Alert.alert("Success",'Profile updated successfully!');
+                navigation.navigate('PromptAndAnswers');
+            } else {
+                Alert.alert("Error", `'Error updating profile:' ${response.message}`);
+            }
+        } catch (error) {
+            console.error('Error in API call:', error);
+        }
+    };
+
+    const handleNext = async () => {
+        if (selectedInterest.length < 2) {
+            Alert.alert("Error","Please select at least two interests.");
+            return;
+        }
+        else {
+            handleSubmit();
+        }
+    };
+
 
     return (
         <View className="h-full flex-1 py-[50px]">
@@ -67,19 +109,19 @@ export default function MultipleInterests({ navigation }: any) {
             </View>
             <ScrollView>
                 <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
-                    {interestDemo?.map((interest: any, index: any) => (
+                    {interests?.map((interest, index) => (
                         <InterestCapsule
-                            index={index}
+                            key={index}
                             interest={interest}
-                            setSelectedInterest={setSelectedInterest}
                             selectedInterest={selectedInterest}
+                            setSelectedInterest={setSelectedInterest}
                         />
                     ))}
                 </View>
             </ScrollView>
             <View className="w-[95%] mx-auto p-4">
-                <AuthButton btnLabel="Next" navTo="MainStack" navigation={navigation} />
+                <AuthButton btnLabel="Next" navTo="" onPress={handleNext} />
             </View>
         </View>
-    )
+    );
 }

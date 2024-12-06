@@ -109,7 +109,8 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
     <View style={{ flex: 1, padding: 10 }}>
       <InputField
         pl="Enter the city you are from"
-        handleChange={(value: any) => setCity(value)}
+        handleChange={setCity}
+        // handleChange={(value: any) => setCity(value)}
         value={city}
       />
 
