@@ -24,6 +24,7 @@ export default function LoginForm({ navigation }: any) {
       Alert.alert('Error', 'Failed to send OTP. Please try again later.');
     }
   };
+
   const handleLogin = async () => {
     const { email, password } = form;
 
@@ -31,46 +32,52 @@ export default function LoginForm({ navigation }: any) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
+    if (!loginWOtp) {
+      try {
+        const result = await callApi('/auth/login', { email, password }, 'POST');
+        if (result.statusCode === 200) {
+          AsyncStorage.setItem('userData', JSON.stringify(result.data));
 
-    try {
-      const result = await callApi('/auth/login', { email, password }, 'POST');
-      if (result.statusCode === 200) {
-        AsyncStorage.setItem('userData', JSON.stringify(result.data));
-
-        if (!result.data?.isEmailVerified) {
-          sendOtp(email);
-          navigation.navigate('Otp');
-        } else {
-          const userID = result.data.profileID;
-          console.log(userID, "userID");
-          const profileResponse = await callApi('/profile/fetch/id', { profileID: userID }, 'POST');
-          console.log(profileResponse, "profile");
-
-          if (profileResponse.statusCode === 200) {
-            const profile = profileResponse.data;
-
-            if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
-              navigation.navigate('SetupInit');
-            } else if(!profile.specInterests || profile.specInterests.length === 0) {
-              navigation.navigate('KnowYouBetter');
-            } else if(!profile.promptsAnswers || profile.promptsAnswers.length === 0) {
-              navigation.navigate('PromptAndAnswers');
-            } else if(!profile.interests || profile.interests.length === 0) {
-              navigation.navigate('MultipleInterests');
-            } else if(!profile.userPhotos || profile.userPhotos.length === 0) {
-              navigation.navigate('YourBestShots');
-            } else {
-              navigation.navigate('MainStack');
-            }
+          if (!result.data?.isEmailVerified) {
+            sendOtp(email);
+            navigation.navigate('Otp');
           } else {
-            Alert.alert('Error', 'Failed to fetch profile details.');
+            const userID = result.data.profileID;
+            console.log(userID, 'userID');
+            const profileResponse = await callApi(
+              '/profile/fetch/id',
+              { profileID: userID },
+              'POST',
+            );
+            console.log(profileResponse, 'profile');
+
+            if (profileResponse.statusCode === 200) {
+              const profile = profileResponse.data;
+
+              if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
+                navigation.navigate('SetupInit');
+              } else if (!profile.specInterests || profile.specInterests.length === 0) {
+                navigation.navigate('KnowYouBetter');
+              } else if (!profile.promptsAnswers || profile.promptsAnswers.length === 0) {
+                navigation.navigate('PromptAndAnswers');
+              } else if (!profile.interests || profile.interests.length === 0) {
+                navigation.navigate('MultipleInterests');
+              } else if (!profile.userPhotos || profile.userPhotos.length === 0) {
+                navigation.navigate('YourBestShots');
+              } else {
+                navigation.navigate('MainStack');
+              }
+            } else {
+              Alert.alert('Error', 'Failed to fetch profile details.');
+            }
           }
+        } else {
+          Alert.alert('Error', result.message || 'Something went wrong');
         }
-      } else {
-        Alert.alert('Error', result.message || 'Something went wrong');
+      } catch (error) {
+        Alert.alert('Error', 'Failed to login. Please try again later.');
       }
-    } catch (error) {
-      Alert.alert('Error', 'Failed to login. Please try again later.');
+    } else {
     }
   };
 
