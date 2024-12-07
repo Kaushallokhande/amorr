@@ -303,7 +303,7 @@ export default function LoginForm({ navigation }: any) {
               Or signup using {loginWOtp ? 'Password' : 'OTP'}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate('Otp')}>
+          <TouchableOpacity onPress={() => navigation.navigate('SendOtp')}>
             <Text className="text-b-300 text-[#33A3FF] font-[500]">
               Forgot Password?
             </Text>

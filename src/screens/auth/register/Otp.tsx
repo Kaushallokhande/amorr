@@ -235,7 +235,7 @@ const Otp = ({ navigation, route }) => {
   const [curUser, setCurUser] = useState();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false); // For loading state
-  const useremail = route?.params.email;
+  const useremail = route.params?.email;
 
   useEffect(() => {
     const getEmail = async () => {
@@ -253,7 +253,7 @@ const Otp = ({ navigation, route }) => {
         { email: userEmail },
         'POST',
       );
-      if (response.status === 200) {
+      if (response.statusCode === 200) {
         console.log('OTP sent successfully');
       } else {
         Alert.alert('Error', response.message || 'Failed to send OTP');

@@ -6,6 +6,7 @@ import LinearGradient from 'react-native-linear-gradient';
 
 // Import your components
 import SplashScreen from '../screens/auth/SplashScreen';
+import ResetPassword from '../screens/auth/Login/ResetPassword';
 import LoginForm from '../screens/auth/Login/LoginForm';
 import Signup from '../screens/auth/register/SignupForm';
 import Otp from '../screens/auth/register/Otp';
@@ -34,6 +35,7 @@ import OtherProfile from '../screens/ProfileSection/OtherProfile';
 import TodayTask        from '../screens/Tasks/TodayTask';
 import TaskOverview    from '../screens/Tasks/TaskOverview';
 import GamePage from '../screens/Tasks/GamePage';
+import SendOTP from '../screens/auth/Login/SendOtp';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
@@ -52,6 +54,8 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="YourBestShots" component={YourBestShots} />
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+    <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
+    <AuthStack.Screen name="SendOtp" component={SendOTP}/>
   </AuthStack.Navigator>
 );
 
