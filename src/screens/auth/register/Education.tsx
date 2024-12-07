@@ -15,9 +15,8 @@ export default function Education({ navigation }: any) {
         profession: '',
         userID: ''
     });
-   
+
     const handleSubmit = async () => {
-        navigation.navigate('MainStack');
         const user = await AsyncStorage.getItem('userData');
         const parsedUser = user ? JSON.parse(user) : null;
         console.log(parsedUser, "parsedUser");
@@ -28,6 +27,7 @@ export default function Education({ navigation }: any) {
             const response = await callApi('/profile/update', formData, 'POST');
             console.log(response);
             if (response.statusCode === 200) {
+                navigation.navigate('KnowYouBetter');
                 console.log("done")
             }
             return response;

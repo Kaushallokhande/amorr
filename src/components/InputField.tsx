@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, TextInput, Text, Animated, StyleSheet } from 'react-native';
 
-const InputField = ({ pl, value, handleChange, secureTextEntry = false }) => {
+const InputField = ({ pl, value, handleChange, secureTextEntry = false }: any) => {
   const [isFocused, setIsFocused] = useState(false);
-  const animatedPlaceholder = new Animated.Value(value ? 1 : 0); // If there’s text, start with placeholder up
+  const animatedPlaceholder = new Animated.Value(value ? 1 : 0);
 
   useEffect(() => {
     Animated.timing(animatedPlaceholder, {
@@ -18,15 +18,15 @@ const InputField = ({ pl, value, handleChange, secureTextEntry = false }) => {
   const placeholderStyle = {
     top: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: [14, -8], // Adjust this range for floating effect
+      outputRange: [14, -8],
     }),
     fontSize: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: [16, 12], // Adjust this range for font size change
+      outputRange: [16, 12],
     }),
     color: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: ['gray', 'gray'], // Change color on focus
+      outputRange: ['gray', 'gray'],
     }),
   };
 

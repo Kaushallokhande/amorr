@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
-const PromptTextarea = ({ prompt }: any) => {
+const PromptTextarea = ({ prompt, onChange }: any) => {
     const [open, setOpen] = useState(false);
     const [answer, setAnswer] = useState('');
     const maxChars = 100;
@@ -9,6 +10,7 @@ const PromptTextarea = ({ prompt }: any) => {
     const handleInputChange = (text: string) => {
         if (text.length <= maxChars) {
             setAnswer(text);
+            onChange(text);
         }
     };
 
@@ -20,7 +22,10 @@ const PromptTextarea = ({ prompt }: any) => {
             >
                 <View className="py-2 text-defaultText flex flex-row w-full justify-between">
                     <Text className="text-defaultText">{prompt || "Select a Prompt"}</Text>
-                    <Text className="text-defaultText"> {">"} </Text>
+                    {/* <Text className="text-defaultText"> {">"} </Text> */}
+                    <View className=" ">
+                        <Icon name="chevron-right" color={'#3B3535'} size={20} />
+                    </View>
                 </View>
 
                 {open && (
@@ -49,6 +54,7 @@ const PromptTextarea = ({ prompt }: any) => {
     );
 };
 
+export default PromptTextarea;
 const styles = StyleSheet.create({
     textInput: {
         height: 70,
@@ -59,5 +65,3 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
 });
-
-export default PromptTextarea;

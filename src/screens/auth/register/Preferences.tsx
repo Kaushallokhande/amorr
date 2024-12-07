@@ -51,7 +51,6 @@ export default function InputForm({ navigation, route }: any) {
     city: '',
     bio: '',
     relationshipPreference: '',
-    org: ''
   });
   const [currentStep, setCurrentStep] = useState(0);
   const handleSubmit = async () => {
@@ -181,7 +180,7 @@ export default function InputForm({ navigation, route }: any) {
       Description: 'Share your location to help find nearby matches.',
       image: LocationImage,
       inputForm: <LocationSelector
-        city={formData.city}
+        city={formData.city}                                                  
         setCity={(value: any) => handleInputChange('city', value)}
         location={formData.location}
         setLocation={(value: any) => handleInputChange('location', value)}

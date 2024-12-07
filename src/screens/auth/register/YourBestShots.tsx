@@ -1,44 +1,106 @@
-
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity, Alert } from 'react-native';
-import { launchImageLibrary } from 'react-native-image-picker';
+import ImageCropPicker from 'react-native-image-crop-picker';
 import AuthButton from '../../../components/AuthButton';
 import { ScrollView } from 'react-native-gesture-handler';
+import { getCurUser } from '../../../util/getUser';
+import axios from 'axios';
 
 export default function YourBestShots({ navigation }: any) {
     const [selectedImages, setSelectedImages] = useState<any[]>([]);
+    const [curUser, setCurUser] = useState<any>();
+    const [userID, setUserID] = useState<any>();
 
-    const handleImagePicker = () => {
-        launchImageLibrary(
-            { mediaType: 'mixed', selectionLimit: 6 },
-            (response: any) => {
-                if (response.didCancel) {
-                    Alert.alert('Cancelled', 'Image selection was cancelled');
-                } else if (response.errorCode) {
-                    Alert.alert('Error', response.errorMessage || 'Unknown error occurred');
-                } else if (response.assets) {
-                    const newAssets = response.assets.map(asset => ({
-                        uri: asset.uri,
-                        type: asset.type,
-                        fileName: asset.fileName,
-                    }));
+    useEffect(() => {
+        const getUser = async () => {
+            const user = await getCurUser();
+            setCurUser(user);
+            setUserID(user._id);
+        };
+        getUser();
+    }, []);
 
-                    const images = newAssets.filter((asset: any) => asset.type.startsWith('image/'));
-                    const videos = newAssets.filter((asset: any) => asset.type.startsWith('video/'));
+    // Function to handle image picking and cropping
+    const handleImagePicker = async () => {
+        try {
+            const croppedImage = await ImageCropPicker.openPicker({
+                mediaType: 'photo',
+                cropping: true,
+                cropperCircleOverlay: false,
+                freeStyleCropEnabled: true,
+            });
 
-                    const totalImages = Math.min(6 - selectedImages.length, images.length);
-                    const totalVideos = Math.min(2 - selectedImages.filter(asset => asset.type.startsWith('video/')).length, videos.length);
-
-                    const updatedImages = [...selectedImages, ...images.slice(0, totalImages), ...videos.slice(0, totalVideos)].slice(0, 6);
-                    setSelectedImages(updatedImages);
-                }
-            }
-        );
+            // Upload the image to the server after it's selected
+            uploadImage(croppedImage);
+        } catch (error) {
+            console.log(error);
+            Alert.alert('Error', 'Failed to select or upload the image.');
+        }
     };
 
+    // Function to upload selected image to backend
+    const uploadImage = async (image: any) => {
+        const formData = new FormData();
+        formData.append('image', {
+            uri: image.path,
+            type: image.mime,
+            name: image.filename,
+        });
+        formData.append('amorrID', `${curUser?.amorrID}`);
+
+        try {
+            const response = await axios.post('http://10.0.2.2:8005/api/bunny/upload', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
+            console.log('Upload Result:', response?.data?.fileUp);
+
+            // Update selectedImages with the URL from backend response
+            setSelectedImages([
+                ...selectedImages,
+                { url: response.data?.fileUp, label: "userPhoto" },
+            ]);
+            console.log(selectedImages)
+        } catch (error) {
+            console.error('Upload failed:', error);
+            Alert.alert('Error', 'Failed to upload image.');
+        }
+    };
+
+    // Function to handle image deletion
     const handleDelete = (index: number) => {
         const updatedImages = selectedImages.filter((_, i) => i !== index);
         setSelectedImages(updatedImages);
+    };
+
+    const handleSubmit = async () => {
+        if (selectedImages.length === 0) {
+            Alert.alert('Error', 'Please upload at least one image before submitting.');
+            return;
+        }
+
+        const profileData = {
+            userID: userID,
+            userPhotos: selectedImages,
+        };
+
+        try {
+            const response = await axios.post(
+                'http://10.0.2.2:8005/api/profile/update',
+                profileData
+            );
+
+            if (response.data?.statusCode === 200) {
+                navigation.navigate('MultipleInterests');
+                Alert.alert('Success', 'Profile updated successfully!');
+            } else {
+                Alert.alert('Error', response.data?.message || 'Failed to update profile.');
+            }
+        } catch (error) {
+            console.error('Error submitting profile:', error);
+            Alert.alert('Error', 'An unexpected error occurred. Please try again.');
+        }
     };
 
     return (
@@ -50,7 +112,7 @@ export default function YourBestShots({ navigation }: any) {
                     Show Us Your Best Shots!
                 </Text>
                 <Text className="text-center text-defaultText mx-auto p-2 w-[90%]">
-                    Upload at least 1 picture to get started. You can upload a total of 6 pictures, including up to 2 short videos of yourself.
+                    Upload at least 1 picture to get started. You can upload a total of 6 pictures.
                 </Text>
             </View>
 
@@ -63,7 +125,7 @@ export default function YourBestShots({ navigation }: any) {
                                 {image ? (
                                     <>
                                         <Image
-                                            source={{ uri: image.uri }}
+                                            source={{ uri: image.url }} // Updated to use `uri`
                                             style={{ width: '100%', height: '100%', borderRadius: 15 }}
                                             resizeMode="cover"
                                         />
@@ -77,7 +139,7 @@ export default function YourBestShots({ navigation }: any) {
                                 ) : (
                                     <View className="border-dashed border-[2px] border-gray-500">
                                         <TouchableOpacity
-                                            className="w-full h-full bg-inputBg2 flex items-center justify-center "
+                                            className="w-full h-full bg-inputBg2 flex items-center justify-center"
                                             style={{ borderRadius: 15, borderStyle: 'dashed' }}
                                             onPress={handleImagePicker}
                                         >
@@ -92,7 +154,7 @@ export default function YourBestShots({ navigation }: any) {
             </View>
 
             <View className="w-[90%] mx-auto p-4">
-                <AuthButton btnLabel="Next" navTo="PromptAndAnswers" navigation={navigation} />
+                <AuthButton btnLabel="Next" navTo="" onPress={handleSubmit} />
             </View>
         </ScrollView>
     );
