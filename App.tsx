@@ -19,7 +19,6 @@ const App = () => {
           <RootStack.Screen name="SplashScreen" component={SplashScreen} />
           <RootStack.Screen name="AuthStack" component={AuthStackScreen} />
           <RootStack.Screen name="MainStack" component={MainStackScreen} />
-          {/* <RootStack.Screen name="Preferences" component={InputForm} /> */}
         </RootStack.Navigator>
       </LinearGradient>
     </NavigationContainer>

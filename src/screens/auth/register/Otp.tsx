@@ -213,7 +213,7 @@
 // };
 
 // export default Otp;
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -226,10 +226,10 @@ import OtpHome from '../../../../assets/OtpHome.png';
 import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';
-import {getCurUser} from '../../../util/getUser';
+import { getCurUser } from '../../../util/getUser';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const Otp = ({navigation, route}) => {
+const Otp = ({ navigation, route }) => {
   const [otp, setOtp] = useState(['', '', '', '']);
   const [activeInput, setActiveInput] = useState(0);
   const [curUser, setCurUser] = useState();
@@ -250,7 +250,7 @@ const Otp = ({navigation, route}) => {
     try {
       const response = await callApi(
         '/auth/send-email-otp',
-        {email: userEmail},
+        { email: userEmail },
         'POST',
       );
       if (response.status === 200) {
@@ -285,7 +285,7 @@ const Otp = ({navigation, route}) => {
     try {
       const result = await callApi(
         '/auth/login',
-        {email: useremail, otp: otpValue},
+        { email: useremail, otp: otpValue },
         'POST',
       );
       console.log(result.statusCode);
@@ -296,27 +296,29 @@ const Otp = ({navigation, route}) => {
         console.log(userID, 'userID');
         const profileResponse = await callApi(
           '/profile/fetch/id',
-          {profileID: userID},
+          { profileID: userID },
           'POST',
         );
         console.log(profileResponse, 'profile');
         if (profileResponse.statusCode === 200) {
           const profile = profileResponse.data;
-          if (
-            !profile.dob ||
-            !profile.height ||
-            !profile.location ||
-            !profile.gender ||
-            !profile.lookingFor ||
-            profile.dob === '' ||
-            profile.bio === '' ||
-            profile.height === '' ||
-            profile.location === '' ||
-            profile.gender === '' ||
-            profile.lookingFor === ''
-          ) {
+          if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
+            console.log('Profile incomplete. Redirecting to setup init...');
             navigation.navigate('SetupInit');
+          } else if (!profile.specInterests || profile.specInterests.length === 0) {
+            console.log('No special interests. Redirecting to KnowYouBetter...');
+            navigation.navigate('KnowYouBetter');
+          } else if (!profile.promptsAnswers || profile.promptsAnswers.length === 0) {
+            console.log('No prompts answers. Redirecting to PromptAndAnswers...');
+            navigation.navigate('PromptAndAnswers');
+          } else if (!profile.interests || profile.interests.length === 0) {
+            console.log('No interests. Redirecting to MultipleInterests...');
+            navigation.navigate('MultipleInterests');
+          } else if (!profile.userPhotos || profile.userPhotos.length === 0) {
+            console.log('No user photos. Redirecting to YourBestShots...');
+            navigation.navigate('YourBestShots');
           } else {
+            console.log('Profile complete. Redirecting to MainStack...');
             navigation.navigate('MainStack');
           }
         } else {
