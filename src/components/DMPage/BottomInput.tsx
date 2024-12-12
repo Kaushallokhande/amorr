@@ -32,13 +32,6 @@ export default function BottomInput({
       chatId,
       text: SingleMessage,
       date: new Date().toISOString(),
-      repliedMessage: selectedMessage 
-        ? {
-            id: selectedMessage.id,
-            sender: selectedMessage.sender,
-            text: selectedMessage.text,
-          }
-        : null,
     };
 
     // Optimistically update the messages list (UI update)
@@ -75,26 +68,19 @@ export default function BottomInput({
     // console.log(userID);
     // console.log(replyText);
 
-    const newMessage = {
-      id: userID,
-      sender: userName,
-      chatId,
-      date: new Date().toISOString(),
-      repliedMessage: selectedMessage
-        ? {
-            id: selectedMessage.id,
-            sender: selectedMessage.sender,
-            text: selectedMessage.text,
-          }
-        : null,
-    };
-   // setMessages(prevMessages => [...prevMessages, newMessage]);
+  //   const newMessage = {
+  //     id: userID,
+  //     sender: userName,
+  //     chatId,
+  //     date: new Date().toISOString(),
+  //   };
+  //  // setMessages(prevMessages => [...prevMessages, newMessage]);
     setIsReply(!isReply);
 
     if (selectedMessage) {
       try {
         const response = await callApi(
-          `/message/${chatId}/${selectedMessage.id}`, // Replace with your actual reply API endpoint
+          `/message/${chatId}/${selectedMessage.id}`,
           {
             userId: userID,
             content: replyText,
@@ -102,19 +88,17 @@ export default function BottomInput({
           'POST',
         );
         () => setSelectedMessage(null);
-
+       
         if (response?.statusCode === 201) {
+         
           setMessages(prevMessages => [
             ...prevMessages,
             {
-              id: response.data.id,
-              replyStatus: response.data.msg_reply_status,
-              sender: userID,
-              replytext: response.data.msg_reply_text,
-              mediaUrl: '',
-              timestamp: new Date().toISOString(),
+              ...response.data,
+              timestamp: new Date().toISOString(), 
             },
           ]);
+          console.log("response",messages);
           console.log('Reply sent successfully');
         } else {
           console.error('Error sending reply:', response.message);
@@ -146,7 +130,7 @@ export default function BottomInput({
           <View className="">
             <View className="flex flex-row justify-between">
               <Text className="text-gray-500">Replying to:</Text>
-              <TouchableOpacity onPress={() => setIsReply(!isReply)}>
+              <TouchableOpacity onPress={()=> setIsReply(!isReply)}>
                 <Icon name="close" color="black" size={20} />
               </TouchableOpacity>
             </View>

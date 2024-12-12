@@ -182,7 +182,7 @@ import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function LoginForm({ navigation }: any) {
+export default function LoginForm({navigation}: any) {
   const [loginWOtp, setLoginWOtp] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
 
@@ -214,7 +214,7 @@ export default function LoginForm({ navigation }: any) {
     }
     if (!loginWOtp) {
       try {
-        const result = await callApi('/auth/login', { email, password }, 'POST');
+        const result = await callApi('/auth/login', {email, password}, 'POST');
         if (result.statusCode === 200) {
           AsyncStorage.setItem('userData', JSON.stringify(result.data));
 
@@ -226,7 +226,7 @@ export default function LoginForm({ navigation }: any) {
             console.log(userID, 'userID');
             const profileResponse = await callApi(
               '/profile/fetch/id',
-              { profileID: userID },
+              {profileID: userID},
               'POST',
             );
             console.log(profileResponse, 'profile');
@@ -264,6 +264,7 @@ export default function LoginForm({ navigation }: any) {
         Alert.alert('Error', 'Failed to login. Please try again later.');
       }
     } else {
+      
     }
   };
 
@@ -285,13 +286,13 @@ export default function LoginForm({ navigation }: any) {
         <View className="w-[80%]">
           <InputField
             pl="Enter Your Email ID"
-            handleChange={(value: any) => setForm({ ...form, email: value })}
+            handleChange={(value: any) => setForm({...form, email: value})}
             value={form.email}
           />
           {!loginWOtp && (
             <InputField
               pl="Enter Your Password"
-              handleChange={(value: any) => setForm({ ...form, password: value })}
+              handleChange={(value: any) => setForm({...form, password: value})}
               secureTextEntry
               value={form.password}
             />
@@ -303,7 +304,8 @@ export default function LoginForm({ navigation }: any) {
               Or signup using {loginWOtp ? 'Password' : 'OTP'}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate('SendOtp')}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('SendOtp')}>
             <Text className="text-b-300 text-[#33A3FF] font-[500]">
               Forgot Password?
             </Text>
