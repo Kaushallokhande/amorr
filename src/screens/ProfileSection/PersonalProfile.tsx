@@ -21,6 +21,7 @@ export default function PersonalProfile() {
 
   useEffect(() => {
     const fetchProfileData = async () => {
+      console.log('Fetching profile data...');
       try {
         const user = await getCurUser();
         setCurUser(user);
@@ -32,6 +33,7 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
+            console.log(profile, 'profile');
           } else {
             console.error('Failed to fetch profile:', response?.message);
           }
@@ -88,13 +90,13 @@ export default function PersonalProfile() {
         <PhotoGallery
           PartnerProfile={false}
           key={index}
-          ph={profile.userPhotos[index % profile.userPhotos.length]}
+          ph={profile.userPhotos}
           pr={item}
         />
       ))}
 
       {/* Add Photo Button */}
-      {profile.userPhotos?.length < 3 && (
+      {/* {profile.userPhotos?.length < 2 && (
         <View className="m-5 my-8 relative">
           <TouchableOpacity
             className="w-full h-[280px] bg-inputBg2 flex items-center justify-center border-dashed border-2 border-gray-500"
@@ -104,7 +106,7 @@ export default function PersonalProfile() {
             </Text>
           </TouchableOpacity>
         </View>
-      )}
+      )} */}
 
       {/* Share Profile Button */}
       <TouchableOpacity className="p-3 border justify-center m-5 rounded-xl border-violet-600">

@@ -10,6 +10,7 @@ import ResetPassword from '../screens/auth/Login/ResetPassword';
 import LoginForm from '../screens/auth/Login/LoginForm';
 import Signup from '../screens/auth/register/SignupForm';
 import Otp from '../screens/auth/register/Otp';
+import EmailOtp from '../screens/auth/register/EmailOtp';
 import Adhaar from '../screens/auth/register/Adhaar';
 import SetupInit from '../screens/auth/register/SetupInit';
 import Education from '../screens/auth/register/Education';
@@ -47,6 +48,7 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="Login" component={LoginForm} />
     <AuthStack.Screen name="Signup" component={Signup} />
     <AuthStack.Screen name="Otp" component={Otp} />
+    <AuthStack.Screen name="EmailOtp" component={EmailOtp} />
     <AuthStack.Screen name="Adhaar" component={Adhaar} />
     <AuthStack.Screen name="SetupInit" component={SetupInit} />
     <AuthStack.Screen name="Preferences" component={InputForm} />

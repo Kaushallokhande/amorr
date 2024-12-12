@@ -350,7 +350,7 @@ export default function KnowYouBetter({ navigation }: any) {
         '🐰 Yes, Other',
         '🦖 Yes, Exotic Pets',
         '🐾 Yes, Both',
-        '🚫 No',
+        '🚫 No Pets',
       ],
     },
     {
@@ -365,6 +365,127 @@ export default function KnowYouBetter({ navigation }: any) {
         '🌏 Other',
       ],
     },
+    {
+      code: 'kids',
+      interestCategory: 'Do you have or want kids?',
+      interests: [
+        '👶 I Have Kids',
+        '👶 I Want Kids Someday',
+        '🚫 I Don’t Want Kids',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'fitness',
+      interestCategory: 'How important is fitness to you?',
+      interests: [
+        '💪 Fitness Enthusiast',
+        '🏃‍♂️ Regularly Active',
+        '🛋️ Lightly Active',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'diet',
+      interestCategory: 'What describes your diet best?',
+      interests: [
+        '🥩 Non-Vegetarian',
+        '🥗 Vegetarian',
+        '🌱 Vegan',
+        '🐟 Pescatarian',
+        '🥚 Eggetarian',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'smoking',
+      interestCategory: 'Do you smoke?',
+      interests: [
+        '🚬 Yes, Regularly',
+        '💨 Occasionally',
+        '🚫 No',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'drink',
+      interestCategory: 'Do you drink alcohol?',
+      interests: [
+        '🍺 Yes, Regularly',
+        '🍷 Occasionally',
+        '🚫 No',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'travel_frequency',
+      interestCategory: 'How often do you travel?',
+      interests: [
+        '✈️ Frequently',
+        '🚗 Occasionally',
+        '🏡 Rarely',
+        '🚫 Never',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'political_views',
+      interestCategory: 'How would you describe your political views?',
+      interests: [
+        '🗳️ Liberal',
+        '🤝 Moderate',
+        '🏛️ Conservative',
+        '🚫 Apolitical',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'music_taste',
+      interestCategory: 'What’s your favorite music genre?',
+      interests: [
+        '🎸 Rock',
+        '🎤 Pop',
+        '🎹 Classical',
+        '🎵 Hip-Hop',
+        '🎼 Jazz',
+        '🎻 Country',
+        '🎧 EDM',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'movie_genre',
+      interestCategory: 'What’s your favorite movie genre?',
+      interests: [
+        '🎥 Action',
+        '🤣 Comedy',
+        '💘 Romance',
+        '👻 Horror',
+        '🧠 Thriller',
+        '🎞️ Drama',
+        '🛸 Sci-Fi',
+        '🤷 Prefer Not To Say',
+      ],
+    },
+    {
+      code: 'cuisine',
+      interestCategory: 'What type of cuisine do you enjoy the most?',
+      interests: [
+        '🍕 Italian',
+        '🍣 Japanese',
+        '🌮 Mexican',
+        '🥘 Indian',
+        '🍔 American',
+        '🍜 Chinese',
+        '🥗 Mediterranean',
+        '🌍 African',
+        '🍷 French',
+        '🍤 Thai',
+        '🥩 BBQ/Grill',
+        '🧀 European',
+        '🤷 Prefer Not To Say',
+      ],
+    }    
   ];
 
   const handleInterestSelection = (code: any, category: any, selected: any) => {

@@ -16,8 +16,8 @@ export default function PhotoGallery({
 }: any) {
   const likeProfile = async () => {
     const payload = {
-      profileId: curUser?._j?.profileID, 
-      targetUserId: profileId, 
+      profileId: curUser?._j?.profileID,
+      targetUserId: profileId,
       action: "like"
     };
 
@@ -30,7 +30,7 @@ export default function PhotoGallery({
       console.error('Error liking profile:', error);
     }
   };
- 
+
   return (
     <View className="my-4 mx-3 p-2">
       <View className="relative">
