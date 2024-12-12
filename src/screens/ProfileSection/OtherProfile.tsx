@@ -107,7 +107,7 @@ export default function OtherProfile({ route }: any) {
       const result = await callApi('/swipe/like_dislike', payload, 'POST')
       if (result.statusCode === 200) {
         console.log('Profile liked successfully:', result);
-        if (result.data.message === "matched") {
+        if (result.data.message === "matched") { 
           createOrGetChat();
         }
         navigation.navigate("HomeMatchPage");
