@@ -1,5 +1,12 @@
-
-import {View, Alert, Image, TouchableOpacity, Text} from 'react-native';
+import {
+  View,
+  Alert,
+  Image,
+  TouchableOpacity,
+  PanResponder,
+  Animated,
+  Text,
+} from 'react-native';
 
 import React, {useState, useEffect} from 'react';
 import {ScrollView} from 'react-native-gesture-handler';
@@ -9,23 +16,13 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import callApi from '../../../util/api'; // Assuming you have a utility for API calls
 import userIcon from '../../../../assets/userIcon.jpeg';
 import socket from '../../../util/socket.io';
+import {SwipeableMessage} from './SwipeableMsg';
 
 export default function DirectMessagePage({route, navigation}: any) {
-  const {chatId, senderID, recieverID, curProfile} = route.params;
+  const {chatId, curProfile} = route.params;
+  console.log(curProfile);
+  console.log('chatis', chatId);
   const {userID, userName} = curProfile;
-  console.log('user idis', userID);
-  interface Message {
-    id: string;
-    sender: string;
-    text: string;
-    mediaUrl: string;
-    timestamp: string;
-    repliedMessage: {
-      id: string;
-      sender: string;
-      text: string;
-    };
-  }
   const [partner, setPartner] = useState({
     name: curProfile?.userName || 'Unknown User',
     image: curProfile?.profilePic || userIcon,
@@ -36,7 +33,7 @@ export default function DirectMessagePage({route, navigation}: any) {
   const [isReply, setIsReply] = useState(false);
 
   const scrollViewRef = React.useRef<ScrollView>(null);
-  
+
   useEffect(() => {
     const fetchMessages = async () => {
       try {
@@ -46,9 +43,10 @@ export default function DirectMessagePage({route, navigation}: any) {
           'POST',
         );
         console.log('12');
+        console.log(response.data);
         if (response?.statusCode === 200) {
           setMessages(response.data);
-          console.log('message send');
+          console.log('messages', messages);
         } else {
           console.error('Error fetching messages:', response.message);
         }
@@ -57,7 +55,7 @@ export default function DirectMessagePage({route, navigation}: any) {
       }
     };
     fetchMessages();
-  }, [chatId, userID]);
+  }, [chatId, messages, userID]);
 
   useEffect(() => {
     socket.connect();
@@ -79,7 +77,7 @@ export default function DirectMessagePage({route, navigation}: any) {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, []);
 
   const handleSelectMessage = message => {
     setSelectedMessage(message);
@@ -179,17 +177,30 @@ export default function DirectMessagePage({route, navigation}: any) {
             onContentSizeChange={() => scrollToBottom()}
             className="p-6 min-h-[85%]">
             {messages.length > 0 ? (
-              [...messages].reverse().map((message: any, index: number) => (
-                <TouchableOpacity
+              [...messages].map((message: any, index: number) => (
+                // <Animated.View
+                //   style={animatedStyle}
+                //   {...panResponder.panHandlers}>
+                //   <TouchableOpacity
+                //     key={index}
+                //     onLongPress={() => handleSelectMessage(message)} // Select message on long press
+                //     onPress={() => clearSelectedMessage()}>
+                //     <UserConvo
+                //       onSelect={handleSelectMessage}
+                //       convo={message}
+                //       isSelected={selectedMessage?.id === message.id} // Highlight selected message
+                //     />
+                //   </TouchableOpacity>
+                // </Animated.View>
+                <SwipeableMessage
                   key={index}
-                  onLongPress={() => handleSelectMessage(message)} // Select message on long press
-                  onPress={() => clearSelectedMessage()}>
-                  <UserConvo
-                    onSelect={handleSelectMessage}
-                    convo={message}
-                    isSelected={selectedMessage?.id === message.id} // Highlight selected message
-                  />
-                </TouchableOpacity>
+                  isReply={isReply}
+                  setIsReply={() => setIsReply}
+                  message={message}
+                  onSelectMessage={handleSelectMessage}
+                  clearSelectedMessage={clearSelectedMessage}
+                  isSelected={selectedMessage?.id === message.id}
+                />
               ))
             ) : (
               <Text className="text-center text-gray-500">
@@ -198,8 +209,6 @@ export default function DirectMessagePage({route, navigation}: any) {
             )}
           </ScrollView>
         </View>
-
-        
         <BottomInput
           chatId={chatId}
           userID={userID}
@@ -207,6 +216,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           isReply={isReply}
           setIsReply={setIsReply}
           selectedMessage={selectedMessage}
+          setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
           socket={socket}
           userName={userName}

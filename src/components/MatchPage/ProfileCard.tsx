@@ -246,9 +246,9 @@ export default function ProfileCard({ key, partn }: any) {
                         <Text className="font-bold text-[20px] text-white">
                           {partner?.userName}
                         </Text>
-                        <Text className="text-[12px] text-white">
+                        {/* <Text className="text-[12px] text-white">
                           {partner?.location}
-                        </Text>
+                        </Text> */}
                       </View>
                       <Text className="font-bold text-[20px] text-white mx-2">
                         |

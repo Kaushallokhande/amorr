@@ -1,5 +1,5 @@
 import {View, Text, Image, TouchableOpacity, TextInput} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
@@ -12,6 +12,7 @@ import getProfile from '../../../util/getProfile';
 import callApi from '../../../util/api';
 import RequestCard from './RequestCard';
 import MatchCard from './MatchCard';
+import ChatCard from './ChatCard';
 
 export default function ChatsPage({navigation}: any) {
   const [curUser, setCurUser] = useState<any>();
@@ -21,13 +22,20 @@ export default function ChatsPage({navigation}: any) {
   const [requests, setRequests] = useState<any>([]);
   const [loading, setLoading] = useState(true);
   const [matches, setMatches] = useState<any>([]);
+  const [allChats, setAllChats] = useState<any>([]);
+  const [filteredMatches, setFilteredMatches] = useState<any>([]);
+  const [selectedChat, setSelectedChat] = useState<any>([]);
+  const [GroupName, setGroupName] = useState('');
 
   useEffect(() => {
+    setMatches([]);
     const fetchData = async () => {
       setLoading(true);
       try {
         const user = await getCurUser();
         console.log('curUser:', user);
+        console.log(user.profileID);
+        console.log('userID', user._id);
         setCurUser(user);
         if (user && user?.profileID) {
           const profileData = await getProfile(user.profileID);
@@ -49,13 +57,31 @@ export default function ChatsPage({navigation}: any) {
             profileId: user.profileID,
             status: 'accepted',
           };
+          const fetchAllChats = await callApi(
+            '/chat/allchats',
+            {userId: user._id},
+            'POST',
+          );
+          if (fetchAllChats?.statusCode === 200) {
+            console.log('fetchAllChats:', fetchAllChats.data);
+            setAllChats(fetchAllChats.data);
+          }
           const acceptedResponse = await callApi(
             `/swipe/get_matches_by_status`,
             acceptedPayload,
             'POST',
           );
           if (acceptedResponse?.statusCode === 200) {
-            console.log('User matches received:', acceptedResponse.data);
+            // console.log('User matches received:', acceptedResponse.data);
+            // const updatedMatches = acceptedResponse.data.filter(match => {
+            //   return !allChats.some(
+            //     chat =>
+            //       chat.participants.includes(match.recieverID) &&
+            //       chat.participants.includes(match.senderID),
+            //   );
+            // });
+            // console.log(acceptedResponse.data.recieverID, acceptedResponse.data.senderID);
+            // console.log('updatedMAtchs', updatedMatches);
             setMatches(acceptedResponse.data);
           }
         }
@@ -68,6 +94,19 @@ export default function ChatsPage({navigation}: any) {
 
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (allChats.length > 0 && matches.length > 0) {
+      const filteredMatches = matches.filter(match => {
+        return !allChats.some(
+          chat =>
+            chat.participants.includes(match.recieverID) &&
+            chat.participants.includes(match.senderID),
+        );
+      });
+      setFilteredMatches(filteredMatches);
+    }
+  }, [allChats, matches]);
 
   const [stories, setStories] = useState<any>([
     {
@@ -119,7 +158,30 @@ export default function ChatsPage({navigation}: any) {
       viewed: false,
     },
   ]);
+  const handleLongPress = (chatId: String) => {
+    setSelectedChat(prev =>
+      prev.includes(chatId)
+        ? prev.filter(id => id !== chatId)
+        : [...prev, chatId],
+    );
+    console.log('selecected chat', selectedChat);
+  };
+  const handleGroupCreation = () => {
+    if (selectedChat.length > 0) {
+      navigation.setOptions({
+        onGroupCreated: (newGroup) => {
+          setAllChats((prevChats) => [newGroup, ...prevChats]);
+        }
+      });
 
+      navigation.navigate('GroupCreationPage', {
+        selectedChat,
+        userID: curUser._id,
+      });
+    } else {
+      alert('Please select at least one profile to create a group.');
+    }
+  };
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
     const today = new Date();
@@ -167,20 +229,32 @@ export default function ChatsPage({navigation}: any) {
       }
     }
   };
+  console.log('selected', selectedChat);
 
   return (
     <View className="flex-1 pb-[100px]">
       <Navbar navigation={navigation} />
-      <View className="flex flex-row items-center justify-between p-8 pb-4">
-        <Text className="text-defaultText text-[22px] font-[500]">
-          {curUser?.username}
-        </Text>
-        <View className="flex flex-row items-center gap-[10px]">
-          <Icon name="information" color={'#3B3535'} size={30} />
-          <Image source={amorrCoin} className="w-[30px] h-[30px]" />
-          <Text className="text-defaultText text-[22px]">{curCoins}</Text>
+      {selectedChat.length == 0 && (
+        <View className="flex flex-row items-center justify-between p-8 pb-4">
+          <Text className="text-defaultText text-[22px] font-[500]">
+            {curUser?.username}
+          </Text>
+          <View className="flex flex-row items-center gap-[10px]">
+            <Icon name="information" color={'#3B3535'} size={30} />
+            <Image source={amorrCoin} className="w-[30px] h-[30px]" />
+            <Text className="text-defaultText text-[22px]">{curCoins}</Text>
+          </View>
         </View>
-      </View>
+      )}
+
+      {selectedChat.length > 0 && (
+        <View className="flex flex-row items-center justify-end p-8 pb-4">
+          <TouchableOpacity onPress={handleGroupCreation}>
+            <Icon name="group" size={30} color="#000" />
+          </TouchableOpacity>
+        </View>
+      )}
+
       <View className="p-4 pt-0 border-b border-gray-400">
         <View className="border border-gray-400 mx-auto w-[95%] flex flex-row items-center rounded-full p-0 px-3">
           <Icon2 name="search" color={'#3B3535'} size={20} />
@@ -224,16 +298,23 @@ export default function ChatsPage({navigation}: any) {
         {chatsTab ? (
           // Display Matches
           <ScrollView>
-            {matches.length > 0 ? (
-              matches.map((match: any, index: any) => (
+            {filteredMatches.length > 0 &&
+              filteredMatches.map((match: any, index: any) => (
                 <MatchCard key={index} match={match} navigation={navigation} />
-              ))
-            ) : (
-              <Text className="text-gray-500 text-center mt-4">
-                No matches yet.
-              </Text>
-            )}
-            {/* show chats here */}
+              ))}
+
+            {allChats.length > 0 &&
+              allChats.map((chat: any, index: any) => (
+                <ChatCard
+                  key={index}
+                  onLongPress={() => handleLongPress(chat._id)}
+                  chat={chat}
+                  navigation={navigation}
+                  isSelected={selectedChat.includes(chat._id)}
+                  setSelectedChat={setSelectedChat}
+                  isGroup={chat.isGroup}
+                />
+              ))}
           </ScrollView>
         ) : (
           <ScrollView>
