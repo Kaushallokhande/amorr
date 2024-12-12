@@ -32,9 +32,7 @@ const MatchPage = ({navigation}: any) => {
           'POST',
         );
 
-        console.log(data, "partnerwa")
-
-
+        console.log(data, "partnerwa");
         if (data) {
 
           const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);

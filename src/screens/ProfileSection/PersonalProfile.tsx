@@ -58,7 +58,7 @@ export default function PersonalProfile() {
     <ScrollView className="bg-[#FFFFFF]">
       {/* Cover Section */}
       <View className="relative">
-        <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} /> 
+        <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
         <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row">
             <Image source={amorrCoin} />
@@ -110,7 +110,7 @@ export default function PersonalProfile() {
         ))
       )
       }
-      
+
 
       {/* Add Photo Button */}
       {/* {profile.userPhotos?.length < 2 && (

@@ -9,7 +9,7 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react'; 
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
@@ -190,7 +190,7 @@ export default function ProfileCard({ key, partn }: any) {
   };
 
   return (
-    <View key={key} className="mb-4 border">
+    <View key={key} className="mb-6">
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -204,13 +204,13 @@ export default function ProfileCard({ key, partn }: any) {
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
-            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]`}
+            className={`flex-1 mx-auto overflow-hidden rounded-[20px] border w-[95%] min-h-[77vh]`}
             style={styles.card}
             >
             <ImageBackground
-              className="w-full h-full"
+              className="w-full h-full" 
               source={{uri: partner?.userPhotos[curImg]?.url}}
-              resizeMode="cover">
+              resizeMode="cover"> 
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
@@ -241,7 +241,7 @@ export default function ProfileCard({ key, partn }: any) {
                     onPress={navigateToOtherProfile}>
                     <Image
                       className="w-[60px] h-[60px] rounded-full"
-                      source={partner?.profilePic || defaultProfile}
+                      source={{uri: partner?.userPhotos[1]?.url}}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
@@ -285,9 +285,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
   },
-  cardMainContainer: {
-    height: '100%',
-  },
+  // cardMainContainer: {
+  //   height: '100%',
+  // },
   popupContainer: {
     position: 'absolute',
     top: 50,

@@ -9,6 +9,7 @@ export default function ProfilePhoto({
   finalData,
   setFinalData,
   editable,
+  ProfileImage
 }: any) {
   const [profilePic, setProfilePic] = useState(finalData?.profilePic);
   useEffect(() => {
@@ -70,9 +71,9 @@ export default function ProfilePhoto({
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
-          source={profilePic ? profilePic : AyushProfile}
+          source={{uri: ProfileImage}}
           style={{
-            width: width - 20, // Adjust based on the strokeWidth
+            width: width - 20,
             height: width - 20,
             borderRadius: (width - 20) / 2,
             borderWidth: 4,

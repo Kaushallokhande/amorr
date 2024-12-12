@@ -5,16 +5,13 @@ import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
 import PremiumBtn from '../../../assets/PremiumIcon.png';
 import PhotoGallery from './PhotoGallery';
 export default function ProfileDescription({
-  Description,
-  ProfileName,
-  ProfileLocation,
-  Bluetick,
-  Personalinfo,
+  curUserProfile,
   PartnerProfile,
-  user, 
+  user,
   userr,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
+  const [curUser, setCurUser] = useState(userr);
 
   console.log(user, "FROM PROFILE DESCRIPTION");
 
@@ -22,6 +19,21 @@ export default function ProfileDescription({
     (specInterest: any) =>
       specInterest.code === code
   );
+
+  function getScoreByMatchId(matchId: any) {
+    if (!Array.isArray(curUserProfile?.preferredProfiles)) {
+      console.error("curUserProfile.preferredProfiles is not defined or not an array");
+      return null;
+    }
+  
+    for (const profile of curUserProfile.preferredProfiles) {
+      if (profile.match === matchId) {
+        return profile.score;
+      }
+    }
+    return null;
+  }
+  
 
   const lookingFor = [
     getInterest('own_pet')?.answer,
@@ -33,14 +45,14 @@ export default function ProfileDescription({
   ]
 
   const a = [
-    `📏 ${user.height} cm`,
+    `📏 ${user?.height} cm`,
     `🍷${getInterest('drink')?.answer}`,
     `🚬${getInterest('smoking')?.answer}`,
-    `${user.gender === 'f'
+    `${user?.gender === 'f'
       ? '♀️ Women'
-      : user.gender === 'm'
+      : user?.gender === 'm'
         ? '♂️ Man'
-        : user.gender === 'o'
+        : user?.gender === 'o'
           ? 'Non-Binary'
           : null
     }`,
@@ -82,7 +94,7 @@ export default function ProfileDescription({
       </View>
       {PartnerProfile && (
         <View className="">
-          <CompatibilityScore name={'Ananya'} score={50} />
+          <CompatibilityScore name={user?.userName} score={getScoreByMatchId(user?._id)} />
         </View>
       )}
       <View>
@@ -103,7 +115,7 @@ export default function ProfileDescription({
       </View>
       <View>
         <Text className="text-defaultText ml-2 p-2 text-2xl">My Interest</Text>
-        {user.interests && user.interests.length > 0 && (
+        {user?.interests && user.interests.length > 0 && (
           <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
             {user.interests.map((info: any, index: any) => (
               <InterestCapsule

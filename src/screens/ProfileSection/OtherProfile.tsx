@@ -17,59 +17,25 @@ import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 import { useNavigation } from '@react-navigation/native';
 
-export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhotos, route }: any) {
+export default function OtherProfile({ route }: any) {
   const { profileId } = route.params;
+  console.log(profileId);
   const totalPhotos = 4;
   const [curUser, setCurUser] = useState<any>();
   const [user, setUser] = useState<any>();
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const [curProfile, setCurProfile] = useState({});
-
-  const ProfileImage = PersonalProfile ? PersonalProfile : ProfileIcon;
+  const [curProfile, setCurProfile] = useState<any>();
+  const [curUserProfile, setCurUserProfile] = useState({});
 
   const navigation = useNavigation();
-
-  // useEffect(() => {
-  //   const getUserName = async (id: any) => {
-  //     console.log("call")
-  //     try {
-  //       const response = await callApi(`/auth/get_user`, { userId: id }, 'POST');
-  //       if (response?.statusCode === 200) {
-  //         console.log(response?.data, "user");
-  //         setCurUser(response?.data);
-  //       }
-  //     } catch (error) {
-  //       console.error('Error making API request:', error, "h")
-  //       throw error;
-  //     }
-  //   }
-  //   getUserName(curProfile?.userID);
-  // }, [curProfile]);
-
-  // useEffect(() => {
-  //   console.log(profileId + " other profile");
-  //   const getProfile = async () => {
-  //     try {
-  //       const response = await callApi(`/profile/fetch/id`, { profileID: profileId }, 'POST');
-  //       if (response?.statusCode === 200) {
-  //         setCurProfile(response?.data);
-  //       }
-  //     } catch (error) {
-  //       console.error('Error making API request:', error);
-  //       throw error;
-  //     }
-  //   }
-  //   getProfile();
-  //   console.log(curProfile);
-  // }, []);
 
   useEffect(() => {
     // Fetch current user's data
     const fetchCurUser = async () => {
       try {
-        const user = await callApi(`/auth/get_user`, {}, 'POST');
-        setCurUser(user);
+        const user = await getCurUser();
+        setUser(user);
       } catch (error) {
         console.error('Error fetching current user:', error);
       }
@@ -77,6 +43,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
 
     // Fetch partner profile data
     const fetchProfileData = async () => {
+      console.log(profileId);
       try {
         const response = await callApi(`/profile/fetch/id`, { profileID: profileId }, 'POST');
         if (response?.statusCode === 200) {
@@ -88,28 +55,23 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
       }
     };
 
+    const fetchUserProfileData = async () => {
+      try {
+        const response = await callApi(`/profile/fetch/id`, { profileID: user?.profileID }, 'POST');
+        if (response?.statusCode === 200) {
+          setCurUserProfile(response?.data);
+          console.log(curUserProfile, "cur user profile");
+        }
+      } catch (error) {
+        console.error('Error fetching profile:', error);
+      }
+    };
+
     setUser(getCurUser());
-    fetchCurUser();
     fetchProfileData();
+    fetchCurUser();
+    fetchUserProfileData();
   }, []);
-
-  const pr = [
-    {
-      prompt: 'What is the capital of France?',
-      answer: 'Paris',
-    },
-    {
-      prompt: 'What is 2 + 2?',
-      answer: '4',
-    },
-    {
-      prompt: 'What color is the sky?',
-      answer: 'Blue',
-    },
-  ];
-
-  // Calculate the maximum length between the photos and pr arrays
-  const maxLength = Math.max(photos.length, pr.length);
 
   const createOrGetChat = async () => {
     try {
@@ -158,35 +120,39 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
   return (
     <ScrollView className="bg-white">
       <View className="relative">
-        {/* <CoverImage coverImage={} /> */}
-        {/* <ProfilePhoto width={200} editable={false} ProfileImage={AyushImage} /> */}
+        <CoverImage coverImage={curProfile && curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[0]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
+        <ProfilePhoto width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
       </View>
 
       <View className="translate-y-12 m-2">
-        <ProfileDescription user={curProfile} PartnerProfile={true} />
+        <ProfileDescription user={curProfile} curUserProfile={curUserProfile} PartnerProfile={true} />
       </View>
 
       {/* Render PhotoGallery for each photo */}
-      {Array.from({ length: maxLength }).map((_, index) => {
-        // Use BlurredPhoto based on conditions
-        const displayImage = index < photos.length ? photos[index] : null;
-        const displayPr = pr[index] || { prompt: '', answer: '' };
-
-        return (
-          <View key={index} className="relative">
-            <View>
-              <PhotoGallery
-                PersonalUserPhotos={2}
-                ph={displayImage}
-                pr={displayPr}
-                profileId={profileId}
-                curUser={curUser}
-                PartnerProfile={true}
-              />
-            </View>
-          </View>
-        );
-      })}
+      {curProfile?.userPhotos?.length > curProfile?.promptsAnswers?.length ? (
+        curProfile?.userPhotos?.map((photo: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={curProfile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={photo.url}
+            pr={curProfile.promptsAnswers[index]}
+            profileId={curProfile.profileID}
+          />
+        ))
+      ) : (
+        curProfile?.promptsAnswers?.map((prompt: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={curProfile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={curProfile?.userPhotos[index]?.url}
+            pr={prompt}
+            profileId={curProfile.profileID}
+          />
+        ))
+      )
+      }
 
       <Text className="text-[#999] text-center mb-4">
         Joined Amorr on 30th May 2024
@@ -196,7 +162,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
           <TouchableOpacity
             onPress={() => handleLike()}
           >
-            <Image className="object-contain" source={activityIcon} />
+            <Image className="object-contain" source={{uri: "https://amorr.b-cdn.net/amorr/assets/activityBtn.png"}} />
           </TouchableOpacity>
         </View>
         <View>
