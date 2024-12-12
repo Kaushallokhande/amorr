@@ -59,7 +59,7 @@ export default function Education({ navigation }: any) {
             </View>
             <View className="h-[30vh] m-8 flex flex-col justify-between">
                 <View className="flex flex-col z-20 gap-[20px] items-center mx-auto w-[95%]">
-                    <DropdownMenu onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
+                    <DropdownMenu setSelectedProfession={setSelectedProfession} onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
                 </View>
                 <View className="w-full absolute bottom-0">
                     <AuthButton btnLabel="Continue" navTo="" navigation={navigation} onPress={handleSubmit} />

@@ -30,25 +30,26 @@ export default function PhotoGallery({
       console.error('Error liking profile:', error);
     }
   };
+  console.log(ph)
 
   return (
-    <View className="my-4 mx-3 p-2">
+    <View className="my-1 mx-3 p-2" key={key}>
       <View className="relative">
-        {ph && PersonalUserPhotos >= 3 && (
+        {ph && (
           <Image
-            className=" w-[100%] mb-5  rounded-lg"
-            source={ph}
+            className="w-[100%] h-[100vw] mb-5 rounded-lg"
+            source={{uri: ph}}
             style={{}}
             resizeMode="cover" // Cover the area
           />
         )}
-        {ph && PersonalUserPhotos < 3 && key > 0 && (
+        {ph && PersonalUserPhotos < 3 && key > 1 && (
           <BlurredImagePlaceholder uri={ph} />
         )}
 
         {ph !== null && PersonalUserPhotos >= 3 && PartnerProfile && (
           <Image
-            className=" w-90 h-90 mb-5  rounded-full absolute bottom-2 left-2"
+            className=" w-90 h-90 mb-4  rounded-full absolute bottom-2 left-2"
             source={Like}
           />
         )}
@@ -59,7 +60,7 @@ export default function PhotoGallery({
             <Text className="text-lg font-semibold text-gray-800">
               {pr.prompt}
             </Text>
-            <Text className={`text-base text-gray-600`}>{pr.answer}</Text>
+            <Text className={`text-base text-gray-600`}>{pr.ans}</Text>
           </View>
         )}
       </View>

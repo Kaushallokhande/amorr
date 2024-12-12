@@ -27,11 +27,11 @@ export default function ChatsPage({navigation}: any) {
       setLoading(true);
       try {
         const user = await getCurUser();
-        console.log('curUser:', user);
+        // console.log('curUser:', user);
         setCurUser(user);
         if (user && user?.profileID) {
           const profileData = await getProfile(user.profileID);
-          console.log('curProfile:', profileData);
+          // console.log('curProfile:', profileData);
           setCurProfile(profileData);
 
           const pendingPayload = {profileId: user.profileID, status: 'pending'};

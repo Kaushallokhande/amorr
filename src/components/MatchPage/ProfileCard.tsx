@@ -178,7 +178,7 @@ export default function ProfileCard({ key, partn }: any) {
       if (result.ok) {
         console.log('Profile disliked successfully:', result);
       }
-    } catch (error) {
+    } catch (error) { 
       console.error('Error disliking profile:', error);
     } finally {
       resetPosition();
@@ -186,11 +186,11 @@ export default function ProfileCard({ key, partn }: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', { profileId: partner?._id });
+    navigation.navigate('OtherProfile', { profileId: partn });
   };
 
   return (
-    <View key={key} className="mb-6">
+    <View key={key} className="mb-4 border">
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -200,14 +200,16 @@ export default function ProfileCard({ key, partn }: any) {
         <Animated.View
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}>
-          <View
+          <TouchableOpacity
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
-            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
+            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]`}
+            style={styles.card}
+            >
             <ImageBackground
               className="w-full h-full"
-              source={partner?.userPhotos[curImg] || defaultProfile}
+              source={{uri: partner?.userPhotos[curImg]?.url}}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
@@ -247,7 +249,7 @@ export default function ProfileCard({ key, partn }: any) {
                           {partner?.userName}
                         </Text>
                         <Text className="text-[12px] text-white">
-                          {partner?.location}
+                          {partner?.city}
                         </Text>
                       </View>
                       <Text className="font-bold text-[20px] text-white mx-2">
@@ -266,7 +268,7 @@ export default function ProfileCard({ key, partn }: any) {
                 </LinearGradient>
               </View>
             </ImageBackground>
-          </View>
+          </TouchableOpacity>
         </Animated.View>
       )}
     </View>
@@ -274,6 +276,9 @@ export default function ProfileCard({ key, partn }: any) {
 }
 
 const styles = StyleSheet.create({
+  card: {
+    borderRadius: 20,
+  },
   cardContainer: {
     width: '95%',
     borderRadius: 20,
@@ -281,7 +286,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   cardMainContainer: {
-    height: '77%',
+    height: '100%',
   },
   popupContainer: {
     position: 'absolute',

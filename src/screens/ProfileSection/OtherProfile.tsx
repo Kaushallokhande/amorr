@@ -30,44 +30,68 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
 
   const navigation = useNavigation();
 
-  useEffect(() => {
-    setUser(getCurUser());
-    console.log(user, "userwa");
-  }, [])
+  // useEffect(() => {
+  //   const getUserName = async (id: any) => {
+  //     console.log("call")
+  //     try {
+  //       const response = await callApi(`/auth/get_user`, { userId: id }, 'POST');
+  //       if (response?.statusCode === 200) {
+  //         console.log(response?.data, "user");
+  //         setCurUser(response?.data);
+  //       }
+  //     } catch (error) {
+  //       console.error('Error making API request:', error, "h")
+  //       throw error;
+  //     }
+  //   }
+  //   getUserName(curProfile?.userID);
+  // }, [curProfile]);
+
+  // useEffect(() => {
+  //   console.log(profileId + " other profile");
+  //   const getProfile = async () => {
+  //     try {
+  //       const response = await callApi(`/profile/fetch/id`, { profileID: profileId }, 'POST');
+  //       if (response?.statusCode === 200) {
+  //         setCurProfile(response?.data);
+  //       }
+  //     } catch (error) {
+  //       console.error('Error making API request:', error);
+  //       throw error;
+  //     }
+  //   }
+  //   getProfile();
+  //   console.log(curProfile);
+  // }, []);
 
   useEffect(() => {
-    const getUserName = async (id: any) => {
-      console.log("call")
+    // Fetch current user's data
+    const fetchCurUser = async () => {
       try {
-        const response = await callApi(`/auth/get_user`, { userId: id }, 'POST');
-        if (response?.statusCode === 200) {
-          console.log(response?.data, "user");
-          setCurUser(response?.data);
-        }
+        const user = await callApi(`/auth/get_user`, {}, 'POST');
+        setCurUser(user);
       } catch (error) {
-        console.error('Error making API request:', error, "h")
-        throw error;
+        console.error('Error fetching current user:', error);
       }
-    }
-    getUserName(curProfile?.userID);
-  }, [curProfile]);
+    };
 
-  useEffect(() => {
-    console.log(profileId + " other profile");
-    const getProfile = async () => {
+    // Fetch partner profile data
+    const fetchProfileData = async () => {
       try {
         const response = await callApi(`/profile/fetch/id`, { profileID: profileId }, 'POST');
         if (response?.statusCode === 200) {
           setCurProfile(response?.data);
+          console.log(curProfile, "cur profile");
         }
       } catch (error) {
-        console.error('Error making API request:', error);
-        throw error;
+        console.error('Error fetching profile:', error);
       }
-    }
-    getProfile();
-    console.log(curProfile);
-  }, [profileId]);
+    };
+
+    setUser(getCurUser());
+    fetchCurUser();
+    fetchProfileData();
+  }, []);
 
   const pr = [
     {
@@ -89,7 +113,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
 
   const createOrGetChat = async () => {
     try {
-      const response = await fetch(`http://192.168.1.37:8005/api/chat/${curProfile?.userID}`, {
+      const response = await fetch(`http://10.0.2.2:8005/api/chat/${curProfile?.userID}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -118,7 +142,7 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
     console.log(user)
 
     try {
-      const result = await callApi('/swipe/like_dislike', payload, 'POST');
+      const result = await callApi('/swipe/like_dislike', payload, 'POST')
       if (result.statusCode === 200) {
         console.log('Profile liked successfully:', result);
         if (result.data.message === "matched") {
@@ -134,12 +158,12 @@ export default function OtherProfile({ coverImage, PersonalProfile, MyTotalPhoto
   return (
     <ScrollView className="bg-white">
       <View className="relative">
-        <CoverImage coverImage={coverImage} />
-        <ProfilePhoto width={200} editable={false} ProfileImage={AyushImage} />
+        {/* <CoverImage coverImage={} /> */}
+        {/* <ProfilePhoto width={200} editable={false} ProfileImage={AyushImage} /> */}
       </View>
 
       <View className="translate-y-12 m-2">
-        <ProfileDescription user={curProfile} userr={curUser} />
+        <ProfileDescription user={curProfile} PartnerProfile={true} />
       </View>
 
       {/* Render PhotoGallery for each photo */}

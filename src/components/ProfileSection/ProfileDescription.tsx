@@ -3,6 +3,7 @@ import { View, Text, Image } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
 import PremiumBtn from '../../../assets/PremiumIcon.png';
+import PhotoGallery from './PhotoGallery';
 export default function ProfileDescription({
   Description,
   ProfileName,
@@ -10,12 +11,14 @@ export default function ProfileDescription({
   Bluetick,
   Personalinfo,
   PartnerProfile,
-  user,
+  user, 
   userr,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
 
-  const getInterest = (code: any) => user.specInterests.find(
+  console.log(user, "FROM PROFILE DESCRIPTION");
+
+  const getInterest = (code: any) => user?.specInterests?.find(
     (specInterest: any) =>
       specInterest.code === code
   );
@@ -31,8 +34,8 @@ export default function ProfileDescription({
 
   const a = [
     `📏 ${user.height} cm`,
-    `${getInterest('drink')?.answer}`,
-    `${getInterest('smoking')?.answer}`,
+    `🍷${getInterest('drink')?.answer}`,
+    `🚬${getInterest('smoking')?.answer}`,
     `${user.gender === 'f'
       ? '♀️ Women'
       : user.gender === 'm'
@@ -49,7 +52,7 @@ export default function ProfileDescription({
     <View>
       <View className=" flex flex-row justify-center">
         <Text className="text-defaultText text-2xl font-bold text-center">
-          {userr?.username || user?.userName || user?.username}
+          {user?.userName || user?.username}
         </Text>
         <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
       </View>
@@ -58,7 +61,7 @@ export default function ProfileDescription({
         {user?.city}
       </Text>
 
-      <View className="m-2 p-1">
+      <View className="m-2 mt-0 p-1">
         <Text className="text-defaultText text-center">
           {user?.bio || 'Bio not available'}
         </Text>
@@ -84,7 +87,7 @@ export default function ProfileDescription({
       )}
       <View>
         <Text className="text-defaultText p-2 ml-2 text-2xl">
-          I'm Looking For
+          Highlights About Me
         </Text>
         {lookingFor && lookingFor.length > 0 && (
           <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
@@ -113,7 +116,14 @@ export default function ProfileDescription({
           </View>
         )}
       </View>
-      <View></View>
+      {/* <View>
+        <PhotoGallery
+          PersonalUserPhotos={user?.userPhotos?.length}
+          ph={user?.userPhotos}
+          pr={user?.promptsAnswers}
+          profileId={user?._id}
+        />
+      </View> */}
     </View>
   );
 }

@@ -15,8 +15,8 @@ import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 
 export default function PersonalProfile() {
-  const [curUser, setCurUser] = useState<any>(null); 
-  const [profile, setProfile] = useState<any>(null); 
+  const [curUser, setCurUser] = useState<any>(null);
+  const [profile, setProfile] = useState<any>(null);
   const navigation = useNavigation();
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
-            console.log(profile, 'profile');
+            console.log(profile?.promptsAnswers, 'profile');
           } else {
             console.error('Failed to fetch profile:', response?.message);
           }
@@ -58,7 +58,7 @@ export default function PersonalProfile() {
     <ScrollView className="bg-[#FFFFFF]">
       {/* Cover Section */}
       <View className="relative">
-        <CoverImage coverImage={profile.CoverImage || AyushImage} />
+        <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} /> 
         <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row">
             <Image source={amorrCoin} />
@@ -76,24 +76,41 @@ export default function PersonalProfile() {
         <CircularProgressBar
           width={180}
           progress={profile.profileCompletion || 0}
-          ProfileImage={profile.profilePic || ProfileIcon}
+          ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
         />
       </View>
 
       {/* Profile Description */}
-      <View className="translate-y-12 m-2">
+      <View className="translate-y-12 m-2 mb-8">
         <ProfileDescription PartnerProfile={false} user={profile} />
       </View>
 
       {/* Photo Gallery */}
-      {profile.questions?.map((item: any, index: any) => (
-        <PhotoGallery
-          PartnerProfile={false}
-          key={index}
-          ph={profile.userPhotos}
-          pr={item}
-        />
-      ))}
+      {profile?.userPhotos?.length > profile?.promptsAnswers?.length ? (
+        profile?.userPhotos?.map((photo: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={photo.url}
+            pr={profile.promptsAnswers[index]}
+            profileId={profile.profileID}
+          />
+        ))
+      ) : (
+        profile?.promptsAnswers?.map((prompt: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={profile?.userPhotos[index]?.url}
+            pr={prompt}
+            profileId={profile.profileID}
+          />
+        ))
+      )
+      }
+      
 
       {/* Add Photo Button */}
       {/* {profile.userPhotos?.length < 2 && (

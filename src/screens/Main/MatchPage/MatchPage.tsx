@@ -5,8 +5,9 @@ import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
 
-import callApi from '../../../util/api.js';  
+import callApi from '../../../util/api.js';
 import { getCurUser } from '../../../util/getUser.js';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MatchPage = ({ navigation }: any) => {
   const [partners, setPartners] = useState<any>([]);
@@ -14,6 +15,7 @@ const MatchPage = ({ navigation }: any) => {
 
   useEffect(() => {
     const fetchPartners = async () => {
+      console.log('Fetching partners on match page...');
       try {
         const user = await getCurUser();
 
@@ -31,10 +33,10 @@ const MatchPage = ({ navigation }: any) => {
         )
 
         console.log(data, "partnerwa")
-    
+
 
         if (data) {
-         
+
           const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
@@ -44,7 +46,7 @@ const MatchPage = ({ navigation }: any) => {
           }
         } else {
           console.log('Unexpected data format:', data);
-      
+
         }
       } catch (error) {
         console.error('Error fetching partners:', error);
@@ -54,6 +56,10 @@ const MatchPage = ({ navigation }: any) => {
 
     fetchPartners()
   }, []);
+
+  // useEffect(() => {
+  //   AsyncStorage.clear();
+  // }, [])
 
 
   return (

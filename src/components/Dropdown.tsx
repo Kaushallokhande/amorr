@@ -5,18 +5,21 @@ interface DropdownMenuProps {
   items: string[];
   placeholder?: string;
   onSelect: (item: string) => void;
+  setSelectedProfession: (profession: string) => void;
 }
 
 const DropdownMenu: React.FC<DropdownMenuProps> = ({
   items,
   placeholder = "Select your profession",
   onSelect,
+  setSelectedProfession
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
   const handleSelect = (item: string) => {
     setSelectedItem(item);
+    setSelectedProfession(item);
     setIsOpen(false);
     onSelect(item);
   };

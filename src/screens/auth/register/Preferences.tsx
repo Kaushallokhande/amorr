@@ -50,6 +50,7 @@ export default function InputForm({ navigation, route }: any) {
     },
     city: '',
     bio: '',
+    org: '',
     relationshipPreference: '',
   });
   const [currentStep, setCurrentStep] = useState(0);
@@ -73,6 +74,7 @@ export default function InputForm({ navigation, route }: any) {
       Alert.alert('Error', 'All fields are required!');
       return;
     }
+    console.log("PAYLOAD: ", formData);
     try {
       const result = await callApi('/profile/update', formData, 'POST');
       console.log(result);

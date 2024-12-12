@@ -234,7 +234,7 @@ export default function LoginForm({ navigation }: any) {
             if (profileResponse.statusCode === 200) {
               const profile = profileResponse.data;
 
-              if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
+              if (!profile.dob || !profile.height || !profile.location || !profile.city || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.city === "" || profile.gender === "" || profile.lookingFor === "") {
                 console.log('Profile incomplete. Redirecting to setup init...');
                 navigation.navigate('SetupInit');
               } else if (!profile.specInterests || profile.specInterests.length === 0) {
