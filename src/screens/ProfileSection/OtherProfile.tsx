@@ -43,12 +43,17 @@ export default function OtherProfile({ route }: any) {
 
     // Fetch partner profile data
     const fetchProfileData = async () => {
-      console.log(profileId);
+      console.log(profileId, "profile ID \n\n\n\n\n\n\n\n\n\n\n...");
       try {
+        console.log("fetch profile data try block start")
         const response = await callApi(`/profile/fetch/id`, { profileID: profileId }, 'POST');
+        console.log(response, "\n\nPROFILE RESP")
         if (response?.statusCode === 200) {
           setCurProfile(response?.data);
           console.log(curProfile, "cur profile");
+        }
+        else {
+          console.log("Error fetching profile:", response);
         }
       } catch (error) {
         console.error('Error fetching profile:', error);
@@ -67,12 +72,16 @@ export default function OtherProfile({ route }: any) {
       }
     };
 
-    setUser(getCurUser());
+    // setUser(getCurUser());
     fetchProfileData();
     fetchCurUser();
     fetchUserProfileData();
   }, []);
 
+  useEffect(() => {
+    console.log("Updated curProfile:", curProfile);
+  }, [curProfile]);
+  
   const createOrGetChat = async () => {
     try {
       const response = await fetch(`http://10.0.2.2:8005/api/chat/${curProfile?.userID}`, {
@@ -96,8 +105,8 @@ export default function OtherProfile({ route }: any) {
 
   const handleLike = async () => {
     const payload = {
-      profileID: user?._j?.profileID, // Pass the logged-in user's ID here
-      targetUserId: profileId, // The ID of the profile being liked
+      profileID: user?._j?.profileID,
+      targetUserId: profileId,
       action: "like"
     };
     console.log(payload, "like payload");
