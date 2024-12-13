@@ -14,13 +14,13 @@ import callApi from '../../../util/api';
 import {useNavigation} from '@react-navigation/native';
 
 const SendOTP = () => {
-  const [email, setEmail] = useState('');
+  const [forgotemail, setforgotEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
-  console.log(email);
+
   const navigation = useNavigation();
   const handleSendOTP = async userEmail => {
-    if (!email) {
+    if (!forgotemail) {
       Alert.alert('Error', 'Please enter a valid email.');
       return;
     }
@@ -30,7 +30,7 @@ const SendOTP = () => {
     try {
       const response = await callApi(
         '/auth/send-email-otp',
-        {email: userEmail},
+        {email: userEmail, isforgotmail: true},
         'POST',
       );
 
@@ -38,7 +38,10 @@ const SendOTP = () => {
         setMessage(response.message || 'OTP has been sent to your email!');
         //navigation.navigate('ResetPassword', {email});
         setTimeout(() => {
-          navigation.navigate('ResetPassword', {email});
+          navigation.navigate('EmailOtp', {
+            flag: true,
+            forgotemail: forgotemail,
+          });
         }, 1000);
       } else {
         Alert.alert(
@@ -55,25 +58,23 @@ const SendOTP = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Send OTP</Text>
+      <Text style={styles.title}>Email</Text>
 
       <TextInput
         style={styles.input}
         placeholder="Enter your email"
         placeholderTextColor="gray"
-        value={email}
-        onChangeText={setEmail}
+        value={forgotemail}
+        onChangeText={setforgotEmail}
         keyboardType="email-address"
         autoCapitalize="none"
         className="text-defaultText"
       />
-      <GradientBackground className="rounded-2xl m-3 mb-4">
-        <TouchableOpacity
-          className="m-2  p-2"
-          onPress={() => handleSendOTP(email)}>
-          <Text className="text-black text-center">Send Otp</Text>
-        </TouchableOpacity>
-      </GradientBackground>
+      <TouchableOpacity className="" onPress={() => handleSendOTP(forgotemail)}>
+        <GradientBackground className="rounded-2xl   p-2  mb-4">
+          <Text className="text-white text-center p-2">Send Otp</Text>
+        </GradientBackground>
+      </TouchableOpacity>
       {message && <Text className="text-defaultText">{message}</Text>}
     </View>
   );

@@ -4,16 +4,14 @@ import callApi from '../../../util/api';
 import GradientBackground from '../../../components/GradientBackground';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 
-
-const ResetPassword = ({navigation,route}) => {
-  const [otp, setOtp] = useState('');
+const ResetPassword = ({navigation, route}) => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
-  const email = route.params?.email;
+  const email = route.params?.forgotemail;
 
   const handleResetPassword = async () => {
-    if (!email || !otp || !newPassword || !confirmPassword) {
+    if (!newPassword || !confirmPassword) {
       Alert.alert('Error', 'All fields are required.');
       return;
     }
@@ -24,12 +22,11 @@ const ResetPassword = ({navigation,route}) => {
     }
 
     try {
-      console.log(email, otp, newPassword);
+      console.log(email, newPassword);
       const response = await callApi(
         '/auth/forget-password',
         {
           email: email,
-          otp: otp,
           newPassword: newPassword,
         },
         'POST',
@@ -70,24 +67,14 @@ const ResetPassword = ({navigation,route}) => {
         onChangeText={setConfirmPassword}
         secureTextEntry
       />
-      <TextInput
-        style={styles.input}
-        placeholder="Enter OTP"
-        placeholderTextColor="gray"
-        value={otp}
-        onChangeText={setOtp}
-        className="text-defaultText"
-        keyboardType="numeric"
-      />
 
-      <GradientBackground className="rounded-2xl m-3 mb-4">
-        <TouchableOpacity
-          className="m-2  p-2"
-          onPress={() => handleResetPassword()}>
-          <Text className="text-white text-center">Reset Your password</Text>
-        </TouchableOpacity>
-      </GradientBackground>
-
+      <TouchableOpacity
+        className=""
+        onPress={() => handleResetPassword()}>
+        <GradientBackground className="rounded-2xl">
+          <Text className="text-white text-center p-3">Reset Your password</Text>
+        </GradientBackground>
+      </TouchableOpacity>
       {message ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
