@@ -21,13 +21,15 @@ export default function YourBestShots({ navigation }: any) {
     }, []);
 
     // Function to handle image picking and cropping
-    const handleImagePicker = async () => {
+    const handleImagePicker = async (index: number) => {
         try {
             const croppedImage = await ImageCropPicker.openPicker({
                 mediaType: 'photo',
                 cropping: true,
-                cropperCircleOverlay: false,
+                cropperCircleOverlay: index === 1 ? true : false,
                 freeStyleCropEnabled: true,
+                width: 400,
+                height: 400,
             });
 
             // Upload the image to the server after it's selected
@@ -75,8 +77,8 @@ export default function YourBestShots({ navigation }: any) {
     };
 
     const handleSubmit = async () => {
-        if (selectedImages.length === 0) {
-            Alert.alert('Error', 'Please upload at least one image before submitting.');
+        if (selectedImages.length < 4) {
+            Alert.alert('Error', 'Please upload at least four images before submitting.');
             return;
         }
 
@@ -103,6 +105,16 @@ export default function YourBestShots({ navigation }: any) {
         }
     };
 
+    const imgLabel = (index: number) => {
+        if(index === 0) {
+            return "Cover Image"
+        } else if (index === 1) {
+            return "Profile Photo"
+        } else {
+            return ""
+        }
+    }
+
     return (
         <ScrollView className="h-full flex-1 py-[50px]">
             <View className="mt-[50px]">
@@ -123,7 +135,8 @@ export default function YourBestShots({ navigation }: any) {
                         return (
                             <View key={index} className="w-[45%] h-[150px] m-1 relative">
                                 {image ? (
-                                    <>
+                                    <View className="relative">
+                                        {imgLabel(index) && <Text className="absolute px-2 top-2 left-2 rounded text-black bg-[#00000020] z-20">{imgLabel(index)}</Text>}
                                         <Image
                                             source={{ uri: image.url }} // Updated to use `uri`
                                             style={{ width: '100%', height: '100%', borderRadius: 15 }}
@@ -135,13 +148,14 @@ export default function YourBestShots({ navigation }: any) {
                                         >
                                             <Text className="text-white text-[25px]">×</Text>
                                         </TouchableOpacity>
-                                    </>
+                                    </View>
                                 ) : (
-                                    <View className="border-dashed border-[2px] border-gray-500">
+                                    <View className="border-dashed relative border-[2px] border-gray-500">
+                                        {imgLabel(index) && <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">{imgLabel(index)}</Text>}
                                         <TouchableOpacity
-                                            className="w-full h-full bg-inputBg2 flex items-center justify-center"
+                                            className="w-full h-full bg-inputBg2 flex items-center justify-center relative"
                                             style={{ borderRadius: 15, borderStyle: 'dashed' }}
-                                            onPress={handleImagePicker}
+                                            onPress={() => handleImagePicker(index)}
                                         >
                                             <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">+</Text>
                                         </TouchableOpacity>

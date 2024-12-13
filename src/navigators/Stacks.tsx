@@ -3,6 +3,7 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {ScrollView} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import { RootStackParamList } from './types';
 
 // Import your components
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -79,7 +80,7 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="PersonalProfile" component={PersonalProfile} />
     <MainStack.Screen name="EditProfile" component={EditProfile} />
     <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
-    <MainStack.Screen name="OtherProfile" component={OtherProfile} />
+    <MainStack.Screen name="OtherProfile" component={OtherProfile} initialParams={{profileId: ''}} />
     <MainStack.Screen name="TaskOverview" component={TaskOverview} />
     <MainStack.Screen name="TodayTask" component={TodayTask} />
     <MainStack.Screen name="GamePage" component={GamePage} />

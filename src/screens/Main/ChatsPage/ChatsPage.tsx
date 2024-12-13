@@ -1,4 +1,4 @@
-import {View, Text, Image, TouchableOpacity, TextInput} from 'react-native';
+import {View, Text, Image, TouchableOpacity, TextInput, Alert} from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
@@ -33,13 +33,11 @@ export default function ChatsPage({navigation}: any) {
       setLoading(true);
       try {
         const user = await getCurUser();
-        console.log('curUser:', user);
-        console.log(user.profileID);
-        console.log('userID', user._id);
+        // console.log('curUser:', user);
         setCurUser(user);
         if (user && user?.profileID) {
           const profileData = await getProfile(user.profileID);
-          console.log('curProfile:', profileData);
+          // console.log('curProfile:', profileData);
           setCurProfile(profileData);
 
           const pendingPayload = {profileId: user.profileID, status: 'pending'};
@@ -179,7 +177,7 @@ export default function ChatsPage({navigation}: any) {
         userID: curUser._id,
       });
     } else {
-      alert('Please select at least one profile to create a group.');
+      Alert.alert('Please select at least one profile to create a group.');
     }
   };
   const getRelativeTime = (dateTimeString: string) => {

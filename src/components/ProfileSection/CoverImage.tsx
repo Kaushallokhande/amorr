@@ -5,7 +5,7 @@ import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 import { useNavigation } from '@react-navigation/native';
 
-export default function ({coverImage,editable, finalData, setFinalData}: any) {
+export default function ({coverImage, editable, finalData, setFinalData}: any) {
   const navigation = useNavigation();
   const [coverPic, setCoverPic] = useState();
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function ({coverImage,editable, finalData, setFinalData}: any) {
     <View className="h-80 w-[100vw]">
       {/* Cover Image */}
       <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
-        <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-none"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />
+        <Image className={`w-full object-center ${navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-none"} h-full`} source={{uri: coverImage}} />
       </TouchableOpacity>
      {/* SVG Wave */}
       <Svg

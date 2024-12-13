@@ -9,7 +9,7 @@ async function callApi(route, payload, method) {
       body: payload ? JSON.stringify(payload) : null,
     });
     if (!response.ok) {
-      const errorText = await response.text(); // Get raw response
+      const errorText = await response.text();
       console.error(
         `API Error: ${response.status} - ${response.statusText}`,
         errorText,

@@ -45,6 +45,7 @@ const MatchPage = ({navigation}: any) => {
 
   useEffect(() => {
     const fetchPartners = async () => {
+      console.log('Fetching partners on match page...');
       try {
         const user = await getCurUser();
 
@@ -61,12 +62,10 @@ const MatchPage = ({navigation}: any) => {
           'POST',
         );
 
-        console.log(data, 'partnerwa');
-
+        console.log(data, "partnerwa"); 
         if (data) {
-          const validPartners = data.data?.filter(
-            (partner: any) => typeof partner === 'object' && partner !== null,
-          );
+
+          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
             console.log('Valid partners:', validPartners, '---------');
@@ -89,14 +88,14 @@ const MatchPage = ({navigation}: any) => {
     <View className="flex-1">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
-      <ScrollView>
+      <ScrollView className="pb-[3rem]">
         {error ? (
           <Text>{error}</Text>
         ) : partners.length === 0 ? (
           <Text>No matching profiles found.</Text>
         ) : (
           partners.map((partner: any, index: any) => (
-            <ProfileCard key={index} partn={partner?.match} />
+            <ProfileCard key={index} partn={partner?.match} last={index === partners.length - 1} />
           ))
         )}
       </ScrollView>
