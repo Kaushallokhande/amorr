@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function HeightSelector({ navigation, selectedHeight, setSelectedHeight }: any) {
   const [heightCm, setHeightCm] = useState(167); // Initial height for 5'6"
@@ -21,6 +23,7 @@ export default function HeightSelector({ navigation, selectedHeight, setSelected
     const totalInches = feet * 12 + inches;
     const cm = (totalInches * 2.54).toFixed(0);
     setHeightCm(parseInt(cm));
+    setSelectedHeight(height);
   };
 
   const handleReset = () => {
@@ -29,7 +32,7 @@ export default function HeightSelector({ navigation, selectedHeight, setSelected
   };
 
   return (
-    <View style={{ flex: 1, alignItems: 'center', padding: 10 }}>
+    <View style={{ flex: 1, alignItems: 'center', padding: hp('3')  }}>
 
       {/* Height Selection Dropdown */}
       <View className="flex-row items-center gap-3">
@@ -38,7 +41,6 @@ export default function HeightSelector({ navigation, selectedHeight, setSelected
             selectedValue={selectedHeight}
             style={{ width: 200, color: '#666' }}
             onValueChange={(itemValue) => {
-              setSelectedHeight(heightCm);
               convertToCm(itemValue);
             }}
           >
@@ -51,14 +53,25 @@ export default function HeightSelector({ navigation, selectedHeight, setSelected
       </View>
 
     
-      <Text style={{ fontSize: 18, marginBottom: 20, color: '#666' }}>{heightCm} cm</Text>
+      <Text style={{ fontSize: rf(2.2), marginBottom: 20, color: '#666' }}>{heightCm} cm</Text>
+
 
       <TouchableOpacity
-        onPress={handleReset}
-        style={{ marginBottom: 20, backgroundColor: '#E0E0E0', padding: 10, borderRadius: 5 }}
-      >
-        <Text style={{ color: '#8A2BE2' }}>Reset</Text>
-      </TouchableOpacity>
+          className="w-[30%]"
+          onPress={handleReset}>
+          <Text
+              className="text-blue-400 text-center rounded-3xl px-5 py-2 bg-[#D3D3D3]"
+              style={{
+                  paddingTop: hp('1'),
+                  paddingBottom: hp('1'),
+                  paddingRight: hp('2.5'),
+                  paddingLeft: hp('2.5'),
+                  fontSize: rf(1.8)
+              }}>
+            Reset
+          </Text>
+        </TouchableOpacity>
+
     </View>
   );
 }

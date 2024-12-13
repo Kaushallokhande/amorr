@@ -2,48 +2,72 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { BiPhotoAlbum } from 'react-icons/bi';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 import navbarIcon from '../../assets/navbarIcon.png';
-import chatIcon from '../../assets/chatBtn.png'
-import vibesIcon from '../../assets/vibesBtn.png'
-import premiumIcon from '../../assets/premiumBtn.png'
-import profileIcon from '../../assets/profileBtn.png'
 import LinearGradient from 'react-native-linear-gradient';
+import AmorrIcon from '../AssetsComponents/General/AmorrIcon.tsx';
+import ChatIconComp from '../AssetsComponents/NavBarIcons/ChatIconComp.tsx';
+import ProfileIconComp from '../AssetsComponents/NavBarIcons/ProfileIconComp.tsx';
+import TaskIconComp from '../AssetsComponents/NavBarIcons/TaskIconComp.tsx';
+import VibeIconComp from '../AssetsComponents/NavBarIcons/VibeIconComp.tsx';
 
-const Navbar = ({navigation} : any) => {
+import ProfileIcon from '../../assets/ProfileIcon.png';
+
+const Navbar = ({ navigation, userImage }: { navigation: any; userImage: any }) => {
     return (
-        <LinearGradient
-            className="w-full h-[12vh] z-[10] flex-row justify-between items-center p-4 py-3 absolute bottom-0"
-            colors={['#994ECC70', 'transparent']}
-            start={{ x: 0, y: 1 }}
-            end={{ x: 0, y: 0 }}
-        >
-            <TouchableOpacity className="flex flex-row items-center w-[20%] h-full" onPress={() => navigation?.navigate('HomeMatchPage')}>
-                <Image className="h-full" source={navbarIcon} />
+        <View
+            style={{
+                height: hp('12%'),
+                padding: hp('2%'),
+                paddingTop: hp('2%'),
+                paddingBottom: hp('2%')
+            }}
+            className="z-[10] flex-row justify-between items-center absolute bottom-0">
+            <TouchableOpacity
+                className="flex flex-row items-center w-[20%] h-[100%]"
+                onPress={() => navigation?.navigate('HomeMatchPage')}>
+                <AmorrIcon height={'100%'} width={'100%'} />
             </TouchableOpacity>
-            <View className="bg-white h-[75%] w-[80%] rounded-full flex flex-row items-center justify-around">
+            <View
+                className="bg-white px-3 h-[90%] w-[79%] rounded-full flex flex-row items-center justify-around"
+                style={{
+                    shadowColor: '#00000080',
+                    shadowOffset: { width: 0, height: 0 },
+                    shadowOpacity: 0.5,
+                    shadowRadius: 5,
+                    elevation: 8}}>
                 <TouchableOpacity onPress={() => navigation.navigate('ChatsPage')}>
-                    <Text className="text-defaultText h-full pt-[50%]">
-                        <Image className="" source={chatIcon} />
-                    </Text>
+                    <View className="h-full" style={{ width: wp('6.7%') }} >
+                        <ChatIconComp  height={'100%'} width={hp('3.6%')} />
+                    </View>
                 </TouchableOpacity>
                 <TouchableOpacity>
-                    <Text className="text-defaultText h-full pt-[50%]">
-                        <Image className="" source={vibesIcon} />
-                    </Text>
+                    <View className="h-full" style={{ width: wp('6.7%') }} >
+                        <VibeIconComp  height={'100%'} width={hp('3.6%')} />
+                    </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => navigation.navigate('TaskOverview')}>
-                    <Text className="text-defaultText h-full pt-[50%]">
-                        <Image className="" source={premiumIcon} />
-                    </Text>
+                    <View className="h-full" style={{ width: wp('6.7%') }} >
+                        <TaskIconComp  height={'100%'} width={hp('3.6%')} />
+                    </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => navigation.navigate('PersonalProfile')}>
-                    <Text className="text-defaultText h-full pt-[50%]">
-                        <Image className="" source={profileIcon} />
-                    </Text>
+                    <View className="h-full" style={{ width: wp('6.7%') }} >
+                        <Image
+                            source={userImage || ProfileIcon}
+                            style={{
+                                height: '100%',
+                                width: hp('3.6%'),
+                                resizeMode: 'contain',
+                                borderRadius: hp('3.6%')/2,
+                            }}
+                        />
+                    </View>
                 </TouchableOpacity>
             </View>
-        </LinearGradient>
+        </View>
     );
 };
 

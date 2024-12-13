@@ -4,8 +4,12 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
 import addStory from '../../../../assets/addStory.png';
+import { useNavigation } from '@react-navigation/native';
 import {ScrollView} from 'react-native';
 import Navbar from '../../../components/Navbar';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+
 import {
   format,
   isToday,
@@ -16,7 +20,8 @@ import {
   subDays,
 } from 'date-fns';
 
-export default function NotificationsPage({navigation}: any) {
+export default function NotificationsPage() {
+  const Navigation = useNavigation();
   const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
   const [curCoins, setCurCoins] = useState<any>(208);
   const [notifications, setNotifications] = useState<any>([
@@ -48,13 +53,22 @@ export default function NotificationsPage({navigation}: any) {
       time: '2024-10-12T00:01:00+05:30',
     },
     {
+      userName: 'Nandini Singh',
+      image:
+        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+      label: 'Nandiniiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii',
+      viewed: false,
+      nav: 'ChatsPage',
+      time: '2024-10-12T00:01:00+05:30',
+    },
+    {
       userName: 'Kanishtha Mishra',
       image:
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Kanishtha is interested in you!',
       viewed: false,
       nav: 'ChatsPage',
-      time: '2024-10-08T00:01:00+05:30',
+      time: '2024-12-10T17:10:00+05:30',
     },
     {
       userName: 'Ananya Pandey',
@@ -63,7 +77,7 @@ export default function NotificationsPage({navigation}: any) {
       label: 'Ananya sent you a message. Tap to Chat!',
       viewed: false,
       nav: 'ChatsPage',
-      time: '2024-10-12T00:01:00+05:30',
+      time: '2024-12-12T00:01:00+05:30',
     },
     {
       userName: 'Ishita Mehrotra',
@@ -72,7 +86,7 @@ export default function NotificationsPage({navigation}: any) {
       label: 'Ishita commented on your profile.',
       viewed: true,
       nav: 'ChatsPage',
-      time: '2024-10-12T00:01:00+05:30',
+      time: '2024-12-10T00:01:00+05:30',
     },
     {
       userName: 'Nandini Singh',
@@ -163,23 +177,30 @@ export default function NotificationsPage({navigation}: any) {
   return (
     <View className="flex-1">
       {/* <Navbar /> */}
-      <View className="bg-white flex flex-row items-center justify-between p-5">
-        <View className="flex flex-row items-center">
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text className="text-defaultText text-[25px]">
-              <Icon name="chevron-left" color={'#000'} size={45} />
-            </Text>
-          </TouchableOpacity>
-          <Text className="text-defaultText text-[25px] font-[500]">
+      <View className="pt-6 pb-2 mb-2 justify-between flex-row items-center bg-white">
+        <Icon
+          name="chevron-left"
+          color="black"
+          size={hp('5.5%')}
+          style={{marginLeft: 5}}
+          onPress={() => Navigation.goBack()}
+        />
+        <View>
+          <Text
+            className="text-defaultText font-semibold"
+            style={{ fontSize: rf(2.6) }}>
             Notifications
           </Text>
         </View>
-        <View className="flex flex-row items-center gap-[10px]">
-          <Icon name="information" color={'#3B3535'} size={30} />
-          <Image source={amorrCoin} className="w-[30px] h-[30px]" />
-          <Text className="text-defaultText text-[22px]">{curCoins}</Text>
-        </View>
+        <Icon
+            name="information"
+            color="black"
+            size={hp('3.5%')}
+            style={{marginRight: 18}}
+          />
       </View>
+
+      {/* Notifications */}
       <ScrollView className="p-4 pt-0">
         {tillYesterday.length > 0 && (
           <View className="">
@@ -193,8 +214,10 @@ export default function NotificationsPage({navigation}: any) {
                     source={{uri: match.image}}
                     className="w-[60px] h-[60px] rounded-full"
                   />
-                  <View>
-                    <Text className="text-defaultText">{match.label}</Text>
+                  <View className="w-[75%]">
+                    <Text
+                        style={{ fontSize: rf(2) }}
+                        className="text-defaultText flex-wrap">{match.label}</Text>
                   </View>
                 </View>
               </TouchableOpacity>
@@ -202,8 +225,10 @@ export default function NotificationsPage({navigation}: any) {
           </View>
         )}
         {earlierThisWeek.length > 0 && (
-          <View className="border-t border-gray-400">
-            <Text className="text-defaultText text-[18px] font-[600] p-4">
+          <View className={ tillYesterday.length > 0 ? "border-t border-gray-400" : ""}>
+            <Text
+                style={{ fontSize: rf(2.5) }}
+                className="text-defaultText font-[600] p-4">
               Earlier This Week
             </Text>
             {earlierThisWeek.map((match: any, index: any) => (
@@ -216,8 +241,10 @@ export default function NotificationsPage({navigation}: any) {
                     source={{uri: match.image}}
                     className="w-[60px] h-[60px] rounded-full"
                   />
-                  <View>
-                    <Text className="text-defaultText">{match.label}</Text>
+                  <View className="w-[75%]">
+                    <Text
+                        style={{ fontSize: rf(2) }}
+                        className="text-defaultText  flex-wrap">{match.label}</Text>
                   </View>
                 </View>
               </TouchableOpacity>
@@ -225,8 +252,10 @@ export default function NotificationsPage({navigation}: any) {
           </View>
         )}
         {olderThanThisWeek.length > 0 && (
-          <View className="border-t border-gray-400">
-            <Text className="text-defaultText text-[18px] font-[600] p-4">
+          <View className={ (tillYesterday.length+earlierThisWeek.length) > 0 ? "border-t border-gray-400" : ""}>
+            <Text
+                style={{ fontSize: rf(2.5) }}
+                className="text-defaultText font-[600] p-4">
               Older Notifications
             </Text>
             {olderThanThisWeek.map((match: any, index: any) => (
@@ -239,8 +268,10 @@ export default function NotificationsPage({navigation}: any) {
                     source={{uri: match.image}}
                     className="w-[60px] h-[60px] rounded-full"
                   />
-                  <View>
-                    <Text className="text-defaultText">{match.label}</Text>
+                  <View className="w-[75%]">
+                    <Text
+                        style={{ fontSize: rf(2) }}
+                        className="text-defaultText flex-wrap">{match.label}</Text>
                   </View>
                 </View>
               </TouchableOpacity>

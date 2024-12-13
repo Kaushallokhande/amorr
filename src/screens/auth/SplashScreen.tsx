@@ -1,45 +1,29 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Animated, Text, ScrollView, Image } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Animated, Text, ScrollView, Image, SafeAreaView, StyleSheet, Dimensions   } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import splash1 from '../../../assets/splash1.png';
 import splash2 from '../../../assets/splash2.png';
 import splash3 from '../../../assets/splash3.png';
 import splash4 from '../../../assets/splash4.png';
 import { getCurUser } from '../../util/getUser';
+import LinearGradient from 'react-native-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import AuthButton from '../../components/AuthButton';
+import CircularLoader from '../../components/CircularLoader.tsx';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import InfiniteImageFlow from '../../components/InfiniteImageFlow.tsx';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SplashScreen = ({ navigation }: any) => {
-  const animatedValues = useRef([
-    new Animated.Value(0),
-    new Animated.Value(0),
-    new Animated.Value(0),
-    new Animated.Value(0)
-  ]).current;
+    const { top, bottom } = useSafeAreaInsets();
+    const windowHeight = Dimensions.get('window').height;
+    const [startButtonVisible, setStartButtonVisible] = useState(false);
 
-  console.log("helo bhai")
+    useEffect(() => {
+      checkUserStatus();
+    }, []);
 
-  useEffect(() => {
-    const animations = animatedValues.map((animatedValue: any, index: any) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(animatedValue, {
-            toValue: index % 2 === 0 ? -40 : 40,
-            duration: 1500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(animatedValue, {
-            toValue: 0,
-            duration: 1500,
-            useNativeDriver: true,
-          }),
-        ])
-      )
-    );
-
-    Animated.stagger(300, animations).start();
-  }, []);
-
-  useEffect(() => {
     const checkUserStatus = async () => {
       // const user = await getCurUser();
       const user = await AsyncStorage.getItem('userData');
@@ -48,39 +32,67 @@ const SplashScreen = ({ navigation }: any) => {
         if (user && user !== 'nan') {
           navigation.replace('MainStack');
         } else {
-          navigation.replace('AuthStack');
+            setStartButtonVisible(true);
         }
       }, 1500);
       return () => clearTimeout(timeout);
     };
 
-    checkUserStatus();
-  }, [navigation]);
+  const handleGetStarted = async () => {
+      navigation.replace('AuthStack');
+  };
 
   return (
-    <ScrollView className="flex-1">
-      <View className="flex ml-5 mr-5 justify-around flex-row">
-        {[splash4, splash3, splash2, splash1].map((imageSource, index) => (
-          <Animated.Image
-            key={index}
-            source={imageSource}
-            className="m-3 mt-0"
-            style={{ transform: [{ translateY: animatedValues[index] }] }}
-          />
-        ))}
+    <View className="flex-1 bg-white">
+    <View className="h-full justify-between">
+      <View>
+      <View className="flex flex-row px-2" style={{ height: hp('50%') }}>
+        <InfiniteImageFlow col={1} />
+        <InfiniteImageFlow col={2}  />
+        <InfiniteImageFlow col={3}  />
+        <InfiniteImageFlow col={4}  />
       </View>
-      <View className="m-8 mt-20">
-        <Text className="text-defaultText text-4xl font-bold">Embrace</Text>
-        <Text className="text-defaultText text-4xl font-bold">fresh romance</Text>
-        <Text className="text-defaultText text-4xl font-bold">bloom.</Text>
-        <Text className="text-[#05050599] w-[90%]">
-          Weaving timeless romance into every meeting, embracing love's journey
-          with a modern flair.
-        </Text>
+
+      <LinearGradient
+        className="h-40 w-full -mt-40 z-10"
+        colors={['#FFFFFF00', '#FFFFFF']}
+        start={{x: 0, y: 0}}
+        end={{x: 0, y: 1}}>
+      </LinearGradient>
       </View>
-    </ScrollView>
+
+
+      <View>
+      <View className="justify-end"
+        style={{
+            marginBottom: hp('3%'),
+            marginLeft: hp('4%'),
+            marginRight: hp('4%'),
+        }}>
+          <View>
+            <Text className="text-defaultText font-black" style={{ fontSize: rf(4.2) }}>Embrace</Text>
+            <Text className="text-defaultText font-black" style={{ fontSize: rf(4.2) }}>fresh romance</Text>
+            <Text className="text-defaultText font-black" style={{ fontSize: rf(4.2) }}>bloom.</Text>
+            <Text className="text-lightGrayText w-[90%]" style={{ fontSize: rf(1.8) , marginTop: hp('1') }}>
+              Weaving timeless romance into every meeting,
+              embracing love's journey with a modern flair.
+            </Text>
+          </View>
+          { startButtonVisible && <View className="w-full" style={{ marginTop: hp('4') }}>
+            <AuthButton
+              btnLabel={'Get Started'}
+              navTo=""
+              onPress={handleGetStarted}
+            />
+          </View>}
+          { !startButtonVisible && <View className="w-full" style={{ height: hp('6%') , marginTop: hp('4') }}>
+              <CircularLoader size={35} color={"#05050599"} />
+          </View>}
+        </View>
+        </View>
+    </View>
+    </View>
   );
 };
 
 export default SplashScreen;
-

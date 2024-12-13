@@ -2,6 +2,8 @@ import Slider from '@react-native-community/slider';
 import React, {useState} from 'react';
 import {View, Text} from 'react-native';
 import Switch from '../Switch';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
   const [distance, setDistance] = useState(5);
@@ -15,11 +17,15 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
   };
 
   return (
-    <View className="p-3 mt-1 bg-white rounded-xl border border-purple-300">
+    <View className="p-3 mt-1 bg-white rounded-2xl border border-[#CACACA]">
       {/* Maximum Distance */}
       <View className="flex-row justify-between mb-2">
-        <Text className="text-sm text-defaultText">Maximum Distance</Text>
-        <Text className="text-sm text-defaultText">{distance} Km</Text>
+        <Text
+            style={{ fontSize: rf(1.8) }}
+            className=" font-bold text-defaultText">Maximum Distance</Text>
+        <Text
+             style={{ fontSize: rf(1.8) }}
+             className="font-bold text-gray-500">{distance} Km</Text>
       </View>
       <Slider
         value={distance}
@@ -29,9 +35,9 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
         maximumValue={100}
         step={1}
         className="mb-2"
-        minimumTrackTintColor="purple"
+        minimumTrackTintColor="black"
         maximumTrackTintColor="gray"
-        thumbTintColor="blue"
+        thumbTintColor="black"
         style={{height: 25}}
         thumbStyle={{
           width: 30,
@@ -41,10 +47,12 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
       />
 
       <View className="flex-row justify-between items-center">
-        <Text className="w-[80%] text-defaultText">
+        <Text
+            style={{ fontSize: rf(1.8) }}
+            className="w-[75%] text-black font-bold">
           Show Profiles Further Away If I Run Out Of Matches.
         </Text>
-        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <View style={{justifyContent: 'end', alignItems: 'center'}}>
           <Switch value={isEnabled} onValueChange={setIsEnabled} />
         </View>
       </View>

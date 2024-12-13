@@ -4,7 +4,6 @@ import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
-
 import callApi from '../../../util/api.js';  
 import { getCurUser } from '../../../util/getUser.js';
 

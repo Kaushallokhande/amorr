@@ -7,6 +7,9 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import PrefferedLanguage from './PrefferedLanguage';
 import Switch from '../Switch';
 import InterestedIn from './InterestedIn';
+import StarTick from '../../AssetsComponents/General/StarTick.tsx';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -15,18 +18,22 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
     console.log(verified);
   return (
     <View
-      className=" flex-1"
+      className=" flex-1 px-3"
       contentContainerStyle={{flexGrow: 1}} // Ensures ScrollView takes available space
     >
       {/* Show Verified Profiles Only */}
-      <View className="flex-row rounded-2xl bg-[] border border-[#CACACA] p-3 justify-bet items-center mb-4">
-        <View className="fle flex-row">
-          <Image className="w-6 h-6" source={PremiumIcon} />
-          <Text className="text-base pl-1 text-[#1D252C]">
+      <View
+        style={{ paddingVertical: hp('1.2%'), paddingHorizontal: wp('3%') }}
+        className="flex-row rounded-2xl border border-[#CACACA] justify-between w-[100%] items-center mb-4">
+        <View className="flex flex-row justify-center items-center">
+          <StarTick height={hp('2.4%')} width={hp('2.4%')} />
+          <Text
+            style={{ fontSize: rf(2) }}
+            className="text-base pl-3 text-[#1D252C]">
             Show Verified Profiles Only
           </Text>
         </View>
-        <View style={{flex: 1, alignItems: 'center'}}>
+        <View className="flex">
           <Switch
             value={verified}
             onValueChange={() =>
@@ -41,7 +48,9 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
 
       {/* Maximum Distance */}
 
-      <Text className="text-defaultText">
+      <Text
+        style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
+        className="text-defaultText font-bold">
         How Far Would You Go To Find The One?
       </Text>
       <MaxDistance
@@ -50,13 +59,15 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
       />
 
       {/* Interested In */}
-      <View className="mb-4 mt-3">
+      <View className=" mt-3">
         <InterestedIn finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData}/>
       </View>
 
       {/* Perfect Age Match */}
-      <View className="mb-4 mt-3">
-        <Text className="text-base text-defaultText mb-2">
+      <View className="mb-4 mt-1">
+        <Text
+            style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
+            className="text-defaultText font-bold">
           What’s your perfect age match?
         </Text>
         <AgeRange
@@ -67,13 +78,19 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
 
       {/* Neighborhood/Location */}
       <View className="mb-4">
-        <Text className="text-base text-defaultText mb-2">
+        <Text
+            style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
+            className="text-defaultText font-bold">
           Got A Neighborhood In Mind?
         </Text>
-        <View className="bg-[#F5E0F7] p-3 rounded-2xl border  border-[#E9A8F2]">
-          <Text className="text-[#1D252C]">Neighborhood/Location</Text>
-          <View className="flex justify-between mt-3 flex-row">
-            <Text className="text-defaultText">Jankipuram</Text>
+        <View className="bg-white p-3 rounded-2xl border border-[#CACACA]">
+          <Text
+              style={{ fontSize: rf(1.8) }}
+              className="font-bold text-black">Neighborhood/Location</Text>
+          <View className="flex justify-between mt-1 flex-row items-center">
+            <Text
+                style={{ fontSize: rf(1.8) }}
+                className="font-bold text-gray-500">Jankipuram</Text>
             <Icon
               name="chevron-right"
               color="black"
@@ -84,7 +101,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
       </View>
 
       {/* Preferred Language */}
-      <View className="mb-4">
+      <View className="mb-20">
         <PrefferedLanguage finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData} />
       </View>
     </View>

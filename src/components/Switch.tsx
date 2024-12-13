@@ -17,17 +17,13 @@ export default function CustomSwitch({ value, onValueChange }: any) {
 
   const switchTranslate = switchAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 15],
+    outputRange: [1, 21],
   });
 
   return (
     <TouchableOpacity onPress={toggleSwitch} activeOpacity={0.8}>
       {/* Add gradient border */}
-      <LinearGradient
-        colors={['#994ECC', '#5108C4']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.gradientBorder}>
+      <View style={styles.gradientBorder} className="bg-[#5108C4]">
 
         <View style={styles.switchContainer}>
           <Animated.View
@@ -36,15 +32,11 @@ export default function CustomSwitch({ value, onValueChange }: any) {
               { transform: [{ translateX: switchTranslate }] },
             ]}>
 
-            <LinearGradient
-              colors={['#994ECC', '#5108C4']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.switchKnob}
+            <View className="bg-[#5108C4]" style={styles.switchKnob}
             />
           </Animated.View>
         </View>
-      </LinearGradient>
+      </View>
     </TouchableOpacity>
   );
 }
@@ -58,18 +50,23 @@ const styles = StyleSheet.create({
   },
   switchContainer: {
     flex: 1,
+    width: 36,
     borderRadius: 20,
     backgroundColor: '#fff',
     justifyContent: 'center',
   },
   switchKnobContainer: {
-    width: 20,
-    height: 15,
+    width: 13,
+    height: 13,
     borderRadius: 20,
     overflow: 'hidden',
   },
   switchKnob: {
     flex: 1,
     borderRadius: 20,
+    width: 13,
+    height: 13,
+    marginLeft: 1,
+    marginRight: 1,
   },
 });

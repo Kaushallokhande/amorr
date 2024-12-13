@@ -10,10 +10,20 @@ import {
 import OtpHome from '../../../../assets/OtpHome.png';
 import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
+import InputField from '../../../components/InputField';
 import callApi from '../../../util/api'; // Adjust the import path as needed
 import { getCurUser } from '../../../util/getUser';
+import OTPVerifyImageComp from '../../../AssetsComponents/OTPVerifyImageComp.tsx';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+
+import OTPInput from '../../../components/Auth/OTPInput.tsx';
+import BackButton from '../../../components/BackButton.tsx';
+import { useToast } from "react-native-toast-notifications";
 
 const Otp = ({ navigation }: any) => {
+  const toast = useToast();
   const [otp, setOtp] = useState(['', '', '', '']);
   const [activeInput, setActiveInput] = useState(0);
   const [curUser, setCurUser] = useState();
@@ -22,7 +32,7 @@ const Otp = ({ navigation }: any) => {
   useEffect(() => {
     const getEmail = async () => {
       const user = await getCurUser();
-      setCurUser(user.user);
+      setCurUser(user?.user);
       setEmail(user?.email);
     };
     getEmail();
@@ -34,11 +44,23 @@ const Otp = ({ navigation }: any) => {
       if (response.status === 200) {
         console.log('OTP sent successfully');
       } else {
-        Alert.alert('Error', response.message || 'Failed to send OTP');
+        toast.show(response.message || 'Failed to send OTP', {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
       }
     } catch (error) {
       console.error(error);
-      Alert.alert('Error', 'Failed to send OTP. Please try again later.');
+      toast.show("Failed to send OTP. Please try again later.", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
     }
   };
 
@@ -54,6 +76,7 @@ const Otp = ({ navigation }: any) => {
       setActiveInput(index + 1);
     }
   };
+
 
   const handleKeyPress = (e: any, index: any) => {
     if (e.nativeEvent.key === 'Backspace' && otp[index] === '') {
@@ -78,68 +101,77 @@ const Otp = ({ navigation }: any) => {
       const response = await callApi('/auth/verify-email-otp', payload, 'POST');
       console.log(response);
       if (response.statusCode === 200) {
-        Alert.alert('Success', 'Email verified successfully');
+        toast.show("Email verified successfully", {
+            type: "success",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
         navigation.navigate('SetupInit');
       } else {
-        Alert.alert('Error', response.message || 'Something went wrong');
+        toast.show(response.message || 'Something went wrong', {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
       }
     } catch (error) {
       console.error(error);
-      Alert.alert('Error', 'Failed to verify OTP. Please try again later.');
+      toast.show("Failed to verify OTP. Please try again later.", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
     }
   };
 
   return (
-    <View className="flex-1 items-center justify-center">
+    <View className="flex-1 items-center justify-center bg-white">
       <View className="w-full px-6 h-full py-[60px] flex flex-col justify-between">
-        <TouchableOpacity
-          className="absolute top-4 left-4"
-          onPress={() => navigation.goBack()}>
-          <Image source={leftArrow} className="h-9 w-9" resizeMode="contain" />
-        </TouchableOpacity>
+        <BackButton navigation={navigation} />
         <View className="mx-auto">
-          <Image source={OtpHome} className="" />
+          <OTPVerifyImageComp />
         </View>
-        <View className="pb-[40px]">
-          <Text className="text-[35px] font-semibold text-center text-black">
+        <View style={{ paddingBottom: hp('7%') }}>
+          <Text
+            className=" font-semibold text-center text-black"
+            style={{ fontSize: rf(3.7) }}>
             OTP Verification
           </Text>
-          <Text className="text-center text-blue-500 mt-2">
+          <Text className="text-center text-blue-500 mt-2"
+            style={{ fontSize: rf(1.6) }}>
             Enter The OTP Sent on{' '}
             <Text className="font-semibold">
               {email?.slice(0, 3)}*****{email?.slice(-3)}
             </Text>
           </Text>
-          <TouchableOpacity>
-            <Text className="text-indigo-600 text-center underline">
+          <TouchableOpacity className="flex flex-row items-center justify-center">
+            <Text className="text-indigo-600 text-center mr-1"
+            style={{ fontSize: rf(1.6) }}>
               Edit Email
             </Text>
+            <Icon name="pencil" color={'#4f46e5'} size={18} />
           </TouchableOpacity>
-          <View className="flex flex-row justify-center mt-8 space-x-4">
-            {otp.map((digit, index) => (
-              <TextInput
-                key={index}
-                value={digit}
-                onChangeText={(value) => handleOtpChange(value, index)}
-                keyboardType="numeric"
-                maxLength={1}
-                className="w-12 h-12 text-center border border-inputBg2 text-xl rounded-xl bg-inputBg2"
-                onKeyPress={(e) => handleKeyPress(e, index)}
-                onFocus={() => handleFocus(index)}
-                autoFocus={index === activeInput}
-              />
-            ))}
+          <View className="flex flex-row justify-center space-x-4">
+                <OTPInput otp={otp} setOtp={setOtp}/>
           </View>
           <View className="flex flex-row justify-center mt-4">
-            <Text className="flex flex-row justify-center mt-4 text-defaultText">
+            <Text className="flex flex-row justify-center text-defaultText"
+            style={{ fontSize: rf(1.7) }}>
               Didn't receive the OTP?
             </Text>
             <TouchableOpacity onPress={resendOtp}>
-              <Text className="text-indigo-600 ml-2 mt-4">Resend OTP</Text>
+              <Text className="text-indigo-600 ml-2"
+            style={{ fontSize: rf(1.7) }}>Resend OTP</Text>
             </TouchableOpacity>
           </View>
         </View>
-        <View className="">
+        <View>
           <AuthButton btnLabel="Verify" onPress={verifyOtp} navTo="" />
         </View>
       </View>

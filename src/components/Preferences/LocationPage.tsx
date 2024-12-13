@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -7,12 +6,15 @@ import {
   TouchableOpacity,
   PermissionsAndroid,
   Platform,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
 import Geolocation from 'react-native-geolocation-service';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import InputField from '../InputField';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useToast } from "react-native-toast-notifications";
 
 type Location = {
   latitude: number;
@@ -32,7 +34,8 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
   city,
   setCity,
 }) => {
-  // const [city, setCity] = useState('');
+  const [accessGranted, setAccessGranted] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     requestLocationPermission();
@@ -47,13 +50,17 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
         );
         if (granted === PermissionsAndroid.RESULTS.GRANTED) {
           console.log('Location permission granted');
+          setAccessGranted(true);
           getCurrentLocation();
         } else {
           console.log('Location permission denied');
-          Alert.alert(
-            'Permission Denied',
-            'Location access is required to fetch your current position.',
-          );
+          toast.show("Permission Denied ! \n Location access is required to fetch your current position.", {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
         }
       } catch (err) {
         console.warn(err);
@@ -66,10 +73,13 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
         if (response === RESULTS.GRANTED) {
           getCurrentLocation();
         } else {
-          Alert.alert(
-            'Permission Denied',
-            'Location access is required to fetch your current position.',
-          );
+          toast.show("Permission Denied ! \n Location access is required to fetch your current position.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
         }
       } else {
         getCurrentLocation();
@@ -87,10 +97,13 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
       },
       error => {
         console.error(error);
-        Alert.alert(
-          'Error',
-          'Failed to get current location. Please try again.',
-        );
+        toast.show("Failed to get current location. Please try again.", {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
     );
@@ -101,16 +114,25 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
     if (city.trim() !== '') {
       console.log('Entered City:', city);
     } else {
-      Alert.alert('Error', 'Please enter a valid city name.');
+      toast.show("lease enter a valid city name..", {
+          type: "normal",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
     }
   };
 
   return (
     <View style={{ flex: 1, padding: 10 }}>
-      <InputField
-        pl="Enter the city you are from"
-        handleChange={(value: any) => setCity(value)}
+
+      <TextInput
         value={city}
+        placeholder={"Enter the city you are from"}
+        placeholderTextColor="rgba(0, 0, 0, 0.5)"
+        onChangeText={(value: any) => setCity(value)}
+        className="rounded-xl border border-violet-600 text-defaultText px-4"
       />
 
       {location ? (
@@ -122,6 +144,15 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({
           style={{ marginTop: 20 }}
         />
       )}
+  { !accessGranted && <View
+  style={{ width: 'max-content'  }}
+    onPress={requestLocationPermission}
+    className="text-black flex-row rounded-full m-auto mt-10 py-2 px-3 bg-[#994ECC] justify-center items-center">
+    <Icon name="map-marker" color={'#FFF'} size={wp('5%')} />
+    <Text
+        style={{ fontSize: rf(2)  }}
+        className="text-white font-semibold">Grant Location Access</Text>
+    </View>}
     </View>
   );
 };

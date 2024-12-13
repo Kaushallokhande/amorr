@@ -4,6 +4,8 @@ import { launchImageLibrary } from 'react-native-image-picker';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 import { useNavigation } from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function ({coverImage,editable, finalData, setFinalData}: any) {
   const navigation = useNavigation();
@@ -34,7 +36,7 @@ export default function ({coverImage,editable, finalData, setFinalData}: any) {
   };
 
   return (
-    <View className="h-80 w-[100vw]">
+    <View style={{ height: hp('35%'), width: wp('100%') }}>
       {/* Cover Image */}
       <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
         <Image className={`w-full ${ navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-none"} h-full`} source={coverImage === "" ? coverPic : coverImage || AyushProfile} />

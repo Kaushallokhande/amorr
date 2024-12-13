@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
 import {View, Text, Modal, TouchableOpacity, FlatList} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
   const [isModalVisible, setModalVisible] = useState(false);
@@ -32,16 +34,20 @@ const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
   };
 
   return (
-    <View className="p-1">
+    <View>
       {/* Preferred Language */}
       <View className="mb-4">
-        <Text className="text-base text-defaultText mb-2">
+        <Text
+            style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
+            className="text-defaultText font-bold">
           What's The Language Of Love For You?
         </Text>
         <TouchableOpacity
           onPress={toggleModal}
-          className="bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]">
-          <Text className="text-defaultText justify-center mt-1">
+          className="bg-white p-3 rounded-2xl flex flex-row justify-between border border-[#CACACA]">
+          <Text
+            style={{ fontSize: rf(1.8) }}
+            className="text-defaultText justify-center mt-1 font-bold">
             {selectedLanguage ? selectedLanguage : 'Preferred Language'}
           </Text>
           <Icon name="chevron-right" color="black" size={30} />

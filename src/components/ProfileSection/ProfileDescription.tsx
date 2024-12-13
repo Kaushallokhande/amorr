@@ -3,6 +3,10 @@ import { View, Text, Image } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
 import PremiumBtn from '../../../assets/PremiumIcon.png';
+import StarTick from '../../AssetsComponents/General/StarTick.tsx';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+
 export default function ProfileDescription({
   Description,
   ProfileName,
@@ -14,7 +18,8 @@ export default function ProfileDescription({
   userr,
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const { LookingFor, MyInterest } = user;
+  const LookingFor = ["A Long Term Relationship","A Life Partner","Ambition","Confidence","Loyalty",];
+  const MyInterest = ["A Long Term Relationship","A Life Partner","Ambition","Confidence","Loyalty",];
   const a = [
     `📏 ${user.height} cm`,
     '🍷 No',
@@ -33,23 +38,26 @@ export default function ProfileDescription({
   ];
   return (
     <View>
-      <View className=" flex flex-row justify-center">
-        <Text className="text-defaultText text-2xl font-bold text-center">
-          {userr?.username || user?.userName || user?.username}
+      <View className=" flex flex-row justify-center items-center">
+        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold">
+          {userr?.username || user?.userName || user?.username || "Ayush Awasthi"}
         </Text>
-        <Image className="ml-2 w-8 h-8" source={PremiumBtn} />
+        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mx-2">|</Text>
+        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mr-3">
+          {user.age || 20}
+        </Text>
+        <StarTick height={hp('3%')} width={hp('3%')} />
       </View>
 
-      <Text className="text-center pt-1 text-defaultText">
-        {user?.city}
+      <Text style={{ fontSize: rf(1.6) }} className="text-center pt-1 text-defaultText">
+        {user?.city || "Lucknow"}
       </Text>
 
       <View className="m-2 p-1">
-        <Text className="text-defaultText text-center">
-          {user?.bio || 'Bio not available'}
+        <Text style={{ fontSize: rf(1.7) }} className="text-defaultText text-center text-justify">
+          {'Hey, I\'m Ayush, just another soul wandering through the labyrinth of dating apps, searching for that perfect spark. I believe in heartfelt connections and enjoying the simple joys of life.' || user?.bio || 'Bio not available'}
         </Text>
       </View>
-
       <View className=" m-1">
        
         <View className="m-3 flex flex-row flex-wrap">
@@ -68,24 +76,30 @@ export default function ProfileDescription({
           <CompatibilityScore name={'Ananya'} score={50} />
         </View>
       )}
+      {LookingFor && LookingFor.length > 0 && (
       <View>
-        <Text className="text-defaultText p-2 ml-2 text-2xl">
+        <Text
+            style={{ fontSize: rf(2.5) }}
+            className="text-defaultText p-2 ml-2">
           I'm Looking For
         </Text>
-        {LookingFor && LookingFor.length > 0 && (
+
           <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
             {LookingFor.map((info: any, index: any) => (
               <View
                 key={index}
                 className={`bg-[#fff] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}>
-                <Text className={`text-black`}>{info}</Text>
+                <Text
+                    style={{ fontSize: rf(1.6) }}
+                    className={`text-black`}>{info}</Text>
               </View>
             ))}
           </View>
-        )}
-      </View>
+      </View>)}
       <View>
-        <Text className="text-defaultText ml-2 p-2 text-2xl">My Interest</Text>
+        <Text
+            style={{ fontSize: rf(2.5) }}
+            className="text-defaultText ml-2 p-2">My Interest</Text>
         {MyInterest && MyInterest.length > 0 && (
           <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
             {MyInterest.map((info: any, index: any) => (
