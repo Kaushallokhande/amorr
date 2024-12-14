@@ -156,6 +156,7 @@ export default function ChatsPage({navigation}: any) {
       viewed: false,
     },
   ]);
+
   const handleLongPress = (chatId: String) => {
     setSelectedChat(prev =>
       prev.includes(chatId)

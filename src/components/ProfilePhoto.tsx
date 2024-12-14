@@ -18,7 +18,7 @@ export default function ProfilePhoto({
     }
   }, [finalData]);
 
-  const [flag, setFlag] = useState(true); // Set the flag to control behavior
+  const [flag, setFlag] = useState(editable); // Set the flag to control behavior
 
   // Function to handle selecting a new profile image
   const handleImagePick = () => {
