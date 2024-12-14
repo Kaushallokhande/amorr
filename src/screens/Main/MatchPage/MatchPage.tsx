@@ -1,17 +1,47 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView} from 'react-native';
+import {View, Text, ScrollView, BackHandler, Alert} from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
 
 import callApi from '../../../util/api.js';
-import { getCurUser } from '../../../util/getUser.js';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getCurUser} from '../../../util/getUser.js';
+import {useNavigationState} from '@react-navigation/native';
 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>([]);
   const [error, setError] = useState<string | null>(null);
+
+  const routeIndex = useNavigationState(state => state.index);
+
+  useEffect(() => {
+    const backAction = () => {
+      if (routeIndex === 0) {
+        Alert.alert('Exit App', 'Do you want to exit the app?', [
+          {
+            text: 'Cancel',
+            onPress: () => null,
+            style: 'cancel',
+          },
+          {
+            text: 'Yes',
+            onPress: () => BackHandler.exitApp(),
+          },
+        ]);
+        return true; // Prevent default behavior
+      }
+      return false; // Allow default back navigation for other pages
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    // Cleanup the listener on component unmount
+    return () => backHandler.remove();
+  }, [routeIndex]);
 
   useEffect(() => {
     const fetchPartners = async () => {
@@ -74,3 +104,6 @@ const MatchPage = ({navigation}: any) => {
 };
 
 export default MatchPage;
+function backAction(): boolean | null | undefined {
+  throw new Error('Function not implemented.');
+}

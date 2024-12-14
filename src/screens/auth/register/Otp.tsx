@@ -213,7 +213,7 @@
 // };
 
 // export default Otp;
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -226,17 +226,18 @@ import OtpHome from '../../../../assets/OtpHome.png';
 import leftArrow from '../../../../assets/leftArrow.png';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';
-import { getCurUser } from '../../../util/getUser';
+import {getCurUser} from '../../../util/getUser';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const Otp = ({ navigation, route }) => {
+const Otp = ({navigation, route}) => {
   const [otp, setOtp] = useState(['', '', '', '']);
   const [activeInput, setActiveInput] = useState(0);
   const [curUser, setCurUser] = useState();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false); // For loading state
   const useremail = route.params?.email;
-
+  const PayloadSingupForm = route.params?.payload;
+  console.log('payloaddform', PayloadSingupForm);
   useEffect(() => {
     const getEmail = async () => {
       const user = await getCurUser();
@@ -250,7 +251,7 @@ const Otp = ({ navigation, route }) => {
     try {
       const response = await callApi(
         '/auth/send-email-otp',
-        { email: userEmail },
+        {email: userEmail, isforgotemail: false},
         'POST',
       );
       if (response.statusCode === 200) {
@@ -285,7 +286,7 @@ const Otp = ({ navigation, route }) => {
     try {
       const result = await callApi(
         '/auth/login',
-        { email: useremail, otp: otpValue },
+        {email: useremail, otp: otpValue},
         'POST',
       );
       console.log(result.statusCode);
@@ -296,20 +297,42 @@ const Otp = ({ navigation, route }) => {
         console.log(userID, 'userID');
         const profileResponse = await callApi(
           '/profile/fetch/id',
-          { profileID: userID },
+          {profileID: userID},
           'POST',
         );
         console.log(profileResponse, 'profile');
         if (profileResponse.statusCode === 200) {
           const profile = profileResponse.data;
-          if (!profile.dob || !profile.height || !profile.location || !profile.gender || !profile.lookingFor || profile.dob === "" || profile.bio === "" || profile.height === "" || profile.location === "" || profile.gender === "" || profile.lookingFor === "") {
+          if (
+            !profile.dob ||
+            !profile.height ||
+            !profile.location ||
+            !profile.gender ||
+            !profile.lookingFor ||
+            profile.dob === '' ||
+            profile.bio === '' ||
+            profile.height === '' ||
+            profile.location === '' ||
+            profile.gender === '' ||
+            profile.lookingFor === ''
+          ) {
             console.log('Profile incomplete. Redirecting to setup init...');
             navigation.navigate('SetupInit');
-          } else if (!profile.specInterests || profile.specInterests.length === 0) {
-            console.log('No special interests. Redirecting to KnowYouBetter...');
+          } else if (
+            !profile.specInterests ||
+            profile.specInterests.length === 0
+          ) {
+            console.log(
+              'No special interests. Redirecting to KnowYouBetter...',
+            );
             navigation.navigate('KnowYouBetter');
-          } else if (!profile.promptsAnswers || profile.promptsAnswers.length === 0) {
-            console.log('No prompts answers. Redirecting to PromptAndAnswers...');
+          } else if (
+            !profile.promptsAnswers ||
+            profile.promptsAnswers.length === 0
+          ) {
+            console.log(
+              'No prompts answers. Redirecting to PromptAndAnswers...',
+            );
             navigation.navigate('PromptAndAnswers');
           } else if (!profile.interests || profile.interests.length === 0) {
             console.log('No interests. Redirecting to MultipleInterests...');
@@ -330,15 +353,6 @@ const Otp = ({ navigation, route }) => {
     } catch (error) {
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }
-    // } else {
-    //   Alert.alert('Error', 'Invalid credentials');
-    // }
-    //   } catch (error) {
-    //     console.error(error);
-    //     Alert.alert('Error', 'OTP verification failed. Please try again later.');
-    //   } finally {
-    //     setLoading(false);
-    //   }
   };
 
   const resendOtp = () => {
@@ -369,7 +383,7 @@ const Otp = ({ navigation, route }) => {
   const verifyOtp = async () => {
     const otpValue = otp.join('');
     const payload = {
-      email: email,
+      email: PayloadSingupForm.email,
       otp: otpValue,
     };
 
@@ -377,6 +391,34 @@ const Otp = ({ navigation, route }) => {
       const response = await callApi('/auth/verify-email-otp', payload, 'POST');
       console.log(response);
       if (response.statusCode === 200) {
+        try {
+          const result = await callApi(
+            '/auth/register',
+            PayloadSingupForm,
+            'POST',
+          );
+          console.log('Result:', result);
+          if (result.statusCode === 201) {
+            console.log('201');
+            console.log(result);
+            try {
+              await AsyncStorage.setItem(
+                'userData',
+                JSON.stringify(result.data.user),
+              );
+              console.log('User data saved to AsyncStorage');
+              Alert.alert('Success', 'User registered successfully!');
+            } catch (e) {
+              console.log('Failed to save user data to AsyncStorage', e);
+            }
+          } else {
+            console.log('else');
+            Alert.alert('Error', result.data || 'Something went wrong');
+          }
+        } catch (error) {
+          console.error(error);
+          Alert.alert('Error', 'Failed to register. Please try again later.');
+        }
         navigation.navigate('SetupInit');
         Alert.alert('Success', 'Email verified successfully');
       } else {
@@ -441,7 +483,7 @@ const Otp = ({ navigation, route }) => {
         <View className="">
           <AuthButton
             btnLabel={loading ? 'Verifying...' : 'Verify'}
-            onPress={verifyOtpForLogin}
+            onPress={!PayloadSingupForm.email ? verifyOtpForLogin : verifyOtp}
             navTo=""
             disabled={loading} // Disable button during loading
           />
