@@ -19,7 +19,7 @@ import defaultProfile from '../../../assets/partner1.jpeg';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigators/types';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 type ProfileCardScreenNavigationProp = StackNavigationProp<
@@ -200,11 +200,10 @@ export default function ProfileCard({ key, partn, last }: any) {
         <Animated.View
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}> 
-          <TouchableOpacity
+          <View
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
-            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] border min-h-[71vh]`}
             style={styles.card}
             >
             <ImageBackground
@@ -225,7 +224,7 @@ export default function ProfileCard({ key, partn, last }: any) {
                   ))}
                 </View>
                 <TouchableOpacity
-                  className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]"
+                  className="LIKE_PROFILE absolute bottom-20 right-3 z-[5]"
                   onPress={likeProfile}>
                   <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
                     <Image className="object-contain" source={activityIcon} />
@@ -268,7 +267,7 @@ export default function ProfileCard({ key, partn, last }: any) {
                 </LinearGradient>
               </View>
             </ImageBackground>
-          </TouchableOpacity>
+          </View>
         </Animated.View>
       )}
     </View>
@@ -277,7 +276,13 @@ export default function ProfileCard({ key, partn, last }: any) {
 
 const styles = StyleSheet.create({
   card: {
+    flex: 1,
+    marginHorizontal: 'auto',
+    overflow: 'hidden',
     borderRadius: 20,
+    width: '95%',
+    // borderWidth: 1,
+    height: height * .71,
   },
   cardContainer: {
     width: '95%',
@@ -285,9 +290,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
   },
-  // cardMainContainer: {
-  //   height: '100%',
-  // },
   popupContainer: {
     position: 'absolute',
     top: 50,

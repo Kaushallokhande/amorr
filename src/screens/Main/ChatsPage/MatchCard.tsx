@@ -50,7 +50,7 @@ export default function MatchCard({index, match}: any) {
   };
   const createChat = async () => {
     try {
-      console.log('raunki', match?.recieverID, match?.senderID);
+      console.log('raunik', match?.recieverID, match?.senderID);
       const response = await callApi(
         '/chat/oneOnone',
         {receiverProfileID: match?.recieverID, userProfileID: match?.senderID},
