@@ -1,44 +1,83 @@
 import React, {useEffect, useState} from 'react';
 import {View, Image, TouchableOpacity, Alert} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
+import ImageCropPicker from 'react-native-image-crop-picker';
 import cameraIcon from '../../assets/cameraIcon.png';
 import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
+import axios from 'axios';
+import {getCurUser} from '../util/getUser';
 
 export default function ProfilePhoto({
   width,
   finalData,
   setFinalData,
   editable,
-  ProfileImage
+  ProfileImage,
 }: any) {
   const [profilePic, setProfilePic] = useState(finalData?.profilePic);
+  const [curUser, setCurUser] = useState<any>();
+  const [userID, setUserID] = useState<any>();
   useEffect(() => {
     if (finalData?.profilePic) {
       setProfilePic(finalData?.profilePic);
     }
   }, [finalData]);
+  //console.log("profile",finalData?.userPhotos[1]?.url);
 
-  const [flag, setFlag] = useState(true); // Set the flag to control behavior
-
-  // Function to handle selecting a new profile image
-  const handleImagePick = () => {
-    const options = {
-      mediaType: 'photo',
-      maxWidth: 300,
-      maxHeight: 300,
-      quality: 1,
+  useEffect(() => {
+    const getUser = async () => {
+      const user = await getCurUser();
+      setCurUser(user);
+      setUserID(user._id);
     };
-    launchImageLibrary(options, Response => {
-      if (Response.didCancel) {
-        Alert.alert('Cancelled image selection.');
-      } else if (Response.error) {
-        Alert.alert('Error picking image:', Response.error);
-      } else {
-        const uri = Response.assets[0] || AyushProfile; // Get the image URI
-        setFinalData({...finalData, profilePic: uri});
-        console.log(finalData.profilePic);
-      }
+    getUser();
+  }, []);
+
+  const [flag, setFlag] = useState(true);
+  const handleImagePicker = async (index: number) => {
+    try {
+      const croppedImage = await ImageCropPicker.openPicker({
+        mediaType: 'photo',
+        cropping: true,
+        cropperCircleOverlay: index === 1 ? true : false,
+        freeStyleCropEnabled: true,
+        width: 400,
+        height: 400,
+      });
+
+      // Upload the image to the server after it's selected
+      uploadImage(croppedImage);
+    } catch (error) {
+      console.log(error);
+      Alert.alert('Error', 'Failed to select or upload the image.');
+    }
+  };
+  const uploadImage = async (image: any) => {
+    const formData = new FormData();
+    formData.append('image', {
+      uri: image.path,
+      type: image.mime,
+      name: image.filename,
     });
+    formData.append('amorrID', `${curUser?.amorrID}`);
+
+    try {
+      const response = await axios.post(
+        'http://192.168.142.48:8005/api/bunny/upload',
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        },
+      );
+      console.log('Upload Result:', response?.data?.fileUp);
+
+      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+    } catch (error) {
+      console.error('Upload failed:', error);
+      Alert.alert('Error', 'Failed to upload image.');
+    }
   };
 
   return (
@@ -51,7 +90,7 @@ export default function ProfilePhoto({
       className="bottom-[-70] left-[25%] transform -translate-x-[50%]">
       {editable && (
         <TouchableOpacity
-          onPress={handleImagePick}
+          onPressIn={handleImagePicker}
           style={{
             position: 'absolute',
             top: 10,
@@ -60,13 +99,25 @@ export default function ProfilePhoto({
             alignItems: 'center',
           }}>
           {/* Camera icon */}
-          <Image source={cameraIcon} style={{width: 30, height: 30}} />
+          <Image
+            source={{uri: finalData?.userPhotos[1]?.url}}
+            style={{
+              width: width - 20,
+              height: width - 20,
+              borderRadius: (width - 20) / 2,
+              borderWidth: 4,
+              borderColor: 'white',
+              position: 'relative',
+              top: 10,
+              left: 10,
+            }}
+          />
         </TouchableOpacity>
       )}
 
       {/* Conditional opacity based on flag */}
       <TouchableOpacity
-        onPressIn={flag ? handleImagePick : null}
+        onPressIn={flag ? handleImagePicker : null}
         activeOpacity={flag ? 0.7 : 1} // Active opacity if clickable
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >

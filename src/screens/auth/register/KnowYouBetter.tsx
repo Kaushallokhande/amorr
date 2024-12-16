@@ -122,7 +122,6 @@
 //     },
 //   ];
 
-
 //   const handleInterestSelection = (code: any, category: any, interest: any) => {
 //     setSelectedInterests((prev: any) => {
 //       const existingCategory = prev.find((item: any) => item.code === code);
@@ -139,7 +138,6 @@
 //       return [...prev, { code, category, interest }];
 //     });
 //   };
-
 
 //   const handleSubmit = async () => {
 //     if (selectedInterests.length < 2) {
@@ -168,7 +166,6 @@
 //       Alert.alert('Error', 'An unexpected error occurred.');
 //     }
 //   };
-
 
 //   return (
 //     <View className="h-full flex-1 py-[50px]">
@@ -319,26 +316,36 @@
 //   );
 // }
 
-
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Alert } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, Text, ScrollView, Alert, BackHandler} from 'react-native';
 import InterestSection from '../../../components/InterestSection/InterestSection';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';
-import { getCurUser } from '../../../util/getUser';
+import {getCurUser} from '../../../util/getUser';
 
-export default function KnowYouBetter({ navigation }: any) {
+export default function KnowYouBetter({navigation}: any) {
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [curUser, setCurUser] = useState<any>();
 
   useEffect(() => {
     const fetchUser = async () => {
       const user = await getCurUser();
-      console.log("user:", user);
+      console.log('user:', user);
       setCurUser(user);
     };
     fetchUser();
-  }, [])
+
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+    return () => backHandler.remove();
+  }, [navigation]);
 
   const interestDemo = [
     {
@@ -485,13 +492,13 @@ export default function KnowYouBetter({ navigation }: any) {
         '🧀 European',
         '🤷 Prefer Not To Say',
       ],
-    }    
+    },
   ];
 
   const handleInterestSelection = (code: any, category: any, selected: any) => {
     setSelectedInterests((prev: any) => {
       const updated = prev.filter((item: any) => item.code !== code);
-      return [...updated, { code, category, interest: selected }];
+      return [...updated, {code, category, interest: selected}];
     });
   };
 
@@ -529,7 +536,7 @@ export default function KnowYouBetter({ navigation }: any) {
       {/* Header */}
       <View className="mt-[50px]">
         <Text
-          style={{ fontFamily: 'Satoshi' }}
+          style={{fontFamily: 'Satoshi'}}
           className="text-[40px] font-bold text-center text-gray-800">
           Know You Better
         </Text>
@@ -549,8 +556,12 @@ export default function KnowYouBetter({ navigation }: any) {
               selectedInterests.find((item: any) => item.code === interest.code)
                 ?.interest || ''
             }
-            onSelect={(selected) =>
-              handleInterestSelection(interest.code, interest.interestCategory, selected)
+            onSelect={selected =>
+              handleInterestSelection(
+                interest.code,
+                interest.interestCategory,
+                selected,
+              )
             }
           />
         ))}

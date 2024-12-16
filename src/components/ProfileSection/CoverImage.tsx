@@ -1,45 +1,104 @@
-import React, { useState,useEffect } from 'react';
-import { Image, View, TouchableOpacity, Alert } from 'react-native';
-import { launchImageLibrary } from 'react-native-image-picker';
-import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
+import React, {useState, useEffect} from 'react';
+import {Image, View, TouchableOpacity, Alert} from 'react-native';
+import {launchImageLibrary} from 'react-native-image-picker';
+import Svg, {Path, Defs, LinearGradient, Stop} from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
+import axios from 'axios';
+import ImageCropPicker from 'react-native-image-crop-picker';
 
 export default function ({coverImage, editable, finalData, setFinalData}: any) {
   const navigation = useNavigation();
-  const [coverPic, setCoverPic] = useState();
+  const [profilePic, setProfilePic] = useState(finalData?.profilePic);
+  const [curUser, setCurUser] = useState<any>();
+  const [userID, setUserID] = useState<any>();
   useEffect(() => {
-    if (finalData?.coverPic) {
-      setCoverPic(finalData.coverPic);
+    if (finalData?.profilePic) {
+      setProfilePic(finalData?.profilePic);
     }
-  }, [finalData?.coverPic]);
-  const handleImagePick = () => {
-    const options = {
-      mediaType: 'photo',
-      maxWidth: 300,
-      maxHeight: 300,
-      quality: 1,
-    };
+  }, [finalData]);
 
-    launchImageLibrary(options, response => {
-      if (response.didCancel) {
-        Alert.alert('Image selection was cancelled.');
-      } else if (response.error) {
-        Alert.alert('Error selecting image:', response.error);
-      } else {
-        const {uri} = response.assets[0]; // Get the image URI
-        setFinalData({...finalData, coverPic: uri}); // Update the selected image
-      }
+  useEffect(() => {
+    const getUser = async () => {
+      const user = await getCurUser();
+      setCurUser(user);
+      setUserID(user._id);
+    };
+    getUser();
+  }, []);
+
+  const [flag, setFlag] = useState(true);
+
+
+  const handleImagePicker = async (index: number) => {
+    try {
+      const croppedImage = await ImageCropPicker.openPicker({
+        mediaType: 'photo',
+        cropping: true,
+        cropperCircleOverlay: index === 1 ? true : false,
+        freeStyleCropEnabled: true,
+        width: 400,
+        height: 400,
+      });
+
+      // Upload the image to the server after it's selected
+      uploadImage(croppedImage);
+    } catch (error) {
+      console.log(error);
+      Alert.alert('Error', 'Failed to select or upload the image.');
+    }
+  };
+  const uploadImage = async (image: any) => {
+    const formData = new FormData();
+    formData.append('image', {
+      uri: image.path,
+      type: image.mime,
+      name: image.filename,
     });
+    formData.append('amorrID', `${curUser?.amorrID}`);
+
+    try {
+      const response = await axios.post(
+        'http://192.168.142.48:8005/api/bunny/upload',
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        },
+      );
+      console.log('Upload Result:', response?.data?.fileUp);
+
+      // Update selectedImages with the URL from backend response
+      // setSelectedImages([
+      //   ...selectedImages,
+      //   {url: response.data?.fileUp, label: 'userPhoto'},
+      // ]);
+      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+    } catch (error) {
+      console.error('Upload failed:', error);
+      Alert.alert('Error', 'Failed to upload image.');
+    }
   };
 
   return (
     <View className="h-80 w-[100vw]">
       {/* Cover Image */}
-      <TouchableOpacity className="" onPress={coverImage === "" ? handleImagePick : null}>
-        <Image className={`w-full object-center ${navigation.getState()?.routes[navigation.getState()?.routes.length - 1]?.name === "OtherProfile" ? "rounded-none" : "rounded-none"} h-full`} source={{uri: coverImage}} />
+      <TouchableOpacity
+        className=""
+        onPressIn={coverImage === '' ? handleImagePicker : null}>
+        <Image
+          className={`w-full object-center ${
+            navigation.getState()?.routes[
+              navigation.getState()?.routes.length - 1
+            ]?.name === 'OtherProfile'
+              ? 'rounded-none'
+              : 'rounded-none'
+          } h-full`}
+          source={{uri: coverImage}}
+        />
       </TouchableOpacity>
-     {/* SVG Wave */}
+      {/* SVG Wave */}
       <Svg
         height="100"
         width="100%"
