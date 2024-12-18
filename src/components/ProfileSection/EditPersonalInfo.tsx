@@ -4,7 +4,8 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
 const EditPersonalInfo = ({finalData, setFinalData}: any) => {
-  const {name, bio, location, height, dob, education} = finalData;
+  const {userName, bio, city, height, dob, org} = finalData;
+  // console.log('userName', userName);
   const [editingField, setEditingField] = useState(null);
   const [charCount, setcharCount] = useState(0);
   const handleChange = (field: string, value: string | any[]) => {
@@ -27,14 +28,14 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   const handleSave = () => {
     setEditingField(null);
   };
-
+  console.log(userName);
   const infoArray = [
-    {label: 'Name', field: 'name', value: name},
-    {label: 'Location', field: 'location', value: location},
+    {label: 'Name', field: 'name', value: userName},
+    {label: 'Location', field: 'location', value: city},
     {label: 'Bio', field: 'bio', value: bio, isTextArea: true},
     {label: 'Height', field: 'height', value: height},
     {label: 'Birthday', field: 'birthday', value: dob},
-    {label: 'Education', field: 'education', value: education},
+    {label: 'Education', field: 'education', value: org},
   ];
 
   return (
@@ -53,7 +54,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                 multiline={info.isTextArea}
                 numberOfLines={info.isTextArea ? 4 : 1}
                 maxLength={info.isTextArea ? 500 : undefined}
-                value={finalData[info.field]}
+                value={finalData[info.value]}
                 onChangeText={text => handleChange(info.field, text)}
                 style={{
                   padding: 10,
@@ -89,7 +90,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
               <Text
                 style={{color: 'black', fontSize: 16}}
                 className="text-defaultText flex flex-row items-center">
-                <Text className="text-lightGrayText">
+                <Text className="text-gray-500">
                   {info.value && info.value.length > 25
                     ? `${info.value.slice(0, 25)}...`
                     : info.value}

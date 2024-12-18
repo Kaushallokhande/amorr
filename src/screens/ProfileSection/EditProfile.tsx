@@ -8,62 +8,97 @@ import BottomToUpSlider from '../../components/ProfileSection/BottomToUpSlider';
 import Icon from 'react-native-vector-icons/Entypo';
 import {Button} from 'react-native-paper';
 import callApi from '../../util/api';
+import {getCurUser} from '../../util/getUser';
+import EditableCoverImage from './EditableCoverImage';
 
 export default function EditProfile() {
+  const [curUser, setCurUser] = useState<any>(null);
+  const [finalData, setFinalData] = useState<any>(null);
+  const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const [temp, setTemp] = useState({
     field: '',
     options: [],
   });
-  const [finalData, setFinalData] = useState({
-    userID: '6714ea297edf4246c3e6f4cb',
-    profileVerify: 'false',
-    profilePic: AyushImage,
-    username: 'Deepak kumar shah',
-    coverPic: AyushImage,
-    bio: 'i am a good boy',
-    gender: 'm',
-    lookingFor: 'f',
-    location: 'indore madhyaPradesh',
-    dob: '28 August 2003',
-    height: '6 foot',
-    relationshipPreference: 'Life Long partner',
-    education: 'dav school',
-    userPhotos: [
-      {
-        label: 'Vacation',
-        url: AyushImage,
-      },
-      {
-        label: 'Profile Pic',
-        url: AyushImage,
-      },
-    ],
-    promptsAnswers: [
-      {
-        prompt: "What's your favorite hobby?",
-        ans: 'I love playing basketball.',
-      },
-      {
-        prompt: "What's your dream vacation?",
-        ans: 'A trip to Japan to experience the culture and food.',
-      },
-    ],
-    smoke: '',
-    religion: '',
-    pet: '',
-    alcohol: '',
-    gym: '',
-    wheather: '',
-    interests: [],
-    language: [],
-  });
+  useEffect(() => {
+    const fetchProfieData = async () => {
+      console.log('Fetching profile data...');
+      try {
+        const user = await getCurUser();
+        setCurUser(user);
+        if (user?.profileID) {
+          const response = await callApi(
+            '/profile/fetch/id',
+            {profileID: user.profileID},
+            'POST',
+          );
+          if (response?.statusCode === 200) {
+            console.log('resopnse', response?.data);
+            setFinalData(response?.data);
+            // console.log('Profile', profile);
+          } else {
+            console.error('Failed to fetch profile', response?.message);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching profile data', error);
+      }
+    };
+    fetchProfieData();
+  }, []);
+
+  // const [finalData, setFinalData] = useState({
+  //   userID: profile?._id || '6714ea297edf4246c3e6f4cb',
+  //   profileVerify: 'false',
+  //   profilePic: {
+  //     url: AyushImage,
+  //     label: 'Profile Image',
+  //   },
+  //   userName: profile?.userName,
+  //   coverPic: profile?.coverPic,
+  //   bio: profile?.bio,
+  //   gender: profile?.gender,
+  //   lookingFor: profile?.lookingFor,
+  //   location: profile?.location,
+  //   dob: profile?.dob,
+  //   height: profile?.height,
+  //   relationshipPreference: profile?.relationshipPreference,
+  //   education: profile?.org,
+  //   userPhotos: profile?.userPhotos,
+  //   promptsAnswers: profile?.promptsAnswers || [
+  //     {
+  //       _id: '6755f26e5fcfa0b0d98b3130',
+  //       ans: 'Coding karta rahta hu',
+  //       prompt: 'Favorite Way To Spend A Weekend?',
+  //     },
+  //     {
+  //       _id: '6755f26e5fcfa0b0d98b3131',
+  //       ans: 'Eye contact!',
+  //       prompt: 'The Best Part Of A First Date?',
+  //     },
+  //     {
+  //       _id: '6755f26e5fcfa0b0d98b3132',
+  //       ans: 'Coding hai bhaai alwz',
+  //       prompt: 'One Hobby I Could Never Give Up Is...',
+  //     },
+  //   ],
+  //   smoke: '',
+  //   religion: '',
+  //   pet: '',
+  //   alcohol: '',
+  //   gym: '',
+  //   wheather: '',
+  //   interests: [],
+  //   language: [],
+  // });
+  // console.log('finaldata', finalData.userName);
   const [status, setStatus] = useState(false);
+
   const handleChildData = useCallback((field, options) => {
     console.log(field + options);
     setTemp({field: field, options: options});
     setStatus(true);
   }, []);
-  console.log(finalData.profilePic);
+  // console.log(finalData.profilePic);
   const FinalSave = async () => {
     console.log(finalData);
     try {
@@ -80,6 +115,14 @@ export default function EditProfile() {
       Alert.alert('Error', 'An error occurred while updating your profile.');
     }
   };
+
+  if (!curUser || !finalData) {
+    return (
+      <View className="flex-1 justify-center items-center">
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
   return (
     <View>
       <ScrollView>
@@ -97,8 +140,8 @@ export default function EditProfile() {
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
-        <CoverImage
-          editable={true}
+        <EditableCoverImage
+          coverImage={finalData?.userPhotos[0]?.url}
           finalData={finalData}
           setFinalData={setFinalData}
         />
@@ -123,7 +166,7 @@ export default function EditProfile() {
             setStatus={() => setStatus(false)}
           />
         )}
-        <Text className='text-defaultText'>Joined On 23rd September,2024</Text>
+        <Text className="text-defaultText">Joined On 23rd September,2024</Text>
       </ScrollView>
     </View>
   );
