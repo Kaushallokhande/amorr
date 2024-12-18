@@ -1,14 +1,14 @@
 import Slider from '@react-native-community/slider';
-import React, {useState} from 'react';
-import {View, Text} from 'react-native';
+import React, { useState } from 'react';
+import { View, Text } from 'react-native';
 import Switch from '../Switch';
 
-const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
+const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
   const [distance, setDistance] = useState(5);
-  const [isEnabled, setIsEnabled] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(finalFilterdata.exceedDistance);
 
-  const handleSliderComplete = value => {
-    setFinalFilterData(prevState => ({
+  const handleSliderComplete = (value: any) => {
+    setFinalFilterData((prevState: any) => ({
       ...prevState,
       expandSearch: value,
     }));
@@ -19,12 +19,15 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
       {/* Maximum Distance */}
       <View className="flex-row justify-between mb-2">
         <Text className="text-sm text-defaultText">Maximum Distance</Text>
-        <Text className="text-sm text-defaultText">{distance} Km</Text>
+        <Text className="text-sm text-defaultText">{finalFilterdata.distance} Km</Text>
       </View>
       <Slider
-        value={distance}
-        onValueChange={value => setDistance(value)}
-        onSlidingComplete={handleSliderComplete} // Updates when sliding is complete
+        value={finalFilterdata.distance}
+        onValueChange={value => setFinalFilterData((prevState: any) => ({
+          ...prevState,
+          distance: value
+        }))}
+        onSlidingComplete={handleSliderComplete}
         minimumValue={1}
         maximumValue={100}
         step={1}
@@ -32,7 +35,7 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
         minimumTrackTintColor="purple"
         maximumTrackTintColor="gray"
         thumbTintColor="blue"
-        style={{height: 25}}
+        style={{ height: 25 }}
         thumbStyle={{
           width: 30,
           height: 30,
@@ -44,8 +47,20 @@ const MaxDistance = ({finalFilterdata, setFinalFilterData}) => {
         <Text className="w-[80%] text-defaultText">
           Show Profiles Further Away If I Run Out Of Matches.
         </Text>
-        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-          <Switch value={isEnabled} onValueChange={setIsEnabled} />
+        <View>
+          {/* <Switch value={isEnabled} onValueChange={setIsEnabled} /> */}
+          <Switch
+            value={isEnabled}
+            onValueChange={
+              () => {
+                setFinalFilterData((prevState: any) => ({
+                  ...prevState,
+                  exceedDistance: !isEnabled
+                }));
+                setIsEnabled(!isEnabled);
+              }
+            }
+          />
         </View>
       </View>
     </View>

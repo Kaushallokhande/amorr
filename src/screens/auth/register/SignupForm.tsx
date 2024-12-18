@@ -62,12 +62,13 @@ const SignupForm = ({navigation}: any) => {
   };
   const sendOtp = async (userEmail: any) => {
     try {
+      console.log(userEmail);
       const response = await callApi(
         '/auth/send-email-otp',
         {email: userEmail, isforgotemail: false},
         'POST',
       );
-      if (response.status === 200) {
+      if (response.statusCode === 200) {
         console.log('OTP sent successfully');
       } else {
         Alert.alert('Error', response.message || 'Failed to send OTP');

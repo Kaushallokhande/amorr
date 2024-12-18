@@ -1,8 +1,8 @@
-import React, {useState} from 'react';
-import {View, Text, Modal, TouchableOpacity, FlatList} from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Modal, TouchableOpacity, FlatList } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
+const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(null);
 
@@ -24,6 +24,7 @@ const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
   };
 
   const handleLanguageSelect = language => {
+    setSelectedLanguage(language);
     setFinalFilterData(prevdata => ({
       ...prevdata,
       language: language,
@@ -32,7 +33,7 @@ const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
   };
 
   return (
-    <View className="p-1">
+    <View className="">
       {/* Preferred Language */}
       <View className="mb-4">
         <Text className="text-base text-defaultText mb-2">
@@ -40,7 +41,7 @@ const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
         </Text>
         <TouchableOpacity
           onPress={toggleModal}
-          className="bg-[#F5E0F7] p-3 rounded-3xl flex flex-row justify-between border border-[#E9A8F2]">
+          className="bg-[#F5E0F7] p-3 rounded-2xl flex flex-row justify-between border border-[#E9A8F2]">
           <Text className="text-defaultText justify-center mt-1">
             {selectedLanguage ? selectedLanguage : 'Preferred Language'}
           </Text>
@@ -54,24 +55,24 @@ const PrefferedLanguage = ({finalFilterdata, setFinalFilterData}) => {
         animationType="slide"
         transparent={true}
         onRequestClose={toggleModal}>
-        <View className="flex-1 justify-center items-center bg-black bg-opacity-50">
+        <View className="flex-1 justify-center items-center bg-[#00000070] bg-opacity-50">
           <View className="bg-white p-4 rounded-3xl w-80">
-            <Text className="text-lg font-bold mb-4">Select Your Language</Text>
+            <Text className="text-lg text-center mb-4">Select Your Language</Text>
             <FlatList
               data={languages}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <TouchableOpacity
                   onPress={() => handleLanguageSelect(item)}
-                  className="p-3 border-b border-[#E9A8F2]">
+                  className="p-3 border-b border-gray-200">
                   <Text className="text-base text-gray-800">{item}</Text>
                 </TouchableOpacity>
               )}
               keyExtractor={(item, index) => index.toString()}
             />
             <TouchableOpacity
-              onPress={toggleModal}
-              className="mt-4 py-2 px-6 bg-[#E9A8F2] rounded-full">
-              <Text className="text-white text-center">Cancel</Text>
+              className="p-4"
+              onPress={toggleModal}>
+              <Text className="text-center text-red-500">Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>

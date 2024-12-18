@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native'
+import { View, Text, Image, TouchableOpacity, ScrollView, Alert } from 'react-native'
 import React, { useState } from 'react'
 import EducationImg from '../../../../assets/EducationImg.png';
 
@@ -29,6 +29,9 @@ export default function Education({ navigation }: any) {
             if (response.statusCode === 200) {
                 navigation.navigate('KnowYouBetter');
                 console.log("done")
+            }
+            else{
+                Alert.alert('Update Failed', 'Could not update profile');
             }
             return response;
         } catch (error) {

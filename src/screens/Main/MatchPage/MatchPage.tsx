@@ -31,9 +31,8 @@ const MatchPage = ({navigation}: any) => {
         ]);
         return true; // Prevent default behavior
       }
-      return false; // Allow default back navigation for other pages
+      return false;
     };
-
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
       backAction,
@@ -62,13 +61,13 @@ const MatchPage = ({navigation}: any) => {
           'POST',
         );
 
-        console.log(data, "partnerwa"); 
+        console.log(data, "partnerwa");
         if (data) {
 
           const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
-            console.log('Valid partners:', validPartners, '---------');
+            console.log('Valid partners:', validPartners);
           } else {
             setError('No valid partners found.');
           }
