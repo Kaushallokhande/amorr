@@ -52,7 +52,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           `/message/chatmessage/chats/${chatId}`,
           {userId: userID},
           'POST',
-        );
+        )
         console.log('12');
         //console.log(response.data);
         if (response?.statusCode === 200) {

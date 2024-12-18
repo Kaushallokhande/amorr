@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     width: '95%',
     // borderWidth: 1,
-    height: height * .71,
+    height: height * .76,
   },
   cardContainer: {
     width: '95%',

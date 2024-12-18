@@ -1,25 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import InterestCapsule from '../InterestSection/InterestCapsule';
 
-export default function AdvancedFilter() {
+export default function AdvancedFilter({ finalFilterdata, setFinalFilterData }: any) {
   const [expandedCategory, setExpandedCategory] = useState(null);
-  const [selectedInterest, setSelectedInterest] = useState([]);
+
+  // State to track selected interest in the required format
+  const [selectedInterests, setSelectedInterests] = useState([]);
 
   const interestDemo = [
     {
-      interestCategory: 'Smoking Habits',
+      code: 'smoking',
+      interestCategory: 'Do you smoke?',
       interests: [
-        '🍺 Only when drinking',
-        '🚬 Yes',
-        '🚬 Occasionally',
-        '🚭 I used to',
-        '🚭 I’m trying to quit',
+        '🚬 Yes, Regularly',
+        '💨 Occasionally',
+        '🚫 No',
+        '🤷 Prefer Not To Say',
       ],
     },
     {
-      interestCategory: 'Religion',
+      code: 'religion',
+      interestCategory: 'Could you please specify your religion?',
       interests: [
         '✝️ Christianity',
         '🕉️ Hinduism',
@@ -30,31 +33,57 @@ export default function AdvancedFilter() {
       ],
     },
     {
-      interestCategory: 'Pet Preference',
+      code: 'own_pet',
+      interestCategory: 'Do you own a pet?',
       interests: [
         '😺 Yes, Cat',
         '🐶 Yes, Dog',
         '🐰 Yes, Other',
         '🦖 Yes, Exotic Pets',
         '🐾 Yes, Both',
-        '🚫 No',
+        '🚫 No Pets',
       ],
     },
     {
-      interestCategory: 'Alcohol Consumption',
+      code: 'drink',
+      interestCategory: 'Do you drink alcohol?',
       interests: [
-        '🍺 Social drinker',
-        '🍸 Regular drinker',
-        '🚫 No alcohol',
-        '🍻 Occasionally',
-        '🌟 Prefer Not to Say',
+        '🍺 Yes, Regularly',
+        '🍷 Occasionally',
+        '🚫 No',
+        '🤷 Prefer Not To Say',
       ],
     },
   ];
 
-  const handleCategoryPress = index => {
-    setExpandedCategory(prevIndex => (prevIndex === index ? null : index));
+  const handleCategoryPress = (index: any) => {
+    setExpandedCategory((prevIndex) => (prevIndex === index ? null : index));
   };
+
+  const handleInterestSelection = (interest: any, code: any, title: any) => {
+    setSelectedInterests((prevState: any) => {
+      // Check if the category already has a selected answer
+      const existingIndex = prevState.findIndex((item: any) => item.code === code);
+
+      if (existingIndex !== -1) {
+        // Update the existing selection
+        const updatedState = [...prevState];
+        updatedState[existingIndex] = { code, title, answer: interest };
+        return updatedState;
+      }
+
+      // Add a new selection
+      console.log(selectedInterests)
+      return [...prevState, { code, title, answer: interest }];
+    });
+  };
+
+  useEffect(() => {
+    setFinalFilterData((prevState: any) => ({
+      ...prevState,
+      specInterests: selectedInterests
+    }));
+  }, [selectedInterests]);
 
   return (
     <ScrollView className="flex-1 mb-44">
@@ -62,14 +91,14 @@ export default function AdvancedFilter() {
         What are your lifestyle preferences?
       </Text>
       <View className="bg-[#F5E0F7] rounded-lg p-3 rounded-xl">
-        {interestDemo?.map((interest, index) => (
+        {interestDemo?.map((interestCategory, index) => (
           <TouchableOpacity
             key={index}
             onPress={() => handleCategoryPress(index)}
-            className="bg-white m-1 w-[100%] rounded-2xl mx-auto"
+            className="bg-white m-1 w-[100%] p-2 rounded-2xl mx-auto"
           >
-            <View className="py-2 text-defaultText flex flex-row w-full justify-between">
-              <Text className="p-2 text-defaultText">{interest.interestCategory}</Text>
+            <View className="py-2 text-defaultText flex flex-row w-full items-center justify-between">
+              <Text className="p-2 text-defaultText">{interestCategory.interestCategory}</Text>
               <Icon
                 name={`chevron-${expandedCategory === index ? 'down' : 'right'}`}
                 color="black"
@@ -78,13 +107,26 @@ export default function AdvancedFilter() {
             </View>
             {expandedCategory === index && (
               <View className="flex flex-row flex-wrap">
-                {interest.interests?.map((interest, interestIndex) => (
-                  <View key={interestIndex} className="pl-2">
+                {interestCategory.interests?.map((interestItem, interestIndex) => (
+                  <View key={interestIndex}>
+                    {/* Pass a handler to allow only one selection per category */}
                     <InterestCapsule
                       index={interestIndex}
-                      interest={interest}
-                      setSelectedInterest={setSelectedInterest}
-                      selectedInterest={selectedInterest}
+                      interest={interestItem}
+                      setSelectedInterest={() =>
+                        handleInterestSelection(
+                          interestItem,
+                          interestCategory.code,
+                          interestCategory.interestCategory
+                        )
+                      }
+                      selectedInterest={
+                        selectedInterests.find(
+                          (item) => item.code === interestCategory.code
+                        )?.answer === interestItem
+                          ? [interestItem]
+                          : [] // Pass selected items for highlighting
+                      }
                     />
                   </View>
                 ))}

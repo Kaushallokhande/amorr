@@ -1,5 +1,5 @@
-import {View, ScrollView, Image, Text, TextInput} from 'react-native';
-import React, {useState} from 'react';
+import { View, ScrollView, Image, Text, TextInput } from 'react-native';
+import React, { useState } from 'react';
 import MaxDistance from './MaxDistance';
 import AgeRange from './AgeRange';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
@@ -8,32 +8,32 @@ import PrefferedLanguage from './PrefferedLanguage';
 import Switch from '../Switch';
 import InterestedIn from './InterestedIn';
 
-export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
-  const [isEnabled, setIsEnabled] = useState(false);
-  const {verified,preferredGender, location, ageRange} =
-    finalFilterdata||{};
-    console.log(verified);
+export default function BasicFilter({ finalFilterdata, setFinalFilterData }: any) {
+  const [isEnabled, setIsEnabled] = useState(finalFilterdata.verified);
   return (
     <View
       className=" flex-1"
-      contentContainerStyle={{flexGrow: 1}} // Ensures ScrollView takes available space
+      contentContainerStyle={{ flexGrow: 1 }}
     >
       {/* Show Verified Profiles Only */}
-      <View className="flex-row rounded-2xl bg-[] border border-[#CACACA] p-3 justify-bet items-center mb-4">
-        <View className="fle flex-row">
+      <View className="flex-row rounded-2xl border border-[#CACACA] p-3 justify-between items-center mb-4">
+        <View className="flex flex-row">
           <Image className="w-6 h-6" source={PremiumIcon} />
           <Text className="text-base pl-1 text-[#1D252C]">
             Show Verified Profiles Only
           </Text>
         </View>
-        <View style={{flex: 1, alignItems: 'center'}}>
+        <View>
           <Switch
-            value={verified}
-            onValueChange={() =>
-              setFinalFilterData(prevState => ({
-                ...prevState,
-                verified: false,
-              }))
+            value={isEnabled}
+            onValueChange={
+              () => {
+                setFinalFilterData((prevState: any) => ({
+                  ...prevState,
+                  verified: !prevState.verified
+                }))
+                setIsEnabled(!isEnabled);
+              }
             }
           />
         </View>
@@ -51,7 +51,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
 
       {/* Interested In */}
       <View className="mb-4 mt-3">
-        <InterestedIn finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData}/>
+        <InterestedIn finalFilterdata={finalFilterdata} setFinalFilterData={setFinalFilterData} />
       </View>
 
       {/* Perfect Age Match */}
@@ -66,7 +66,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
       </View>
 
       {/* Neighborhood/Location */}
-      <View className="mb-4">
+      {/* <View className="mb-4">
         <Text className="text-base text-defaultText mb-2">
           Got A Neighborhood In Mind?
         </Text>
@@ -81,7 +81,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
             />
           </View>
         </View>
-      </View>
+      </View> */}
 
       {/* Preferred Language */}
       <View className="mb-4">
