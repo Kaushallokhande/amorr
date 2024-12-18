@@ -7,6 +7,7 @@ import callApi from '../../util/api';
 import {useNavigation} from '@react-navigation/native';
 
 export default function BottomInput({
+  curProfile,
   isReply,
   setIsReply,
   chatId,
@@ -22,7 +23,7 @@ export default function BottomInput({
   const [SingleMessage, setSingleMessage] = useState('');
   const navigation = useNavigation();
   const goToGamePage = () => {
-    navigation.navigate('GamePage');
+    navigation.navigate('GamePage', {chatId: chatId, curProfile: curProfile});
   };
 
   const sendMessage = async () => {
@@ -68,13 +69,13 @@ export default function BottomInput({
     // console.log(userID);
     // console.log(replyText);
 
-  //   const newMessage = {
-  //     id: userID,
-  //     sender: userName,
-  //     chatId,
-  //     date: new Date().toISOString(),
-  //   };
-  //  // setMessages(prevMessages => [...prevMessages, newMessage]);
+    //   const newMessage = {
+    //     id: userID,
+    //     sender: userName,
+    //     chatId,
+    //     date: new Date().toISOString(),
+    //   };
+    //  // setMessages(prevMessages => [...prevMessages, newMessage]);
     setIsReply(!isReply);
 
     if (selectedMessage) {
@@ -88,17 +89,16 @@ export default function BottomInput({
           'POST',
         );
         () => setSelectedMessage(null);
-       
+
         if (response?.statusCode === 201) {
-         
           setMessages(prevMessages => [
             ...prevMessages,
             {
               ...response.data,
-              timestamp: new Date().toISOString(), 
+              timestamp: new Date().toISOString(),
             },
           ]);
-          console.log("response",messages);
+          console.log('response', messages);
           console.log('Reply sent successfully');
         } else {
           console.error('Error sending reply:', response.message);
@@ -130,7 +130,7 @@ export default function BottomInput({
           <View className="">
             <View className="flex flex-row justify-between">
               <Text className="text-gray-500">Replying to:</Text>
-              <TouchableOpacity onPress={()=> setIsReply(!isReply)}>
+              <TouchableOpacity onPress={() => setIsReply(!isReply)}>
                 <Icon name="close" color="black" size={20} />
               </TouchableOpacity>
             </View>

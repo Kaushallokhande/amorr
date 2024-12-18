@@ -17,9 +17,20 @@ import callApi from '../../../util/api'; // Assuming you have a utility for API 
 import userIcon from '../../../../assets/userIcon.jpeg';
 import socket from '../../../util/socket.io';
 import {SwipeableMessage} from './SwipeableMsg';
+import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
 
 export default function DirectMessagePage({route, navigation}: any) {
-  const {chatId, curProfile} = route.params;
+  const {chatId, curProfile, isTaskRequestVisible} = route.params;
+  const [isTaskRequestModalVisible, setIsTaskRequestModalVisible] =
+    useState(false);
+  useEffect(() => {
+    if (isTaskRequestVisible) {
+      setIsTaskRequestModalVisible(true);
+    }
+  }, [isTaskRequestVisible]);
+
+  console.log('zxc', isTaskRequestVisible);
+
   console.log(curProfile);
   console.log('chatis', chatId);
   const {userID, userName} = curProfile;
@@ -43,10 +54,10 @@ export default function DirectMessagePage({route, navigation}: any) {
           'POST',
         );
         console.log('12');
-        console.log(response.data);
+        //console.log(response.data);
         if (response?.statusCode === 200) {
           setMessages(response.data);
-          console.log('messages', messages);
+          //onsole.log('messages', messages);
         } else {
           console.error('Error fetching messages:', response.message);
         }
@@ -55,7 +66,7 @@ export default function DirectMessagePage({route, navigation}: any) {
       }
     };
     fetchMessages();
-  }, [chatId, messages, userID]);
+  }, [chatId, userID]);
 
   useEffect(() => {
     socket.connect();
@@ -67,7 +78,7 @@ export default function DirectMessagePage({route, navigation}: any) {
       socket.off('message');
       socket.disconnect();
     };
-  }, [chatId, userID]);
+  }, [chatId, messages, userID]);
 
   const scrollToBottom = () => {
     if (scrollViewRef.current) {
@@ -211,6 +222,7 @@ export default function DirectMessagePage({route, navigation}: any) {
         </View>
         <BottomInput
           chatId={chatId}
+          curProfile={curProfile}
           userID={userID}
           messages={messages}
           isReply={isReply}
@@ -222,6 +234,9 @@ export default function DirectMessagePage({route, navigation}: any) {
           userName={userName}
         />
       </View>
+      {isTaskRequestModalVisible && (
+        <TaskRequestCard onClose={() => setIsTaskRequestModalVisible(false)} />
+      )}
     </View>
   );
 }
