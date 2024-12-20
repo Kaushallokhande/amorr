@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, TextInput, Text, Animated, StyleSheet, Dimensions } from 'react-native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { red100 } from 'react-native-paper/lib/typescript/styles/themes/v2/colors';
 
-const InputField = ({ pl, value, handleChange, alerted, secureTextEntry = false }) => {
+const InputField = ({ pl, value, handleChange, alerted, alertMessage, secureTextEntry = false }) => {
   const [isFocused, setIsFocused] = useState(false);
   const animatedPlaceholder = new Animated.Value(value ? 1 : 0); // If there’s text, start with placeholder up
   const ratio = Dimensions.get('window').height / Dimensions.get('window').width;
@@ -19,15 +20,15 @@ const InputField = ({ pl, value, handleChange, alerted, secureTextEntry = false 
   const placeholderStyle = {
     top: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: [14, -8], // Adjust this range for floating effect
+      outputRange: [14, -8],
     }),
     fontSize: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: [16, 12], // Adjust this range for font size change
+      outputRange: [16, 12],
     }),
     color: animatedPlaceholder.interpolate({
       inputRange: [0, 1],
-      outputRange: ['gray', 'gray'], // Change color on focus
+      outputRange: ['gray', 'gray'],
     }),
   };
 
@@ -43,14 +44,25 @@ const InputField = ({ pl, value, handleChange, alerted, secureTextEntry = false 
           onBlur={() => setIsFocused(false)}
           secureTextEntry={secureTextEntry}
           className={`border ${alerted ? 'border-red-600' : isFocused ? 'border-black' : 'border-gray-300'}
-                bg-white text-black mb-2 rounded-xl w-full`}
+                bg-white text-black rounded-xl w-full`}
                style={{
                    paddingLeft: (ratio < 2) ? hp('2.4') : hp('2.7'),
                    paddingTop: (ratio < 2) ? hp('0.8') : hp('1.3'),
                    paddingBottom: (ratio < 2) ? hp('0.8') : hp('1.3'),
+                   marginBottom:(ratio < 2) ? hp('0.8') : hp('1.3'),
                    fontSize:  (ratio < 2) ? rf(2) : rf(1.8),
                }}
         />
+        { alerted && <Text 
+          style={{
+            marginTop:(ratio < 2) ? -hp('0.8') : -hp('1.3'),
+            paddingTop: (ratio < 2) ? hp('0.1') : hp('.3'),
+            paddingBottom: (ratio < 2) ? hp('1.5') : hp('2'),
+            fontSize:  (ratio < 2) ? rf(2) : rf(1.8),
+            color: '#FF0000',
+          }}
+          className="text-black"> {alertMessage} 
+        </Text>}
       </View>
     </View>
   );

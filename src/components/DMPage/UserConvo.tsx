@@ -6,40 +6,35 @@ import moment from 'moment'; // Ensure moment.js is installed
 export default function UserConvo({convo, isSelected, onSelect}: any) {
   // Assuming `curUser` is the current user's name or unique identifier
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
-
-  // Determine if the message is sent by the current user
   const isCurrentUser = convo.sender === curUser;
+  const containerClass = isCurrentUser
+    ? 'ml-auto bg-chatUser rounded-br-none'
+    : 'mr-auto bg-chatPartner rounded-bl-none';
+
+  const replyClass = isCurrentUser
+    ? ' bg-chatUser'
+    : ' bg-gray-300';
 
   return (
     <TouchableOpacity
       onLongPress={() => onSelect(convo)} // Trigger message selection on long press
       activeOpacity={0.7}>
       <View
-        className={`mb-3 max-w-[80%] rounded-xl ${
-          isCurrentUser
-            ? 'ml-auto bg-chatUser rounded-br-none' // Style for current user
-            : 'mr-auto bg-chatPartner rounded-bl-none' // Style for other user
-        } ${
-          isSelected ? 'border-2 border-blue-500' : '' // Highlight selected message
+        className={`mb-3 max-w-[80%] rounded-xl ${containerClass} ${
+          isSelected ? 'border-2 border-blue-500' : ''
         }`}>
-        {/* Replied Message Section */}
-        {convo.replyStatus && (
-          <View
-            className={`p-2 mb-1 rounded-lg ${
-              isCurrentUser ? 'bg-gray-200' : 'bg-gray-300'
-            }`}>
+        {convo.msg_reply_status && (
+          <View className={`p-2  rounded-lg ${replyClass}`}>
             <Text className="text-gray-600 text-[14px]">
-              <Text className="font-semibold">
-                {convo.repliedMessage.sender}:{' '}
-              </Text>
-              {convo.replytext}
+              <Text className="font-semibold">{convo.msg_text}: </Text>
+              {convo.msg_reply_text}
             </Text>
           </View>
         )}
 
         {/* Main Message Content */}
         <View className="p-3">
-          <Text className="text-black text-[16px]">{convo.text}</Text>
+          <Text className="text-black text-[16px]">{convo.msg_text}</Text>
         </View>
 
         {/* Timestamp */}

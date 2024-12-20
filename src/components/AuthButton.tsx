@@ -45,7 +45,7 @@ const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
         }}
         onPress={handleButtonClick}>
         <LinearGradient
-        style={{ height: hp('5%') }}
+        style={{ height: hp('6%') }}
           className="rounded-xl items-center justify-center"
           colors={['#994ECC', '#5108C4']}
           start={{x: 0, y: 0}}

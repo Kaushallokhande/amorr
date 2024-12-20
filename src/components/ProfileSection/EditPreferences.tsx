@@ -33,8 +33,8 @@ const EditPreferences = ({
     weather,
     interest,
     language,
+    specInterests,
   } = finalData;
-
   const handleFieldClick = (field: string, options: any) => {
     console.log(field,options);
     handleChildData(field, options);
@@ -71,34 +71,34 @@ const EditPreferences = ({
 
   const lifestyle = [
     {
-      label: 'Do you smoke',
-      field: 'smoke',
+      label: specInterests[5].title,
+      field: specInterests[5].code,
       options: ['Yes', 'No'],
-      value: smoke,
+      value: specInterests[5].answer,
     },
     {
-      label: 'What is your Religion',
-      field: 'religion',
+      label: specInterests[1].title,
+      field: specInterests[1].code,
       options: ['Hindu', 'Muslim'],
-      value: religion,
+      value: specInterests[1].answer,
     },
     {
-      label: 'Do you own a Pet',
-      field: 'pet',
+      label: specInterests[0].title,
+      field: specInterests[0].code,
       options: ['Dog', 'Cat', 'Other'],
-      value: pet,
+      value: specInterests[0].answer,
     },
     {
-      label: 'Do you drink Alcohol',
-      field: 'alcohol',
+      label: specInterests[7].title,
+      field: specInterests[7].code,
       options: ['Never', 'Sometimes', 'Often'],
-      value: alcohol,
+      value: specInterests[7].answer,
     },
     {
-      label: 'Exercise or Gym',
-      field: 'gym',
+      label: specInterests[3].title,
+      field: specInterests[3].code,
       options: ['Everyday', 'Often', 'Sometimes', 'Never'],
-      value: gym,
+      value: specInterests[3].answer,
     },
     {
       label: 'Favorite Weather',

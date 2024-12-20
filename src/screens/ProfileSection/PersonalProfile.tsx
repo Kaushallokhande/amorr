@@ -18,42 +18,14 @@ import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 
 export default function PersonalProfile() {
-  const [curUser, setCurUser] = useState<any>(null); 
+  const [curUser, setCurUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
-
-  /*
-  ========================================================================
-                            IMPORTANT INSTRUCTION
-  ========================================================================
-    testProfile variable is built only for frontend testing,
-    please remove this variable when finalizing the page,
-    and replace "testProfile" with "profile" everywhere in the code.
-
-    Changed on : 13-12-2024
-    Changed By : Om Singh
-  */
-  const [testProfile, setTestProfile] = useState({
-  questions: [
-      {
-          prompt: "Lorem ipsum dolor sit amet? ",
-          answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
-      },
-      {
-          prompt: "Lorem ipsum dolor sit amet? ",
-          answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
-      },
-      {
-          prompt: "Lorem ipsum dolor sit amet? ",
-          answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ",
-      },
-  ],
-  userPhotos: [AyushImage,AyushImage,AyushImage],
-  });
   const navigation = useNavigation();
   const profilePhotos = [];
 
   useEffect(() => {
     const fetchProfileData = async () => {
+      console.log('Fetching profile data...');
       try {
         const user = await getCurUser();
         setCurUser(user);
@@ -65,6 +37,7 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
+            console.log(profile?.promptsAnswers, 'profile');
           } else {
             console.error('Failed to fetch profile:', response?.message);
           }
@@ -84,12 +57,11 @@ export default function PersonalProfile() {
       </View>
     );
   }
-
   return (
     <ScrollView className="bg-[#FFFFFF]">
       {/* Cover Section */}
       <View className="relative items-center">
-        <CoverImage coverImage={profile.CoverImage || AyushImage} />
+        <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
         <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row items-center">
             <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
@@ -110,8 +82,8 @@ export default function PersonalProfile() {
         </View>
         <CircularProgressBar
           width={wp('60%')}
-          progress={profile.profileCompletion || 60}
-          ProfileImage={profile.profilePic || ProfileIcon}
+          progress={profile.profileCompletion || 0}
+          ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
         />
       </View>
 
@@ -121,35 +93,31 @@ export default function PersonalProfile() {
       </View>
 
       {/* Photo Gallery */}
-      {testProfile.questions?.map((item: any, index: any) => (
-        <PhotoGallery
-          PartnerProfile={false}
-          key={index}
-          PersonalUserPhotos={3}
-          ph={testProfile.userPhotos[index % testProfile.userPhotos.length]}
-          pr={item}
-        />
-      ))}
+      {profile?.userPhotos?.length > profile?.promptsAnswers?.length ? (
+        profile?.userPhotos?.map((photo: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={photo.url}
+            pr={profile.promptsAnswers[index]}
+            profileId={profile.profileID}
+          />
+        ))
+      ) : (
+        profile?.promptsAnswers?.map((prompt: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={profile?.userPhotos[index]?.url}
+            pr={prompt}
+            profileId={profile.profileID}
+          />
+        ))
+      )
+      }
 
-      {/* Add Photo Button */}
-      {profile.userPhotos?.length < 3 && (
-        <View className="m-5 my-8 relative">
-          <TouchableOpacity
-            className="h-[280px] bg-inputBg2 flex items-center justify-center"
-            style={{
-                borderRadius: 15,
-                width: wp('90%'),
-                height: wp('90%'),
-                borderWidth: 2,
-                borderColor: 'black',
-                borderStyle: 'dashed',
-             }}>
-             <View className="flex justify-center items-center bg-white p-4 rounded-full">
-                <Icon name="add" size={50} color="black" />
-            </View>
-          </TouchableOpacity>
-        </View>
-      )}
 
       {/* Share Profile Button */}
       <TouchableOpacity className="p-3 border justify-center m-5 rounded-xl border-violet-600">

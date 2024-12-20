@@ -1,6 +1,6 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
-import Svg, {Circle, Defs, Stop, LinearGradient} from 'react-native-svg';
+import { View, Text, Image } from 'react-native';
+import Svg, { Circle, Defs, Stop, LinearGradient } from 'react-native-svg';
 import GradientBackground from './GradientBackground';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
@@ -18,7 +18,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
         height={width}
         width={width}
         viewBox={`0 0 ${width} ${width}`}
-        style={{position: 'absolute'}}>
+        style={{ position: 'absolute' }}>
         {/* Background Circle */}
         <Defs>
           <LinearGradient
@@ -48,8 +48,8 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
       </Svg>
       {/* Profile Image */}
       <Image
-        className="relative"
-        source={ProfileImage}
+        className="relative object-cover"
+        source={{uri: ProfileImage}}
         style={{
           width: width - 20, // Adjust based on the strokeWidth
           height: width - 20,

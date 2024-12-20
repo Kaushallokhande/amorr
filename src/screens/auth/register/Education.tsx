@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, ScrollView } from 'react-native'
+import { View, Text, Image, TouchableOpacity, ScrollView, Alert } from 'react-native'
 import React, { useState } from 'react'
 import EducationImg from '../../../../assets/EducationImg.png';
 
@@ -15,9 +15,8 @@ export default function Education({ navigation }: any) {
         profession: '',
         userID: ''
     });
-   
+
     const handleSubmit = async () => {
-        navigation.navigate('MainStack');
         const user = await AsyncStorage.getItem('userData');
         const parsedUser = user ? JSON.parse(user) : null;
         console.log(parsedUser, "parsedUser");
@@ -28,7 +27,11 @@ export default function Education({ navigation }: any) {
             const response = await callApi('/profile/update', formData, 'POST');
             console.log(response);
             if (response.statusCode === 200) {
+                navigation.navigate('KnowYouBetter');
                 console.log("done")
+            }
+            else{
+                Alert.alert('Update Failed', 'Could not update profile');
             }
             return response;
         } catch (error) {
@@ -59,7 +62,7 @@ export default function Education({ navigation }: any) {
             </View>
             <View className="h-[30vh] m-8 flex flex-col justify-between">
                 <View className="flex flex-col z-20 gap-[20px] items-center mx-auto w-[95%]">
-                    <DropdownMenu onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
+                    <DropdownMenu setSelectedProfession={setSelectedProfession} onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
                 </View>
                 <View className="w-full absolute bottom-0">
                     <AuthButton btnLabel="Continue" navTo="" navigation={navigation} onPress={handleSubmit} />

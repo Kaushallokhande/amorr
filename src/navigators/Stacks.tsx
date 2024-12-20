@@ -3,12 +3,15 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {ScrollView} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import { RootStackParamList } from './types';
 
 // Import your components
 import SplashScreen from '../screens/auth/SplashScreen';
+import ResetPassword from '../screens/auth/Login/ResetPassword';
 import LoginForm from '../screens/auth/Login/LoginForm';
 import Signup from '../screens/auth/register/SignupForm';
 import Otp from '../screens/auth/register/Otp';
+import EmailOtp from '../screens/auth/register/EmailOtp';
 import Adhaar from '../screens/auth/register/Adhaar';
 import SetupInit from '../screens/auth/register/SetupInit';
 import Education from '../screens/auth/register/Education';
@@ -34,15 +37,20 @@ import TodayTask        from '../screens/Tasks/TodayTask';
 import TaskOverview    from '../screens/Tasks/TaskOverview';
 import GamePage from '../screens/Tasks/GamePage';
 import EmailInputForgotPassPage from '../screens/auth/register/EmailInputForgotPassPage.tsx';
+import SendOTP from '../screens/auth/Login/SendOtp';
+import GroupCreationPage from '../screens/Main/GroupCreationPage';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
 
 export const AuthStackScreen = () => (
-  <AuthStack.Navigator screenOptions={{headerShown: false}} initialRouteName='Login'>
+  <AuthStack.Navigator
+    screenOptions={{headerShown: false}}
+    initialRouteName="Login">
     <AuthStack.Screen name="Login" component={LoginForm} />
     <AuthStack.Screen name="Signup" component={Signup} />
     <AuthStack.Screen name="Otp" component={Otp} />
+    <AuthStack.Screen name="EmailOtp" component={EmailOtp} />
     <AuthStack.Screen name="Adhaar" component={Adhaar} />
     <AuthStack.Screen name="SetupInit" component={SetupInit} />
     <AuthStack.Screen name="Preferences" component={InputForm} />
@@ -52,6 +60,8 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
     <AuthStack.Screen name="EmailInputForgotPassPage" component={EmailInputForgotPassPage} />
+    <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
+    <AuthStack.Screen name="SendOtp" component={SendOTP}/>
   </AuthStack.Navigator>
 );
 
@@ -65,13 +75,17 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="Settings" component={Settings} />
     <MainStack.Screen name="Cookies" component={Cookies} />
     <MainStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
-    <MainStack.Screen name="TermsAndConditions" component={TermsAndConditions} />
+    <MainStack.Screen
+      name="TermsAndConditions"
+      component={TermsAndConditions}
+    />
     <MainStack.Screen name="PersonalProfile" component={PersonalProfile} />
     <MainStack.Screen name="EditProfile" component={EditProfile} />
     <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
-    <MainStack.Screen name="OtherProfile" component={OtherProfile} />
+    <MainStack.Screen name="OtherProfile" component={OtherProfile} initialParams={{profileId: ''}} />
     <MainStack.Screen name="TaskOverview" component={TaskOverview} />
     <MainStack.Screen name="TodayTask" component={TodayTask} />
     <MainStack.Screen name="GamePage" component={GamePage} />
+    <MainStack.Screen name="GroupCreationPage" component={GroupCreationPage} />
   </MainStack.Navigator>
 );

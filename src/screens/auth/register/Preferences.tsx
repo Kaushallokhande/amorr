@@ -19,6 +19,7 @@ import HeightImageComp from '../../../AssetsComponents/HeightImageComp.tsx';
 import LocationImageComp from '../../../AssetsComponents/LocationImageComp.tsx';
 import OrganizationImageComp from '../../../AssetsComponents/OrganizationImageComp.tsx';
 import RelationPreferenceImageComp from '../../../AssetsComponents/RelationPreferenceImageComp.tsx';
+import { useToast } from "react-native-toast-notifications";
 
 import BirthDatePage from '../../BirthDatePage';
 import BirthDateImageComp from '../../../AssetsComponents/BirthDateImageComp.tsx';
@@ -67,8 +68,8 @@ export default function InputForm({ navigation, route }: any) {
     },
     city: '',
     bio: '',
+    org: '',
     relationshipPreference: '',
-    org: ''
   });
   const [currentStep, setCurrentStep] = useState(0);
   const handleSubmit = async () => {
@@ -97,6 +98,7 @@ export default function InputForm({ navigation, route }: any) {
         });
       return;
     }
+    console.log("PAYLOAD: ", formData);
     try {
       const result = await callApi('/profile/update', formData, 'POST');
       console.log(result);
@@ -246,7 +248,7 @@ export default function InputForm({ navigation, route }: any) {
       Description: 'Share your location to help find nearby matches.',
       image: <LocationImageComp />,
       inputForm: <LocationSelector
-        city={formData.city}
+        city={formData.city}                                                  
         setCity={(value: any) => handleInputChange('city', value)}
         location={formData.location}
         setLocation={(value: any) => handleInputChange('location', value)}

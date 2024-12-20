@@ -56,7 +56,7 @@ useEffect(() => {
           Animated.timing(translateY, {
             toValue: toValueDestination, // Move down or up based on direction
             easing: Easing.linear, // Ensure linear animation
-            duration: 12000, // Adjust duration to control speed
+            duration: 20000, // Adjust duration to control speed
             useNativeDriver: true,
           }),
           Animated.timing(translateY, {

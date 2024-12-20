@@ -1,10 +1,10 @@
-import {View, Text, Image, TextInput, TouchableOpacity} from 'react-native';
-import React, {useState} from 'react';
+import { View, Text, Image, TextInput, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons';
 import msgIcon from '../../../assets/msgSend.png';
 import callApi from '../../util/api';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 
 export default function BottomInput({
   isReply,
@@ -17,7 +17,7 @@ export default function BottomInput({
   socket,
   selectedMessage, // Add selectedMessage prop
   setSelectedMessage, // Add setSelectedMessage prop to clear selection after reply
-}) {
+}: any) {
   const [replyText, setReplyText] = useState('');
   const [SingleMessage, setSingleMessage] = useState('');
   const navigation = useNavigation();
@@ -32,13 +32,6 @@ export default function BottomInput({
       chatId,
       text: SingleMessage,
       date: new Date().toISOString(),
-      repliedMessage: selectedMessage 
-        ? {
-            id: selectedMessage.id,
-            sender: selectedMessage.sender,
-            text: selectedMessage.text,
-          }
-        : null,
     };
 
     // Optimistically update the messages list (UI update)
@@ -51,7 +44,7 @@ export default function BottomInput({
       // Make API call to persist the message
       const response = await callApi(
         `/message/${chatId}`,
-        {userId: userID, content: SingleMessage},
+        { userId: userID, content: SingleMessage },
         'POST',
       );
 
@@ -75,26 +68,19 @@ export default function BottomInput({
     // console.log(userID);
     // console.log(replyText);
 
-    const newMessage = {
-      id: userID,
-      sender: userName,
-      chatId,
-      date: new Date().toISOString(),
-      repliedMessage: selectedMessage
-        ? {
-            id: selectedMessage.id,
-            sender: selectedMessage.sender,
-            text: selectedMessage.text,
-          }
-        : null,
-    };
-   // setMessages(prevMessages => [...prevMessages, newMessage]);
+    //   const newMessage = {
+    //     id: userID,
+    //     sender: userName,
+    //     chatId,
+    //     date: new Date().toISOString(),
+    //   };
+    //  // setMessages(prevMessages => [...prevMessages, newMessage]);
     setIsReply(!isReply);
 
     if (selectedMessage) {
       try {
         const response = await callApi(
-          `/message/${chatId}/${selectedMessage.id}`, // Replace with your actual reply API endpoint
+          `/message/${chatId}/${selectedMessage.id}`,
           {
             userId: userID,
             content: replyText,
@@ -104,17 +90,15 @@ export default function BottomInput({
         () => setSelectedMessage(null);
 
         if (response?.statusCode === 201) {
+
           setMessages(prevMessages => [
             ...prevMessages,
             {
-              id: response.data.id,
-              replyStatus: response.data.msg_reply_status,
-              sender: userID,
-              replytext: response.data.msg_reply_text,
-              mediaUrl: '',
+              ...response.data,
               timestamp: new Date().toISOString(),
             },
           ]);
+          console.log("response", messages);
           console.log('Reply sent successfully');
         } else {
           console.error('Error sending reply:', response.message);
@@ -137,7 +121,7 @@ export default function BottomInput({
             color={'#000'}
             size={30}
             className="transform rotate-90"
-            style={{transform: 'rotate(270deg)'}}
+            style={{ transform: 'rotate(270deg)' }}
           />
         </TouchableOpacity>
 
@@ -157,7 +141,7 @@ export default function BottomInput({
               placeholder="Type your reply..."
               placeholderTextColor="gray"
               className="ml-3 text-[15px] w-[77%]"
-              style={{color: 'black'}}
+              style={{ color: 'black' }}
             />
           </View>
         ) : (
@@ -168,7 +152,7 @@ export default function BottomInput({
               placeholder="Message"
               placeholderTextColor="gray"
               className="ml-3 text-[15px] w-[77%]"
-              style={{color: 'black'}}
+              style={{ color: 'black' }}
             />
             <TouchableOpacity onPress={() => goToGamePage()}>
               <Icon2 name="gamepad" color={'#000'} size={28} />

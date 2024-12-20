@@ -9,7 +9,7 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react'; 
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
@@ -19,7 +19,7 @@ import defaultProfile from '../../../assets/partner1.jpeg';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigators/types';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 type ProfileCardScreenNavigationProp = StackNavigationProp<
@@ -31,7 +31,7 @@ type OtherProfileScreenNavigationProp = StackNavigationProp<
   'OtherProfile'
 >;
 
-export default function ProfileCard({ key, partn }: any) {
+export default function ProfileCard({ key, partn, last }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null); // Initialize with null
   const [curImg, setCurImg] = useState(0);
@@ -178,7 +178,7 @@ export default function ProfileCard({ key, partn }: any) {
       if (result.ok) {
         console.log('Profile disliked successfully:', result);
       }
-    } catch (error) {
+    } catch (error) { 
       console.error('Error disliking profile:', error);
     } finally {
       resetPosition();
@@ -186,11 +186,10 @@ export default function ProfileCard({ key, partn }: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', { profileId: partner?._id });
+    navigation.navigate('OtherProfile', { profileId: partn });
   };
-
   return (
-    <View key={key} className="mb-6">
+    <View key={key} className={`${last ? 'mb-[20px]' : 'mb-6'}`}>
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -199,16 +198,17 @@ export default function ProfileCard({ key, partn }: any) {
       {partner && (
         <Animated.View
           {...panResponder.panHandlers}
-          style={[position.getLayout(), styles.cardContainer]}>
+          style={[position.getLayout(), styles.cardContainer]}> 
           <View
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
-            className={`flex-1 mx-auto overflow-hidden rounded-[20px] w-[95%] h-[${cardHt}vh]  relative`}>
+            style={styles.card}
+            >
             <ImageBackground
-              className="w-full h-full"
-              source={partner?.userPhotos[curImg] || defaultProfile}
-              resizeMode="cover">
+              className="w-full h-full" 
+              source={{uri: partner?.userPhotos[curImg]?.url}}
+              resizeMode="cover"> 
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
@@ -223,7 +223,7 @@ export default function ProfileCard({ key, partn }: any) {
                   ))}
                 </View>
                 <TouchableOpacity
-                  className="LIKE_PROFILE absolute bottom-10 right-3 z-[5]"
+                  className="LIKE_PROFILE absolute bottom-20 right-3 z-[5]"
                   onPress={likeProfile}>
                   <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
                     <Image className="object-contain" source={activityIcon} />
@@ -239,7 +239,7 @@ export default function ProfileCard({ key, partn }: any) {
                     onPress={navigateToOtherProfile}>
                     <Image
                       className="w-[60px] h-[60px] rounded-full"
-                      source={partner?.profilePic || defaultProfile}
+                      source={{uri: partner?.userPhotos[1]?.url}}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
@@ -247,7 +247,7 @@ export default function ProfileCard({ key, partn }: any) {
                           {partner?.userName}
                         </Text>
                         <Text className="text-[12px] text-white">
-                          {partner?.location}
+                          {partner?.city}
                         </Text>
                       </View>
                       <Text className="font-bold text-[20px] text-white mx-2">
@@ -274,14 +274,20 @@ export default function ProfileCard({ key, partn }: any) {
 }
 
 const styles = StyleSheet.create({
+  card: {
+    flex: 1,
+    marginHorizontal: 'auto',
+    overflow: 'hidden',
+    borderRadius: 20,
+    width: '95%',
+    // borderWidth: 1,
+    height: height * .76,
+  },
   cardContainer: {
     width: '95%',
     borderRadius: 20,
     alignSelf: 'center',
     overflow: 'hidden',
-  },
-  cardMainContainer: {
-    height: '77%',
   },
   popupContainer: {
     position: 'absolute',

@@ -50,6 +50,7 @@ export default function MatchCard({index, match}: any) {
   };
   const createChat = async () => {
     try {
+      console.log('raunik', match?.recieverID, match?.senderID);
       const response = await callApi(
         '/chat/oneOnone',
         {receiverProfileID: match?.recieverID, userProfileID: match?.senderID},
@@ -80,7 +81,7 @@ export default function MatchCard({index, match}: any) {
           className="w-[60px] h-[60px] rounded-full object-cover border border-black"
         />
         <View>
-          <Text className={`text-defaultText text-[18px] font-[500]}`}>
+          <Text className={`text-defaultText font-bold text-[18px] }`}>
             {curProfile?.userName || 'no name'}
           </Text>
           {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}

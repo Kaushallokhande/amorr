@@ -1,5 +1,5 @@
-import {View, ScrollView, Image, Text, TextInput} from 'react-native';
-import React, {useState} from 'react';
+import { View, ScrollView, Image, Text, TextInput } from 'react-native';
+import React, { useState } from 'react';
 import MaxDistance from './MaxDistance';
 import AgeRange from './AgeRange';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
@@ -11,11 +11,8 @@ import StarTick from '../../AssetsComponents/General/StarTick.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
-export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
-  const [isEnabled, setIsEnabled] = useState(false);
-  const {verified,preferredGender, location, ageRange} =
-    finalFilterdata||{};
-    console.log(verified);
+export default function BasicFilter({ finalFilterdata, setFinalFilterData }: any) {
+  const [isEnabled, setIsEnabled] = useState(finalFilterdata.verified);
   return (
     <View
       className=" flex-1 px-3"
@@ -35,12 +32,15 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
         </View>
         <View className="flex">
           <Switch
-            value={verified}
-            onValueChange={() =>
-              setFinalFilterData(prevState => ({
-                ...prevState,
-                verified: false,
-              }))
+            value={isEnabled}
+            onValueChange={
+              () => {
+                setFinalFilterData((prevState: any) => ({
+                  ...prevState,
+                  verified: !prevState.verified
+                }))
+                setIsEnabled(!isEnabled);
+              }
             }
           />
         </View>
@@ -77,7 +77,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
       </View>
 
       {/* Neighborhood/Location */}
-      <View className="mb-4">
+      {/* <View className="mb-4">
         <Text
             style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
             className="text-defaultText font-bold">
@@ -98,7 +98,7 @@ export default function BasicFilter({finalFilterdata, setFinalFilterData}) {
             />
           </View>
         </View>
-      </View>
+      </View> */}
 
       {/* Preferred Language */}
       <View className="mb-20">

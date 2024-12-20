@@ -4,7 +4,7 @@ import React from 'react';
 
 export default function BlurredImagePlaceholder({uri}: any) {
   return (
-    <ImageBackground source={uri} style={{width: '100%', height: '100%'}}>
+    <ImageBackground source={{uri: uri}} style={{width: '100%', height: '100%'}}>
       <BlurView
         style={StyleSheet.absoluteFill}
         blurType="light"
