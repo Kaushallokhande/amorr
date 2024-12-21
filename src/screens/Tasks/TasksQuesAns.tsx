@@ -110,7 +110,7 @@ export default function TasksQuesAns() {
                     ? 'Next'
                     : `Let's Deep Dive`
                 }
-                onPress={handleNext}
+                onPress={handleNext}  
               />
             </View>
           </View>
