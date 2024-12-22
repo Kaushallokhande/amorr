@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Alert } from 'react-native';
+import { View, Text, ScrollView, Alert, BackHandler } from 'react-native';
 import InterestSection from '../../../components/InterestSection/InterestSection';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';

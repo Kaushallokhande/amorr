@@ -6,6 +6,7 @@ import AuthButton from '../../../components/AuthButton';
 import DropdownMenu from '../../../components/Dropdown';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getCurUser } from '../../../util/getUser';
 
 export default function Education({ navigation }: any) {
 
@@ -17,8 +18,9 @@ export default function Education({ navigation }: any) {
     });
 
     const handleSubmit = async () => {
-        const user = await AsyncStorage.getItem('userData');
-        const parsedUser = user ? JSON.parse(user) : null;
+        const user = await getCurUser();
+        const parsedUser = user;
+        console.log(user, "user");
         console.log(parsedUser, "parsedUser");
         if (parsedUser) {
             setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id });
