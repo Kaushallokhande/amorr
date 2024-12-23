@@ -2,16 +2,17 @@ import React from 'react';
 import { View, Text, Image } from 'react-native';
 import Svg, { Circle, Defs, Stop, LinearGradient } from 'react-native-svg';
 import GradientBackground from './GradientBackground';
-
-export default function CircularProgressBar({ width, progress, ProfileImage }: any) {
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import testImage from '../../assets/AyushProfile.png';
+export default function CircularProgressBar({width, progress, ProfileImage}) {
   const radius = (width - 10) / 2; // Adjust to fit the image size, 10 for strokeWidth
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
     <View
-      style={{ position: 'absolute', width: width, height: width }}
-      className="m-32 -translate-x-1 translate-y-14">
+      style={{width: width, height: width, marginTop: -hp('15%')}}>
       {/* SVG for Progress Circle */}
       <Svg
         height={width}
@@ -35,7 +36,7 @@ export default function CircularProgressBar({ width, progress, ProfileImage }: a
         <Circle
           cx={width / 2}
           cy={width / 2}
-          r={radius - 1}
+          r={radius - 2}
           stroke="url(#progressGradient)" // Progress color
           strokeWidth="7"
           strokeDasharray={circumference}
@@ -58,8 +59,10 @@ export default function CircularProgressBar({ width, progress, ProfileImage }: a
           left: 10,
         }}
       />
-      <GradientBackground className="p-1 bg-gradient-purple mx-auto -translate-y-3 rounded-xl">
-        <Text className="text-white text-center p-1 ">
+      <GradientBackground className="px-2 py-1 bg-gradient-purple mx-auto -translate-y-3 rounded-xl">
+        <Text
+            style={{ fontSize: rf(1.5) }}
+            className="text-white text-center p-1 ">
           {progress}% Completed
         </Text>
       </GradientBackground>

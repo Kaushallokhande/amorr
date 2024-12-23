@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { View, Image, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { View, Image, Text, ScrollView, TouchableOpacity, Alert, TextInput, Dimensions } from 'react-native';
 import { ProgressBar } from 'react-native-paper';
 import LinearGradient from 'react-native-linear-gradient';
 import LookingFor from '../../../../assets/LookingForImg.png';
@@ -7,22 +7,40 @@ import LocationImage from '../../../../assets/LocationImg.png';
 
 import Textarea from '../../../components/Preferences/TextArea';
 import RelationShipPreferenceImage from '../../../../assets/RelationShipPreference.png';
-import AboutYourSelf from '../../../../assets/TellUsAboutYourSelf.png';
+import AboutYourSelfImageComp from '../../../AssetsComponents/AboutYourSelfImageComp.tsx';
 import GenderSelector from '../../../components/Preferences/Gender';
-import GenderImage from '../../../../assets/GenderImage.png';
+// import GenderImage from '../../../../assets/GenderImage.png';
+import GenderImageComp from '../../../AssetsComponents/GenderImageComp.tsx';
 import HeightSelector from '../../../components/HeightSelector';
 import RelationShipPreferences from '../../../components/Preferences/RelationShipPreference';
 import BirthDateImg from '../../../../assets/BirthdateImg.png';
+import LookingForImageComp from '../../../AssetsComponents/LookingForImageComp.tsx';
+import HeightImageComp from '../../../AssetsComponents/HeightImageComp.tsx';
+import LocationImageComp from '../../../AssetsComponents/LocationImageComp.tsx';
+import OrganizationImageComp from '../../../AssetsComponents/OrganizationImageComp.tsx';
+import RelationPreferenceImageComp from '../../../AssetsComponents/RelationPreferenceImageComp.tsx';
+import { useToast } from "react-native-toast-notifications";
 
 import BirthDatePage from '../../BirthDatePage';
+import BirthDateImageComp from '../../../AssetsComponents/BirthDateImageComp.tsx';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LocationSelector from '../../../components/Preferences/LocationPage';
 
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+
+
 export default function InputForm({ navigation, route }: any) {
+  const toast = useToast();
+    const scrollViewRef = useRef(null);
   const [userID, setUserID] = useState();
+  const [containerHeight, setContainerHeight] = useState(Dimensions.get('window').height); // Default to screen height
+  const [containerWidth, setContainerWidth] = useState(Dimensions.get('window').width); // Default to screen height
+  const ratioBig = (Dimensions.get('window').height / Dimensions.get('window').width) >= 2;
+
   useEffect(() => {
     const getCurUser = async () => {
       const user = await AsyncStorage.getItem('userData');
@@ -71,7 +89,13 @@ export default function InputForm({ navigation, route }: any) {
 
     // Basic validation
     if (!userID || !dob || !gender || !lookingFor || !height || !bio || !relationshipPreference || !org) {
-      Alert.alert('Error', 'All fields are required!');
+      toast.show("All fields are required!", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       return;
     }
     console.log("PAYLOAD: ", formData);
@@ -81,27 +105,45 @@ export default function InputForm({ navigation, route }: any) {
       if (result.statusCode === 200) {
         navigation.navigate('SetupEducation');
       } else {
-        Alert.alert('Error', result.message || 'Something went wrong');
+        toast.show("Something went wrong!", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       }
     } catch (error) {
       console.error(error);
-      Alert.alert('Error', 'Failed to register. Please try again later.');
+      toast.show("Failed to register. Please try again later.", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
   // Step information and form elements
   const info = {
     0: {
-      Header: "When's your birthday?",
+      Header: "When's Your Birthday?",
       Description:
         'Your Age Information will be Updated On your Profile Page And will be Publicly displayed On your Dashboard',
-      image: BirthDateImg,
-      inputForm: (
-        <BirthDatePage navigation={navigation} formData={formData} setFormData={setFormData} />
-      ),
+      image:  <BirthDateImageComp height={containerHeight*0.3} width={containerWidth*0.8} />,
+        inputForm: (
+          <BirthDatePage navigation={navigation} formData={formData} setFormData={setFormData} />
+        ),
       check: () => {
         if (!formData.dob) {
-          Alert.alert('Error', 'Please enter your birth date.');
+          toast.show("Please enter your birth date.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -110,8 +152,8 @@ export default function InputForm({ navigation, route }: any) {
     1: {
       Header: 'What’s your gender?',
       Description:
-        'Your gender will be displayed publicly on your profile page.',
-      image: GenderImage,
+        'Your Gender information will be updated on your profile page and this will displayed publicly on your dashboard.',
+      image: <GenderImageComp height={containerHeight*0.3} width={containerWidth*0.8} />,
       inputForm: (
         <GenderSelector
           selectedGender={formData.gender}
@@ -120,7 +162,13 @@ export default function InputForm({ navigation, route }: any) {
       ),
       check: () => {
         if (!formData.gender) {
-          Alert.alert('Error', 'Please select your gender.');
+          toast.show("Please select your gender.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -129,7 +177,7 @@ export default function InputForm({ navigation, route }: any) {
     2: {
       Header: 'Looking For?',
       Description: 'This preference will affect your feed recommendations.',
-      image: LookingFor,
+      image: <LookingForImageComp />,
       inputForm: (
         <GenderSelector
           selectedGender={formData.lookingFor}
@@ -138,7 +186,13 @@ export default function InputForm({ navigation, route }: any) {
       ),
       check: () => {
         if (!formData.lookingFor) {
-          Alert.alert('Error', 'Please select your preference.');
+          toast.show("Please select your preference.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -146,16 +200,22 @@ export default function InputForm({ navigation, route }: any) {
     },
     3: {
       Header: 'What’s your height?',
-      Description: 'Your height will be displayed on your profile page.',
-      HeightSelector: <HeightSelector
-        selectedHeight={formData.height}
-        setSelectedHeight={(value: any) => handleInputChange('height', value)}
-      />,
-      image: null,
-      inputForm: null,
+      Description: 'Your Height information will be updated on your profile page and this will displayed publicly on your dashboard',
+      HeightSelector: null,
+      image: <HeightImageComp />,
+      inputForm: <HeightSelector
+         selectedHeight={formData.height}
+         setSelectedHeight={(value: any) => handleInputChange('height', value)}
+       />,
       check: () => {
         if (!formData.height) {
-          Alert.alert('Error', 'Please select your height.');
+          toast.show("Please select your height.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -164,14 +224,20 @@ export default function InputForm({ navigation, route }: any) {
     4: {
       Header: 'Tell us a bit about yourself.',
       Description: 'Your bio will be displayed on your dashboard.',
-      image: AboutYourSelf,
+      image: <AboutYourSelfImageComp />,
       inputForm: <Textarea
         text={formData.bio}
         setText={(value: any) => handleInputChange('bio', value)}
       />,
       check: () => {
         if (!formData.bio) {
-          Alert.alert('Error', 'Please enter your bio.');
+          toast.show("Please enter your bio.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -180,7 +246,7 @@ export default function InputForm({ navigation, route }: any) {
     5: {
       Header: 'Your Native Place',
       Description: 'Share your location to help find nearby matches.',
-      image: LocationImage,
+      image: <LocationImageComp />,
       inputForm: <LocationSelector
         city={formData.city}                                                  
         setCity={(value: any) => handleInputChange('city', value)}
@@ -189,7 +255,13 @@ export default function InputForm({ navigation, route }: any) {
       />,
       check: () => {
         if (!formData.location) {
-          Alert.alert('Error', 'Please enter your location.');
+          toast.show("Please enter your location.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -197,8 +269,8 @@ export default function InputForm({ navigation, route }: any) {
     },
     6: {
       Header: 'Your Relationship Preference',
-      Description: "Choose the type of connection you're looking for.",
-      image: RelationShipPreferenceImage,
+      Description: "Choose the type of connection you're looking for to help us find the right matches for you.",
+      image: <RelationPreferenceImageComp />,
       inputForm: (
         <RelationShipPreferences
           SelectRelationShipPreference={formData.relationshipPreference}
@@ -209,7 +281,13 @@ export default function InputForm({ navigation, route }: any) {
       ),
       check: () => {
         if (!formData.relationshipPreference) {
-          Alert.alert('Error', 'Please select your relationship preference.');
+          toast.show("Please select your relationship preference.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -218,14 +296,23 @@ export default function InputForm({ navigation, route }: any) {
     7: {
       Header: 'What organization you are in?',
       Description: 'Share your college or company to get common matches!',
-      image: LocationImage,
-      inputForm: <Textarea
-        text={formData.org}
-        setText={(value: any) => handleInputChange('org', value)}
-      />,
+      image:  <OrganizationImageComp height={hp('30%')} width={wp('90%')}/>,
+      inputForm: <TextInput
+         value={formData.org}
+         placeholder={"Enter your organization"}
+         placeholderTextColor="rgba(0, 0, 0, 0.5)"
+         onChangeText={(value: any) => handleInputChange('org', value)}
+         className="rounded-xl border border-violet-600 text-defaultText px-4 self-center w-[93vw]"
+       />,
       check: () => {
         if (!formData.org) {
-          Alert.alert('Error', 'Please enter your education details.');
+          toast.show("Please enter your education details.", {
+              type: "danger",
+              placement: "bottom",
+              duration: 2000,
+              offset: 30,
+              animationType: "slide-in",
+            });
           return false;
         }
         return true;
@@ -241,7 +328,14 @@ export default function InputForm({ navigation, route }: any) {
     }));
   };
 
+  const scrollToTop = () => {
+      if (scrollViewRef.current) {
+        scrollViewRef.current.scrollTo({ y: 0, animated: true });
+      }
+    };
+
   const handleNext = () => {
+    scrollToTop();
     if (info[currentStep].check()) {
       setCurrentStep(currentStep + 1);
     }
@@ -260,9 +354,21 @@ export default function InputForm({ navigation, route }: any) {
       console.log(response);
       if (response.statusCode === 200) {
         console.log('User updated successfully');
-        Alert.alert('Success', 'Profile completed successfully');
+        toast.show("Profile completed successfully", {
+            type: "success",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
       } else {
-        Alert.alert('Update Failed', 'Could not complete profile');
+        toast.show("Update failed, could not complete profile", {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
       }
     } catch (error) {
       console.error(error);
@@ -270,8 +376,8 @@ export default function InputForm({ navigation, route }: any) {
   };
 
   return (
-    <View className="flex-1 flex flex-col justify-between">
-      <View>
+    <View className="flex-1 flex flex-col justify-between bg-white">
+      <View className="z-100">
         <LinearGradient
           colors={['#994ECC', '#5108C4']}
           start={{ x: 0, y: 0 }}
@@ -283,24 +389,28 @@ export default function InputForm({ navigation, route }: any) {
           />
         </LinearGradient>
       </View>
+
       {currentStep > 0 && <TouchableOpacity className="p-4 z-10 absolute" onPress={() => handlePrevious()}>
         <Icon name="chevron-left" color={'#3B3535'} size={45} />
       </TouchableOpacity>}
-      <ScrollView>
-        <View className="mx-auto mt-20 items-center">
-          {info[currentStep].image && (
-            <Image source={info[currentStep].image} />
-          )}
+
+      <ScrollView ref={scrollViewRef} className="flex-1 mt-3">
+        <View style={{ height: 'max-content' }}>
+            <View className="mt-20 items-center">
+                {info[currentStep]?.image}
+            </View>
+            <Text
+                className="text-defaultText mt-8 mx-10 text-center font-bold"
+                style={{ fontSize: rf(3.2)  }}>
+              {info[currentStep].Header}
+            </Text>
+            <Text className="text-center mx-10 mt-8 w-[90%] mx-auto my-3 text-lightGrayText"
+                style={{ fontSize: rf(1.8)  }}>
+              {info[currentStep].Description}
+            </Text>
+            {/* Form step input */}
+            <View style={{ height: 'max-content'  }}>{info[currentStep].inputForm}</View>
         </View>
-        <Text className="text-defaultText mt-8 text-center text-3xl font-bold">
-          {info[currentStep].Header}
-        </Text>
-        <Text className="text-center mt-8 w-[90%] mx-auto my-3 text-lightGrayText">
-          {info[currentStep].Description}
-        </Text>
-        {/* Form step input */}
-        <View>{info[currentStep].inputForm}</View>
-        {info[currentStep].HeightSelector && info[currentStep].HeightSelector}
       </ScrollView>
       <View className="mb-5 p-4">
         <TouchableOpacity
@@ -318,7 +428,8 @@ export default function InputForm({ navigation, route }: any) {
             colors={['#994ECC', '#5108C4']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}>
-            <Text className="p-3 text-xl text-center text-[#FFFFFF]">
+            <Text className="p-[10px] text-center text-[#FFFFFF]"
+            style={{ fontSize: rf(2.2) }}>
               {currentStep < Object.keys(info).length - 1 ? "Continue" : "Submit"}
             </Text>
           </LinearGradient>

@@ -11,6 +11,8 @@ import callApi from '../../util/api';
 import GradientBackground from '../GradientBackground';
 import { useNavigation } from '@react-navigation/native';
 import { getCurUser } from '../../util/getUser';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function Main() {
   const [location, setLocation] = useState<any>();
@@ -18,6 +20,7 @@ export default function Main() {
   const [profile, setProfile] = useState<any>();
 
 
+  const Navigation = useNavigation();
   const [finalFilterdata, setFinalFilterData] = useState({
     id: "",
     verified: false,
@@ -149,65 +152,74 @@ export default function Main() {
   };
 
   return (
+    <View>
+
     <ScrollView
-      className="p-2 bg-[#FFFFFF] first-letter"
-      contentContainerStyle={{ flexGrow: 1 }}>
-      <View className=" mb-5 h-[150]">
-        <View className="flex-1 mt-4 justify-between flex-row">
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Icon
-              name="chevron-left"
-              color="black"
-              size={50}
-              style={{ marginLeft: 5 }}
-            />
-          </TouchableOpacity>
+      className="bg-[#FFFFFF] first-letter"
+      contentContainerStyle={{flexGrow: 1}}>
+      <View className=" -mt-3 h-[160] w-[100vw]">
+
+        <View className="flex-1 mt-7 justify-between flex-row">
+          <Icon
+            name="chevron-left"
+            color="black"
+            size={hp('5%')}
+            style={{marginLeft: 5}}
+            onPress={() => Navigation.goBack()}
+          />
           <View>
-            <Text className="text-defaultText font-semibold translate-y-2 text-2xl pr-16 ">
+            <Text
+                style={{ fontSize: rf(2.4) }}
+                className="text-defaultText font-semibold translate-y-2">
               Refine your match
             </Text>
           </View>
+          <View className="w-10"></View>
         </View>
 
-        <View className="justify-evenly flex flex-row items-center">
+        <View className="justify-center gap-3 flex flex-row mb-4">
           <TouchableOpacity
             onPress={toggleBasicFilter}
-            className="text-defaultText rounded-2xl flex items-center">
+            className="text-defaultText">
             {/* Linear Gradient for Basic Filters */}
             {viewBasicFilter ? (
-              <LinearGradient
-                colors={['#994ECC', '#5108C4']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={{ borderRadius: 10 }}>
-                <Text className="text-white p-2 ">Basic Filters</Text>
-              </LinearGradient>
+              <View className="bg-[#5108C4] px-3 rounded-full">
+                <Text
+                    style={{ fontSize: rf(1.8) }}
+                    className="text-white p-2 ">Basic Filters</Text>
+              </View>
             ) : (
-              <Text className="text-defaultText flex items-center">Basic Filters</Text>
+              <View className="bg-white px-3 rounded-full">
+                <Text
+                    style={{ fontSize: rf(1.8) }}
+                    className="text-defaultText p-2 ">Basic Filters</Text>
+              </View>
             )}
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={toggleAdvancedFilter}
-            className=" m-2 text-defaultText">
-            {/* Linear Gradient for Advanced Filters */}
-            {!viewBasicFilter ? (
-              <LinearGradient
-                colors={['#994ECC', '#5108C4']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={{ borderRadius: 10 }}>
-                <Text className="text-white p-2">Advanced Filters</Text>
-              </LinearGradient>
-            ) : (
-              <Text className="text-defaultText">Advanced Filters</Text>
+            className="text-defaultText">
+            {/* Linear Gradient for Basic Filters */}
+            { !viewBasicFilter ? (<View className="bg-[#5108C4] px-3 rounded-full">
+                <Text
+                    style={{ fontSize: rf(1.8) }}
+                    className="text-white p-2 ">Advanced Filters</Text>
+              </View>
+            ) : (<View className="bg-white px-3 rounded-full">
+                <Text
+                    style={{ fontSize: rf(1.8) }}
+                    className="text-defaultText p-2 ">Advanced Filters</Text>
+              </View>
             )}
           </TouchableOpacity>
         </View>
       </View>
+      <View className="h-[1px] bg-gray-400 mb-5">
+      </View>
 
-      <View className="flex-1 border-t">
-        <View className="mt-4 p-2"> 
+      <View className="flex-1">
+        <View className="mt-4 p-2">
           {viewBasicFilter ? (
             <BasicFilter
               finalFilterdata={finalFilterdata}
@@ -220,12 +232,13 @@ export default function Main() {
             />
           )}
         </View>
-        <GradientBackground className='rounded-2xl m-3 mb-4'>
-          <TouchableOpacity className="m-2  p-2" onPress={applyPreference}>
-            <Text className="text-white text-center">Apply</Text>
-          </TouchableOpacity>
-        </GradientBackground>
       </View>
     </ScrollView>
+    <View className='bg-white absolute bottom-0 right-0 left-0 pb-4 pt-3'>
+      <TouchableOpacity className="bg-[#752CC8] rounded-2xl mx-3 p-4 " onPress={applyPreference}>
+        <Text className="text-white text-base font-bold text-center">Apply</Text>
+      </TouchableOpacity>
+    </View>
+    </View>
   );
 }

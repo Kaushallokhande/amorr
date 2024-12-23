@@ -85,8 +85,10 @@ const MatchPage = ({navigation}: any) => {
           setError('User ID not found.');
           return;
         }
-        console.log(curProfile)
-        const payload = {userID: userr?._id, lat: curProfile?.location?.coordinates[1], lng: curProfile?.location?.coordinates[0], radius: curUserPref?.distance };
+        console.log(curProfile?.location);
+        const payload = {
+          userID: userr?._id
+        }
         console.log(payload, 'payload');
         const data = await callApi(
           '/profile/fetch/by-preference',
@@ -94,13 +96,13 @@ const MatchPage = ({navigation}: any) => {
           'POST',
         );
 
-        console.log(data, "partnerwa");
+        // console.log(data, "partnerwa");
         if (data) {
 
-          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
+          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null && partner.gender === curProfile?.lookingFor);
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
-            console.log('Valid partners:', validPartners);
+            // console.log('Valid partners:', validPartners);
           } else {
             setError('No valid partners found.');
           }
@@ -114,7 +116,7 @@ const MatchPage = ({navigation}: any) => {
     };
 
     getUser();
-    fetchProfile();
+    fetchProfile(); 
     getUserPreference();
     fetchPartners();
   }, []);

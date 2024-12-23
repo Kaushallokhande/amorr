@@ -31,6 +31,7 @@ export default function ProfilePhoto({
       setUserID(user._id);
     };
     getUser();
+    console.log(ProfileImage, "USERPHOTOS")
   }, []);
 
   const [flag, setFlag] = useState(true);
@@ -100,7 +101,7 @@ export default function ProfilePhoto({
           }}>
           {/* Camera icon */}
           <Image
-            source={{uri: finalData?.userPhotos[1]?.url}}
+            source={{uri: ProfileImage}}
             style={{
               width: width - 20,
               height: width - 20,
@@ -122,7 +123,7 @@ export default function ProfilePhoto({
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
-          source={{uri: ProfileImage}}
+          source={ProfileImage}
           style={{
             width: width - 20,
             height: width - 20,

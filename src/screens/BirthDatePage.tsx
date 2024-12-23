@@ -3,6 +3,8 @@ import {useState} from 'react';
 import React from 'react';
 import {ScrollView, TouchableOpacity} from 'react-native-gesture-handler';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function BirthDatePage({formData, setFormData}: any) {
   const [birthDate, setBirthDate] = useState<any>(new Date());
@@ -28,7 +30,8 @@ export default function BirthDatePage({formData, setFormData}: any) {
       <View className="px-[30px]">
         <TouchableOpacity
           onPress={showDatePicker}
-          className="border-2 border-blueText p-4 rounded-3xl text-center">
+          className="border-2 border-blueText rounded-2xl text-center"
+          style={{ padding: hp('1.7')  }}>
           <Text className="text-defaultText text-center">
             {birthDate?.toLocaleDateString() || 'Select Birthdate'}
           </Text>
@@ -45,13 +48,24 @@ export default function BirthDatePage({formData, setFormData}: any) {
         )}
       </View>
 
+      <View className="w-[100%] items-center">
       <TouchableOpacity
-        className="justify-center mx-auto mt-12"
+        className="w-[30%]"
+        style={{ marginTop: hp('4')  }}
         onPress={resetHandler}>
-        <Text className="text-blue-400 text-lg w-20 text-center rounded-3xl p-2 bg-[#D3D3D3]">
+        <Text
+            className="text-blue-400 text-center rounded-3xl px-5 py-2 bg-[#D3D3D3]"
+            style={{
+                paddingTop: hp('1'),
+                paddingBottom: hp('1'),
+                paddingRight: hp('2.5'),
+                paddingLeft: hp('2.5'),
+                fontSize: rf(1.8)
+            }}>
           Reset
         </Text>
       </TouchableOpacity>
+      </View>
     </ScrollView>
   );
 }

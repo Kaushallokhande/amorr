@@ -12,18 +12,16 @@ export default function Education({ navigation }: any) {
 
     const [selectedProfession, setSelectedProfession] = useState('');
 
-    const [formData, setFormData] = useState({
-        profession: '',
-        userID: ''
-    });
+    const [formData, setFormData] = useState({});
 
     const handleSubmit = async () => {
         const user = await getCurUser();
+
         const parsedUser = user;
         console.log(user, "user");
         console.log(parsedUser, "parsedUser");
-        if (parsedUser) {
-            setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id });
+        if (parsedUser._id) {
+            setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id })
         }
         try {
             const response = await callApi('/profile/update', formData, 'POST');

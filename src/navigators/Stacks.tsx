@@ -36,6 +36,7 @@ import OtherProfile from '../screens/ProfileSection/OtherProfile';
 import TodayTask        from '../screens/Tasks/TodayTask';
 import TaskOverview    from '../screens/Tasks/TaskOverview';
 import GamePage from '../screens/Tasks/GamePage';
+import EmailInputForgotPassPage from '../screens/auth/register/EmailInputForgotPassPage.tsx';
 import SendOTP from '../screens/auth/Login/SendOtp';
 import GroupCreationPage from '../screens/Main/GroupCreationPage';
 
@@ -58,6 +59,7 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="YourBestShots" component={YourBestShots} />
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+    <AuthStack.Screen name="EmailInputForgotPassPage" component={EmailInputForgotPassPage} />
     <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
     <AuthStack.Screen name="SendOtp" component={SendOTP}/>
   </AuthStack.Navigator>
