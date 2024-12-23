@@ -10,8 +10,12 @@ import {Button} from 'react-native-paper';
 import callApi from '../../util/api';
 import {getCurUser} from '../../util/getUser';
 import EditableCoverImage from './EditableCoverImage';
+import {useNavigation} from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function EditProfile() {
+  const navigation = useNavigation();
   const [curUser, setCurUser] = useState<any>(null);
   const [finalData, setFinalData] = useState<any>(null);
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
@@ -126,17 +130,23 @@ export default function EditProfile() {
   return (
     <View>
       <ScrollView>
-        <View className="flex flex-row justify-between pt-7 px-5">
-          <Icon name="cross" size={30} onPress={() => {}} />
-          <Text className="text-defaultText font-bold text-2xl">
+        <View className="flex flex-row justify-between items-center pt-5 pl-5">
+          <Icon name="cross" color={'#000'} size={hp('4%')} onPress={() => navigation.goBack()} />
+          <Text 
+            style={{ fontSize: rf(2.7) }}
+            className="text-defaultText font-bold text-2xl ml-6">
             Edit Profile
           </Text>
           <Button onPress={() => FinalSave()} className="w-20">
-            <Text className="text-xl">Save</Text>
+            <Text 
+              style={{ fontSize: rf(2) }}
+              className="mr-0">Save</Text>
           </Button>
         </View>
 
-        <Text className="text-lightGrayText m-2 text-center">
+        <Text 
+            style={{ fontSize: rf(1.7) }}
+            className="text-lightGrayText mb-2 text-center">
           Lorem ipsum dolor sit amet consectetur
         </Text>
 
@@ -166,7 +176,9 @@ export default function EditProfile() {
             setStatus={() => setStatus(false)}
           />
         )}
-        <Text className="text-defaultText">Joined On 23rd September,2024</Text>
+        <Text 
+            style={{ fontSize: rf(1.7) }}
+            className="text-defaultText">Joined On 23rd September,2024</Text>
       </ScrollView>
     </View>
   );

@@ -1,13 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Alert } from 'react-native';
+import { View, Text, ScrollView, Alert, BackHandler } from 'react-native';
 import InterestSection from '../../../components/InterestSection/InterestSection';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';
 import {getCurUser} from '../../../util/getUser';
+import { useToast } from "react-native-toast-notifications";
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function KnowYouBetter({navigation}: any) {
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [curUser, setCurUser] = useState<any>();
+  const toast = useToast();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -186,7 +192,13 @@ export default function KnowYouBetter({navigation}: any) {
 
   const handleSubmit = async () => {
     if (selectedInterests.length < interestDemo.length) {
-      Alert.alert('Error', 'Please select one option from each category.');
+      toast.show('Please select one option from each category.', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
       return;
     }
 
@@ -202,29 +214,65 @@ export default function KnowYouBetter({navigation}: any) {
     try {
       const response = await callApi('/profile/update', payload, 'POST');
       if (response.statusCode === 200) {
-        Alert.alert('Success', 'Profile updated successfully.');
+        toast.show('Profile updated successfully.', {
+          type: "success",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
         navigation.navigate('YourBestShots');
       } else {
-        Alert.alert('Error', response.message || 'Failed to update profile.');
+        toast.show('Failed to update profile', {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       }
     } catch (error) {
       console.error('Error updating profile:', error);
-      Alert.alert('Error', 'An unexpected error occurred.');
+      toast.show('An unexpected error occurred', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
   return (
-    <View className="h-full flex-1 py-[50px]">
+    <View 
+      style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
+      className="h-full flex-1">
       {/* Header */}
-      <View className="mt-[50px]">
-        <Text
-          style={{fontFamily: 'Satoshi'}}
-          className="text-[40px] font-bold text-center text-gray-800">
-          Know You Better
-        </Text>
-        <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
-          Please select one option in each category to proceed.
-        </Text>
+      <View className="flex flex-row w-full items-start">
+        <View className="w-[20%] pl-[2vw]">
+          <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
+        </View>
+        <View className="w-[60%]">
+          <Text
+            style={{fontFamily: 'Satoshi', fontSize: rf(3.2)}}
+            className="m-0 font-bold text-center text-black">
+            Know You Better
+          </Text>
+          <Text 
+            style={{fontFamily: 'Satoshi', fontSize: rf(1.8)}}
+            className="text-center text-gray-500 mx-auto my-0 p-2">
+            Please select one option in each category to proceed.
+          </Text>
+        </View>
+        <View className="w-[20%]">
+          <TouchableOpacity onPress={()=> navigation.navigate('YourBestShots')}>
+            <Text
+              style={{fontFamily: 'Satoshi', fontSize: rf(2)}}
+              className="mt-2 font-bold text-center text-gray-500">
+              Skip
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Interest Sections */}
@@ -250,7 +298,7 @@ export default function KnowYouBetter({navigation}: any) {
       </ScrollView>
 
       {/* Submit Button */}
-      <View className="w-[90%] mx-auto p-4">
+      <View className="w-[90%] mx-auto pt-3">
         <AuthButton btnLabel="Next" navTo="" onPress={handleSubmit} />
       </View>
     </View>

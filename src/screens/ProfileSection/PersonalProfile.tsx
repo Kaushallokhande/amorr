@@ -15,7 +15,7 @@ import CoinComp from '../../AssetsComponents/General/CoinComp.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
-
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function PersonalProfile() {
   const [curUser, setCurUser] = useState<any>(null);
@@ -37,6 +37,7 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
+            console.log(response?.data?.userPhotos);
             console.log(profile?.promptsAnswers, 'profile');
           } else {
             console.error('Failed to fetch profile:', response?.message);
@@ -61,8 +62,17 @@ export default function PersonalProfile() {
     <ScrollView className="bg-[#FFFFFF]">
       {/* Cover Section */}
       <View className="relative items-center">
+        <LinearGradient
+          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
+          className="w-full"
+          colors={['#00000099', '#00000000']}
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}>
+        </LinearGradient>
         <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
-        <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
+        <View 
+          style={{zIndex: 2}}
+          className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row items-center">
             <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
             <Text
@@ -73,16 +83,16 @@ export default function PersonalProfile() {
             style={{ gap: wp('6%') }}
             className="flex m-2 w-[25%] justify-center flex-row">
             <TouchableOpacity onPress={() => navigation.navigate('EditProfile')}>
-              <Icon name="edit" size={hp('3.5%')} color="#fff" />
+              <Icon name="edit" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
-              <Icon name="settings" size={hp('3.5%')} color="#fff" />
+              <Icon name="settings" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
           </View>
         </View>
         <CircularProgressBar
           width={wp('60%')}
-          progress={profile.profileCompletion || 0}
+          progress={profile.profileCompletion || 40}
           ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
         />
       </View>
@@ -131,7 +141,7 @@ export default function PersonalProfile() {
           style={{ fontSize: rf(1.7) }}
           className="text-gray-500 mx-auto mb-4"
         >
-            Joined on {profile.joiningDate || "23rd September, 2024"}
+          Joined on {profile.joiningDate || "23rd September, 2024"}
         </Text>
       </View>
     </ScrollView>

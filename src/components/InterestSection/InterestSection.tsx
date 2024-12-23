@@ -1,12 +1,19 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import InterestCapsule from './InterestCapsule2';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+
 
 export default function InterestSection({ interestCategory, interests, onSelect, selectedInterest }: any) {
     return (
-        <View className="py-7 border-b w-[90%] mx-auto">
+        <View 
+            style={{paddingVertical: hp('2%')}}
+            className="border-b w-[90%] mx-auto">
             {/* Category Header */}
-            <Text className="text-xl p-3 text-defaultText">{interestCategory}</Text>
+            <Text 
+                style={{fontFamily: 'Satoshi', fontSize: rf(2.4)}}
+                className="p-3 text-defaultText">{interestCategory}</Text>
 
             {/* Capsule Grid */}
             <View className="flex flex-row flex-wrap">

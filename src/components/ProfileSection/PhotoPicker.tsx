@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Alert,
   Image,
+  Dimensions,
 } from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import React, {useEffect, useState} from 'react';
@@ -12,6 +13,11 @@ import {launchImageLibrary} from 'react-native-image-picker';
 import {getCurUser} from '../../util/getUser';
 import axios from 'axios';
 import callApi from '../../util/api';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
+import SlidingTabsExample from './SlidingTabsExample';
+import LinearGradient from 'react-native-linear-gradient';
+import AddImageComp from '../../AssetsComponents/General/AddImageComp';
 
 export default function PhotoPicker({
   navigation,
@@ -103,52 +109,112 @@ export default function PhotoPicker({
     setSelectedImages(updatedImages);
   };
 
+
+  const [currentBox, setCurrentBox] = useState(1);
+  const screenWidth = Dimensions.get('window').width; // Get screen width for scroll detection
+
+  const handleScroll = (event) => {
+    const offsetX = event.nativeEvent.contentOffset.x;
+    const boxIndex = Math.round(offsetX / screenWidth) + 1; // Calculate visible box index
+    setCurrentBox(boxIndex);
+  };
+
+
   return (
-    <View className="w-[90%] mx-auto p-4">
-      <View className="flex flex-row flex-wrap justify-center">
-        {Array.from({length: 6}).map((_, index) => {
-          const image = selectedImages[index];
+    <>
+    
+    <ScrollView horizontal 
+    showsHorizontalScrollIndicator={false} 
+    onScroll={handleScroll}
+    scrollEventThrottle={16}
+    className="w-[100%] flex flex-row pb-2 ">
+      {Array.from({length: 2}).map((_, index) => {
+          const indOverhead = (index==0) ? 0 : 4;
           return (
-            <View key={index} className="w-[45%] h-[150px] m-1 relative">
-              {image ? (
-                <View className="relative">
-                  {/* {imgLabel(index) && (
-                    <Text className="absolute px-2 top-2 left-2 rounded text-black bg-[#00000020] z-20">
-                      {imgLabel(index)}
-                    </Text>
-                  )} */}
-                  <Image
-                    source={{uri: image.url}} // Updated to use `uri`
-                    style={{width: '100%', height: '100%', borderRadius: 15}}
-                    resizeMode="cover"
-                  />
-                  <TouchableOpacity
-                    className="w-8 h-8 absolute top-1 right-1 bg-red-500 rounded-full flex items-center justify-center"
-                    onPress={() => handleDelete(index)}>
-                    <Text className="text-white text-[25px]">×</Text>
-                  </TouchableOpacity>
-                </View>
-              ) : (
-                <View className="border-dashed relative border-[2px] border-gray-500">
-                  {/* {imgLabel(index) && (
-                    <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">
-                      {imgLabel(index)}
-                    </Text>
-                  )} */}
-                  <TouchableOpacity
-                    className="w-full h-full bg-inputBg2 flex items-center justify-center relative"
-                    style={{borderRadius: 15, borderStyle: 'dashed'}}
-                    onPress={() => handleImagePicker(index)}>
-                    <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">
-                      +
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
+            <View className="w-[90vw]">
+            <View className="flex flex-row flex-wrap justify-center">
+              {Array.from({length: 4}).map((_, index) => {
+                index+=indOverhead;
+                const image = selectedImages[index];
+                return (
+                  <View key={index} className="w-[40vw] h-[40vw] m-1 relative">
+                    {image ? (
+                      <View className="relative">
+                        {/* {imgLabel(index) && (
+                          <Text className="absolute px-2 top-2 left-2 rounded text-black bg-[#00000020] z-20">
+                            {imgLabel(index)}
+                          </Text>
+                        )} */}
+                        <Image
+                          source={{uri: image.url}} // Updated to use `uri`
+                          style={{width: '100%', height: '100%', borderRadius: 15}}
+                          resizeMode="cover"
+                        />
+                        <TouchableOpacity
+                          className="w-8 h-8 absolute top-1 right-1 bg-red-500 rounded-full flex items-center justify-center"
+                          onPress={() => handleDelete(index)}>
+                          <Icon name="close" size={22} color="#FFF" />
+                        </TouchableOpacity>
+                      </View>
+                    ) : (
+                      <TouchableOpacity onPressIn={handleImagePicker}>
+                        {/* {imgLabel(index) && (
+                          <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">
+                            {imgLabel(index)}
+                          </Text>
+                        )} */}
+                        <AddImageComp height={'100%'} width={'100%'}/>
+                      </TouchableOpacity>
+
+                    )}
+                  </View>
+                );
+              })}
+            </View>
             </View>
           );
         })}
-      </View>
+    </ScrollView>
+
+    <View className="flex-row justify-center mb-3">
+      { currentBox==1 ? <GradientCircle size={10} /> : <EmptyCircle size={10} />}
+      <View className="w-[5px]" ></View>
+      { currentBox==2 ? <GradientCircle size={10} /> : <EmptyCircle size={10} />}
     </View>
+    </>
   );
 }
+
+const GradientCircle = ({ size }) => {
+  return (
+    <LinearGradient
+      colors={['#994ECC', '#5108C4']} 
+      start={{ x: 0, y: 0 }} // Start from the left
+      end={{ x: 1, y: 0 }}   // End at the right
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+    </LinearGradient>
+  );
+};
+const EmptyCircle = ({ size }) => {
+  return (
+    <View
+    style={{
+      width: size,
+      height: size,
+      borderRadius: size / 2, // Ensures it's a circle
+      borderColor: '#994ECC', // Sets the border color
+      borderWidth: 2,         // Numeric value for border width
+      marginHorizontal: '5px'
+    }}
+    
+    >
+    </View>
+  );
+};

@@ -88,7 +88,7 @@ export default function ProfileDescription({
       </View>
       <View className=" m-1">
 
-        <View className="m-3 flex flex-row flex-wrap">
+        <View className="m-3 flex flex-row flex-wrap justify-between">
 
           {a.map((info: any, index: any) => (
             <InterestCapsule

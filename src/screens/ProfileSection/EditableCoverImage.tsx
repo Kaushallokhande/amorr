@@ -106,9 +106,9 @@ export default function ({coverImage, finalData, setFinalData}: any) {
         className="absolute bottom-0">
         <Defs>
           <LinearGradient id="gradient" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
-            <Stop offset="100%" stopColor="#fff" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#f2f2f2" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#f2f2f2" stopOpacity="1" />
+            <Stop offset="100%" stopColor="#f2f2f2" stopOpacity="1" />
           </LinearGradient>
         </Defs>
         <Path

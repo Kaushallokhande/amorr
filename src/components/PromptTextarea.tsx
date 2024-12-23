@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const PromptTextarea = ({ prompt, onChange }: any) => {
     const [open, setOpen] = useState(false);
@@ -20,11 +22,13 @@ const PromptTextarea = ({ prompt, onChange }: any) => {
                 className={`bg-lightBlue rounded-xl ${open ? "pt-1 px-3 pb-3" : "p-3"} mb-1`}
                 onPress={() => setOpen(!open)}
             >
-                <View className="py-2 text-defaultText flex flex-row w-full justify-between">
-                    <Text className="text-defaultText">{prompt || "Select a Prompt"}</Text>
+                <View className="p-2 text-defaultText flex flex-row w-full justify-between">
+                    <Text 
+                        style={{fontFamily: 'Satoshi', fontSize: rf(2.2)}}
+                        className="text-defaultText">{prompt || "Select a Prompt"}</Text>
                     {/* <Text className="text-defaultText"> {">"} </Text> */}
-                    <View className=" ">
-                        <Icon name="chevron-right" color={'#3B3535'} size={20} />
+                    <View className="px-1">
+                        <Icon name="chevron-right" color={'#3B3535'} size={hp('3.5%')} />
                     </View>
                 </View>
 
@@ -42,6 +46,7 @@ const PromptTextarea = ({ prompt, onChange }: any) => {
                         <Text
                             style={[
                                 styles.charCount,
+                                {fontSize: rf(1.7)},
                                 answer.length > maxChars ? { color: 'red' } : { color: 'gray' }
                             ]}
                         >

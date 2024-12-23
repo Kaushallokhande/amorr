@@ -6,6 +6,7 @@ import callApi from '../../util/api';
 import BlurredImagePlaceholder from './BlurredImagePlaceholder';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 
 export default function PhotoGallery({
   key,
