@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 interface DropdownMenuProps {
   items: string[];
@@ -30,10 +31,14 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({
       <TouchableOpacity
         className="bg-white p-3 rounded-[20px] border-[2px] border-blueText flex flex-row justify-between items-center"
         onPress={() => setIsOpen(!isOpen)}>
-        <Text className="text-base text-gray-700">
+        <Text 
+          style={{fontSize: rf(2.2)}}
+          className="text-gray-700">
           {selectedItem ? selectedItem : placeholder}
         </Text>
-        <Text className="text-base text-gray-700">▼</Text>
+        <Text 
+          style={{fontSize: rf(2.2)}}
+          className="text-gray-700">▼</Text>
       </TouchableOpacity>
 
       {/* Dropdown Items */}
@@ -48,7 +53,9 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({
               <TouchableOpacity
                 className="p-3 hover:bg-gray-100"
                 onPress={() => handleSelect(item)}>
-                <Text className="text-base text-gray-700">{item}</Text>
+                <Text 
+                  style={{fontSize: rf(2.2)}}
+                  className="text-gray-700">{item}</Text>
               </TouchableOpacity>
             )}
           />

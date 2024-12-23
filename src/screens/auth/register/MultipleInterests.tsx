@@ -5,8 +5,14 @@ import { ScrollView } from 'react-native-gesture-handler';
 import AuthButton from '../../../components/AuthButton';
 import callApi from '../../../util/api';
 import { getCurUser } from '../../../util/getUser';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useToast } from "react-native-toast-notifications";
 
 export default function MultipleInterests({ navigation }: any) {
+    const toast = useToast();
 
     const interests = [
         "🎨 Painting & Drawing",
@@ -74,10 +80,22 @@ export default function MultipleInterests({ navigation }: any) {
         try {
             const response = await callApi('/profile/update', profileData, 'POST');
             if (response.statusCode === 200) {
-                Alert.alert("Success",'Profile updated successfully!');
+                toast.show('Profile updated successfully!', {
+                    type: "success",
+                    placement: "bottom",
+                    duration: 2000,
+                    offset: 30,
+                    animationType: "slide-in",
+                  });
                 navigation.navigate('PromptAndAnswers');
             } else {
-                Alert.alert("Error", `'Error updating profile:' ${response.message}`);
+                toast.show('Error updating profile', {
+                    type: "danger",
+                    placement: "bottom",
+                    duration: 2000,
+                    offset: 30,
+                    animationType: "slide-in",
+                  });
             }
         } catch (error) {
             console.error('Error in API call:', error);
@@ -86,7 +104,13 @@ export default function MultipleInterests({ navigation }: any) {
 
     const handleNext = async () => {
         if (selectedInterest.length < 2) {
-            Alert.alert("Error","Please select at least two interests.");
+            toast.show('Please select at least two interests', {
+                type: "danger",
+                placement: "bottom",
+                duration: 2000,
+                offset: 30,
+                animationType: "slide-in",
+              });
             return;
         }
         else {
@@ -96,17 +120,39 @@ export default function MultipleInterests({ navigation }: any) {
 
 
     return (
-        <View className="h-full flex-1 py-[50px]">
-            <View className="mt-[50px]">
-                <Text
-                    style={{ fontFamily: 'Satoshi' }}
-                    className="text-[40px] font-bold text-center text-gray-800">
-                    Know You Better
-                </Text>
-                <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
+        <View 
+            style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
+            className="h-full flex-1">
+            {/* Header */}
+            <View className="flex flex-row w-full items-start">
+                <View className="w-[20%] pl-[2vw]">
+                    <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
+                </View>
+                <View className="w-[60%]">
+                    <Text
+                    style={{fontFamily: 'Satoshi', fontSize: rf(3.2)}}
+                    className="m-0 font-bold text-center text-black">
+                    Select Your Interests
+                    </Text>
+                    <Text 
+                    style={{fontFamily: 'Satoshi', fontSize: rf(1.8)}}
+                    className="text-center text-gray-500 mx-auto my-0 p-2">
                     Please select two or more to proceed.
-                </Text>
+                    </Text>
+                </View>
+                <View className="w-[20%]">
+                    <TouchableOpacity onPress={()=> navigation.navigate('PromptAndAnswers')}>
+                    <Text
+                        style={{fontFamily: 'Satoshi', fontSize: rf(2)}}
+                        className="mt-2 font-bold text-center text-gray-500">
+                        Skip
+                    </Text>
+                    </TouchableOpacity>
+                </View>
             </View>
+
+
+
             <ScrollView>
                 <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
                     {interests?.map((interest, index) => (
@@ -119,7 +165,7 @@ export default function MultipleInterests({ navigation }: any) {
                     ))}
                 </View>
             </ScrollView>
-            <View className="w-[95%] mx-auto p-4">
+            <View className="w-[95%] mx-auto pt-4 px-4">
                 <AuthButton btnLabel="Next" navTo="" onPress={handleNext} />
             </View>
         </View>

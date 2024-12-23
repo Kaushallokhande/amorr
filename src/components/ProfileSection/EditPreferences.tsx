@@ -12,6 +12,12 @@ import EditPersonalInfo from './EditPersonalInfo';
 import PhotoPicker from './PhotoPicker';
 import EditPrompts from './EditPrompts';
 import PremiumIcon from '../../../assets/PremiumIcon.png';
+import StarTick from '../../AssetsComponents/General/StarTick';
+
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import SlidingTabsExample from './SlidingTabsExample';
+
 const EditPreferences = ({
   finalData,
   setFinalData,
@@ -112,11 +118,17 @@ const EditPreferences = ({
     <View>
       <ScrollView className="p-3 h-full">
         {/* Premium Section */}
-        <TouchableOpacity className="flex-row justify-between p-3 rounded-2xl border border-[#878A93]">
-          <Image source={PremiumIcon} className="w-6 h-6 translate-y-1" />
-          <Text className="text-lg ml-5 text-defaultText">
-            Verify Your Profile
-          </Text>
+        <TouchableOpacity 
+          className="bg-white flex-row justify-between items-center p-3 rounded-2xl border border-gray-300">
+          
+          <View className="flex flex-row items-center">
+            <StarTick height={25} width={25}  />
+            <Text 
+              style={{ fontSize: rf(2.2) }}
+              className="ml-5 text-defaultText">
+              Verify Your Profile
+            </Text>
+          </View>
           <Icon
             name="chevron-right"
             color="black"
@@ -127,8 +139,7 @@ const EditPreferences = ({
 
         {/* Personal Info Section */}
         <View
-          style={{elevation: 3}}
-          className="bg-[#FFFFFF] rounded-2xl mt-4 mb-4">
+          className="bg-[#FFFFFF] rounded-2xl mt-4 mb-4 border border-gray-300">
           <EditPersonalInfo
             personalInfo={personalInfo}
             finalData={finalData}
@@ -138,8 +149,10 @@ const EditPreferences = ({
         </View>
 
         {/* Photo Upload Section */}
-        <View className="bg-[#FFFFFF]">
-          <Text className="text-defaultText font-bold text-xl m-2 pl-2">
+        <View className="mt-6 p-2 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+          <Text 
+              style={{ fontSize: rf(2.3) }}
+              className="text-defaultText font-bold m-2 pl-1">
             Upload Your Photos
           </Text>
           <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
@@ -150,58 +163,57 @@ const EditPreferences = ({
 
         {/* Preferences Section */}
         <View
-          style={{elevation: 3}}
-          className="mt-6 p-2 bg-[#FFFFFF] rounded-3xl">
-          <Text className="text-lg font-bold mb-3 text-defaultText">
+          className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+          <Text 
+              style={{ fontSize: rf(2.3) }}
+              className="font-bold mb-3 text-defaultText pl-1">
             Preferences:
           </Text>
           {Preferences.map(preference => (
             <TouchableOpacity
               key={preference.field}
-              className="m-2 p-4 rounded-2xl flex flex-row justify-between border border-[#878A93]"
+              className="my-2 p-4 rounded-2xl flex flex-row justify-between border border-[#878A93]"
               onPress={() =>
                 handleFieldClick(preference.field, preference.options)
               }>
-              <Text className="text-defaultText">{preference.label}</Text>
-              <Text className="text-defaultText">{preference.value}</Text>
-              <Icon
-                name="chevron-right"
-                color="black"
-                size={20}
-                style={{marginLeft: 5}}
-              />
+              <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="text-defaultText">{preference.label}</Text>
+              <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="text-gray-500">{preference.value}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
         {/* Lifestyle Section */}
         <View
-          style={{elevation: 3}}
-          className="mt-5 p-2 bg-[#FFFFFF] rounded-2xl">
-          <Text className="text-lg font-bold mb-3 text-defaultText">
+          className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+          <Text 
+                style={{ fontSize: rf(2.3) }}
+                className="font-bold mb-3 text-defaultText pl-1">
             Lifestyle:
           </Text>
           {lifestyle.map(item => (
             <TouchableOpacity
               key={item.field}
-              className="m-2 flex flex-row justify-between p-4 rounded-lg border border-[#878A93]"
+              className="my-2 flex flex-row justify-between p-4 rounded-lg border border-[#878A93]"
               onPress={() => handleFieldClick(item.field, item.options)}>
-              <Text className="text-defaultText">{item.label}</Text>
-              <Text className="text-defaultText">{item.value}</Text>
-              <Icon
-                name="chevron-right"
-                color="black"
-                size={20}
-                style={{marginLeft: 5}}
-              />
+              <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="text-defaultText">{item.label}</Text>
+              <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="text-gray-500">{item.value}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
         <View
-          style={{elevation: 3}}
-          className="mt-5 p-5 bg-[#FFFFFF] rounded-2xl">
-          <Text className="text-lg font-bold mb-3 text-defaultText">
+          className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+          <Text 
+                style={{ fontSize: rf(2.3) }}
+                className="font-bold text-defaultText pl-1">
             Interests:
           </Text>
           <View className="flex-row flex-wrap">
@@ -210,14 +222,18 @@ const EditPreferences = ({
                 key={index}
                 onPress={() => handleRemoveInterest(item)}
                 className="m-1 p-1 bg-white rounded-lg">
-                <Text className="text-gray-500">{item} ✖️</Text>
+                <Text 
+                  style={{ fontSize: rf(1.8) }}
+                  className="text-gray-500">{item} ✖️</Text>
               </TouchableOpacity>
             ))}
           </View>
           <TouchableOpacity
             onPress={() => navigation.navigate('MultipleInterests')}
             className="flex-row mt-4">
-            <Text className="flex-grow mr-2 p-3 text-defaultText border border-[#878A93] rounded-xl">
+            <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="flex-grow mr-2 p-3 text-gray-500 border border-[#878A93] rounded-xl pl-3">
               Add new interest
             </Text>
           </TouchableOpacity>
@@ -225,19 +241,32 @@ const EditPreferences = ({
 
         {/* Languages Section */}
         <View
-          style={{elevation: 3}}
-          className="mt-5 bg-[#FFFFFF] p-5 mb-9 rounded-2xl">
-          <Text className="text-lg font-bold mb-3 text-defaultText">
+          className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+          <Text 
+                style={{ fontSize: rf(2.3) }}
+                className="font-bold text-defaultText">
             Languages:
           </Text>
           <TouchableOpacity
             onPress={() => navigation.navigate('MultipleInterests')}
             className="flex-row mt-4">
-            <Text className="flex-grow text-defaultText mr-2 p-3 border border-[#878A93] rounded-xl">
+            <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="flex-grow text-gray-500 mr-2 p-3 border border-[#878A93] rounded-xl">
               Current language
             </Text>
           </TouchableOpacity>
         </View>
+
+        <View className="flex flex-row items-center mt-6">
+          <Text
+            style={{ fontSize: rf(1.8) }}
+            className="text-gray-500 mx-auto"
+          >
+              Joined on {"23rd September, 2024"}
+          </Text>
+        </View>
+
       </ScrollView>
     </View>
   );

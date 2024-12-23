@@ -219,12 +219,18 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {getCurUser} from '../../../util/getUser';
 import axios from 'axios';
 import callApi from '../../../util/api';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Icon1 from 'react-native-vector-icons/MaterialIcons';
+import AddImageComp from '../../../AssetsComponents/General/AddImageComp';
+import { useToast } from "react-native-toast-notifications";
 
 export default function YourBestShots({navigation}: any) {
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const [originalImages, setOriginalImages] = useState<any[]>([]); // To store the original images
   const [curUser, setCurUser] = useState<any>();
   const [userID, setUserID] = useState<any>();
+  const toast = useToast();
 
   useEffect(() => {
     const getUser = async () => {
@@ -263,7 +269,13 @@ export default function YourBestShots({navigation}: any) {
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      Alert.alert('Error', 'Failed to select or upload the image.');
+      toast.show('Failed to select or upload the image', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -296,7 +308,13 @@ export default function YourBestShots({navigation}: any) {
       console.log(selectedImages);
     } catch (error) {
       console.error('Upload failed:', error);
-      Alert.alert('Error', 'Failed to upload image.');
+      toast.show('Failed to upload image', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -307,10 +325,13 @@ export default function YourBestShots({navigation}: any) {
 
   const handleSubmit = async () => {
     if (selectedImages.length < 4) {
-      Alert.alert(
-        'Error',
-        'Please upload at least four images before submitting.',
-      );
+      toast.show('Please upload at least four images before submitting', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
       return;
     }
 
@@ -337,16 +358,31 @@ export default function YourBestShots({navigation}: any) {
 
       if (response.data?.statusCode === 200) {
         navigation.navigate('MultipleInterests');
-        Alert.alert('Success', 'Profile updated successfully!');
+        toast.show('Profile updated successfully', {
+          type: "success",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       } else {
-        Alert.alert(
-          'Error',
-          response.data?.message || 'Failed to update profile.',
-        );
+        toast.show('Failed to update profile', {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       }
     } catch (error) {
       console.error('Error submitting profile:', error);
-      Alert.alert('Error', 'An unexpected error occurred. Please try again.');
+      toast.show('An unexpected error occurred. Please try again.', {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -361,20 +397,34 @@ export default function YourBestShots({navigation}: any) {
   };
 
   return (
-    <ScrollView className="h-full flex-1 py-[50px]">
-      <View className="mt-[50px]">
-        <Text
-          style={{fontFamily: 'Satoshi'}}
-          className="text-[40px] font-bold text-center text-gray-800">
-          Show Us Your Best Shots!
-        </Text>
-        <Text className="text-center text-defaultText mx-auto p-2 w-[90%]">
-          Upload at least 1 picture to get started. You can upload a total of 6
-          pictures.
-        </Text>
+    <ScrollView 
+      style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
+      className="h-full flex-1">
+      <View 
+        style={{height: hp('15%')}}
+        className="flex-row">
+        <View className="w-[10%] pl-[2vw]">
+          <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
+        </View>
+        <View className="w-[80%]">
+          <Text
+            style={{fontFamily: 'Satoshi', fontSize: rf(3.2)}}
+            className="text-[40px] font-bold text-center text-gray-800">
+            Show Us Your Best Shots!
+          </Text>
+          <Text 
+            style={{fontFamily: 'Satoshi', fontSize: rf(1.8)}}
+            className="text-center text-defaultText mx-auto p-2 w-[90%]">
+            Upload at least 1 picture to get started. You can upload a total of 6
+            pictures.
+          </Text>
+        </View>
+        <View className="w-[10%]"></View>
       </View>
 
-      <View className="w-[90%] mx-auto p-4">
+      <View 
+        style={{height: hp('70%')}}
+        className="w-[90%] mx-auto p-4">
         <View className="flex flex-row flex-wrap justify-center">
           {Array.from({length: 6}).map((_, index) => {
             const image = selectedImages[index];
@@ -395,33 +445,29 @@ export default function YourBestShots({navigation}: any) {
                     <TouchableOpacity
                       className="w-8 h-8 absolute top-1 right-1 bg-red-500 rounded-full flex items-center justify-center"
                       onPress={() => handleDelete(index)}>
-                      <Icon name="close" color={'#fff'} size={20} />
+                      <Icon1 name="close" color={'#fff'} size={20} />
                     </TouchableOpacity>
                   </View>
-                ) : (
-                  <View className="border-dashed relative border-[2px] border-gray-500">
+                ) 
+                : <TouchableOpacity
+                    onPress={() => handleImagePicker(index)} >
                     {imgLabel(index) && (
                       <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">
                         {imgLabel(index)}
                       </Text>
                     )}
-                    <TouchableOpacity
-                      className="w-full h-full bg-inputBg2 flex items-center justify-center relative"
-                      style={{borderRadius: 15, borderStyle: 'dashed'}}
-                      onPress={() => handleImagePicker(index)}>
-                      <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">
-                        +
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                )}
+                    <AddImageComp  />
+                  </TouchableOpacity>
+                }
               </View>
             );
           })}
         </View>
       </View>
 
-      <View className="w-[90%] mx-auto p-4">
+      <View 
+        style={{height: hp('15%')}}
+        className="w-[90%] mx-auto p-4">
         <AuthButton btnLabel="Next" navTo="" onPress={handleSubmit} />
       </View>
     </ScrollView>

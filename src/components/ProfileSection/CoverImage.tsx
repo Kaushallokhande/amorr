@@ -8,6 +8,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import axios from 'axios';
 import ImageCropPicker from 'react-native-image-crop-picker';
+import { getCurUser } from '../../util/getUser';
 
 export default function ({coverImage, editable, finalData, setFinalData}: any) {
   const navigation = useNavigation();
@@ -76,7 +77,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
       //   ...selectedImages,
       //   {url: response.data?.fileUp, label: 'userPhoto'},
       // ]);
-      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+      setFinalData((prev) => [...prev, {profilePic: profilePic}]);
     } catch (error) {
       console.error('Upload failed:', error);
       Alert.alert('Error', 'Failed to upload image.');
@@ -84,7 +85,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
   };
 
   return (
-    <View style={{ height: hp('35%'), width: wp('100%') }}>
+    <View style={{ height: hp('35%'), width: wp('100%'), zIndex: 1 }}>
       {/* Cover Image */}
       <TouchableOpacity
         className=""
@@ -97,7 +98,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
               ? 'rounded-none'
               : 'rounded-none'
           } h-full`}
-          source={coverImage}
+          source={{uri: coverImage}}
         />
       </TouchableOpacity>
       {/* SVG Wave */}

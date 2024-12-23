@@ -1,12 +1,14 @@
 import { View, Text, Image, TouchableOpacity, ScrollView, Alert } from 'react-native'
 import React, { useState } from 'react'
 import EducationImg from '../../../../assets/EducationImg.png';
-
 import AuthButton from '../../../components/AuthButton';
 import DropdownMenu from '../../../components/Dropdown';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getCurUser } from '../../../util/getUser';
+import { useToast } from "react-native-toast-notifications";
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function Education({ navigation }: any) {
 
@@ -31,7 +33,13 @@ export default function Education({ navigation }: any) {
                 console.log("done")
             }
             else{
-                Alert.alert('Update Failed', 'Could not update profile');
+                toast.show('Could not update profile', {
+                    type: "danger",
+                    placement: "bottom",
+                    duration: 2000,
+                    offset: 30,
+                    animationType: "slide-in",
+                  });
             }
             return response;
         } catch (error) {
@@ -46,25 +54,30 @@ export default function Education({ navigation }: any) {
 
 
     return (
-        <View className="flex-1 py-[50px]">
-            <View className="p-5 py-[20px] m-7 mt-8 mx-auto">
-                <Image source={EducationImg} />
-            </View>
-            <View className="">
+        <View className="flex-1 h-full justify-between">
+            
+            <View 
+                style={{padding: hp('4%')}}
+                className="gap-[10px] items-center justify-center flex-col">
+                <View className="p-5 py-[50px] m-7 mt-8 items-center">
+                    <Image source={EducationImg} />
+                </View>
                 <Text
-                    style={{ fontFamily: 'Satoshi' }}
-                    className="text-[40px] font-bold text-center text-gray-800">
+                    style={{ fontFamily: 'Satoshi', fontSize: rf(3.2) }}
+                    className="font-bold text-center text-gray-800">
                     Tell Us About Your Profession
                 </Text>
-                <Text className="text-center text-defaultText ml-14 p-2 w-[70%]">
+                <Text 
+                    style={{ fontSize: rf(1.8) }}
+                    className="text-center text-defaultText ml-14 p-2 w-[70%]">
                     Share your professional background to complete your profile
                 </Text>
-            </View>
-            <View className="h-[30vh] m-8 flex flex-col justify-between">
-                <View className="flex flex-col z-20 gap-[20px] items-center mx-auto w-[95%]">
+                <View className="flex flex-col z-20 items-center w-[95%]">
                     <DropdownMenu setSelectedProfession={setSelectedProfession} onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
                 </View>
-                <View className="w-full absolute bottom-0">
+            </View>
+            <View className="m-8 flex flex-col justify-between">
+                <View className="w-full absolute bottom-0 p-[10px]">
                     <AuthButton btnLabel="Continue" navTo="" navigation={navigation} onPress={handleSubmit} />
                 </View>
             </View>

@@ -1,9 +1,11 @@
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function EditPrompts({finalData, setFinalData}) {
   const {promptsAnswers} = finalData;
+  const [holded, setHolded] = useState([]);
 
   const navigation = useNavigation();
 
@@ -14,20 +16,36 @@ export default function EditPrompts({finalData, setFinalData}) {
     setFinalData({...finalData, prompts: updatedPrompts});
   };
 
+  const handleHold = (index) => {
+    if( !holded.includes(index) )
+      setHolded([...holded, index]);
+  };
+
+  const handleLeaveHold = (index) => {
+    setHolded((prevNumbers) => prevNumbers.filter((num) => num !== index));
+  };
+
   return (
     <View
-      className="bg-white p-1 elevated rounded-2xl"
+      className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300"
       style={styles.container}>
-      <Text style={styles.title}>Prompts:</Text>
+      <Text 
+        style={{fontSize: rf(2.3), fontWeight: 'bold', marginBottom: 10}}
+        className="text-defaultText font-bold pl-1">Prompts:</Text>
 
       {promptsAnswers.map((prompt, index) => (
-        <View
+        <TouchableOpacity
           key={index}
+          activeOpacity={1}
+          onPressIn={() => handleHold(index)}
+          onPressOut={() => handleLeaveHold(index)}
           style={styles.promptContainer}
-          className="bg-[#F0F0F0] rounded-2xl p-3 m-3">
+          className={holded.includes(index) 
+            ? "bg-[#F5E0F7] rounded-2xl p-3 rounded-lg" 
+            : "bg-[#F0F0F0] rounded-2xl p-3"}>
           <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
           <Text style={styles.promptAnswer}>{prompt.ans}</Text>
-        </View>
+        </TouchableOpacity>
       ))}
 
       {promptsAnswers.length < 3 && (

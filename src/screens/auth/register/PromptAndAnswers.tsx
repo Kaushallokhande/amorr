@@ -4,6 +4,10 @@ import AuthButton from '../../../components/AuthButton';
 import PromptTextarea from '../../../components/PromptTextarea';
 import callApi from '../../../util/api';
 import { getCurUser } from '../../../util/getUser';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function PromptAndAnswers({ navigation }: any) {
     const prompts = [
@@ -59,15 +63,35 @@ export default function PromptAndAnswers({ navigation }: any) {
     };
 
     return (
-        <ScrollView className="h-full flex-1 py-[50px]">
-            <View className="w-full h-auto pb-[70px]">
-                <View className="mb-[20px]">
-                    <Text style={{ fontFamily: 'Satoshi' }} className="text-[40px] font-bold text-center text-gray-800">
-                        Select a prompt
-                    </Text>
-                    <Text className="text-center text-defaultText mx-auto p-2 w-[70%]">
-                        Please select atleast one and upto three to proceed.
-                    </Text>
+        <View 
+            style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
+            className="h-full flex-1">
+                {/* Header */}
+                <View className="flex flex-row w-full items-start">
+                    <View className="w-[20%] pl-[2vw]">
+                        <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
+                    </View>
+                    <View className="w-[60%]">
+                        <Text
+                        style={{fontFamily: 'Satoshi', fontSize: rf(3.2)}}
+                        className="m-0 font-bold text-center text-black">
+                        Select A Prompt
+                        </Text>
+                        <Text 
+                        style={{fontFamily: 'Satoshi', fontSize: rf(1.8)}}
+                        className="text-center text-gray-500 mx-auto my-0 p-2">
+                        Please select two or more to proceed.
+                        </Text>
+                    </View>
+                    <View className="w-[20%]">
+                        <TouchableOpacity onPress={()=> navigation.navigate('MainStack')}>
+                        <Text
+                            style={{fontFamily: 'Satoshi', fontSize: rf(2)}}
+                            className="mt-2 font-bold text-center text-gray-500">
+                            Skip
+                        </Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
                 <ScrollView>
                     <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
@@ -80,10 +104,9 @@ export default function PromptAndAnswers({ navigation }: any) {
                         ))}
                     </View>
                 </ScrollView>
-                <View className="w-[95%] mx-auto p-4">
+                <View className="w-[95%] mx-auto">
                     <AuthButton btnLabel="Next" navTo="" onPress={handleNext} />
                 </View>
-            </View>
-        </ScrollView>
+        </View>
     );
 }

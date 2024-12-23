@@ -26,7 +26,7 @@ export default function Main({ navigation }: any) {
 
   const options = [
     { name: 'Notification' , icon: <NotificationIcon height={hp('2.9%')} width={hp('2.9%')} />},
-    { name: 'Dark Mode' , icon:  <DarkModeIcon height={hp('2.9%')} width={hp('2.9%')} />},
+    // { name: 'Dark Mode' , icon:  <DarkModeIcon height={hp('2.9%')} width={hp('2.9%')} />},
     { name: 'Rate App' , icon:  <StarIcon height={hp('2.9%')} width={hp('2.9%')} />},
     { name: 'Share App' , icon:  <ShareIcon height={hp('2.9%')} width={hp('2.9%')} /> },
     { name: 'Privacy Policy' , icon:  <PrivacyIcon height={hp('2.9%')} width={hp('2.9%')} />, navigateTo: 'PrivacyPolicy' },
@@ -78,12 +78,12 @@ export default function Main({ navigation }: any) {
             {index == 1 && (
               <View  className="flex flex-row justify-between w-[90%]">
                 <Text style={{ fontSize: rf(2.2)}} className="text-black text-base">{option.name}</Text>
-                <Switch
+                {/* <Switch
                   trackColor={{ false: '#C2C2C2', true: '#81b0ff' }}
                   thumbColor={isDarkMode ? '#f5dd4b' : '#f4f3f4'}
                   onValueChange={toggleSwitch}
                   value={isDarkMode}
-                />
+                /> */}
               </View>
             )}
           </TouchableOpacity>

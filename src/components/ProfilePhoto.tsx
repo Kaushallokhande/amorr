@@ -89,7 +89,7 @@ export default function ProfilePhoto({
         height: width,
       }}
       className="bottom-[-70] left-[25%] transform -translate-x-[50%]">
-      {editable && (
+      {/* {editable && (
         <TouchableOpacity
           onPressIn={handleImagePicker}
           style={{
@@ -99,7 +99,6 @@ export default function ProfilePhoto({
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          {/* Camera icon */}
           <Image
             source={{uri: ProfileImage}}
             style={{
@@ -114,7 +113,7 @@ export default function ProfilePhoto({
             }}
           />
         </TouchableOpacity>
-      )}
+      )} */}
 
       {/* Conditional opacity based on flag */}
       <TouchableOpacity

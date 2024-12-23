@@ -12,7 +12,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
 
   return (
     <View
-      style={{width: width, height: width, marginTop: -hp('15%')}}>
+      style={{width: width, height: width, marginTop: -hp('15%'), zIndex: 2}}>
       {/* SVG for Progress Circle */}
       <Svg
         height={width}
