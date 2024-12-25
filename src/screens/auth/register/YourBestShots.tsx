@@ -1,3 +1,5 @@
+// DON'T REMOVE THIS COMMENTED CODE. IT IS THE CODE WHEN BUNNY WAS WORKING
+
 // import React, {useEffect, useState} from 'react';
 // import {View, Text, Image, TouchableOpacity, Alert} from 'react-native';
 // import ImageCropPicker from 'react-native-image-crop-picker';
@@ -208,6 +210,8 @@
 //     </ScrollView>
 //   );
 // }
+
+// DON'T REMOVE THIS COMMENTED CODE. IT IS THE CODE WHEN BUNNY WAS WORKING
 
 
 import React, {useEffect, useState} from 'react';
