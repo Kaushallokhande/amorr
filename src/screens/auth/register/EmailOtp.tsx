@@ -320,7 +320,7 @@ const EmailOtp = ({navigation, route}) => {
   };
 
   return (
-    <View className="flex-1 items-center justify-center">
+    <View className="flex-1 items-center justify-center bg-white">
       <View className="w-full px-6 h-full py-[60px] flex flex-col justify-between">
         <TouchableOpacity
           className="absolute top-4 left-4"

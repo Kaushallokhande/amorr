@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Modal from 'react-native-modal';
 import {
   View,
   Text,
@@ -9,6 +12,7 @@ import {
   ScrollView,
 } from 'react-native';
 import SingleSelectionCapsule from '../SingleSelectionCapsule';
+import AuthButton from '../AuthButton';
 
 const BottomToUpSlider = ({
   finalData,
@@ -61,8 +65,9 @@ const BottomToUpSlider = ({
   
 
   return (
-    <Pressable onPress={closeModel} style={styles.backdrop}>
-      <View style={{ width: '100%', height: '10%' }}>
+    <Modal isVisible={true} onBackdropPress={closeModel} style={styles.backdrop}>
+    {/* <Pressable onPress={closeModel} style={styles.backdrop}> */}
+      <View style={{ width: '100%', height: '30%' }}>
         <Animated.View style={[styles.bottomSheet, { transform: [{ translateY: slide }] }]}>
           <ScrollView>
             <View style={styles.contentContainer}>
@@ -77,12 +82,11 @@ const BottomToUpSlider = ({
               ))}
             </View>
           </ScrollView>
-          <TouchableOpacity style={styles.saveButton} onPress={() => finalSave(sliderContent.field, select)}>
-            <Text style={styles.saveButtonText}>Save</Text>
-          </TouchableOpacity>
+          <AuthButton  btnLabel={'Save'} onPress={() => finalSave(sliderContent.field, select)} />
         </Animated.View>
       </View>
-    </Pressable>
+    {/* </Pressable> */}
+    </Modal>
   );
 };
 
@@ -90,14 +94,9 @@ export default BottomToUpSlider;
 
 const styles = StyleSheet.create({
   backdrop: {
-    position: 'absolute',
-    flex: 1,
-    top: 0,
-    left: 0,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    width: '100%',
-    height: '100%',
     justifyContent: 'flex-end',
+    margin: 0,
+    alignItems: 'center', 
   },
   bottomSheet: {
     width: '100%',
@@ -111,7 +110,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
+    justifyContent: 'left',
   },
   optionButton: {
     paddingVertical: 10,
@@ -132,25 +131,5 @@ const styles = StyleSheet.create({
     color: '#3b82f6',
     fontWeight: 'bold',
     textAlign: 'center',
-  },
-  saveButton: {
-    backgroundColor: '#994ECC',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 25,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 3,
-    marginTop: 10,
-  },
-  saveButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
-  },
+  }
 });

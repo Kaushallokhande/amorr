@@ -13,6 +13,7 @@ function TaskIconComp({width = 23,height = 21 }) {
       <Path
         d="M18.459 13.837H4.08a3.08 3.08 0 000 6.162h14.378a3.08 3.08 0 000-6.162zM17.432 9.73a4.108 4.108 0 100-8.215 4.108 4.108 0 000 8.215zM1 5.621L5.621 1l4.622 4.621-4.622 4.622L1 5.62z"
         stroke="#000"
+        strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

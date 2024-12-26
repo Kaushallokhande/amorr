@@ -12,7 +12,7 @@ export default function SingleSelectionCapsule({ options, index, select, setSele
         <TouchableOpacity
             key={index}
             onPress={handlePress}
-            className={`m-1 p-3 py-1 rounded-full border-[2px] ${isSelected ? 'bg-blueText' : 'border-blueText'} flex flex-row justify-between items-center`}
+            className={`m-1 p-3 py-1 rounded-full border-[2px] ${isSelected ? 'bg-blueText border-blueText' : 'border-blueText'} flex flex-row justify-between items-center`}
         >
             <Text className={`text-defaultText ${isSelected ? 'text-white' : ''}`}>
                 {options}

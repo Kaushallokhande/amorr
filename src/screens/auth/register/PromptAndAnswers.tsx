@@ -10,6 +10,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function PromptAndAnswers({ navigation }: any) {
+    const [open, setOpen] = useState(-1);
     const prompts = [
         "Favorite Way To Spend A Weekend?",
         "What's A Small Thing That Makes Your Day Better?",
@@ -64,8 +65,8 @@ export default function PromptAndAnswers({ navigation }: any) {
 
     return (
         <View 
-            style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
-            className="h-full flex-1">
+            style={{paddingTop: hp('3%'), paddingBottom: wp('2.5%')}}
+            className="h-full flex-1 bg-white">
                 {/* Header */}
                 <View className="flex flex-row w-full items-start">
                     <View className="w-[20%] pl-[2vw]">
@@ -99,6 +100,10 @@ export default function PromptAndAnswers({ navigation }: any) {
                             <PromptTextarea
                                 key={index}
                                 prompt={prompt}
+                                open={open}
+                                index={index}
+                                setOpen={setOpen}
+                                answered={answers[index].ans!=""}
                                 onChange={(newAnswer: any) => handleAnswerChange(index, newAnswer)}
                             />
                         ))}
