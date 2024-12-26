@@ -70,13 +70,14 @@ const GamePage = ({route}) => {
   };
   const renderGameItem = ({item}) => (
     <TouchableOpacity
-      onPress={() =>
-        navigation.navigate('DirectMessagePage', {
-          chatId: chatId,
-          curProfile: curProfile,
-          isTaskRequestVisible: true,
-        })
-      }
+      // onPress={() =>
+      //   navigation.navigate('DirectMessagePage', {
+      //     chatId: chatId,
+      //     curProfile: curProfile,
+      //     isTaskRequestVisible: true,
+      //   })
+      // }
+      onPress={() => navigation.navigate('BasketBallGame')}
       className="bg-white rounded-2xl p-4 shadow-md w-[45%] mx-2 mb-4 border border-gray-300">
       <Image
         source={gameImage}

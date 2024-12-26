@@ -41,6 +41,7 @@ import GroupCreationPage from '../screens/Main/GroupCreationPage';
 import TaskRequestCard from '../components/Tasks/TaskRequestCard';
 import TaskOnboarding from '../screens/Tasks/TaskOnboarding';
 import TasksQuesAns from '../screens/Tasks/TasksQuesAns';
+import BasketBallGame from '../components/Games/BasketBallGame';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
@@ -95,5 +96,6 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="TaskRequestCard" component={TaskRequestCard} />
     <MainStack.Screen name="TaskOnboarding" component={TaskOnboarding} />
     <MainStack.Screen name="TasksQuesAns" component={TasksQuesAns} />
+    <MainStack.Screen name="BasketBallGame" component={BasketBallGame} />
   </MainStack.Navigator>
 );
