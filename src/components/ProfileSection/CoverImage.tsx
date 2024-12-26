@@ -4,8 +4,11 @@ import {launchImageLibrary} from 'react-native-image-picker';
 import Svg, {Path, Defs, LinearGradient, Stop} from 'react-native-svg';
 import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 import {useNavigation} from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import axios from 'axios';
 import ImageCropPicker from 'react-native-image-crop-picker';
+import { getCurUser } from '../../util/getUser';
 
 export default function ({coverImage, editable, finalData, setFinalData}: any) {
   const navigation = useNavigation();
@@ -74,7 +77,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
       //   ...selectedImages,
       //   {url: response.data?.fileUp, label: 'userPhoto'},
       // ]);
-      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+      setFinalData((prev) => [...prev, {profilePic: profilePic}]);
     } catch (error) {
       console.error('Upload failed:', error);
       Alert.alert('Error', 'Failed to upload image.');
@@ -82,7 +85,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
   };
 
   return (
-    <View className="h-80 w-[100vw]">
+    <View style={{ height: hp('35%'), width: wp('100%'), zIndex: 1 }}>
       {/* Cover Image */}
       <TouchableOpacity
         className=""

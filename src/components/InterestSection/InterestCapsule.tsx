@@ -1,5 +1,6 @@
-import React from 'react';
-import { TouchableOpacity, Text } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native'
+import React from 'react'
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function InterestCapsule({
     interest,

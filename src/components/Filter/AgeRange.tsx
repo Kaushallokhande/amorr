@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput } from 'react-native';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 import Switch from '../Switch';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
   // Initialize local state from finalFilterdata

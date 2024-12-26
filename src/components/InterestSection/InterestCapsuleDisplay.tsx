@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
-import React from 'react'
+import React from 'react';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function InterestCapsule({ index, interest}: any) {
 
@@ -8,7 +9,9 @@ export default function InterestCapsule({ index, interest}: any) {
             key={index}
             className={`bg-[#f3f3f3] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}
         >
-            <Text className={`text-black`}>
+            <Text
+                style={{ fontSize: rf(1.7) }}
+                className={`text-black`}>
                 {interest}
             </Text>
         </View>

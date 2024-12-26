@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
@@ -13,11 +11,17 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
+import CoinComp from '../../AssetsComponents/General/CoinComp.tsx';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function PersonalProfile() {
   const [curUser, setCurUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
   const navigation = useNavigation();
+  const profilePhotos = [];
 
   useEffect(() => {
     const fetchProfileData = async () => {
@@ -33,6 +37,7 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
+            console.log(response?.data?.userPhotos);
             console.log(profile?.promptsAnswers, 'profile');
           } else {
             console.error('Failed to fetch profile:', response?.message);
@@ -53,35 +58,47 @@ export default function PersonalProfile() {
       </View>
     );
   }
-
   return (
     <ScrollView className="bg-[#FFFFFF]">
       {/* Cover Section */}
-      <View className="relative">
+      <View className="relative items-center">
+        <LinearGradient
+          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
+          className="w-full"
+          colors={['#00000099', '#00000000']}
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}>
+        </LinearGradient>
         <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
-        <View className="absolute w-[100%] flex flex-row justify-between items-center p-3">
-          <View className="flex flex-row">
-            <Image source={amorrCoin} />
-            <Text className="ml-2">{profile.amorrcoins}</Text>
+        <View 
+          style={{zIndex: 2}}
+          className="absolute w-[100%] flex flex-row justify-between items-center p-3">
+          <View className="flex flex-row items-center">
+            <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
+            <Text
+                style={{ fontSize: rf(2.2) }}
+                className="ml-2 text-white">{profile.amorrcoins|0}</Text>
           </View>
-          <View className="flex m-2 w-[25%] justify-between flex-row">
+          <View
+            style={{ gap: wp('6%') }}
+            className="flex m-2 w-[25%] justify-center flex-row">
             <TouchableOpacity onPress={() => navigation.navigate('EditProfile')}>
-              <Icon name="edit" size={30} color="#fff" />
+              <Icon name="edit" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
-              <Icon name="settings" size={30} color="#fff" />
+              <Icon name="settings" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
           </View>
         </View>
         <CircularProgressBar
-          width={180}
-          progress={profile.profileCompletion || 0}
+          width={wp('60%')}
+          progress={profile.profileCompletion || 40}
           ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
         />
       </View>
 
       {/* Profile Description */}
-      <View className="translate-y-12 m-2 mb-8">
+      <View style={{ marginTop: -hp('4%') }} className="translate-y-12 p-3">
         <ProfileDescription PartnerProfile={false} user={profile} />
       </View>
 
@@ -112,23 +129,21 @@ export default function PersonalProfile() {
       }
 
 
-      {/* Add Photo Button */}
-      {/* {profile.userPhotos?.length < 2 && (
-        <View className="m-5 my-8 relative">
-          <TouchableOpacity
-            className="w-full h-[280px] bg-inputBg2 flex items-center justify-center border-dashed border-2 border-gray-500"
-            style={{ borderRadius: 15 }}>
-            <Text className="text-center text-[30px] bg-white leading-tight w-11 rounded-full h-11 flex items-center justify-center text-gray-600">
-              +
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )} */}
-
       {/* Share Profile Button */}
       <TouchableOpacity className="p-3 border justify-center m-5 rounded-xl border-violet-600">
-        <Text className="text-violet-600 text-center">Share your Profile</Text>
+        <Text
+            style={{ fontSize: rf(2.2) }}
+            className="text-violet-600 text-center">Share your Profile</Text>
       </TouchableOpacity>
+
+      <View className="flex flex-row items-center">
+        <Text
+          style={{ fontSize: rf(1.7) }}
+          className="text-gray-500 mx-auto mb-4"
+        >
+          Joined on {profile.joiningDate || "23rd September, 2024"}
+        </Text>
+      </View>
     </ScrollView>
   );
 }

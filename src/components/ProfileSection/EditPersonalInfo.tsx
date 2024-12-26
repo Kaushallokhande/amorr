@@ -3,6 +3,9 @@ import {View, Text, TextInput, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+
 const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   const {userName, bio, city, height, dob, org} = finalData;
   // console.log('userName', userName);
@@ -39,10 +42,10 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   ];
 
   return (
-    <View style={{padding: 10, borderRadius: 20}} className="mb-4 mt-6 ">
+    <View style={{padding: 15, borderRadius: 20}}>
       <Text
-        style={{fontSize: 18, fontWeight: 'bold', marginBottom: 10}}
-        className="text-defaultText font-bold">
+        style={{fontSize: rf(2.3), fontWeight: 'bold', marginBottom: 10}}
+        className="text-defaultText font-bold pl-1">
         Personal Information:
       </Text>
 
@@ -66,7 +69,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                 className="text-defaultText border border-[#878A93] text-md"
               />
               {info.isTextArea && (
-                <Text style={{fontSize: 12, color: 'gray', textAlign: 'right'}}>
+                <Text style={{fontSize: rf(1.8), color: 'gray', textAlign: 'right'}}>
                   {charCount}/500 characters
                 </Text>
               )}
@@ -79,17 +82,19 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                   alignItems: 'center',
                   marginTop: 10,
                 }}>
-                <Text style={{color: 'white', fontWeight: 'bold'}}>Save</Text>
+                <Text style={{color: 'white', fontWeight: 'bold', fontSize: rf(2)}}>Save</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity
               onPress={() => handleFieldEdit(info.field)} // Trigger edit mode
               className="flex-row justify-between border border-[#878A93] p-3 bg-white rounded-lg">
-              <Text className="text-black">{info.label}</Text>
+              <Text 
+                style={{ fontSize: rf(1.8) }}
+                className="text-black">{info.label}</Text>
               <Text
-                style={{color: 'black', fontSize: 16}}
-                className="text-defaultText flex flex-row items-center">
+                style={{color: 'black', fontSize: rf(1.8)}}
+                className="text-gray-500 flex flex-row items-center">
                 <Text className="text-gray-500">
                   {info.value && info.value.length > 25
                     ? `${info.value.slice(0, 25)}...`

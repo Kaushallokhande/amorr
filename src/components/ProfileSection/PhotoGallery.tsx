@@ -4,6 +4,9 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Like from '../../../assets/Like.png';
 import callApi from '../../util/api';
 import BlurredImagePlaceholder from './BlurredImagePlaceholder';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile image
 
 export default function PhotoGallery({
   key,
@@ -57,10 +60,12 @@ export default function PhotoGallery({
       <View className="">
         {pr && (
           <View className={`bg-[#f3f3f3] border border-[#cacaca] p-4  rounded-lg`}>
-            <Text className="text-lg font-semibold text-gray-800">
+            <Text
+                style={{ fontSize: rf(1.8) }}
+                className="text-gray-500">
               {pr.prompt}
             </Text>
-            <Text className={`text-base text-gray-600`}>{pr.ans}</Text>
+            <Text style={{ fontSize: rf(2.4) }} className={`text-gray-900`}>{pr.ans}</Text>
           </View>
         )}
       </View>

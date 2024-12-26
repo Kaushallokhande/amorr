@@ -5,13 +5,6 @@
 // export default function HeightSelector({ navigation, selectedHeight, setSelectedHeight }: any) {
 //   const [heightCm, setHeightCm] = useState(167); // Initial height for 5'6"
 
-//   // Heights from 4'0" to 7'11"
-//   const heightOptions = [];
-//   for (let feet = 4; feet <= 6; feet++) {
-//     for (let inches = 0; inches < 12; inches++) {
-//       heightOptions.push(`${feet}'${inches}"`);
-//     }
-//   }
 
 //   // Convert height string to centimeters
 //   const convertToCm = (height: string) => {
@@ -59,9 +52,12 @@
 //     </View>
 //   );
 // }
-import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, TextInput} from 'react-native';
-import {Picker} from '@react-native-picker/picker';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { TextInput } from 'react-native';
 
 export default function HeightSelector({
   selectedHeight,
@@ -84,6 +80,7 @@ export default function HeightSelector({
     const totalInches = feet * 12 + inches;
     const cm = (totalInches * 2.54).toFixed(0);
     setHeightCm(parseInt(cm));
+    setSelectedHeight(height);
   };
 
   // Convert cm to height string (feet and inches)
@@ -112,7 +109,7 @@ export default function HeightSelector({
   };
 
   return (
-    <View style={{flex: 1, alignItems: 'center', padding: 10}}>
+    <View style={{ flex: 1, alignItems: 'center', padding: hp('3')  }}>
       {/* Toggle for Centimeters/Feet-Inches */}
       <TouchableOpacity
         onPress={handleUnitToggle}
@@ -174,21 +171,27 @@ export default function HeightSelector({
         </View>
       )}
 
-      <Text style={{fontSize: 18, marginBottom: 20, color: '#666'}}>
+      <Text style={{fontSize: rf(2.2), marginBottom: 20, color: '#666'}}>
         {isCm ? `${heightCm} cm` : selectedHeight}
       </Text>
 
       {/* Reset Button */}
       <TouchableOpacity
-        onPress={handleReset}
-        style={{
-          marginBottom: 20,
-          backgroundColor: '#E0E0E0',
-          padding: 10,
-          borderRadius: 5,
-        }}>
-        <Text style={{color: '#8A2BE2'}}>Reset</Text>
-      </TouchableOpacity>
+          className="w-[30%]"
+          onPress={handleReset}>
+          <Text
+              className="text-blue-400 text-center rounded-3xl px-5 py-2 bg-[#D3D3D3]"
+              style={{
+                  paddingTop: hp('1'),
+                  paddingBottom: hp('1'),
+                  paddingRight: hp('2.5'),
+                  paddingLeft: hp('2.5'),
+                  fontSize: rf(1.8)
+              }}>
+            Reset
+          </Text>
+        </TouchableOpacity>
+
     </View>
   );
 }
