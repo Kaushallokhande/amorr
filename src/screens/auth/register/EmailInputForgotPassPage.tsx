@@ -45,25 +45,17 @@ const EmailInputForgotPassPage = ({ navigation }: any) => {
   };
 
   return (
-    <ScrollView className="bg-white">
-      <View
-        className="flex-col justify-between"
-        style={{
-            paddingTop: hp('5%'),
-            paddingBottom: hp('5%'),
-            paddingLeft: wp('6%'),
-            paddingRight: wp('6%'),
-            height: hp('95%')
-        }}>
+    <View className="bg-white flex-1">
         <BackButton navigation={navigation} />
-        <View
+        <ScrollView
             className="flex-1 mx-auto"
             style={{
                 gap: hp('5%'),
-                marginTop: hp('4%') ,
+                marginVertical: hp('4%') ,
+                paddingHorizontal: wp('6%'),
                 height: hp('60%')
             }}>
-            <View className="mx-auto">
+            <View className="mx-auto my-5">
               <ForgotPassImageComp height={hp('30%')} width={wp('80%')} />
             </View>
             <View className="pb-[40px] gap-[20px]">
@@ -80,15 +72,14 @@ const EmailInputForgotPassPage = ({ navigation }: any) => {
                   />
               </View>
             </View>
-        </View>
+        </ScrollView>
 
-        <View className="absolute bottom-5 left-5 right-5">
+        <View className="w-[95%] mx-auto pb-[2.5vw]">
           <AuthButton btnLabel="Send OTP" onPress={handleSendOtp} navTo="" />
         </View>
 
-      </View>
 
-    </ScrollView>
+    </View>
   );
 };
 

@@ -6,6 +6,7 @@ import cameraIcon from '../../assets/cameraIcon.png';
 import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
 import axios from 'axios';
 import {getCurUser} from '../util/getUser';
+import { useToast } from "react-native-toast-notifications";
 
 export default function ProfilePhoto({
   width,
@@ -14,6 +15,7 @@ export default function ProfilePhoto({
   editable,
   ProfileImage,
 }: any) {
+  const toast = useToast();
   const [profilePic, setProfilePic] = useState(finalData?.profilePic);
   const [curUser, setCurUser] = useState<any>();
   const [userID, setUserID] = useState<any>();
@@ -49,7 +51,13 @@ export default function ProfilePhoto({
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      Alert.alert('Error', 'Failed to select or upload the image.');
+      toast.show("Failed to select or upload the image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
   const uploadImage = async (image: any) => {
@@ -76,7 +84,13 @@ export default function ProfilePhoto({
       setFinalData(prev => [...prev, {profilePic: profilePic}]);
     } catch (error) {
       console.error('Upload failed:', error);
-      Alert.alert('Error', 'Failed to upload image.');
+      toast.show("Failed to upload image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -121,7 +135,8 @@ export default function ProfilePhoto({
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
         <Image
-          source={ProfileImage}
+          // source={ProfileImage}
+          source={AyushProfile}
           style={{
             width: width - 20,
             height: width - 20,

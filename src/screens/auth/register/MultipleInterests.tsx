@@ -121,8 +121,8 @@ export default function MultipleInterests({ navigation }: any) {
 
     return (
         <View 
-            style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
-            className="h-full flex-1">
+            style={{paddingTop: hp('3%'), paddingBottom: wp('2.5%')}}
+            className="h-full flex-1 bg-white">
             {/* Header */}
             <View className="flex flex-row w-full items-start">
                 <View className="w-[20%] pl-[2vw]">
@@ -165,7 +165,7 @@ export default function MultipleInterests({ navigation }: any) {
                     ))}
                 </View>
             </ScrollView>
-            <View className="w-[95%] mx-auto pt-4 px-4">
+            <View className="w-[95%] mx-auto">
                 <AuthButton btnLabel="Next" navTo="" onPress={handleNext} />
             </View>
         </View>

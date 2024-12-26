@@ -13,7 +13,7 @@ export default function SetupInit({ navigation } : any) {
         <View className="flex-1 bg-white">
             <BackButton navigation={navigation} />
             <SetUpInitImageComp className="w-full top-1/4 h-[50%] m-auto absolute"/>
-            <View className="p-5 flex flex-col h-full justify-between mx-auto">
+            <View className="p-[2.5vw] flex flex-col h-full justify-between mx-auto">
                 <View
                     style={{ marginTop: hp('15%') }}>
                     <Text

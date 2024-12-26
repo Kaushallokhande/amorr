@@ -75,7 +75,7 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="Settings" component={Settings} />
     <MainStack.Screen name="Cookies" component={Cookies} />
     <MainStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
-    <MainStack.Screen
+    <MainStack.Screen 
       name="TermsAndConditions"
       component={TermsAndConditions}
     />

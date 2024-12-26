@@ -106,41 +106,46 @@ export default function ProfileDescription({
         </View>
       )}
       <View>
-        <Text
-          style={{ fontSize: rf(2.5) }}
-          className="text-defaultText p-2 ml-2">
-          I'm Looking For
-        </Text>
+        
         {lookingFor && lookingFor.length > 0 && (
-          <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
-            {lookingFor.map((info: any, index: any) => (
-              <View
-                key={index}
-                className={`bg-[#fff] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}>
-                <Text
-                  style={{ fontSize: rf(1.6) }}
-                  className={`text-black`}>{info}</Text>
-              </View>
-            ))}
-          </View>)}
-        <View>
-          <Text
-            style={{ fontSize: rf(2.5) }}
-            className="text-defaultText ml-2 p-2">My Interest</Text>
-          {user?.interests && user.interests.length > 0 && (
-            <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
-              {user.interests.map((info: any, index: any) => (
-                <InterestCapsule
-                  index={index}
-                  interest={info}
-                  selectedInterest={selectedInterest}
-                  setSelectedInterest={setSelectedInterest}
-                />
+          <>
+            <Text
+              style={{ fontSize: rf(2.5) }}
+              className="text-defaultText p-2 ml-2">
+              I'm Looking For
+            </Text>
+            <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
+              {lookingFor.map((info: any, index: any) => (
+                <View
+                  key={index}
+                  className={`bg-[#fff] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}>
+                  <Text
+                    style={{ fontSize: rf(1.6) }}
+                    className={`text-black`}>{info}</Text>
+                </View>
               ))}
             </View>
-          )
-          }
-        </View >
+          </>)}
+          {user?.interests && user.interests.length > 0 && (
+            <View>
+              <Text
+                style={{ fontSize: rf(2.5) }}
+                className="text-defaultText ml-2 p-2">
+                  My Interest
+              </Text>
+              
+                <View className="flex ml-3 mb-10 rounded-lg flex-row flex-wrap">
+                  {user.interests.map((info: any, index: any) => (
+                    <InterestCapsule
+                      index={index}
+                      interest={info}
+                      selectedInterest={selectedInterest}
+                      setSelectedInterest={setSelectedInterest}
+                    />
+                  ))}
+                </View>
+            </View>
+          )}
       </View> 
       </View>
       );
