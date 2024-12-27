@@ -8,12 +8,12 @@ export default function UserConvo({convo, isSelected, onSelect}: any) {
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
   const isCurrentUser = convo.sender === curUser;
   const containerClass = isCurrentUser
-    ? 'ml-auto bg-chatUser rounded-br-none'
-    : 'mr-auto bg-chatPartner rounded-bl-none';
+    ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
+    : 'mr-auto bg-[#F5F5F5] rounded-bl-none';
 
   const replyClass = isCurrentUser
-    ? ' bg-chatUser'
-    : ' bg-gray-300';
+    ? '#F5E0F7'
+    : '#F5F5F5';
 
   return (
     <TouchableOpacity
