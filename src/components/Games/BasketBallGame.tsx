@@ -2,7 +2,7 @@ import React from 'react';
 import { WebView } from 'react-native-webview';
 import { View, StyleSheet } from 'react-native';
 
-const UnityApp = () => {
+const BasketBallGame = () => {
   return (
     <View style={styles.container}>
       <WebView
@@ -23,4 +23,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default UnityApp;
+export default BasketBallGame;

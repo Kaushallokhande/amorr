@@ -10,6 +10,7 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import SendIconComp from '../../AssetsComponents/General/SendIconComp';
 
 export default function BottomInput({
+  curProfile,
   isReply,
   setIsReply,
   chatId,
@@ -26,7 +27,7 @@ export default function BottomInput({
   
   const navigation = useNavigation();
   const goToGamePage = () => {
-    navigation.navigate('GamePage');
+    navigation.navigate('GamePage', {chatId: chatId, curProfile: curProfile});
   };
 
   const sendMessage = async () => {
@@ -94,7 +95,6 @@ export default function BottomInput({
         () => setSelectedMessage(null);
 
         if (response?.statusCode === 201) {
-
           setMessages(prevMessages => [
             ...prevMessages,
             {

@@ -235,9 +235,9 @@ const EmailOtp = ({navigation, route}) => {
   const [curUser, setCurUser] = useState();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false); // For loading state
-  const useremail = route?.params.email;
-  const isforgotemail = route?.params.flag;
-  const forgotemail = route?.params.forgotemail;
+  const useremail = route?.params?.email;
+  const isforgotemail = route?.params?.flag;
+  const forgotemail = route?.params?.forgotemail;
 
   useEffect(() => {
     const getEmail = async () => {

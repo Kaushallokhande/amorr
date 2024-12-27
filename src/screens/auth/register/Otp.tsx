@@ -19,6 +19,7 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import OTPInput from '../../../components/Auth/OTPInput.tsx';
 import BackButton from '../../../components/BackButton.tsx';
 import { useToast } from "react-native-toast-notifications";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Otp = ({ navigation, route }: any) => {
   const toast = useToast();
@@ -26,7 +27,7 @@ const Otp = ({ navigation, route }: any) => {
   const [curUser, setCurUser] = useState();
   const [loading, setLoading] = useState(false);
   const useremail = route.params?.email;
-  const PayloadSingupForm = route.params?.payload || {email: "omsingh32123@gmail.com"};
+  const PayloadSingupForm = route?.params?.payload;
   const [email, setEmail] = useState('');
   const inputRefs = useRef([]);
 
@@ -34,7 +35,7 @@ const Otp = ({ navigation, route }: any) => {
     const getEmail = async () => {
       const user = await getCurUser();
       setCurUser(user);
-      setEmail(PayloadSingupForm?.email);
+      setEmail(user?.email);
     };
     getEmail();
   }, []);
@@ -152,10 +153,10 @@ const Otp = ({ navigation, route }: any) => {
   };
 
   const verifyOtp = async () => {
-    console.log(PayloadSingupForm?.email);
+    console.log(email);
     const otpValue = otp.join('');
     const payload = {
-      email: PayloadSingupForm?.email,
+      email: email,
       otp: otpValue,
     };
 
@@ -169,26 +170,26 @@ const Otp = ({ navigation, route }: any) => {
           offset: 30,
           animationType: "slide-in",
         });
-        try {
-          const result = await callApi(
-            '/auth/register',
-            PayloadSingupForm,
-            'POST',
-          );
-          if (result.statusCode === 201) {
-            await AsyncStorage.setItem(
-              'userData',
-              JSON.stringify(result.data.user),
-            );
-            Alert.alert('Success', 'User registered successfully!');
-          } else {
-            Alert.alert('Error', result.data || 'Something went wrong');
-          }
-        } catch (error) {
-          Alert.alert('Error', 'Failed to register. Please try again later.');
-        }
+        // try {
+        //   const result = await callApi(
+        //     '/auth/register',
+        //     PayloadSingupForm,
+        //     'POST',
+        //   );
+        //   if (result.statusCode === 201) {
+        //     await AsyncStorage.setItem(
+        //       'userData',
+        //       JSON.stringify(result.data.user),
+        //     );
+        //     Alert.alert('Success', 'User registered successfully!');
+        //   } else {
+        //     Alert.alert('Error', result.data || 'Something went wrong');
+        //   }
+        // } catch (error) {
+        //   Alert.alert('Error', 'Failed to register. Please try again later.');
+        // }
         navigation.navigate('SetupInit');
-        Alert.alert('Success', 'Email verified successfully');
+        // Alert.alert('Success', 'Email verified successfully');
       } else {
         toast.show('Something went wrong', {
           type: "danger",
@@ -267,7 +268,7 @@ const Otp = ({ navigation, route }: any) => {
         <View className="w-[95%] mx-auto pb-[2.5vw]">
           <AuthButton
             btnLabel={loading ? 'Verifying...' : 'Verify'}
-            onPress={!PayloadSingupForm.email ? verifyOtpForLogin : verifyOtp}
+            onPress={!email ? verifyOtpForLogin : verifyOtp}
             navTo=""
             disabled={loading}
           />

@@ -64,6 +64,22 @@ export default function ProfileDescription({
     `${getInterest('diet')?.answer}`,
     `${getInterest('religion')?.answer}`,
   ];
+
+  function getAge(dob: Date) {
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+    const dayDifference = today.getDate() - birthDate.getDate();
+
+    if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+      age--;
+    }
+
+    return age;
+  }
+
   return (
     <View>
       <View className=" flex flex-row justify-center items-center">
@@ -72,7 +88,7 @@ export default function ProfileDescription({
         </Text>
         <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mx-2">|</Text>
         <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mr-3">
-          {user.age || 20}
+          {getAge(new Date(user?.dob)) || 20}
         </Text>
         <StarTick height={hp('3%')} width={hp('3%')} />
       </View>

@@ -5,6 +5,7 @@ import AuthButton from '../../../components/AuthButton';
 import DropdownMenu from '../../../components/Dropdown';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getCurUser } from '../../../util/getUser';
 import { useToast } from "react-native-toast-notifications";
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
@@ -12,18 +13,17 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 export default function Education({ navigation }: any) {
 
     const [selectedProfession, setSelectedProfession] = useState('');
-    const toast = useToast();
-    const [formData, setFormData] = useState({
-        profession: '',
-        userID: ''
-    });
+
+    const [formData, setFormData] = useState({});
 
     const handleSubmit = async () => {
-        const user = await AsyncStorage.getItem('userData');
-        const parsedUser = user ? JSON.parse(user) : null;
+        const user = await getCurUser();
+
+        const parsedUser = user;
+        console.log(user, "user");
         console.log(parsedUser, "parsedUser");
-        if (parsedUser) {
-            setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id });
+        if (parsedUser._id) {
+            setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id })
         }
         try {
             const response = await callApi('/profile/update', formData, 'POST');

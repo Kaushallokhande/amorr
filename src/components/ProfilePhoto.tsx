@@ -33,6 +33,7 @@ export default function ProfilePhoto({
       setUserID(user._id);
     };
     getUser();
+    console.log(ProfileImage, "USERPHOTOS")
   }, []);
 
   const [flag, setFlag] = useState(true);
@@ -113,7 +114,7 @@ export default function ProfilePhoto({
             alignItems: 'center',
           }}>
           <Image
-            source={{uri: finalData?.userPhotos[1]?.url}}
+            source={{uri: ProfileImage}}
             style={{
               width: width - 20,
               height: width - 20,

@@ -40,7 +40,7 @@ export default function LoginForm({ navigation }: any) {
       );
       if (response.statusCode === 200) {
         console.log('OTP sent successfully');
-        navigation.navigate('Otp', { email: userEmail });
+        navigation.navigate('Otp');
       } else {
         toast.show(response.message || 'Failed to send OTP', {
           type: "danger",

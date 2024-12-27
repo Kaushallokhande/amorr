@@ -11,6 +11,9 @@ import {useNavigationState} from '@react-navigation/native';
 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>([]);
+  const [user, setCurUser] = useState<any>({});
+  const [curProfile, setCurProfile] = useState<any>({});
+  const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
 
   const routeIndex = useNavigationState(state => state.index);
@@ -29,7 +32,7 @@ const MatchPage = ({navigation}: any) => {
             onPress: () => BackHandler.exitApp(),
           },
         ]);
-        return true; // Prevent default behavior
+        return true;
       }
       return false;
     };
@@ -43,17 +46,49 @@ const MatchPage = ({navigation}: any) => {
   }, [routeIndex]);
 
   useEffect(() => {
+    const getUser = async () => {
+      const userr = await getCurUser();
+      console.log('user:', userr);
+      setCurUser(userr);
+    }
+    const fetchProfile = async () => {
+      const userr = await getCurUser();
+      try {
+        const response = await callApi('/profile/fetch/id', {profileID: userr?.profileID}, 'POST');
+        if (response?.statusCode === 200) {
+          setCurProfile(response.data);
+        }
+      } catch (error) {
+        console.error('Error making API request:', error);
+      }
+    }
+    const getUserPreference = async () => {
+      const userr = await getCurUser();
+      console.log(userr._id, "USER ID");
+      try {
+        const response = await callApi(`/preference/get`, { userID: userr?._id }, 'POST');
+        if (response.statusCode === 200) {
+          // console.log(response.data, "PREF RES");
+          setCurUserPref(response.data);
+        } else {
+          console.error('Failed to fetch user preference:', response);
+        }
+      } catch (error: any) {
+        console.error('Error fetching user preference:', error)
+      }
+    }
     const fetchPartners = async () => {
       console.log('Fetching partners on match page...');
+      const userr = await getCurUser();
       try {
-        const user = await getCurUser();
-
-        if (!user) {
+        if (!userr) {
           setError('User ID not found.');
           return;
         }
-
-        const payload = {userID: user?._id};
+        console.log(curProfile?.location);
+        const payload = {
+          userID: userr?._id
+        }
         console.log(payload, 'payload');
         const data = await callApi(
           '/profile/fetch/by-preference',
@@ -61,13 +96,13 @@ const MatchPage = ({navigation}: any) => {
           'POST',
         );
 
-        console.log(data, "partnerwa");
+        // console.log(data, "partnerwa");
         if (data) {
 
-          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null);
+          const validPartners = data.data?.filter((partner: any) => typeof partner === 'object' && partner !== null && partner.gender === curProfile?.lookingFor);
           if (validPartners?.length > 0) {
             setPartners(validPartners || []);
-            console.log('Valid partners:', validPartners);
+            // console.log('Valid partners:', validPartners);
           } else {
             setError('No valid partners found.');
           }
@@ -80,6 +115,9 @@ const MatchPage = ({navigation}: any) => {
       }
     };
 
+    getUser();
+    fetchProfile(); 
+    getUserPreference();
     fetchPartners();
   }, []);
 

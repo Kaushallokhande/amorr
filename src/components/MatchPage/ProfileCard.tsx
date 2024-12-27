@@ -9,7 +9,7 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react'; 
+import React, { useEffect, useState, useRef } from 'react';
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
@@ -178,7 +178,7 @@ export default function ProfileCard({ key, partn, last }: any) {
       if (result.ok) {
         console.log('Profile disliked successfully:', result);
       }
-    } catch (error) { 
+    } catch (error) {
       console.error('Error disliking profile:', error);
     } finally {
       resetPosition();
@@ -198,17 +198,17 @@ export default function ProfileCard({ key, partn, last }: any) {
       {partner && (
         <Animated.View
           {...panResponder.panHandlers}
-          style={[position.getLayout(), styles.cardContainer]}> 
+          style={[position.getLayout(), styles.cardContainer]}>
           <View
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
             style={styles.card}
-            >
+          >
             <ImageBackground
-              className="w-full h-full" 
-              source={{uri: partner?.userPhotos[curImg]?.url}}
-              resizeMode="cover"> 
+              className="w-full h-full"
+              source={{ uri: partner?.userPhotos[curImg]?.url }}
+              resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
@@ -239,7 +239,7 @@ export default function ProfileCard({ key, partn, last }: any) {
                     onPress={navigateToOtherProfile}>
                     <Image
                       className="w-[60px] h-[60px] rounded-full"
-                      source={{uri: partner?.userPhotos[1]?.url}}
+                      source={{ uri: partner?.userPhotos[1]?.url }}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
@@ -254,13 +254,13 @@ export default function ProfileCard({ key, partn, last }: any) {
                         |
                       </Text>
                       <Text className="font-bold text-[20px] text-white">
-                        {getAge(partner?.dob)}
+                        {getAge(partner.dob)}
                       </Text>
                     </View>
                   </TouchableOpacity>
                   <View className="px-5 flex flex-col gap-2 mt-2">
                     <Text className="text-[14px] text-inputBg2">
-                      {partner?.bio}
+                      {partner?.bio?.length > 100 ? `${partner?.bio?.slice(0, 97)}...` : partner?.bio}
                     </Text>
                   </View>
                 </LinearGradient>
