@@ -5,6 +5,9 @@ import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons';
 import msgIcon from '../../../assets/msgSend.png';
 import callApi from '../../util/api';
 import { useNavigation } from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize'; 
+import SendIconComp from '../../AssetsComponents/General/SendIconComp';
 
 export default function BottomInput({
   isReply,
@@ -20,6 +23,7 @@ export default function BottomInput({
 }: any) {
   const [replyText, setReplyText] = useState('');
   const [SingleMessage, setSingleMessage] = useState('');
+  
   const navigation = useNavigation();
   const goToGamePage = () => {
     navigation.navigate('GamePage');
@@ -110,61 +114,64 @@ export default function BottomInput({
       console.error('No message selected to reply to');
     }
   };
-  console.log(selectedMessage);
 
   return (
-    <View className="absolute bottom-0  flex flex-row gap-3 p-2 pr-4  m-1 pb-5 pt-0 w-[100%]">
-      <View className="px-4 bg-white rounded-3xl shadow w-[90%]  -translate-x-4 flex flex-row items-center justify-between">
+    <View className="absolute bottom-0 left-0 right-0 flex-col">
+    {/* Display reply input if a message is selected */}
+    {selectedMessage && isReply && 
+      <View className="bg-white px-[5vw] py-[1vh]">
+        <View className="flex flex-row justify-between z-10 pb-1">
+          <Text className="text-gray-500">Replying to:</Text>
+          <TouchableOpacity onPress={() => setIsReply(!isReply)}>
+            <Icon name="close" color="black" size={hp('3%')} />
+          </TouchableOpacity>
+        </View>
+        <Text 
+          style={{ fontSize: rf(1.7), color: 'black' }}
+          className="bg-gray-300 p-[1vh] rounded-xl"
+          >{selectedMessage.text || "No message selected !"}
+        </Text>
+      </View>
+    }
+    <View 
+      style={{ height: hp('8%') }}
+      className="flex-row px-4 py-2 w-full bg-white justify-center">
+      
+      <View 
+          style={{ height: hp('6%') }}
+          className="px-2 bg-white rounded-2xl shadow w-[85%] border border-gray-300 flex flex-row items-center justify-between">
         <TouchableOpacity>
           <Icon
             name="attachment"
             color={'#000'}
-            size={30}
+            size={hp('3%')}
             className="transform rotate-90"
             style={{ transform: 'rotate(270deg)' }}
           />
         </TouchableOpacity>
 
-        {/* Display reply input if a message is selected */}
-        {selectedMessage && isReply ? (
-          <View className="">
-            <View className="flex flex-row justify-between">
-              <Text className="text-gray-500">Replying to:</Text>
-              <TouchableOpacity onPress={() => setIsReply(!isReply)}>
-                <Icon name="close" color="black" size={20} />
-              </TouchableOpacity>
-            </View>
-            <Text className="text-black">"{selectedMessage.text}"</Text>
-            <TextInput
-              value={replyText}
-              onChangeText={value => setReplyText(value)}
-              placeholder="Type your reply..."
-              placeholderTextColor="gray"
-              className="ml-3 text-[15px] w-[77%]"
-              style={{ color: 'black' }}
-            />
-          </View>
-        ) : (
+        
           <>
             <TextInput
-              value={SingleMessage}
-              onChangeText={setSingleMessage}
-              placeholder="Message"
+              value={selectedMessage && isReply ? replyText : SingleMessage}
+              onChangeText={ selectedMessage && isReply ? value => setReplyText(value) : setSingleMessage}
+              placeholder={selectedMessage && isReply ? "Type your reply..." :"Message"}
               placeholderTextColor="gray"
-              className="ml-3 text-[15px] w-[77%]"
-              style={{ color: 'black' }}
+              style={{ fontSize: rf(1.7), color: 'black' }}
+              className="ml-3 w-[77%] "
             />
             <TouchableOpacity onPress={() => goToGamePage()}>
-              <Icon2 name="gamepad" color={'#000'} size={28} />
+              <Icon2 name="gamepad" color={'#000'} size={hp('3%')} />
             </TouchableOpacity>
           </>
-        )}
+      </View>
         <TouchableOpacity
           onPress={isReply ? sendReply : sendMessage}
-          className="flex flex-row items-center justify-center translate-x-2 p-4 bg-white rounded-3xl shadow w-[15%]">
-          <Image source={msgIcon} className="w-[25px] h-[20px]" />
+          style={{ height: hp('6%'), width: hp('6%'), }}
+          className="flex flex-row items-center justify-center border border-gray-300 translate-x-2 rounded-2xl">
+          <SendIconComp height={hp('3%')} width={hp('3%')} />
         </TouchableOpacity>
-      </View>
+    </View>
     </View>
   );
 }
