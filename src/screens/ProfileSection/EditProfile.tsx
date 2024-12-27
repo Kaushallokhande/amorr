@@ -13,8 +13,10 @@ import EditableCoverImage from './EditableCoverImage';
 import {useNavigation} from '@react-navigation/native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { useToast } from "react-native-toast-notifications";
 
 export default function EditProfile() {
+  const toast = useToast();
   const navigation = useNavigation();
   const [curUser, setCurUser] = useState<any>(null);
   const [finalData, setFinalData] = useState<any>(null);
@@ -110,13 +112,31 @@ export default function EditProfile() {
       console.log(response);
       if (response.statusCode === 200) {
         console.log('User updated successfully');
-        Alert.alert('Success', 'Profile updated successfully');
+        toast.show("Profile updated successfully", {
+          type: "success",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       } else {
-        Alert.alert('Update Failed', 'Could not update profile');
+        toast.show("Could not update profile", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       }
     } catch (error) {
       console.error('Error making API request:', error);
-      Alert.alert('Error', 'An error occurred while updating your profile.');
+      toast.show("An error occurred while updating your profile", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 

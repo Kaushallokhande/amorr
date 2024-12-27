@@ -254,17 +254,19 @@ const SignupForm = ({ navigation }: any) => {
           />
 
           {/* Terms and Conditions */}
-          <View className="flex-row items-center justify-start mb-6 ">
+          <View className="flex-row items-start justify-start mb-6">
             <MyCheckBox
               checked={isCheckBoxSelected}
               setChecked={setCheckBoxSelected}
             />
-            <Text style={{ fontSize: ratioBig ? rf(1.7) : rf(2) }} className="text-sm text-gray-600 pl-5">
-              By creating an account, you are accepting{' '}
-              <Text className="font-semibold text-[#5108C4]">
+            <View className="flex justify-start items-start mt-1">
+              <Text style={{ fontSize: ratioBig ? rf(1.7) : rf(2) }} className="text-sm text-gray-600 pl-3">
+                By creating an account, you are accepting{' '}
+              </Text>
+              <Text className="pl-3 font-semibold text-[#5108C4]">
                 Terms & Conditions
               </Text>
-            </Text>
+            </View>
           </View>
         </View>
 

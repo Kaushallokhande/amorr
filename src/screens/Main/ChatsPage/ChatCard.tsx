@@ -2,6 +2,10 @@ import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React, {useEffect} from 'react';
 import callApi from '../../../util/api';
 import userIcon from '../../../../assets/userIcon.jpeg';
+import { heightPercentageToDP } from 'react-native-responsive-screen';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import ProfileIcon from '../../../../assets/ProfileIcon.png';
 
 export default function ChatCard({
   index,
@@ -75,22 +79,29 @@ export default function ChatCard({
         marginVertical: 5,
       }}
       key={index}
-      className="p-4 flex flex-row items-center justify-between">
+      className="p-4 flex flex-row items-start justify-between">
       <View className="flex flex-row items-center gap-[10px]">
         <Image
-          source={curProfile?.profilePic || userIcon}
-          className="w-[60px] h-[60px] rounded-full object-cover border border-black"
+          source={curProfile?.profilePic || ProfileIcon}
+          style={{ height: hp('5%'), width: hp('5%') }}
+          className="rounded-full object-cover border border-black"
         />
         <View>
-          <Text className={'text-defaultText text-[18px] font-[500]}'}>
+          <Text 
+            style={{ fontSize: rf(2.4) }}
+            className={'text-defaultText font-semibold'}>
             {!isGroup ? curProfile.userName : chat.name || 'no name'}
           </Text>
-          <Text className="text-defaultText">{chat.lastMessage}</Text>
+          <Text 
+            style={{ fontSize: rf(1.8) }}
+            className="text-defaultText">{chat.lastMessage}</Text>
           {/* <Text className="text-defaultText">{checkMsg(chat.msg)}</Text> */}
         </View>
       </View>
       <View>
-        <Text className={'text-defaultText font-[600]'}>
+        <Text 
+            style={{ fontSize: rf(1.8) }}
+            className={'text-defaultText font-[600] mt-1'}>
           {getRelativeTime(chat?.createdAt)}
         </Text>
       </View>

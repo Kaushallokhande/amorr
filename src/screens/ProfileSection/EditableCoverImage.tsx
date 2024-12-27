@@ -6,8 +6,10 @@ import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile 
 import {useNavigation} from '@react-navigation/native';
 import axios from 'axios';
 import ImageCropPicker from 'react-native-image-crop-picker';
+import { useToast } from "react-native-toast-notifications";
 
 export default function ({coverImage, finalData, setFinalData}: any) {
+  const toast = useToast();
   const navigation = useNavigation();
   const [profilePic, setProfilePic] = useState(finalData?.profilePic);
   const [curUser, setCurUser] = useState<any>();
@@ -45,7 +47,13 @@ export default function ({coverImage, finalData, setFinalData}: any) {
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      Alert.alert('Error', 'Failed to select or upload the image.');
+      toast.show("Failed to select or upload the image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
   const uploadImage = async (image: any) => {
@@ -77,7 +85,13 @@ export default function ({coverImage, finalData, setFinalData}: any) {
       setFinalData(prev => [...prev, {profilePic: profilePic}]);
     } catch (error) {
       console.error('Upload failed:', error);
-      Alert.alert('Error', 'Failed to upload image.');
+      toast.show("Failed to upload image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -95,7 +109,8 @@ export default function ({coverImage, finalData, setFinalData}: any) {
               ? 'rounded-none'
               : 'rounded-none'
           } h-full`}
-          source={{uri: coverImage}}
+          source={AyushProfile}
+          // source={{uri: coverImage}}
         />
       </TouchableOpacity>
       {/* SVG Wave */}
