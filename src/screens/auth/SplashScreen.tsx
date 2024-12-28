@@ -13,54 +13,6 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import InfiniteImageFlow from '../../components/InfiniteImageFlow.tsx';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-
-
-
-// const SplashScreen = ({ navigation }: any) => {
-//   const animatedValues = useRef([
-//     new Animated.Value(0),
-//     new Animated.Value(0),
-//     new Animated.Value(0),
-//     new Animated.Value(0),
-//   ]).current;
-
-//   useEffect(() => {
-//     const animations = animatedValues.map((animatedValue, index) =>
-//       Animated.loop(
-//         Animated.sequence([
-//           Animated.timing(animatedValue, {
-//             toValue: index % 2 === 0 ? -40 : 40,
-//             duration: 1500,
-//             useNativeDriver: true,
-//           }),
-//           Animated.timing(animatedValue, {
-//             toValue: 0,
-//             duration: 1500,
-//             useNativeDriver: true,
-//           }),
-//         ])
-//       )
-//     );
-
-//     Animated.stagger(300, animations).start();
-//   }, []);
-
-//   useEffect(() => {
-//     const checkUserStatus = async () => {
-//       try {
-//         // Resolve the promise returned by getCurUser
-//         const user = await getCurUser();
-
-//         if (!user || user === 'nan') {
-//           console.log('User not found or invalid, redirecting to AuthStack');
-//           navigation.replace('AuthStack');
-//           return;
-
-
-
-
-
-
 const SplashScreen = ({ navigation }: any) => {
   const { top, bottom } = useSafeAreaInsets();
   const windowHeight = Dimensions.get('window').height;
