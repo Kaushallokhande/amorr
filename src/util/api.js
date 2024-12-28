@@ -1,6 +1,6 @@
 async function callApi(route, payload, method) {
   try {
-    const response = await fetch(`http://192.168.91.48:8005/api${route}`, {
+    const response = await fetch(`http://192.168.14.48:8005/api${route}`, {
       // const response = await fetch(`https://backend.amorr.in/api${route}`, {
       method: method,
       headers: {

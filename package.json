@@ -64,6 +64,7 @@
     "react-unity-webgl": "^9.6.0",
     "recyclerlistview": "^4.2.1",
     "socket.io-client": "^4.8.1",
+    "toast": "^0.5.4",
     "uuid": "^8.3.2"
   },
   "devDependencies": {

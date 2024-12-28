@@ -70,23 +70,24 @@ const SplashScreen = ({ navigation }: any) => {
     const checkUserStatus = async () => {
       try {
         const user = await getCurUser();
+     
 
         if (!user || user === 'nan') {
           console.log('User not found or invalid, redirecting to AuthStack');
           setStartButtonVisible(true);
           return;
         } else {
-          const { _id } = user;
-
+          const {_id} = user;
+          AsyncStorage.removeItem('userData');
           Geolocation.getCurrentPosition(
-            async (position) => {
-              const { latitude, longitude } = position.coords;
-              console.log('Retrieved position:', { latitude, longitude });
+            async position => {
+              const {latitude, longitude} = position.coords;
+              console.log('Retrieved position:', {latitude, longitude});
 
               try {
                 const response = await callApi(
                   '/profile/update/location',
-                  { userID: _id, latitude, longitude },
+                  {userID: _id, latitude, longitude},
                   'POST'
                 );
 
@@ -96,7 +97,12 @@ const SplashScreen = ({ navigation }: any) => {
                   Alert.alert(
                     'Location Update',
                     'You may see different matches due to changes in your region.',
-                    [{ text: 'OK', onPress: () => navigation.replace('MainStack') }]
+                    [
+                      {
+                        text: 'OK',
+                        onPress: () => navigation.replace('MainStack'),
+                      },
+                    ],
                   );
                 } else {
                   console.log('Navigation to MainStack');
@@ -107,16 +113,16 @@ const SplashScreen = ({ navigation }: any) => {
                 navigation.replace('MainStack');
               }
             },
-            (error) => {
+            error => {
               console.error('Error getting current position:', error);
               navigation.replace('MainStack');
             },
-            { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
+            {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
           );
         }
       } catch (error) {
         console.error('Error resolving user data or making API call:', error);
-        navigation.replace('AuthStack'); // Fallback to login if any unexpected issue occurs
+        navigation.replace('AuthStack'); 
       }
     };
     checkUserStatus();

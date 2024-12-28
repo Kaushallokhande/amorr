@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, Text, ScrollView, Image, TouchableOpacity} from 'react-native';
 import AyushImage from '../../../assets/AyushProfile.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
@@ -8,14 +8,18 @@ import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
 import amorrCoin from '../../../assets/amorrCoin.png';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import callApi from '../../util/api';
-import { getCurUser } from '../../util/getUser';
+import {getCurUser} from '../../util/getUser';
 import CoinComp from '../../AssetsComponents/General/CoinComp.tsx';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function PersonalProfile() {
   const [curUser, setCurUser] = useState<any>(null);
@@ -28,18 +32,20 @@ export default function PersonalProfile() {
       console.log('Fetching profile data...');
       try {
         const user = await getCurUser();
+        console.log('user', user);
         setCurUser(user);
+        console.log(user?.profileID);
         if (user?.profileID) {
           const response = await callApi(
             '/profile/fetch/id',
-            { profileID: user.profileID },
-            'POST'
+            {profileID: user.profileID},
+            'POST',
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
             console.log(response?.data?.userPhotos);
             console.log(profile?.promptsAnswers, 'profile');
-          } else {
+          } else {b
             console.error('Failed to fetch profile:', response?.message);
           }
         }
@@ -63,26 +69,26 @@ export default function PersonalProfile() {
       {/* Cover Section */}
       <View className="relative items-center">
         <LinearGradient
-          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
+          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%')}}
           className="w-full"
           colors={['#00000099', '#00000000']}
           start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}>
-        </LinearGradient>
+          end={{x: 0, y: 1}}></LinearGradient>
         <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
-        <View 
+        <View
           style={{zIndex: 2}}
           className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row items-center">
             <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
-            <Text
-                style={{ fontSize: rf(2.2) }}
-                className="ml-2 text-white">{profile.amorrcoins|0}</Text>
+            <Text style={{fontSize: rf(2.2)}} className="ml-2 text-white">
+              {profile.amorrcoins | 0}
+            </Text>
           </View>
           <View
-            style={{ gap: wp('6%') }}
+            style={{gap: wp('6%')}}
             className="flex m-2 w-[25%] justify-center flex-row">
-            <TouchableOpacity onPress={() => navigation.navigate('EditProfile')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('EditProfile')}>
               <Icon name="edit" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
@@ -98,50 +104,47 @@ export default function PersonalProfile() {
       </View>
 
       {/* Profile Description */}
-      <View style={{ marginTop: -hp('4%') }} className="translate-y-12 p-3">
+      <View style={{marginTop: -hp('4%')}} className="translate-y-12 p-3">
         <ProfileDescription PartnerProfile={false} user={profile} />
       </View>
 
       {/* Photo Gallery */}
-      {profile?.userPhotos?.length > profile?.promptsAnswers?.length ? (
-        profile?.userPhotos?.map((photo: any, index: any) => (
-          <PhotoGallery
-            PersonalUserPhotos={profile?.userPhotos.length}
-            PartnerProfile={false}
-            key={index}
-            ph={photo.url}
-            pr={profile.promptsAnswers[index]}
-            profileId={profile.profileID}
-          />
-        ))
-      ) : (
-        profile?.promptsAnswers?.map((prompt: any, index: any) => (
-          <PhotoGallery
-            PersonalUserPhotos={profile?.userPhotos.length}
-            PartnerProfile={false}
-            key={index}
-            ph={profile?.userPhotos[index]?.url}
-            pr={prompt}
-            profileId={profile.profileID}
-          />
-        ))
-      )
-      }
-
+      {profile?.userPhotos?.length > profile?.promptsAnswers?.length
+        ? profile?.userPhotos?.map((photo: any, index: any) => (
+            <PhotoGallery
+              PersonalUserPhotos={profile?.userPhotos.length}
+              PartnerProfile={false}
+              key={index}
+              ph={photo.url}
+              pr={profile.promptsAnswers[index]}
+              profileId={profile.profileID}
+            />
+          ))
+        : profile?.promptsAnswers?.map((prompt: any, index: any) => (
+            <PhotoGallery
+              PersonalUserPhotos={profile?.userPhotos.length}
+              PartnerProfile={false}
+              key={index}
+              ph={profile?.userPhotos[index]?.url}
+              pr={prompt}
+              profileId={profile.profileID}
+            />
+          ))}
 
       {/* Share Profile Button */}
       <TouchableOpacity className="p-3 border justify-center m-5 rounded-xl border-violet-600">
         <Text
-            style={{ fontSize: rf(2.2) }}
-            className="text-violet-600 text-center">Share your Profile</Text>
+          style={{fontSize: rf(2.2)}}
+          className="text-violet-600 text-center">
+          Share your Profile
+        </Text>
       </TouchableOpacity>
 
       <View className="flex flex-row items-center">
         <Text
-          style={{ fontSize: rf(1.7) }}
-          className="text-gray-500 mx-auto mb-4"
-        >
-          Joined on {profile.joiningDate || "23rd September, 2024"}
+          style={{fontSize: rf(1.7)}}
+          className="text-gray-500 mx-auto mb-4">
+          Joined on {profile.joiningDate || '23rd September, 2024'}
         </Text>
       </View>
     </ScrollView>
