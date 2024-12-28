@@ -4,8 +4,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
-const PromptTextarea = ({ prompt, onChange }: any) => {
-    const [open, setOpen] = useState(false);
+const PromptTextarea = ({ prompt, onChange, index, open, setOpen, answered }: any) => {
     const [answer, setAnswer] = useState('');
     const maxChars = 100;
 
@@ -19,23 +18,35 @@ const PromptTextarea = ({ prompt, onChange }: any) => {
     return (
         <View className="w-full mb-3">
             <TouchableOpacity
-                className={`bg-lightBlue rounded-xl ${open ? "pt-1 px-3 pb-3" : "p-3"} mb-1`}
-                onPress={() => setOpen(!open)}
+                className={`${ answered || open==index ? "bg-lightBlue" : "bg-white border border-gray-400"} rounded-xl p-2 mb-1`}
+                onPress={() => {
+                    if(open==index)
+                        setOpen(-1);
+                    else
+                        setOpen(index);
+                }}
             >
                 <View className="p-2 text-defaultText flex flex-row w-full justify-between">
                     <Text 
                         style={{fontFamily: 'Satoshi', fontSize: rf(2.2)}}
-                        className="text-defaultText">{prompt || "Select a Prompt"}</Text>
+                        className="text-defaultText w-[90%]">{prompt || "Select a Prompt"}</Text>
                     {/* <Text className="text-defaultText"> {">"} </Text> */}
-                    <View className="px-1">
-                        <Icon name="chevron-right" color={'#3B3535'} size={hp('3.5%')} />
+                    <View className="px-1 w-[10%]">
+                        <Icon 
+                            name="chevron-right" 
+                            color={'#3B3535'} 
+                            size={hp('3%')} 
+                            style={{
+                                margin:0, 
+                                transform: open==index ? 'rotate(90deg)' :  'rotate(0deg)', 
+                            }} />
                     </View>
                 </View>
 
-                {open && (
+                {open==index && (
                     <>
                         <TextInput
-                            className="text-defaultText bg-inputBg2 rounded-xl p-3"
+                            className={`text-defaultText bg-white rounded-xl p-3`}
                             multiline
                             placeholder="Type your answer here..."
                             placeholderTextColor="gray"

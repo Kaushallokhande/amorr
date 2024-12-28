@@ -213,7 +213,7 @@ const Otp = ({ navigation, route }: any) => {
 
   return (
     <View className="flex-1 items-center justify-center bg-white">
-      <View className="w-full px-6 h-full py-[60px] flex flex-col justify-between">
+      <View className="w-full h-full pt-[60px] flex flex-col justify-between">
         <BackButton navigation={navigation} />
         <View className="mx-auto">
           <OTPVerifyImageComp />
@@ -265,7 +265,7 @@ const Otp = ({ navigation, route }: any) => {
             </TouchableOpacity>
           </View>
         </View>
-        <View className="">
+        <View className="w-[95%] mx-auto pb-[2.5vw]">
           <AuthButton
             btnLabel={loading ? 'Verifying...' : 'Verify'}
             onPress={!email ? verifyOtpForLogin : verifyOtp}

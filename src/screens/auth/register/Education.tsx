@@ -54,7 +54,7 @@ export default function Education({ navigation }: any) {
 
 
     return (
-        <View className="flex-1 h-full justify-between">
+        <View className="flex-1 h-full justify-between bg-white">
             
             <View 
                 style={{padding: hp('4%')}}
@@ -76,10 +76,8 @@ export default function Education({ navigation }: any) {
                     <DropdownMenu setSelectedProfession={setSelectedProfession} onSelect={onSelect} items={['School', 'Graduate', 'Post Graduate', 'Employed', 'Self-Employed', 'Other']} />
                 </View>
             </View>
-            <View className="m-8 flex flex-col justify-between">
-                <View className="w-full absolute bottom-0 p-[10px]">
+            <View className="w-[95%] mx-auto pb-[2.5vw]">
                     <AuthButton btnLabel="Continue" navTo="" navigation={navigation} onPress={handleSubmit} />
-                </View>
             </View>
         </View>
     )

@@ -3,7 +3,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Alert,
   Image,
   Dimensions,
 } from 'react-native';
@@ -18,6 +17,7 @@ import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile 
 import SlidingTabsExample from './SlidingTabsExample';
 import LinearGradient from 'react-native-linear-gradient';
 import AddImageComp from '../../AssetsComponents/General/AddImageComp';
+import { useToast } from "react-native-toast-notifications";
 
 export default function PhotoPicker({
   navigation,
@@ -27,6 +27,7 @@ export default function PhotoPicker({
   UploadedImages,
   setUploadedImages,
 }) {
+  const toast = useToast();
   const {userPhotos} = finalData;
   console.log(userPhotos);
   const [curUser, setCurUser] = useState<any[]>();
@@ -54,7 +55,13 @@ export default function PhotoPicker({
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      Alert.alert('Error', 'Failed to select or upload the image');
+      toast.show("Failed to select or upload the image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
   const uploadImage = async (image: any) => {
@@ -96,11 +103,23 @@ export default function PhotoPicker({
         }));
       } else {
         console.error('Invalid file URL from response:', response);
-        Alert.alert('Error', 'Image upload failed. Please try again.');
+        toast.show("Image upload failed. Please try again", {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       }
     } catch (error) {
       console.error('Upload failed:', error);
-      Alert.alert('Error', 'Failed to upload image');
+      toast.show("Failed to upload image", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
     }
   };
 
@@ -133,7 +152,7 @@ export default function PhotoPicker({
           return (
             <View className="w-[90vw]">
             <View className="flex flex-row flex-wrap justify-center">
-              {Array.from({length: 4}).map((_, index) => {
+              {Array.from({length: indOverhead==0 ? 4 : 2}).map((_, index) => {
                 index+=indOverhead;
                 const image = selectedImages[index];
                 return (
@@ -146,7 +165,8 @@ export default function PhotoPicker({
                           </Text>
                         )} */}
                         <Image
-                          source={{uri: image.url}} // Updated to use `uri`
+                          // source={{uri: image.url}} // Updated to use `uri`
+                          source={AyushProfile} // Updated to use `uri`
                           style={{width: '100%', height: '100%', borderRadius: 15}}
                           resizeMode="cover"
                         />

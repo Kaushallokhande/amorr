@@ -3,7 +3,7 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {ScrollView} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { RootStackParamList } from './types';
+import {RootStackParamList} from './types';
 
 // Import your components
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -33,12 +33,16 @@ import PersonalProfile from '../screens/ProfileSection/PersonalProfile';
 import EditProfile from '../screens/ProfileSection/EditProfile';
 import PhotoGallery from '../components/ProfileSection/PhotoGallery';
 import OtherProfile from '../screens/ProfileSection/OtherProfile';
-import TodayTask        from '../screens/Tasks/TodayTask';
-import TaskOverview    from '../screens/Tasks/TaskOverview';
+import TodayTask from '../screens/Tasks/TodayTask';
+import TaskOverview from '../screens/Tasks/TaskOverview';
 import GamePage from '../screens/Tasks/GamePage';
 import EmailInputForgotPassPage from '../screens/auth/register/EmailInputForgotPassPage.tsx';
 import SendOTP from '../screens/auth/Login/SendOtp';
 import GroupCreationPage from '../screens/Main/GroupCreationPage';
+import TaskRequestCard from '../components/Tasks/TaskRequestCard';
+import TaskOnboarding from '../screens/Tasks/TaskOnboarding';
+import TasksQuesAns from '../screens/Tasks/TasksQuesAns';
+import BasketBallGame from '../components/Games/BasketBallGame';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
@@ -61,7 +65,7 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
     <AuthStack.Screen name="EmailInputForgotPassPage" component={EmailInputForgotPassPage} />
     <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
-    <AuthStack.Screen name="SendOtp" component={SendOTP}/>
+    <AuthStack.Screen name="SendOtp" component={SendOTP} />
   </AuthStack.Navigator>
 );
 
@@ -75,17 +79,25 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="Settings" component={Settings} />
     <MainStack.Screen name="Cookies" component={Cookies} />
     <MainStack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
-    <MainStack.Screen
+    <MainStack.Screen 
       name="TermsAndConditions"
       component={TermsAndConditions}
     />
     <MainStack.Screen name="PersonalProfile" component={PersonalProfile} />
     <MainStack.Screen name="EditProfile" component={EditProfile} />
     <MainStack.Screen name="PhotoGallery" component={PhotoGallery} />
-    <MainStack.Screen name="OtherProfile" component={OtherProfile} initialParams={{profileId: ''}} />
+    <MainStack.Screen
+      name="OtherProfile"
+      component={OtherProfile}
+      initialParams={{profileId: ''}}
+    />
     <MainStack.Screen name="TaskOverview" component={TaskOverview} />
     <MainStack.Screen name="TodayTask" component={TodayTask} />
     <MainStack.Screen name="GamePage" component={GamePage} />
     <MainStack.Screen name="GroupCreationPage" component={GroupCreationPage} />
+    <MainStack.Screen name="TaskRequestCard" component={TaskRequestCard} />
+    <MainStack.Screen name="TaskOnboarding" component={TaskOnboarding} />
+    <MainStack.Screen name="TasksQuesAns" component={TasksQuesAns} />
+    <MainStack.Screen name="BasketBallGame" component={BasketBallGame} />
   </MainStack.Navigator>
 );
