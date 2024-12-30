@@ -7,6 +7,7 @@ import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
 import axios from 'axios';
 import {getCurUser} from '../util/getUser';
 import { useToast } from "react-native-toast-notifications";
+import GradientBackground from './GradientBackground';
 
 export default function ProfilePhoto({
   width,
@@ -135,20 +136,24 @@ export default function ProfilePhoto({
         activeOpacity={flag ? 0.7 : 1} // Active opacity if clickable
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
-        <Image
-          // source={ProfileImage}
-          source={AyushProfile}
-          style={{
-            width: width - 20,
-            height: width - 20,
-            borderRadius: (width - 20) / 2,
-            borderWidth: 4,
-            borderColor: 'white',
-            position: 'relative',
-            top: 10,
-            left: 10,
-          }}
-        />
+        <GradientBackground 
+          style={{ width: width - 10, height: width - 10, }}
+          className="bg-gradient-purple rounded-full justify-center items-center">
+          <Image
+            // source={ProfileImage}
+            source={AyushProfile}
+            style={{
+              width: width - 20,
+              height: width - 20,
+              borderRadius: (width - 20) / 2,
+              // borderWidth: 4,
+              // borderColor: 'white',
+              position: 'relative',
+              top: 0,
+              left: 0,
+            }}
+          />
+        </GradientBackground>
       </TouchableOpacity>
     </View>
   );

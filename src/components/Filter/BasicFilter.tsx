@@ -6,7 +6,7 @@ import PremiumIcon from '../../../assets/PremiumIcon.png';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import PrefferedLanguage from './PrefferedLanguage';
 import Switch from '../Switch';
-import InterestedIn from './InterestedIn';
+import InterestedIn from './InterestedIn'; 
 import StarTick from '../../AssetsComponents/General/StarTick.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
@@ -15,7 +15,7 @@ export default function BasicFilter({ finalFilterdata, setFinalFilterData }: any
   const [isEnabled, setIsEnabled] = useState(finalFilterdata.verified);
   return (
     <View
-      className=" flex-1 px-3"
+      className="flex-1 px-3"
       contentContainerStyle={{flexGrow: 1}} // Ensures ScrollView takes available space
     >
       {/* Show Verified Profiles Only */}

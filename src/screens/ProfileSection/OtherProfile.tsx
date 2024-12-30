@@ -16,6 +16,10 @@ import { BlurView } from '@react-native-community/blur';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 import { useNavigation } from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import LinearGradient from 'react-native-linear-gradient';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function OtherProfile({ route }: any) {
   const { profileId } = route.params;
@@ -128,12 +132,47 @@ export default function OtherProfile({ route }: any) {
 
   return (
     <ScrollView className="bg-white">
-      <View className="relative">
+      {/* <View className="relative">
         <CoverImage coverImage={curProfile && curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[0]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
-        <ProfilePhoto width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
+        <ProfilePhoto  width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
+      </View> */}
+
+
+      <View className="relative items-center">
+        <LinearGradient
+          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
+          className="w-full" 
+          colors={['#00000099', '#00000000']}
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}>
+        </LinearGradient>
+        <CoverImage coverImage={AyushImage} />
+        
+        <View 
+          style={{zIndex: 2}}
+          className="absolute w-[100%] flex flex-row justify-between items-center p-3">
+          <View className="flex flex-row items-center">
+            <TouchableOpacity onPress={()=>{ navigation.goBack() }}>
+              <Icon name="chevron-left" size={hp('4%')} color="#FFF" />
+            </TouchableOpacity> 
+          </View>
+          <View
+            style={{ gap: wp('6%') }}
+            className="flex m-2 w-[25%] justify-end flex-row">
+            <TouchableOpacity>
+              <Icon name="more-vert" size={hp('3.5%')} color="#FFF" />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <CircularProgressBar
+          width={wp('50%')}
+          progress={40}
+          ProfileImage={ProfileIcon}
+        />
       </View>
 
-      <View className="translate-y-12 m-2">
+      <View className="m-2">
         <ProfileDescription user={curProfile} curUserProfile={curUserProfile} PartnerProfile={true} />
       </View>
 
@@ -163,9 +202,14 @@ export default function OtherProfile({ route }: any) {
       )
       }
 
-      <Text className="text-[#999] text-center mb-4">
-        Joined Amorr on 30th May 2024
-      </Text>
+      <View className="flex flex-row items-center">
+        <Text
+          style={{ fontSize: rf(1.7) }}
+          className="text-gray-500 mx-auto mb-4"
+        >
+          Joined on {"23rd September, 2024"}
+        </Text>
+      </View>
       <View className="flex-row border items-center justify-around m-8">
         <View>
           <TouchableOpacity

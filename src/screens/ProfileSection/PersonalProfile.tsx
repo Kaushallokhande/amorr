@@ -93,7 +93,7 @@ export default function PersonalProfile() {
       <View className="relative items-center">
         <LinearGradient
           style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
-          className="w-full"
+          className="w-full" 
           colors={['#00000099', '#00000000']}
           start={{x: 0, y: 0}}
           end={{x: 0, y: 1}}>
@@ -159,7 +159,7 @@ export default function PersonalProfile() {
         <TouchableOpacity 
           onPress={handleImagePicker}
           style={{
-            marginTop: hp('7%'), 
+            marginTop: hp('5%'), 
             marginHorizontal: 'auto',
           }}>
           <AddImageBigComp height={wp('90%')} width={wp('90%')} />

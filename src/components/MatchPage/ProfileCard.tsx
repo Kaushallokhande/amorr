@@ -207,7 +207,8 @@ export default function ProfileCard({ key, partn, last }: any) {
           >
             <ImageBackground
               className="w-full h-full"
-              source={{ uri: partner?.userPhotos[curImg]?.url }}
+              source={defaultProfile}
+              // source={{ uri: partner?.userPhotos[curImg]?.url }}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">

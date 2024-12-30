@@ -1,9 +1,11 @@
-import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView, BackHandler, Alert} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {View, Text, ScrollView, BackHandler, Alert, Dimensions, TouchableOpacity} from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
@@ -15,6 +17,25 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
+  const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
+
+
+  const scrollViewRef = useRef(null);
+  const { height: screenHeight } = Dimensions.get('window');
+  const itemHeight = screenHeight * 0.7; // Assuming each profile occupies 70% of the screen height
+  const paddingVertical = (screenHeight - itemHeight) / 2; // Padding to center the item
+
+  const scrollToIndex = (index) => {
+    if (scrollViewRef.current) {
+      const yOffset = index * itemHeight; // Calculate offset for the item
+      scrollViewRef.current.scrollTo({
+        y: yOffset,
+        animated: true,
+      });
+    }
+  };
+
+  
 
   const routeIndex = useNavigationState(state => state.index);
 
@@ -125,14 +146,23 @@ const MatchPage = ({navigation}: any) => {
     <View className="flex-1">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
-      <ScrollView className="pb-[3rem]">
+      <ScrollView 
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        snapToInterval={height*0.94}
+        decelerationRate="fast"
+        className="mt-2">
         {error ? (
           <Text>{error}</Text>
         ) : partners.length === 0 ? (
           <Text>No matching profiles found.</Text>
         ) : (
           partners.map((partner: any, index: any) => (
-            <ProfileCard key={index} partn={partner?.match} last={index === partners.length - 1} />
+            <View 
+              style={{ paddingBottom: hp('15%') }}>
+              <ProfileCard key={index} partn={partner?.match} last={index === partners.length - 1} />
+            </View>
+            
           ))
         )}
       </ScrollView>

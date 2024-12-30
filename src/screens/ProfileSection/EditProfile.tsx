@@ -14,6 +14,7 @@ import {useNavigation} from '@react-navigation/native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import { useToast } from "react-native-toast-notifications";
+import BottomModal from '../../components/BottomModal';
 
 export default function EditProfile() {
   const toast = useToast();
@@ -189,7 +190,7 @@ export default function EditProfile() {
           handleChildData={handleChildData}
         />
         {status && (
-          <BottomToUpSlider
+          <BottomModal
             finalData={finalData}
             setFinalData={setFinalData}
             sliderContent={temp}

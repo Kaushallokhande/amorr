@@ -3,9 +3,19 @@ import { View, Text, Modal, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import BottomToUpSlider from '../ProfileSection/BottomToUpSlider';
+import BottomModal from '../BottomModal';
 const InterestedIn = ({finalFilterdata, setFinalFilterData}:any) => {
   const {preferredGender} = finalFilterdata||{};
+  const gender = preferredGender=="f" ? "Female" 
+                    : preferredGender=="m" ? "Male" : "Not Selected";
   const [modalVisible, setModalVisible] = useState(false);
+
+  const [finalGenderData, setFinalGenderData] = useState<any>(gender);
+  const [temp, setTemp] = useState({
+    field: '',
+    options: ["Female", "Male", "Non Binary"],
+  });
 
   const handleSelection = (gender: any) => {
     setFinalFilterData((prevState: any) => ({
@@ -29,46 +39,22 @@ const InterestedIn = ({finalFilterdata, setFinalFilterData}:any) => {
         <View className="flex flex-row justify-between items-center">
           <Text
             style={{ fontSize: rf(1.8) }}
-            className="text-defaultText font-bold text-gray-500">{preferredGender}</Text>
+            className="text-defaultText font-bold text-gray-500">
+              {finalGenderData}
+            </Text>
           <Icon name="chevron-right" color="black" size={25} />
         </View>
       </TouchableOpacity>
 
       {/* Modal for Gender Selection */}
-      <Modal
-        visible={modalVisible}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setModalVisible(false)}>
-        <View
-          className="flex-1 justify-center items-center bg-[#00000070] bg-opacity-50">
-          <View className="w-[80%] bg-white p-6 rounded-3xl">
-            <Text className="text-lg text-center mb-4">Select Gender</Text>
-
-            {/* Options */}
-            <TouchableOpacity
-              className="p-4 border-b border-gray-200"
-              onPress={() => handleSelection('f')}>
-              <Text className="text-center text-defaultText">Female</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="p-4 border-b border-gray-200"
-              onPress={() => handleSelection('m')}>
-              <Text className="text-center text-defaultText">Male</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="p-4 border-b border-gray-200"
-              onPress={() => handleSelection('o')}>
-              <Text className="text-center text-defaultText">Non-Binary</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="p-4"
-              onPress={() => setModalVisible(false)}>
-              <Text className="text-center text-red-500">Cancel</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+      { modalVisible && 
+        <BottomModal
+          finalData={finalGenderData}
+          setFinalData={setFinalGenderData}
+          sliderContent={temp.options}
+          setStatus={() => setModalVisible(false)}
+          choice='single'
+        />}
     </View>
   );
 };
