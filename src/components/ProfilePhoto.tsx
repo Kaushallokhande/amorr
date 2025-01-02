@@ -101,6 +101,7 @@ export default function ProfilePhoto({
         position: 'absolute',
         width: width,
         height: width,
+        zIndex: 5,
       }}
       className="bottom-[-70] left-[25%] transform -translate-x-[50%]">
       {/* {editable && (
