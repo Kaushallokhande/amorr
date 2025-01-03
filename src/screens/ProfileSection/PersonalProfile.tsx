@@ -19,9 +19,13 @@ import {
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AddImageComp from '../../AssetsComponents/General/AddImageComp.tsx';
+import AddImageBigComp from '../../AssetsComponents/General/AddImageBigComp.tsx';
+import ImageCropPicker from 'react-native-image-crop-picker';
+import { useToast } from "react-native-toast-notifications";
 
 export default function PersonalProfile() {
+  const toast = useToast();
   const [curUser, setCurUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
   const navigation = useNavigation();
@@ -56,6 +60,28 @@ export default function PersonalProfile() {
 
     fetchProfileData();
   }, []);
+
+  const handleImagePicker = async (index: number) => {
+    try {
+      const croppedImage = await ImageCropPicker.openPicker({
+        mediaType: 'photo',
+        cropping: true,
+        cropperCircleOverlay: index === 1 ? true : false,
+        freeStyleCropEnabled: true,
+        width: 400,
+        height: 400,
+      });
+    } catch (error) {
+      console.log(error);
+      toast.show("Failed to select or upload the image.", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
+    }
+  };
 
   if (!curUser || !profile) {
     return (
@@ -97,7 +123,7 @@ export default function PersonalProfile() {
           </View>
         </View>
         <CircularProgressBar
-          width={wp('60%')}
+          width={wp('50%')}
           progress={profile.profileCompletion || 40}
           ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
         />
@@ -109,30 +135,47 @@ export default function PersonalProfile() {
       </View>
 
       {/* Photo Gallery */}
-      {profile?.userPhotos?.length > profile?.promptsAnswers?.length
-        ? profile?.userPhotos?.map((photo: any, index: any) => (
-            <PhotoGallery
-              PersonalUserPhotos={profile?.userPhotos.length}
-              PartnerProfile={false}
-              key={index}
-              ph={photo.url}
-              pr={profile.promptsAnswers[index]}
-              profileId={profile.profileID}
-            />
-          ))
-        : profile?.promptsAnswers?.map((prompt: any, index: any) => (
-            <PhotoGallery
-              PersonalUserPhotos={profile?.userPhotos.length}
-              PartnerProfile={false}
-              key={index}
-              ph={profile?.userPhotos[index]?.url}
-              pr={prompt}
-              profileId={profile.profileID}
-            />
-          ))}
+      {profile?.userPhotos?.length > profile?.promptsAnswers?.length ? (
+        profile?.userPhotos?.map((photo: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={photo.url}
+            pr={profile.promptsAnswers[index]}
+            profileId={profile.profileID}
+          />
+        ))
+      ) : (
+        profile?.promptsAnswers?.map((prompt: any, index: any) => (
+          <PhotoGallery
+            PersonalUserPhotos={profile?.userPhotos.length}
+            PartnerProfile={false}
+            key={index}
+            ph={profile?.userPhotos[index]?.url}
+            pr={prompt}
+            profileId={profile.profileID}
+          />
+        ))
+      )}
+      { profile?.userPhotos?.length < 4 &&  
+        <TouchableOpacity 
+          onPress={handleImagePicker}
+          style={{
+            marginTop: hp('7%'), 
+            marginHorizontal: 'auto',
+          }}>
+          <AddImageBigComp height={wp('90%')} width={wp('90%')} />
+        </TouchableOpacity>
+      }
 
       {/* Share Profile Button */}
-      <TouchableOpacity className="p-3 border justify-center m-5 rounded-xl border-violet-600">
+      <TouchableOpacity 
+        style={{
+          marginTop: hp('7%'), 
+          marginHorizontal: wp('5%'),
+          marginBottom: wp('5%')}}
+        className="p-3 border justify-center rounded-xl border-violet-600">
         <Text
           style={{fontSize: rf(2.2)}}
           className="text-violet-600 text-center">

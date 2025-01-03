@@ -63,7 +63,10 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="YourBestShots" component={YourBestShots} />
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
-    <AuthStack.Screen name="EmailInputForgotPassPage" component={EmailInputForgotPassPage} />
+    <AuthStack.Screen
+      name="EmailInputForgotPassPage"
+      component={EmailInputForgotPassPage}
+    />
     <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
     <AuthStack.Screen name="SendOtp" component={SendOTP} />
   </AuthStack.Navigator>
@@ -93,7 +96,11 @@ export const MainStackScreen = () => (
     />
     <MainStack.Screen name="TaskOverview" component={TaskOverview} />
     <MainStack.Screen name="TodayTask" component={TodayTask} />
-    <MainStack.Screen name="GamePage" component={GamePage} />
+    <MainStack.Screen
+      name="GamePage"
+      // initialParams={{messages, setMessages}}
+      component={GamePage}
+    />
     <MainStack.Screen name="GroupCreationPage" component={GroupCreationPage} />
     <MainStack.Screen name="TaskRequestCard" component={TaskRequestCard} />
     <MainStack.Screen name="TaskOnboarding" component={TaskOnboarding} />

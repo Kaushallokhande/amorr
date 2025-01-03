@@ -1,8 +1,21 @@
-import {View, Text, Image, TouchableOpacity, TextInput, Alert} from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  TextInput,
+  Alert,
+} from 'react-native';
 import React, {useCallback, useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
 import amorrCoin from '../../../../assets/amorrCoin.png';
+import ProfileIcon from '../../../../assets/ProfileIcon.png';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 
 import {ScrollView} from 'react-native';
 import Navbar from '../../../components/Navbar';
@@ -26,6 +39,7 @@ export default function ChatsPage({navigation}: any) {
   const [filteredMatches, setFilteredMatches] = useState<any>([]);
   const [selectedChat, setSelectedChat] = useState<any>([]);
   const [GroupName, setGroupName] = useState('');
+  const [PartnerChatProfile, setPartnerChatProfile] = useState('');
 
   useEffect(() => {
     setMatches([]);
@@ -168,9 +182,9 @@ export default function ChatsPage({navigation}: any) {
   const handleGroupCreation = () => {
     if (selectedChat.length > 0) {
       navigation.setOptions({
-        onGroupCreated: (newGroup) => {
-          setAllChats((prevChats) => [newGroup, ...prevChats]);
-        }
+        onGroupCreated: newGroup => {
+          setAllChats(prevChats => [newGroup, ...prevChats]);
+        },
       });
 
       navigation.navigate('GroupCreationPage', {
@@ -231,17 +245,24 @@ export default function ChatsPage({navigation}: any) {
   console.log('selected', selectedChat);
 
   return (
-    <View className="flex-1 pb-[100px]">
+    <View className="flex-1 pb-[100px] bg-white">
       <Navbar navigation={navigation} />
       {selectedChat.length == 0 && (
         <View className="flex flex-row items-center justify-between p-8 pb-4">
-          <Text className="text-defaultText text-[22px] font-[500]">
+          <Text
+            style={{fontSize: rf(2.8)}}
+            className="text-defaultText font-[500]">
             {curUser?.username}
           </Text>
           <View className="flex flex-row items-center gap-[10px]">
-            <Icon name="information" color={'#3B3535'} size={30} />
-            <Image source={amorrCoin} className="w-[30px] h-[30px]" />
-            <Text className="text-defaultText text-[22px]">{curCoins}</Text>
+            <Icon name="information" color={'#3B3535'} size={hp('3%')} />
+            <Image
+              source={amorrCoin}
+              style={{height: hp('3.5%'), width: hp('3.5%')}}
+            />
+            <Text style={{fontSize: rf(2.5)}} className="text-defaultText">
+              {curCoins}
+            </Text>
           </View>
         </View>
       )}
@@ -249,13 +270,13 @@ export default function ChatsPage({navigation}: any) {
       {selectedChat.length > 0 && (
         <View className="flex flex-row items-center justify-end p-8 pb-4">
           <TouchableOpacity onPress={handleGroupCreation}>
-            <Icon name="group" size={30} color="#000" />
+            <Icon name="group" size={hp('3%')} color="#000" />
           </TouchableOpacity>
         </View>
       )}
 
-      <View className="p-4 pt-0 border-b border-gray-400">
-        <View className="border border-gray-400 mx-auto w-[95%] flex flex-row items-center rounded-full p-0 px-3">
+      <View className="pt-0 border-b border-gray-400">
+        <View className="border border-gray-400 mx-auto w-[90%] flex flex-row items-center rounded-full p-0 px-3">
           <Icon2 name="search" color={'#3B3535'} size={20} />
           <TextInput
             placeholder="Search"
@@ -263,7 +284,30 @@ export default function ChatsPage({navigation}: any) {
             className="text-black p-1 ml-3 justify-center w-full"
           />
         </View>
-        <View className="border-2 border-blueText w-[75%] h-[45px] rounded-2xl mx-auto my-4 flex flex-row items-center">
+
+        {/* Stories */}
+        <ScrollView
+          horizontal
+          className="flex flex-row flex-wrap pl-[4vw] pt-[3vh] pb-[1vh] overflow-x-scroll">
+          <TouchableOpacity
+            style={{height: hp('8%'), width: hp('8%')}}
+            className="bg-white rounded-full mr-[4vw] border-[2px] border-[#606470] justify-center items-center">
+            <Icon name="plus" size={30} color="#606470" />
+          </TouchableOpacity>
+          {stories.map(story => (
+            <TouchableOpacity
+              style={{height: hp('8%'), width: hp('8%')}}
+              className="bg-gray-200 rounded-full overflow-hidden mr-[4vw]
+                          border-[2px] border-[#752CC8]">
+              <Image
+                source={story.image | ProfileIcon}
+                className="h-full w-full object-cover"
+              />
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
+        <View className="border-2 border-blueText w-[80%] h-[5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${
               chatsTab ? 'flex-row' : 'flex-row-reverse'
@@ -274,6 +318,7 @@ export default function ChatsPage({navigation}: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(true)}>
             <Text
+              style={{fontSize: rf(2.2)}}
               className={`${
                 !chatsTab ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>
@@ -284,6 +329,7 @@ export default function ChatsPage({navigation}: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(false)}>
             <Text
+              style={{fontSize: rf(2.2)}}
               className={`${
                 chatsTab ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>

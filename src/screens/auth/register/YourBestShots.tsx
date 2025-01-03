@@ -401,11 +401,11 @@ export default function YourBestShots({navigation}: any) {
   };
 
   return (
-    <ScrollView 
-      style={{paddingTop: hp('3%'), paddingBottom: hp('2%')}}
-      className="h-full flex-1">
+    <View 
+      style={{paddingTop: hp('3%'), paddingBottom: wp('2.5%')}}
+      className="h-full flex-1 bg-white">
       <View 
-        style={{height: hp('15%')}}
+        style={{height: hp('12%')}}
         className="flex-row">
         <View className="w-[10%] pl-[2vw]">
           <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
@@ -426,14 +426,14 @@ export default function YourBestShots({navigation}: any) {
         <View className="w-[10%]"></View>
       </View>
 
-      <View 
-        style={{height: hp('70%')}}
-        className="w-[90%] mx-auto p-4">
+      <ScrollView 
+        style={{height: hp('80%'), gap: 2,}}
+        className="w-[100%] mx-auto p-2">
         <View className="flex flex-row flex-wrap justify-center">
           {Array.from({length: 6}).map((_, index) => {
             const image = selectedImages[index];
             return (
-              <View key={index} className="w-[45%] h-[150px] m-1 relative">
+              <View key={index} className="w-[46%] m-1 relative">
                 {image ? (
                   <View className="relative">
                     {imgLabel(index) && (
@@ -456,24 +456,23 @@ export default function YourBestShots({navigation}: any) {
                 : <TouchableOpacity
                     onPress={() => handleImagePicker(index)} >
                     {imgLabel(index) && (
-                      <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">
+                      <Text className="absolute text-black px-2 top-4 left-3 rounded bg-[#00000020] z-20">
                         {imgLabel(index)}
                       </Text>
                     )}
-                    <AddImageComp  />
+                    <AddImageComp height={wp('43%')} width={wp('43%')} />
                   </TouchableOpacity>
                 }
               </View>
             );
           })}
         </View>
-      </View>
+      </ScrollView>
 
       <View 
-        style={{height: hp('15%')}}
-        className="w-[90%] mx-auto p-4">
+        className="w-[90%] mx-auto">
         <AuthButton btnLabel="Next" navTo="" onPress={handleSubmit} />
       </View>
-    </ScrollView>
+    </View>
   );
 }

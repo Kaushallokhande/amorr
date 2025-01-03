@@ -41,7 +41,8 @@ export default function PhotoGallery({
         {ph && (
           <Image
             className="w-[100%] h-[100vw] mb-5 rounded-lg"
-            source={{uri: ph}}
+            // source={{uri: ph}}
+            source={AyushProfile}
             style={{}}
             resizeMode="cover" // Cover the area
           />

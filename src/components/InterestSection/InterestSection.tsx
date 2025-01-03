@@ -9,7 +9,7 @@ export default function InterestSection({ interestCategory, interests, onSelect,
     return (
         <View 
             style={{paddingVertical: hp('2%')}}
-            className="border-b w-[90%] mx-auto">
+            className="border-b border-gray-300 w-[90%] mx-auto">
             {/* Category Header */}
             <Text 
                 style={{fontFamily: 'Satoshi', fontSize: rf(2.4)}}

@@ -98,7 +98,8 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
               ? 'rounded-none'
               : 'rounded-none'
           } h-full`}
-          source={{uri: coverImage}}
+          // source={{uri: coverImage}}
+          source={AyushProfile}
         />
       </TouchableOpacity>
       {/* SVG Wave */}

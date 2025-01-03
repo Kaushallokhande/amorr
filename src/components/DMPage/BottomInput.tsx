@@ -1,10 +1,16 @@
-import { View, Text, Image, TextInput, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
+import {View, Text, TextInput, TouchableOpacity} from 'react-native';
+import React, {useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons';
-import msgIcon from '../../../assets/msgSend.png';
+import {useNavigation} from '@react-navigation/native';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
+import SendIconComp from '../../AssetsComponents/General/SendIconComp';
 import callApi from '../../util/api';
-import { useNavigation } from '@react-navigation/native';
+import {useSocket} from '../../context/socketContext';
 
 export default function BottomInput({
   curProfile,
@@ -16,79 +22,65 @@ export default function BottomInput({
   messages,
   setMessages,
   socket,
-  selectedMessage, // Add selectedMessage prop
-  setSelectedMessage, // Add setSelectedMessage prop to clear selection after reply
+  selectedMessage,
+  setSelectedMessage,
 }: any) {
   const [replyText, setReplyText] = useState('');
-  const [SingleMessage, setSingleMessage] = useState('');
+  const [messageText, setMessageText] = useState('');
   const navigation = useNavigation();
+  const [PermanentChatId, setPermanentChatId] = useState(chatId);
+  const {sendMessage: socketSendMessage} = useSocket();
+
   const goToGamePage = () => {
-    navigation.navigate('GamePage', {chatId: chatId, curProfile: curProfile});
+    navigation.navigate('GamePage', {
+      PermanentChatId,
+      curProfile,
+      messages,
+      userID,
+    });
   };
 
   const sendMessage = async () => {
+    if (!messageText.trim()) return;
+
     const newMessage = {
       id: userID,
-      sender: userName,
       chatId,
-      text: SingleMessage,
-      date: new Date().toISOString(),
+      text: messageText,
+      sender: curProfile.userName,
+      timestamp: new Date().toISOString(),
     };
 
-    // Optimistically update the messages list (UI update)
-    setMessages(prevMessages => [newMessage, ...prevMessages]);
-
     try {
-      // Emit message through socket
-      socket.emit('sendMessage', newMessage);
+      socketSendMessage(newMessage);
+      setMessages((prevMessages: any) => [newMessage, ...prevMessages]);
 
-      // Make API call to persist the message
       const response = await callApi(
         `/message/${chatId}`,
-        { userId: userID, content: SingleMessage },
+        {userId: userID, content: messageText},
         'POST',
       );
 
-      if (response?.statusCode === 201) {
-        console.log('Message successfully sent');
-      } else {
-        console.error(
-          'Error in sending message:',
-          response?.message || 'Unknown error',
-        );
+      if (response?.statusCode !== 201) {
+        console.error('Error sending message:', response?.message);
       }
 
-      // Clear the input after sending
-      setSingleMessage('');
+      setMessageText('');
     } catch (error) {
-      console.error('Error making API call:', error);
+      console.error('Error sending message:', error);
     }
   };
 
   const sendReply = async () => {
-    // console.log(userID);
-    // console.log(replyText);
-
-    //   const newMessage = {
-    //     id: userID,
-    //     sender: userName,
-    //     chatId,
-    //     date: new Date().toISOString(),
-    //   };
-    //  // setMessages(prevMessages => [...prevMessages, newMessage]);
     setIsReply(!isReply);
 
     if (selectedMessage) {
       try {
         const response = await callApi(
           `/message/${chatId}/${selectedMessage.id}`,
-          {
-            userId: userID,
-            content: replyText,
-          },
+          {userId: userID, content: replyText},
           'POST',
         );
-        () => setSelectedMessage(null);
 
         if (response?.statusCode === 201) {
           setMessages(prevMessages => [
@@ -98,7 +90,7 @@ export default function BottomInput({
               timestamp: new Date().toISOString(),
             },
           ]);
-          console.log("response", messages);
+          setSelectedMessage(null); // Clear selected message after reply
           console.log('Reply sent successfully');
         } else {
           console.error('Error sending reply:', response.message);
@@ -110,63 +102,63 @@ export default function BottomInput({
       console.error('No message selected to reply to');
     }
   };
-  console.log(selectedMessage);
 
   return (
-    <View className="absolute bottom-0  flex flex-row gap-3 p-2 pr-4  m-1 pb-5 pt-0 w-[100%]">
-      <View className="px-4 bg-white rounded-3xl shadow w-[90%]  -translate-x-4 flex flex-row items-center justify-between">
-        <TouchableOpacity>
-          <Icon
-            name="attachment"
-            color={'#000'}
-            size={30}
-            className="transform rotate-90"
-            style={{ transform: 'rotate(270deg)' }}
-          />
-        </TouchableOpacity>
-
-        {/* Display reply input if a message is selected */}
-        {selectedMessage && isReply ? (
-          <View className="">
-            <View className="flex flex-row justify-between">
-              <Text className="text-gray-500">Replying to:</Text>
-              <TouchableOpacity onPress={() => setIsReply(!isReply)}>
-                <Icon name="close" color="black" size={20} />
-              </TouchableOpacity>
-            </View>
-            <Text className="text-black">"{selectedMessage.text}"</Text>
-            <TextInput
-              value={replyText}
-              onChangeText={value => setReplyText(value)}
-              placeholder="Type your reply..."
-              placeholderTextColor="gray"
-              className="ml-3 text-[15px] w-[77%]"
-              style={{ color: 'black' }}
-            />
-          </View>
-        ) : (
-          <>
-            <TextInput
-              value={SingleMessage}
-              onChangeText={setSingleMessage}
-              placeholder="Message"
-              placeholderTextColor="gray"
-              className="ml-3 text-[15px] w-[77%]"
-              style={{ color: 'black' }}
-            />
-            <TouchableOpacity onPress={() => goToGamePage()}>
-              <Icon2 name="gamepad" color={'#000'} size={28} />
+    <View className="absolute bottom-0 left-0 right-0 flex-col">
+      {selectedMessage && isReply && (
+        <View className="bg-white px-[5vw] py-[1vh]">
+          <View className="flex flex-row justify-between z-10 pb-1">
+            <Text className="text-gray-500">Replying to:</Text>
+            <TouchableOpacity onPress={() => setIsReply(!isReply)}>
+              <Icon name="close" color="black" size={hp('3%')} />
             </TouchableOpacity>
-          </>
-        )}
+          </View>
+          <Text
+            style={{fontSize: rf(1.7), color: 'black'}}
+            className="bg-gray-300 p-[1vh] rounded-xl">
+            {selectedMessage.text || 'No message selected!'}
+          </Text>
+        </View>
+      )}
+      <View
+        style={{height: hp('8%')}}
+        className="flex-row px-4 py-2 w-full bg-white justify-center">
+        <View
+          style={{height: hp('6%')}}
+          className="px-2 bg-white rounded-2xl shadow w-[85%] border border-gray-300 flex flex-row items-center justify-between">
+          <TouchableOpacity>
+            <Icon
+              name="attachment"
+              color={'#000'}
+              size={hp('3%')}
+              style={{transform: 'rotate(270deg)'}}
+            />
+          </TouchableOpacity>
+          <TextInput
+            value={selectedMessage && isReply ? replyText : messageText}
+            onChangeText={
+              selectedMessage && isReply
+                ? value => setReplyText(value)
+                : setMessageText
+            }
+            placeholder={
+              selectedMessage && isReply ? 'Type your reply...' : 'Message'
+            }
+            placeholderTextColor="gray"
+            style={{fontSize: rf(1.7), color: 'black'}}
+            className="ml-3 w-[77%]"
+          />
+          <TouchableOpacity onPress={goToGamePage}>
+            <Icon2 name="gamepad" color={'#000'} size={hp('3%')} />
+          </TouchableOpacity>
+        </View>
         <TouchableOpacity
           onPress={isReply ? sendReply : sendMessage}
-          className="flex flex-row items-center justify-center translate-x-2 p-4 bg-white rounded-3xl shadow w-[15%]">
-          <Image source={msgIcon} className="w-[25px] h-[20px]" />
+          style={{height: hp('6%'), width: hp('6%')}}
+          className="flex flex-row items-center justify-center border border-gray-300 translate-x-2 rounded-2xl">
+          <SendIconComp height={hp('3%')} width={hp('3%')} />
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-//Removed comment from here

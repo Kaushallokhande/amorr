@@ -22,7 +22,7 @@ export default function Adhaar({ navigation }: any) {
   };
 
   return (
-    <ScrollView className="flex-1 mt-8">
+    <ScrollView className="flex-1 mt-8 bg-white">
       <TouchableOpacity onPress={() => navigation.goBack()}>
         <Image className='m-3' source={leftArrow} width={50} />
       </TouchableOpacity>

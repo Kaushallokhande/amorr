@@ -9,6 +9,8 @@ export function SwipeableMessage({
   onSelectMessage,
   clearSelectedMessage,
   isSelected,
+  sessionId,
+  requestTime,
 }) {
   const translateX = useRef(new Animated.Value(0)).current;
 
@@ -47,6 +49,8 @@ export function SwipeableMessage({
           convo={message}
           onSelect={onSelectMessage}
           isSelected={isSelected}
+          sessionId={sessionId}
+          requestTime={requestTime}
         />
       </TouchableOpacity>
     </Animated.View>
