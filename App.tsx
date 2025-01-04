@@ -8,13 +8,14 @@ import {ToastProvider} from 'react-native-toast-notifications';
 import {AuthStackScreen, MainStackScreen} from './src/navigators/Stacks';
 import SplashScreen from './src/screens/auth/SplashScreen';
 import {SocketProvider} from './src/context/socketContext';
+import {getCurUser} from './src/util/getUser';
 //import AsyncStorage from '@react-native-async-storage/async-storage';
 const RootStack = createStackNavigator();
 const App = () => {
   const [userId, setUserId] = useState<string | null>(null);
   useEffect(() => {
     const fetchUser = async () => {
-      const user = await getUser();
+      const user = await getCurUser();
       if (user && user._id) {
         setUserId(user._id);
       }
@@ -22,7 +23,7 @@ const App = () => {
     fetchUser();
   }, []);
   return (
-    <SocketProvider userId={userId}>
+    <SocketProvider userId="6714ea297edf4246c3e6f4cb">
       <SafeAreaProvider>
         <ToastProvider>
           <NavigationContainer>
@@ -53,3 +54,7 @@ const App = () => {
 };
 
 export default App;
+
+function getUser() {
+  throw new Error('Function not implemented.');
+}

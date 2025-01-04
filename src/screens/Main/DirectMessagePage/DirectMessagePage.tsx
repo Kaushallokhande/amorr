@@ -51,7 +51,7 @@ export default function DirectMessagePage({route, navigation}: any) {
   const {joinChat: socketJoinChat} = useSocket();
 
   const scrollViewRef = React.useRef<ScrollView>(null);
-
+  
   useEffect(() => {
     const fetchMessages = async () => {
       try {
@@ -62,6 +62,7 @@ export default function DirectMessagePage({route, navigation}: any) {
         );
         if (response?.statusCode === 200) {
           setMessages(response.data);
+          //useSocket();
           socketJoinChat(chatId);
         } else {
           console.error('Error fetching messages:', response.message);

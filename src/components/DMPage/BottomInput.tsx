@@ -50,9 +50,7 @@ export default function BottomInput({
       sender: curProfile.userName,
       timestamp: new Date().toISOString(),
     };
-
     try {
-      socketSendMessage(newMessage);
       setMessages((prevMessages: any) => [newMessage, ...prevMessages]);
 
       const response = await callApi(
@@ -60,6 +58,8 @@ export default function BottomInput({
         {userId: userID, content: messageText},
         'POST',
       );
+      console.log(response.data);
+      socketSendMessage(response.data);
 
       if (response?.statusCode !== 201) {
         console.error('Error sending message:', response?.message);

@@ -1,10 +1,10 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
-import {useSocketService} from '../util/socketIo';
+import io, {Socket} from 'socket.io-client';
 
 type SocketContextType = {
   joinChat: (chatId: string) => void;
   sendMessage: (message: any) => void;
-  // अन्य methods जो आप expose करना चाहते हैं
+  isConnected: boolean;
 };
 
 const SocketContext = createContext<SocketContextType | undefined>(undefined);
@@ -16,47 +16,59 @@ export const SocketProvider = ({
   children: React.ReactNode;
   userId: string;
 }) => {
-  const socketService = useSocketService();
+  const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
     if (userId) {
-      console.log('userId', userId);
-      const socket = socketService.connect(userId);
+      console.log('Connecting socket with userId:', userId);
 
-      socket.on('connect', () => {
+      const newSocket = io('http://192.168.61.48:8005', {
+        query: {userId},
+      });
+      newSocket.on('connect', () => {
+        console.log('Socket connected');
         setIsConnected(true);
       });
 
-      socket.on('disconnect', () => {
+      newSocket.on('disconnect', () => {
+        console.log('Socket disconnected');
         setIsConnected(false);
       });
-    }
 
-    return () => {
-      socketService.disconnect();
-    };
-  }, [userId, socketService]);
+      setSocket(newSocket);
+
+      return () => {
+        console.log('Cleaning up socket');
+        newSocket.close();
+        setIsConnected(false);
+        setSocket(null);
+      };
+    }
+  }, [userId]);
 
   const joinChat = (chatId: string) => {
-    if (isConnected) {
-      socketService.emit('joinChat', {chatId});
+    if (socket && isConnected) {
+      socket.emit('joinChat', {chatId});
       console.log('Joined chat:', chatId);
     } else {
+      console.log(socket);
       console.warn('Socket not connected, cannot join chat');
     }
   };
-
   const sendMessage = (message: any) => {
-    if (isConnected) {
-      socketService.emit('send_message', message);
+    if (socket && isConnected) {
+      socket.emit('sendMessage', message);
+      console.log('sended the message', message);
     } else {
       console.warn('Socket not connected, cannot send message');
     }
   };
+  
 
   return (
-    <SocketContext.Provider value={{joinChat, sendMessage}}>
+    <SocketContext.Provider
+      value={{joinChat, sendMessage, isConnected, socket, setSocket}}>
       {children}
     </SocketContext.Provider>
   );
