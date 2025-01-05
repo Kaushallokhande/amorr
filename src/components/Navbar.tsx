@@ -40,21 +40,21 @@ const Navbar = ({ navigation, userImage }: { navigation: any; userImage: any }) 
                     elevation: 8}}>
                 <TouchableOpacity onPress={() => navigation.navigate('ChatsPage')}>
                     <View className="h-full" style={{ width: wp('6.7%') }} >
-                        <ChatIconComp  height={'100%'} width={hp('3.6%')} />
+                        <ChatIconComp  height={'100%'} width={hp('3.3%')} />
                     </View>
                 </TouchableOpacity>
                 <TouchableOpacity>
                     <View className="h-full" style={{ width: wp('6.7%') }} >
-                        <VibeIconComp  height={'100%'} width={hp('3.6%')} />
+                        <VibeIconComp  height={'100%'} width={hp('3.3%')} />
                     </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => navigation.navigate('TaskOverview')}>
                     <View className="h-full" style={{ width: wp('6.7%') }} >
-                        <TaskIconComp  height={'100%'} width={hp('3.6%')} />
+                        <TaskIconComp  height={'100%'} width={hp('3.3%')} />
                     </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => navigation.navigate('PersonalProfile')}>
-                    <View className="h-full" style={{ width: wp('6.7%') }} >
+                    <View className="h-[60%]" style={{ width: wp('6.5%') }} >
                         <Image
                             source={userImage || ProfileIcon}
                             style={{
