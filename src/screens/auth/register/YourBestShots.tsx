@@ -408,7 +408,12 @@ export default function YourBestShots({navigation}: any) {
         style={{height: hp('12%')}}
         className="flex-row">
         <View className="w-[10%] pl-[2vw]">
-          <Icon onPress={()=> navigation.goBack()} name={'chevron-left'} size={hp('5%')} color="black" />
+          <Icon
+            onPress={() => navigation.navigate('HomeMatchPage')}
+            name={'chevron-left'}
+            size={hp('5%')}
+            color="black"
+          />
         </View>
         <View className="w-[80%]">
           <Text

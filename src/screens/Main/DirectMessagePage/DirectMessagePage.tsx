@@ -15,7 +15,6 @@ import BottomInput from '../../../components/DMPage/BottomInput';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import callApi from '../../../util/api'; // Assuming you have a utility for API calls
 import userIcon from '../../../../assets/userIcon.jpeg';
-import socket from '../../../util/socket.io';
 import {SwipeableMessage} from './SwipeableMsg';
 import {
   widthPercentageToDP as wp,
