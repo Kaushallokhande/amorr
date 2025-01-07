@@ -10,6 +10,7 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
+import NoMatchFound from '../../../AssetsComponents/General/NoMatchFound.tsx';
 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>([]);
@@ -143,7 +144,7 @@ const MatchPage = ({navigation}: any) => {
   }, []);
 
   return (
-    <View className="flex-1">
+    <View className="flex-1 bg-white">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
       <ScrollView 
@@ -153,9 +154,24 @@ const MatchPage = ({navigation}: any) => {
         decelerationRate="fast"
         className="mt-2">
         {error ? (
-          <Text>{error}</Text>
-        ) : partners.length === 0 ? (
-          <Text>No matching profiles found.</Text>
+          // <Text>{error}</Text>
+          <View 
+            style={{
+              height: hp('70%'),
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
+            <NoMatchFound height= {hp('40%')} width= {wp('90%')}/>
+          </View>
+        ) : partners.length !== 0 ? (
+          <View 
+            style={{
+              height: hp('70%'),
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
+            <NoMatchFound height= {hp('40%')} width= {wp('90%')}/>
+          </View>
         ) : (
           partners.map((partner: any, index: any) => (
             <View 

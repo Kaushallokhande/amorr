@@ -6,7 +6,7 @@ import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
-import amorrCoin from '../../../assets/amorrCoin.png';
+import amorrCoin from '../../../assets/amorrCoin.png'; 
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
 import callApi from '../../util/api';

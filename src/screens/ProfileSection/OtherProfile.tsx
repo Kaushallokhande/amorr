@@ -6,13 +6,7 @@ import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
-import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
-import ProfilePhoto from '../../components/ProfilePhoto';
-import BlurredPhoto from '../../../assets/BlurredPhoto.png'
-import activityIcon from '../../../assets/activityBtn.png';
-import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { BlurView } from '@react-native-community/blur';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 import { useNavigation } from '@react-navigation/native';
@@ -22,7 +16,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function OtherProfile({ route }: any) {
-  const { profileId } = route.params;
+  const { profileId } = route.params || "6713e6ef4330778b2e5201d8";
   console.log(profileId);
   const totalPhotos = 4;
   const [curUser, setCurUser] = useState<any>();
@@ -202,26 +196,17 @@ export default function OtherProfile({ route }: any) {
       )
       }
 
-      <View className="flex flex-row items-center">
+      {/* Share Profile Button */}
+      <TouchableOpacity 
+        style={{
+          marginTop: hp('2%'), 
+          marginHorizontal: wp('5%'),
+          marginBottom: wp('5%')}}
+        className="p-3 border justify-center rounded-xl border-violet-600">
         <Text
-          style={{ fontSize: rf(1.7) }}
-          className="text-gray-500 mx-auto mb-4"
-        >
-          Joined on {"23rd September, 2024"}
-        </Text>
-      </View>
-      <View className="flex-row border items-center justify-around m-8">
-        <View>
-          <TouchableOpacity
-            onPress={() => handleLike()}
-          >
-            <Image className="object-contain" source={activityIcon} />
-          </TouchableOpacity>
-        </View>
-        <View>
-
-        </View>
-      </View>
+            style={{ fontSize: rf(2.2) }}
+            className="text-violet-600 text-center">Recommend them to a friend!</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }

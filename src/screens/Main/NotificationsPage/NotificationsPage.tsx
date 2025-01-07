@@ -1,14 +1,12 @@
-import {View, Text, Image, TouchableOpacity, TextInput} from 'react-native';
-import React, {useState} from 'react';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {View, Text, Image, TouchableOpacity} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icon2 from 'react-native-vector-icons/Octicons';
-import amorrCoin from '../../../../assets/amorrCoin.png';
-import addStory from '../../../../assets/addStory.png';
 import { useNavigation } from '@react-navigation/native';
 import {ScrollView} from 'react-native';
-import Navbar from '../../../components/Navbar';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import moment from 'moment';
 
 import {
   format,
@@ -24,6 +22,8 @@ export default function NotificationsPage() {
   const Navigation = useNavigation();
   const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
   const [curCoins, setCurCoins] = useState<any>(208);
+  const [likedNotifications, setLikedNotifications] = useState<any>(null);
+  // We can have a function that generates timeOld parameter in this, later.
   const [notifications, setNotifications] = useState<any>([
     {
       userName: 'Ananya Pandey',
@@ -31,6 +31,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Ananya completed her task!',
       viewed: false,
+      type: 'liked', // Added this parameter in notifications to categorize and display them differently on frontend.
       nav: 'ChatsPage',
       time: '2024-10-08T00:01:00+05:30',
     },
@@ -40,6 +41,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Ishita liked your profile!',
       viewed: true,
+      type: 'liked',
       nav: 'ChatsPage',
       time: '2024-10-08T00:01:00+05:30',
     },
@@ -49,6 +51,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Nandini sent you a wave! Tap to chat.',
       viewed: false,
+      type: 'recieved_match',
       nav: 'ChatsPage',
       time: '2024-10-12T00:01:00+05:30',
     },
@@ -58,6 +61,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Nandiniiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii',
       viewed: false,
+      type: 'liked',
       nav: 'ChatsPage',
       time: '2024-10-12T00:01:00+05:30',
     },
@@ -67,6 +71,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Kanishtha is interested in you!',
       viewed: false,
+      type: 'recieved_match',
       nav: 'ChatsPage',
       time: '2024-12-10T17:10:00+05:30',
     },
@@ -76,6 +81,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Ananya sent you a message. Tap to Chat!',
       viewed: false,
+      type: 'liked',
       nav: 'ChatsPage',
       time: '2024-12-12T00:01:00+05:30',
     },
@@ -85,6 +91,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Ishita commented on your profile.',
       viewed: true,
+      type: 'recieved_match',
       nav: 'ChatsPage',
       time: '2024-12-10T00:01:00+05:30',
     },
@@ -94,6 +101,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Nandini liked your photo!',
       viewed: false,
+      type: 'liked',
       nav: 'ChatsPage',
       time: '2024-10-12T00:01:00+05:30',
     },
@@ -103,181 +111,191 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Kanishtha sent a message. Tap to Chat',
       viewed: false,
+      type: 'liked',
       nav: 'ChatsPage',
       time: '2024-09-08T00:01:00+05:30',
     },
   ]);
 
-  const today = new Date();
-  const yesterday = subDays(today, 1);
-  const startOfCurrentWeek = startOfWeek(today, {weekStartsOn: 1});
+  useEffect(()=>{
+    if( likedNotifications == null )
+      updateNotificationsWithTimeOld();
+      getLikedNotifications();
+  },[]);
 
-  const tillYesterday = notifications.filter((notification: any) => {
-    const notificationDate = new Date(notification.time);
-    return isYesterday(notificationDate);
-  });
-
-  const earlierThisWeek = notifications.filter((notification: any) => {
-    const notificationDate = new Date(notification.time);
-    return (
-      isThisWeek(notificationDate, {weekStartsOn: 1}) &&
-      !isYesterday(notificationDate)
-    );
-  });
-
-  const olderThanThisWeek = notifications.filter((notification: any) => {
-    const notificationDate = new Date(notification.time);
-    return isBefore(notificationDate, startOfCurrentWeek);
-  });
-
-  const getRelativeTime = (dateTimeString: string) => {
-    const date = new Date(dateTimeString);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    if (date.toDateString() === today.toDateString()) {
-      return date.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-    } else if (date.toDateString() === yesterday.toDateString()) {
-      return 'Yesterday';
-    } else {
-      return `${date.toLocaleString('default', {
-        month: '2-digit',
-      })}/${date.toLocaleString('default', {
-        day: '2-digit',
-      })}/${date.getFullYear()}`;
-    }
+  const updateNotificationsWithTimeOld = () => {
+    const updatedNotifications = notifications.map(notification => {
+      const notificationTime = moment(notification.time);
+      const now = moment();
+  
+      const diffInMinutes = now.diff(notificationTime, 'minutes');
+      const diffInHours = now.diff(notificationTime, 'hours');
+      const diffInDays = now.diff(notificationTime, 'days');
+      const diffInMonths = now.diff(notificationTime, 'months');
+      const diffInYears = now.diff(notificationTime, 'years');
+  
+      let timeOld = '';
+      if (diffInMinutes < 60) {
+        timeOld = `${diffInMinutes} min`;
+      } else if (diffInHours < 24) {
+        timeOld = `${diffInHours} hour`;
+      } else if (diffInDays < 30) {
+        timeOld = `${diffInDays} day`;
+      } else if (diffInMonths < 12) {
+        timeOld = `${diffInMonths} month`;
+      } else {
+        timeOld = `${diffInYears} year`;
+      }
+  
+      return { ...notification, timeOld };
+    });
+  
+    setNotifications(updatedNotifications);
   };
-
-  const getRelativeDay = (dateTimeString: string) => {
-    const date = new Date(dateTimeString);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-    const firstDayOfWeek = new Date(
-      today.setDate(today.getDate() - today.getDay()),
-    );
-    const lastDayOfWeek = new Date(firstDayOfWeek);
-    lastDayOfWeek.setDate(lastDayOfWeek.getDate() + 6);
-
-    if (date.toDateString() === today.toDateString()) {
-      return 0;
-    } else if (date.toDateString() === yesterday.toDateString()) {
-      return 0;
-    } else if (date >= firstDayOfWeek && date <= lastDayOfWeek) {
-      return 1;
-    } else {
-      return 2;
-    }
+  const getLikedNotifications =() => {
+    let likedNotif = [];
+    for( let i=0 ; i<notifications.length ; i++ )
+      if( notifications[i].type=="liked" )
+        likedNotif.push({image: notifications[i].image});
+    setLikedNotifications(likedNotif);
   };
+  
 
   return (
-    <View className="flex-1">
+    <View className="flex-1 bg-white">
       {/* <Navbar /> */}
       <View className="pt-6 pb-2 mb-2 justify-between flex-row items-center bg-white">
-        <Icon
-          name="chevron-left"
-          color="black"
-          size={hp('5.5%')}
-          style={{marginLeft: 5}}
-          onPress={() => Navigation.goBack()}
-        />
-        <View>
+        <View className=" flex-row items-center">
+          <Icon
+            name="chevron-left"
+            color="black"
+            size={hp('5%')}
+            style={{marginHorizontal: wp('2%')}}
+            onPress={() => Navigation.goBack()}
+          />
           <Text
             className="text-defaultText font-semibold"
-            style={{ fontSize: rf(2.6) }}>
+            style={{ fontSize: rf(2.8) }}>
             Notifications
           </Text>
         </View>
         <Icon
-            name="information"
+            name="error"
             color="black"
             size={hp('3.5%')}
             style={{marginRight: 18}}
           />
       </View>
 
+      
+
       {/* Notifications */}
       <ScrollView className="p-4 pt-0">
-        {tillYesterday.length > 0 && (
-          <View className="">
-            {tillYesterday.map((match: any, index: any) => (
-              <TouchableOpacity
-                onPress={() => navigation.navigate(match.nav)}
-                key={index}
-                className="p-4 flex flex-row items-center justify-between">
-                <View className="flex flex-row items-center gap-[20px]">
-                  <Image
-                    source={{uri: match.image}}
-                    className="w-[60px] h-[60px] rounded-full"
+        { likedNotifications && likedNotifications.length > 0 &&
+          <>
+            <View className="border-b border-gray-300 pb-2">
+              <Text 
+                style={{ fontSize: rf(2.2) }}
+                className="font-semibold text-black"
+                >Liked You</Text>
+            </View>
+            <ScrollView horizontal>
+              { likedNotifications.map((notification, index)=>(
+                <View
+                  style={{ 
+                    height: hp('16%'), 
+                    width: wp('20%'),
+                    marginTop: hp('2%'),
+                    marginRight: index==likedNotifications.length-1 ? 0 : wp('2%'),
+                  }}
+                >
+                  <Image 
+                    source={{ uri: notification.image }} 
+                    style={{ 
+                      width: '100%', 
+                      height: '100%', 
+                      resizeMode: 'cover',
+                      borderRadius: 12,
+                    }}
                   />
-                  <View className="w-[75%]">
+                </View>
+              ))}
+            </ScrollView>
+          </>
+        }
+        { notifications && notifications.length > 0 && 
+          <View className="py-[2vh]">
+            {notifications 
+              && notifications.length > 0 
+              && [...notifications]
+              .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime()) // Sort notifications dynamically
+              .map((notification, index) => (
+                <View 
+                  key={index} // Add a unique key
+                  className="border-b border-gray-300 h-[11vh] w-full flex-row items-center justify-between"
+                >
+                  <TouchableOpacity 
+                    onPress={() => navigation.navigate(notification.nav)}
+                    className="flex w-[15%] object-contain h-full justify-center items-center"
+                  >
+                    <Image
+                      source={{ uri: notification.image }}
+                      style={{ width: wp('11%'), height: wp('11%'), resizeMode: 'cover' }}
+                      className="rounded-full mr-[3vw]"
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    onPress={() => navigation.navigate(notification.nav)}
+                    className="w-[70%] h-full justify-center items-start"
+                  >
                     <Text
-                        style={{ fontSize: rf(2) }}
-                        className="text-defaultText flex-wrap">{match.label}</Text>
+                      style={{ fontSize: rf(2) }}
+                      className="text-defaultText flex-wrap"
+                    >
+                      {notification.label}
+                    </Text>
+                  </TouchableOpacity>
+                  <View 
+                    style={{ width: '15%' }}
+                    className="flex-col justify-around items-center"
+                  >
+                    {notification.timeOld && (
+                      <Text 
+                        style={{ fontSize: rf(1.6) }} 
+                        className="text-defaultText flex-wrap"
+                      >
+                        {notification.timeOld}
+                      </Text>
+                    )}
+                    <Icon name="more-horiz" size={hp('2.7%')} color="#000" />
                   </View>
                 </View>
-              </TouchableOpacity>
-            ))}
+              ))}
           </View>
-        )}
-        {earlierThisWeek.length > 0 && (
-          <View className={ tillYesterday.length > 0 ? "border-t border-gray-400" : ""}>
-            <Text
-                style={{ fontSize: rf(2.5) }}
-                className="text-defaultText font-[600] p-4">
-              Earlier This Week
-            </Text>
-            {earlierThisWeek.map((match: any, index: any) => (
-              <TouchableOpacity
-                onPress={() => navigation.navigate(match.nav)}
-                key={index}
-                className="p-4 flex flex-row items-center justify-between">
-                <View className="flex flex-row items-center gap-[20px]">
-                  <Image
-                    source={{uri: match.image}}
-                    className="w-[60px] h-[60px] rounded-full"
-                  />
-                  <View className="w-[75%]">
-                    <Text
-                        style={{ fontSize: rf(2) }}
-                        className="text-defaultText  flex-wrap">{match.label}</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-            ))}
+        }
+        { likedNotifications && likedNotifications.length == 0 && 
+          <View
+            style={{ height: hp('50%'), width: wp('95%') }}
+            className="flex justify-center items-center"
+          >
+            <Text 
+                style={{ fontSize: rf(2.2) }}
+                className="font-semibold text-gray-500"
+                >No Notifications for you !</Text>
           </View>
-        )}
-        {olderThanThisWeek.length > 0 && (
-          <View className={ (tillYesterday.length+earlierThisWeek.length) > 0 ? "border-t border-gray-400" : ""}>
-            <Text
-                style={{ fontSize: rf(2.5) }}
-                className="text-defaultText font-[600] p-4">
-              Older Notifications
-            </Text>
-            {olderThanThisWeek.map((match: any, index: any) => (
-              <TouchableOpacity
-                onPress={() => navigation.navigate(match.nav)}
-                key={index}
-                className="p-4 flex flex-row items-center justify-between">
-                <View className="flex flex-row items-center gap-[20px]">
-                  <Image
-                    source={{uri: match.image}}
-                    className="w-[60px] h-[60px] rounded-full"
-                  />
-                  <View className="w-[75%]">
-                    <Text
-                        style={{ fontSize: rf(2) }}
-                        className="text-defaultText flex-wrap">{match.label}</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-            ))}
+        }
+        { likedNotifications==null && 
+          <View
+            style={{ height: hp('50%'), width: wp('95%') }}
+            className="flex justify-center items-center"
+          >
+            <Text 
+                style={{ fontSize: rf(2.2) }}
+                className="font-semibold text-gray-500"
+                >Loading !</Text>
           </View>
-        )}
+        }
+
       </ScrollView>
     </View>
   );

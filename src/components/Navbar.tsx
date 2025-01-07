@@ -24,20 +24,20 @@ const Navbar = ({ navigation, userImage }: { navigation: any; userImage: any }) 
                 paddingTop: hp('2%'),
                 paddingBottom: hp('2%')
             }}
-            className="z-[10] flex-row justify-between items-center absolute bottom-0">
+            className="bg-transparent z-[10] flex-row justify-between items-center absolute bottom-0">
             <TouchableOpacity
                 className="flex flex-row items-center w-[20%] h-[100%]"
                 onPress={() => navigation?.navigate('HomeMatchPage')}>
                 <AmorrIcon height={'100%'} width={'100%'} />
             </TouchableOpacity>
             <View
-                className="bg-white px-3 h-[90%] w-[79%] rounded-full flex flex-row items-center justify-around"
+                className="bg-[#F9F9F9] px-3 h-[90%] w-[79%] rounded-full flex flex-row items-center justify-around"
                 style={{
-                    shadowColor: '#00000080',
+                    shadowColor: '#00000099',
                     shadowOffset: { width: 0, height: 0 },
-                    shadowOpacity: 0.5,
+                    shadowOpacity: 0.9,
                     shadowRadius: 5,
-                    elevation: 8}}>
+                    elevation: 10}}>
                 <TouchableOpacity onPress={() => navigation.navigate('ChatsPage')}>
                     <View className="h-full" style={{ width: wp('6.7%') }} >
                         <ChatIconComp  height={'100%'} width={hp('3.3%')} />

@@ -1,15 +1,10 @@
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import React from 'react';
-import userIcon from '../../../assets/userIcon.jpeg';
-import activityIcon from '../../../assets/activityBtn.png';
-import filterIcon from '../../../assets/filterBtn.png';
 import { useNavigation } from '@react-navigation/native';
 import AmorrLogo from '../../AssetsComponents/General/AmorrLogo.tsx';
 import FilterIcon from '../../AssetsComponents/General/FilterIcon.tsx';
 import NotificationsIconComp from '../../AssetsComponents/General/NotificationsIconComp.tsx';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 export default function TopBar({ profileImg }: any) {
   const Navigation = useNavigation();
