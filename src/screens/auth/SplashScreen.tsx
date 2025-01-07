@@ -1,17 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Animated, Text, ScrollView, Image, SafeAreaView, StyleSheet, Dimensions, Alert } from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {
+  View,
+  Animated,
+  Text,
+  ScrollView,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Dimensions,
+  Alert,
+} from 'react-native';
 import Geolocation from 'react-native-geolocation-service';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import callApi from '../../util/api';
-import { getCurUser } from '../../util/getUser';
+import {getCurUser} from '../../util/getUser';
 import LinearGradient from 'react-native-linear-gradient';
 import AuthButton from '../../components/AuthButton';
 import CircularLoader from '../../components/CircularLoader.tsx';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import InfiniteImageFlow from '../../components/InfiniteImageFlow.tsx';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 const SplashScreen = ({ navigation }: any) => {
   const { top, bottom } = useSafeAreaInsets();
@@ -22,15 +35,13 @@ const SplashScreen = ({ navigation }: any) => {
     const checkUserStatus = async () => {
       try {
         const user = await getCurUser();
-     
-
         if (!user || user === 'nan') {
           console.log('User not found or invalid, redirecting to AuthStack');
           setStartButtonVisible(true);
           return;
         } else {
           const {_id} = user;
-          AsyncStorage.removeItem('userData');
+          // AsyncStorage.removeItem('userData');
           Geolocation.getCurrentPosition(
             async position => {
               const {latitude, longitude} = position.coords;
@@ -79,8 +90,6 @@ const SplashScreen = ({ navigation }: any) => {
     };
     checkUserStatus();
   }, []);
-
-
   const handleGetStarted = async () => {
     navigation.replace('AuthStack');
   };
@@ -89,7 +98,7 @@ const SplashScreen = ({ navigation }: any) => {
     <View className="flex-1 bg-white">
       <View className="h-full justify-between">
         <View>
-          <View className="flex flex-row px-2" style={{ height: hp('50%') }}>
+          <View className="flex flex-row px-2" style={{height: hp('50%')}}>
             <InfiniteImageFlow col={1} />
             <InfiniteImageFlow col={2} />
             <InfiniteImageFlow col={3} />

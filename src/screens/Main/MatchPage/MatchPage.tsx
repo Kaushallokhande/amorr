@@ -4,7 +4,6 @@ import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
-
 import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
@@ -16,12 +15,10 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
-  // useEffect(() => {
-  //   AsyncStorage.removeItem('userData');
-  // }, []);
-
+  useEffect(() => {
+    AsyncStorage.removeItem('userData');
+  }, []);
   const routeIndex = useNavigationState(state => state.index);
-
   useEffect(() => {
     const backAction = () => {
       if (routeIndex === 0) {
@@ -40,13 +37,10 @@ const MatchPage = ({navigation}: any) => {
       }
       return false;
     };
-   
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
       backAction,
     );
-
-    // Cleanup the listener on component unmount
     return () => backHandler.remove();
   }, [routeIndex]);
 
@@ -56,8 +50,6 @@ const MatchPage = ({navigation}: any) => {
       console.log('user:', userr);
       setCurUser(userr);
     };
-
-   
     const fetchProfile = async () => {
       const userr = await getCurUser();
       try {
@@ -78,7 +70,7 @@ const MatchPage = ({navigation}: any) => {
       console.log(userr._id, 'USER ID');
       try {
         const response = await callApi(
-          `/preference/get`,
+          '/preference/get',
           {userID: userr?._id},
           'POST',
         );
@@ -110,8 +102,6 @@ const MatchPage = ({navigation}: any) => {
           payload,
           'POST',
         );
-
-        // console.log(data, "partnerwa");
         if (data) {
           const validPartners = data.data?.filter(
             (partner: any) =>
@@ -133,7 +123,6 @@ const MatchPage = ({navigation}: any) => {
         setError('Error fetching partners.');
       }
     };
-
     getUser();
     fetchProfile();
     getUserPreference();
@@ -142,7 +131,7 @@ const MatchPage = ({navigation}: any) => {
 
   return (
     <View className="flex-1">
-      <Navbar navigation={navigation} />
+      <Navbar navigation={navigation} userImage={undefined} />
       <TopBar profileImg={userIcon} />
       <ScrollView className="pb-[3rem]">
         {error ? (

@@ -1,6 +1,6 @@
 async function callApi(route, payload, method) {
   try {
-    const response = await fetch(`http://192.168.230.48:8005/api${route}`, {
+    const response = await fetch(`http://192.168.36.48:8005/api${route}`, {
       method: method,
       headers: {
         'Content-Type': 'application/json',

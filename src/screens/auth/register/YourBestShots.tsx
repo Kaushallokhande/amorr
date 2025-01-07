@@ -409,7 +409,7 @@ export default function YourBestShots({navigation}: any) {
         className="flex-row">
         <View className="w-[10%] pl-[2vw]">
           <Icon
-            onPress={() => navigation.navigate('HomeMatchPage')}
+            onPress={() => navigation.navigate('ChatsPage')}
             name={'chevron-left'}
             size={hp('5%')}
             color="black"
