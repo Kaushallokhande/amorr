@@ -286,7 +286,7 @@ export default function ChatsPage({navigation}: any) {
         </View>
 
         {/* Stories */}
-        <ScrollView
+        {/* <ScrollView    
           horizontal
           className="flex flex-row flex-wrap pl-[4vw] pt-[3vh] pb-[1vh] overflow-x-scroll">
           <TouchableOpacity
@@ -305,7 +305,7 @@ export default function ChatsPage({navigation}: any) {
               />
             </TouchableOpacity>
           ))}
-        </ScrollView>
+        </ScrollView  > */}
 
         <View className="border-2 border-blueText w-[80%] h-[5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View

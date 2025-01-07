@@ -9,6 +9,7 @@ import { getCurUser } from '../../../util/getUser';
 import { useToast } from "react-native-toast-notifications";
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import ProfessionImageComp from '../../../AssetsComponents/ProfessionImageComp';
 
 export default function Education({ navigation }: any) {
 
@@ -59,9 +60,7 @@ export default function Education({ navigation }: any) {
             <View 
                 style={{padding: hp('4%')}}
                 className="gap-[10px] items-center justify-center flex-col">
-                <View className="p-5 py-[50px] m-7 mt-8 items-center">
-                    <Image source={EducationImg} />
-                </View>
+                <ProfessionImageComp width={wp('85%')} height={hp('40%')} />
                 <Text
                     style={{ fontFamily: 'Satoshi', fontSize: rf(3.2) }}
                     className="font-bold text-center text-gray-800">

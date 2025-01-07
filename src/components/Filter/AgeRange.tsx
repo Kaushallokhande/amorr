@@ -50,15 +50,19 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
   };
 
   return (
-    <View className="bg-[#F5E0F7] border border-[#E9A8F2] rounded-2xl p-3">
+    <View className="bg-white border border-[#CACACA] rounded-2xl p-3">
       {/* Age Range Text */}
-      <View className="flex-row justify-between items-center mb-3">
-        <Text className="text-base font-medium text-gray-800">Age Range</Text>
-        <Text className="text-base font-medium text-gray-800">{`${ageRange.min} - ${ageRange.max}`}</Text>
+      <View className="flex-row justify-between items-center mb-1">
+        <Text 
+          style={{ fontSize: rf(1.8) }}
+          className="font-medium text-black">Age Range</Text>
+        <Text 
+          style={{ fontSize: rf(1.8) }}
+          className="text-base font-bold text-gray-700">{`${ageRange.min} - ${ageRange.max}`}</Text>
       </View>
 
       {/* Manual Input Fields */}
-      <View className="flex-row justify-between mb-3">
+      {/* <View className="flex-row justify-between mb-3">
         <TextInput
           style={{
             borderWidth: 1,
@@ -89,7 +93,7 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
           onChangeText={(value) => handleManualInput(value, 'max')}
           placeholder="Max Age"
         />
-      </View>
+      </View> */}
 
       {/* Range Slider */}
       <View className="w-[max-content] mx-auto">
@@ -118,8 +122,10 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
       </View>
 
       {/* Toggle Switch */}
-      <View className="flex flex-row items-center justify-between m-4">
-        <Text className="text-gray-600 flex flex-wrap">
+      <View className="flex flex-row items-center justify-between m-2">
+        <Text 
+          style={{ fontSize: rf(1.8) }}
+          className="text-black font-bold flex flex-wrap w-[87%]">
           Show Profiles Slightly Beyond My Preferred Distance If I Run Out Of Matches.
         </Text>
         <Switch

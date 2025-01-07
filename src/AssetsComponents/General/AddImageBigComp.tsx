@@ -4,8 +4,8 @@ import Svg, { Rect, Circle, Path } from "react-native-svg"
 function AddImageBigComp({height=327, width=332}) {
   return (
     <Svg
-      width={332}
-      height={327}
+      width={width}
+      height={height}
       viewBox="0 0 332 327"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

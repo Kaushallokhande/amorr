@@ -144,7 +144,7 @@ export default function DirectMessagePage({route, navigation}: any) {
 
   return (
     <View>
-      <View className="flex h-full">
+      <View className="flex h-full bg-white">
         {!selectedMessage ? (
           <View className="flex-row justify-between w-full bg-white shadow-lg p-4">
             <View className="flex flex-row items-center gap-2">

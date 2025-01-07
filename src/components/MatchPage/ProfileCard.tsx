@@ -18,6 +18,8 @@ import { useNavigation } from '@react-navigation/native';
 import defaultProfile from '../../../assets/partner1.jpeg';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigators/types';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
@@ -189,7 +191,7 @@ export default function ProfileCard({ key, partn, last }: any) {
     navigation.navigate('OtherProfile', { profileId: partn });
   };
   return (
-    <View key={key} className={`${last ? 'mb-[20px]' : 'mb-6'}`}>
+    <View key={key} className={`mb-[20px]`}>
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -207,7 +209,8 @@ export default function ProfileCard({ key, partn, last }: any) {
           >
             <ImageBackground
               className="w-full h-full"
-              source={{ uri: partner?.userPhotos[curImg]?.url }}
+              source={defaultProfile}
+              // source={{ uri: partner?.userPhotos[curImg]?.url }}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
@@ -223,43 +226,58 @@ export default function ProfileCard({ key, partn, last }: any) {
                   ))}
                 </View>
                 <TouchableOpacity
-                  className="LIKE_PROFILE absolute bottom-20 right-3 z-[5]"
+                  style={{ bottom : hp('20%') }}
+                  className="LIKE_PROFILE absolute right-3 z-[5]"
                   onPress={likeProfile}>
-                  <View className="w-[60px] h-[60px] rounded-full bg-[#ffffff99] flex items-center justify-center">
+                  <View 
+                    style={{ height: hp('5%'), width: hp('5%'), padding: hp('3.7%')  }}
+                    className="rounded-full bg-[#ffffff] flex items-center justify-center">
                     <Image className="object-contain" source={activityIcon} />
                   </View>
                 </TouchableOpacity>
                 <LinearGradient
-                  className="h-[20%]"
-                  colors={['#00000095', 'transparent']}
+                  className="h-[25%] justify-center px-4"
+                  colors={['#000000', 'transparent']}
                   start={{ x: 0, y: 1 }}
                   end={{ x: 0, y: 0 }}>
                   <TouchableOpacity
-                    className="flex flex-row items-center gap-2 px-3"
+                    className="flex flex-row items-center gap-2"
                     onPress={navigateToOtherProfile}>
                     <Image
-                      className="w-[60px] h-[60px] rounded-full"
-                      source={{ uri: partner?.userPhotos[1]?.url }}
+                      style={{ height: hp('7%'), width: hp('7%') }}
+                      className="rounded-full"
+                      source={defaultProfile}
+                      // source={{ uri: partner?.userPhotos[1]?.url }}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
-                        <Text className="font-bold text-[20px] text-white">
-                          {partner?.userName}
+                        <Text 
+                          style={{ fontSize: rf(2.4) }}
+                          className="font-bold  text-white">
+                          {partner?.userName || "User Name"}
                         </Text>
-                        <Text className="text-[12px] text-white">
-                          {partner?.city}
-                        </Text>
-                      </View>
-                      <Text className="font-bold text-[20px] text-white mx-2">
+                        <Text 
+                          style={{ fontSize: rf(2) }}
+                          className="text-white">
+                          {partner?.city || "User Location"}
+                        </Text> 
+                      </View> 
+                      <Text 
+                          style={{ fontSize: rf(2.4) }}
+                          className="font-bold text-white mx-2">
                         |
                       </Text>
-                      <Text className="font-bold text-[20px] text-white">
-                        {getAge(partner.dob)}
+                      <Text 
+                          style={{ fontSize: rf(2.4) }}
+                          className="font-bold text-white">
+                        {getAge(partner.dob) || "21"}
                       </Text>
                     </View>
                   </TouchableOpacity>
-                  <View className="px-5 flex flex-col gap-2 mt-2">
-                    <Text className="text-[14px] text-inputBg2">
+                  <View className="flex flex-col gap-2 mt-2">
+                    <Text 
+                          style={{ fontSize: rf(1.8) }}
+                          className="text-inputBg2">
                       {partner?.bio?.length > 100 ? `${partner?.bio?.slice(0, 97)}...` : partner?.bio}
                     </Text>
                   </View>

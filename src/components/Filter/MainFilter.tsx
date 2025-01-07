@@ -155,7 +155,7 @@ export default function Main() {
     <View>
 
     <ScrollView
-      className="bg-[#FFFFFF] first-letter"
+      className="bg-white first-letter"
       contentContainerStyle={{flexGrow: 1}}>
       <View className=" -mt-3 h-[160] w-[100vw]">
 
@@ -174,7 +174,7 @@ export default function Main() {
               Refine your match
             </Text>
           </View>
-          <View className="w-10"></View>
+          <View className="w-9"></View>
         </View>
 
         <View className="justify-center gap-3 flex flex-row mb-4">
@@ -183,7 +183,7 @@ export default function Main() {
             className="text-defaultText">
             {/* Linear Gradient for Basic Filters */}
             {viewBasicFilter ? (
-              <View className="bg-[#5108C4] px-3 rounded-full">
+              <View className="bg-[#752CC8] px-3 rounded-full">
                 <Text
                     style={{ fontSize: rf(1.8) }}
                     className="text-white p-2 ">Basic Filters</Text>
@@ -201,7 +201,7 @@ export default function Main() {
             onPress={toggleAdvancedFilter}
             className="text-defaultText">
             {/* Linear Gradient for Basic Filters */}
-            { !viewBasicFilter ? (<View className="bg-[#5108C4] px-3 rounded-full">
+            { !viewBasicFilter ? (<View className="bg-[#752CC8] px-3 rounded-full">
                 <Text
                     style={{ fontSize: rf(1.8) }}
                     className="text-white p-2 ">Advanced Filters</Text>

@@ -5,6 +5,8 @@ import { View, Text, TouchableOpacity } from "react-native";
 import CircleWithArrow from '../CircleWithArrow.tsx';
 import { useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const TaskHeader = ({title, navBackTo}) => {
     const navigation = useNavigation();
@@ -14,17 +16,19 @@ const TaskHeader = ({title, navBackTo}) => {
           <View className="rounded-full h-11 w-11 justify-center items-center">
             <Icon
                 name="chevron-left"
-                size={15}
+                size={hp('2.7%')}
                 color={'black'}
             />
           </View>
         </TouchableOpacity>
-        <Text className="text-black text-lg font-bold">{title}</Text>
+        <Text 
+          style={{ fontSize: rf(2.8) }}
+          className="text-black font-bold">{title}</Text>
         <TouchableOpacity className="mr-3">
           <View className="rounded-full h-11 w-11 justify-center items-center">
           <Icon
-              name="info"
-              size={15}
+              name="info-circle"
+                size={hp('3%')}
               color={'black'}
           />
           </View>

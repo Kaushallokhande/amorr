@@ -3,10 +3,11 @@ import { View, Text, Modal, TouchableOpacity, FlatList } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import BottomModal from '../BottomModal';
 
 const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
   const [isModalVisible, setModalVisible] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState(null);
+  const [selectedLanguage, setSelectedLanguage] = useState(finalFilterdata?.language || null); // initialize it with default language selected
 
   const languages = [
     'English',
@@ -20,7 +21,7 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
     'Hindi',
     'Arabic',
   ];
-
+  console.log(finalFilterdata);
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
@@ -55,8 +56,17 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
         </TouchableOpacity>
       </View>
 
+      { isModalVisible && 
+        <BottomModal
+          finalData={selectedLanguage}
+          setFinalData={setSelectedLanguage}
+          sliderContent={languages}
+          setStatus={() => setModalVisible(false)}
+          choice='single'
+        />}
+
       {/* Language Selection Modal */}
-      <Modal
+      {/* <Modal
         visible={isModalVisible}
         animationType="slide"
         transparent={true}
@@ -82,7 +92,7 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
             </TouchableOpacity>
           </View>
         </View>
-      </Modal>
+      </Modal> */}
     </View>
   );
 };
