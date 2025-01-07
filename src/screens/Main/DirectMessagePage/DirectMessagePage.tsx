@@ -20,6 +20,7 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import socket from '../../../../server/socket';
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';

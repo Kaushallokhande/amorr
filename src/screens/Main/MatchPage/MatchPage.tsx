@@ -4,10 +4,12 @@ import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 
 import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
+import NoMatchFound from '../../../AssetsComponents/General/NoMatchFound.tsx';
 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>([]);
@@ -15,6 +17,9 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
+  const scrollViewRef = useRef(null);
+  const { height: screenHeight } = Dimensions.get('window');
+  const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 
   const routeIndex = useNavigationState(state => state.index);
   useEffect(() => {
@@ -128,7 +133,7 @@ const MatchPage = ({navigation}: any) => {
   }, []);
 
   return (
-    <View className="flex-1">
+    <View className="flex-1 bg-white">
       <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
       <ScrollView 
