@@ -23,7 +23,7 @@ export const SocketProvider = ({
     if (userId) {
       console.log('Connecting socket with userId:', userId);
 
-      const newSocket = io('http://192.168.61.48:8005', {
+      const newSocket = io('http://192.168.27.48:8005', {
         query: {userId},
       });
       newSocket.on('connect', () => {

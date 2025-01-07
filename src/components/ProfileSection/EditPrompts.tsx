@@ -36,6 +36,7 @@ export default function EditPrompts({finalData, setFinalData}) {
       {promptsAnswers.map((prompt, index) => (
         <TouchableOpacity
           key={index}
+          onPress={() => navigation.navigate('PromptAndAnswers')}
           activeOpacity={1}
           onPressIn={() => handleHold(index)}
           onPressOut={() => handleLeaveHold(index)}
