@@ -62,7 +62,6 @@ export default function DirectMessagePage({route, navigation}: any) {
         );
         if (response?.statusCode === 200) {
           setMessages(response.data);
-          //useSocket();
           socketJoinChat(chatId);
         } else {
           console.error('Error fetching messages:', response.message);
@@ -206,20 +205,6 @@ export default function DirectMessagePage({route, navigation}: any) {
             className="p-6">
             {messages.length > 0 ? (
               [...messages].map((message: any, index: number) => (
-                // <Animated.View
-                //   style={animatedStyle}
-                //   {...panResponder.panHandlers}>
-                //   <TouchableOpacity
-                //     key={index}
-                //     onLongPress={() => handleSelectMessage(message)} // Select message on long press
-                //     onPress={() => clearSelectedMessage()}>
-                //     <UserConvo
-                //       onSelect={handleSelectMessage}
-                //       convo={message}
-                //       isSelected={selectedMessage?.id === message.id} // Highlight selected message
-                //     />
-                //   </TouchableOpacity>
-                // </Animated.View>
                 <View
                   style={{
                     marginBottom:
@@ -255,7 +240,6 @@ export default function DirectMessagePage({route, navigation}: any) {
           selectedMessage={selectedMessage}
           setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
-          socket={socket}
           userName={userName}
         />
       </View>

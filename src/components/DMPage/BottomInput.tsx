@@ -1,5 +1,5 @@
 import {View, Text, TextInput, TouchableOpacity} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
@@ -11,6 +11,9 @@ import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import SendIconComp from '../../AssetsComponents/General/SendIconComp';
 import callApi from '../../util/api';
 import {useSocket} from '../../context/socketContext';
+import {set} from 'date-fns';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getCurUser } from '../../util/getUser';
 
 export default function BottomInput({
   curProfile,
@@ -21,7 +24,6 @@ export default function BottomInput({
   userID,
   messages,
   setMessages,
-  socket,
   selectedMessage,
   setSelectedMessage,
 }: any) {
@@ -30,6 +32,16 @@ export default function BottomInput({
   const navigation = useNavigation();
   const [PermanentChatId, setPermanentChatId] = useState(chatId);
   const {sendMessage: socketSendMessage} = useSocket();
+  const [curUser, setCurUser] = useState(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const userr = await getCurUser();
+      setCurUser(userr);
+    };
+    getUser();
+  }, []);
+  console.log('curuser', curUser?._id);
 
   const goToGamePage = () => {
     navigation.navigate('GamePage', {
@@ -41,24 +53,22 @@ export default function BottomInput({
   };
 
   const sendMessage = async () => {
+ 
     if (!messageText.trim()) return;
-
-    const newMessage = {
-      id: userID,
-      chatId,
-      text: messageText,
-      sender: curProfile.userName,
-      timestamp: new Date().toISOString(),
-    };
     try {
-      setMessages((prevMessages: any) => [newMessage, ...prevMessages]);
-
       const response = await callApi(
         `/message/${chatId}`,
-        {userId: userID, content: messageText},
+        {userId: curUser?._id, content: messageText},
         'POST',
       );
+      const newMessage = {
+        ...response.data,
+        senderId: curUser?._id, // सेंडर ID को एक्सप्लिसिटली सेट करें
+        msg_text: messageText,
+        timestamp: new Date().toISOString(),
+      };
       console.log(response.data);
+      setMessages((prevMessages: any) => [...prevMessages, newMessage]);
       socketSendMessage(response.data);
 
       if (response?.statusCode !== 201) {
