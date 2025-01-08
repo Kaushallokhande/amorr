@@ -1,17 +1,25 @@
-import React , {useState} from 'react';
+import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, Image, Dimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import CircularLoader from './CircularLoader.tsx';
 
 const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
   const [clicked, setClicked] = useState(false);
-  const [containerHeight, setContainerHeight] = useState(Dimensions.get('window').height); // Default to screen height
-  const [containerWidth, setContainerWidth] = useState(Dimensions.get('window').width); // Default to screen height
-  const ratioBig = (Dimensions.get('window').height / Dimensions.get('window').width) >= 2;
+  const [containerHeight, setContainerHeight] = useState(
+    Dimensions.get('window').height,
+  ); // Default to screen height
+  const [containerWidth, setContainerWidth] = useState(
+    Dimensions.get('window').width,
+  ); // Default to screen height
+  const ratioBig =
+    Dimensions.get('window').height / Dimensions.get('window').width >= 2;
 
-    /*
+  /*
      Changed by : Om Singh
      Changed Date : 12-12-2024
      Changing Reason :  To implement the loading circle,
@@ -21,17 +29,16 @@ const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
                         And also we retained the functionality which was implemented initially
                         in that inline function on the onPress of TouchableOpacity.
      */
-    handleButtonClick = async () => {
-        if(clicked)
-            return;
-        else if( navTo === '' ) {
-            setClicked(true);
-            await onPress();
-            setClicked(false);
-        } else {
-            navigation.navigate(navTo);
-        }
-    };
+  handleButtonClick = async () => {
+    if (clicked) return;
+    else if (navTo === '') {
+      setClicked(true);
+      await onPress();
+      setClicked(false);
+    } else {
+      navigation.navigate(navTo);
+    }
+  };
   return (
     <View className="w-full">
       <TouchableOpacity
@@ -45,19 +52,22 @@ const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
         }}
         onPress={handleButtonClick}>
         <LinearGradient
-        style={{ height: hp('6%') }}
+          style={{height: hp('6%')}}
           className="rounded-xl items-center justify-center"
           colors={['#994ECC', '#5108C4']}
           start={{x: 0, y: 0}}
           end={{x: 1, y: 0}}>
-          { clicked
-           ?  <View style={{ fontSize: rf(2.1) }}>
-                <CircularLoader size={hp('3')} color={"#FFFFFF"} />
-              </View>
-           :  <Text className="text-center text-[#FFFFFF]" style={{ fontSize: rf(2.1) }}>
-                {btnLabel}
-              </Text>
-          }
+          {clicked ? (
+            <View style={{fontSize: rf(2.1)}}>
+              <CircularLoader size={hp('3')} color={'#FFFFFF'} />
+            </View>
+          ) : (
+            <Text
+              className="text-center text-[#FFFFFF]"
+              style={{fontSize: rf(2.1)}}>
+              {btnLabel}
+            </Text>
+          )}
         </LinearGradient>
       </TouchableOpacity>
       {/* </View> */}

@@ -15,9 +15,9 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
-//  ffect(() => {
-//     Asy useEncStorage.removeItem('userData');
-//   }, []);
+  // useEffect(() => {
+  //   AsyncStorage.removeItem('userData');
+  // }, []);
   const routeIndex = useNavigationState(state => state.index);
   useEffect(() => {
     const backAction = () => {

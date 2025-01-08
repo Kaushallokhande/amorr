@@ -1,7 +1,10 @@
 import {View, Text, TouchableOpacity} from 'react-native';
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import moment from 'moment';
 import callApi from '../../util/api';
+// import {getCurUser} from '../../util/getUser';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getCurUser} from '../../util/getUser';
 
 export default function UserConvo({
   convo,
@@ -10,13 +13,37 @@ export default function UserConvo({
   sessionId,
   requestTime,
 }: any) {
-  const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
-  const isCurrentUser = convo.sender === curUser;
-  const containerClass = isCurrentUser
-    ? 'ml-auto bg-chatUser rounded-br-none'
-    : 'mr-auto bg-chatPartner rounded-bl-none';
+  // console.log('convo', convo);
+  
+  // const useId = getCurUser.userId();
+  const [curUser, setCurUser] = useState('');
 
-  const replyClass = isCurrentUser ? ' bg-chatUser' : ' bg-gray-300';
+  useEffect(() => {
+    const getUser = async () => {
+      const userr = await getCurUser();
+      setCurUser(userr);
+    };
+    getUser();
+  }, []);
+  console.log(curUser)
+
+  // सेंडर की पहचान के लिए चेक करें
+  const isCurrentUser = convo.senderId === curUser?._id;
+
+  // स्टाइलिंग क्लासेज को अपडेट करें
+  const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
+    isCurrentUser
+      ? 'ml-auto bg-chatUser rounded-tr-none' // सेंडर के लिए दाईं तरफ
+      : 'mr-auto bg-chatPartner rounded-tl-none' // रिसीवर के लिए बाईं तरफ
+  } ${isSelected ? 'border-2 border-blue-500' : ''}`;
+
+  const messageTextStyles = `text-[16px] ${
+    isCurrentUser ? 'text-white' : 'text-black'
+  }`;
+
+  const timeStyles = `text-[12px] mt-1 ${
+    isCurrentUser ? 'text-gray-200 text-right' : 'text-gray-500 text-left'
+  }`;
 
   const handleAccept = async (sessionId: string) => {
     try {
@@ -58,46 +85,30 @@ export default function UserConvo({
 
   return (
     <TouchableOpacity onLongPress={() => onSelect(convo)} activeOpacity={0.7}>
-      <View
-        className={`mb-3 max-w-[80%] rounded-xl ${containerClass} ${
-          isSelected ? 'border-2 border-blue-500' : ''
-        }`}>
+      <View className={containerStyles}>
+        {/* रिप्लाई व्यू */}
         {convo.msg_reply_status && (
-          <View className={`p-2  rounded-lg ${replyClass}`}>
-            <Text className="text-gray-600 text-[14px]">
+          <View
+            className={`p-2 rounded-lg ${
+              isCurrentUser ? 'bg-opacity-30 bg-white' : 'bg-gray-200'
+            }`}>
+            <Text
+              className={`text-[14px] ${
+                isCurrentUser ? 'text-white' : 'text-gray-600'
+              }`}>
               <Text className="font-semibold">{convo.msg_text}: </Text>
               {convo.msg_reply_text}
             </Text>
           </View>
         )}
-        {convo.msg_task_status && (
-          <View className="p-2 rounded-lg bg-blue-100">
-            <Text className="text-gray-800 text-[14px]">
-              sent you a request:
-            </Text>
-            <View className="flex-row mt-2">
-              <TouchableOpacity
-                className="px-4 py-2 bg-green-500 rounded-lg mr-2"
-                onPress={() => handleAccept(sessionId)}>
-                <Text className="text-white font-semibold">Accept</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                className="px-4 py-2 bg-red-500 rounded-lg"
-                onPress={() => handleReject(sessionId)}>
-                <Text className="text-white font-semibold">Decline</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
 
-        <View className="p-3">
-          <Text className="text-black text-[16px]">{convo.msg_text}</Text>
+        {/* मुख्य मैसेज */}
+        <View className="p-2">
+          <Text className={messageTextStyles}>{convo.msg_text}</Text>
         </View>
 
-        <Text
-          className={`text-gray-500 text-[12px] px-3 pb-2 ${
-            isCurrentUser ? 'text-right' : 'text-left'
-          }`}>
+        {/* टाइमस्टैम्प */}
+        <Text className={timeStyles}>
           {moment(convo.timestamp).format('h:mm A')}
         </Text>
       </View>

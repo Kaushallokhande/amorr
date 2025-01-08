@@ -22,22 +22,18 @@ export const SocketProvider = ({
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-
-      const newSocket = io('http://192.168.27.48:8005', {
+      const newSocket = io('http://192.168.132.48:8005', {
         query: {userId},
       });
       newSocket.on('connect', () => {
         console.log('Socket connected');
         setIsConnected(true);
       });
-
       newSocket.on('disconnect', () => {
         console.log('Socket disconnected');
         setIsConnected(false);
       });
-
       setSocket(newSocket);
-
       return () => {
         console.log('Cleaning up socket');
         newSocket.close();
