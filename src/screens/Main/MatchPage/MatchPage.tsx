@@ -18,16 +18,13 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
-<<<<<<< HEAD
   // useEffect(() => {
   //   AsyncStorage.removeItem('userData');
   // }, []);
-=======
   const scrollViewRef = useRef(null);
   const { height: screenHeight } = Dimensions.get('window');
   const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 
->>>>>>> 723d74c708f0bf1232e9e55700c8bc46cb5148d0
   const routeIndex = useNavigationState(state => state.index);
   useEffect(() => {
     const backAction = () => {

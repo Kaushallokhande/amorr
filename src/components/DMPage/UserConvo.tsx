@@ -13,18 +13,11 @@ export default function UserConvo({
   sessionId,
   requestTime,
 }: any) {
-<<<<<<< HEAD
-  // console.log('convo', convo);
-  
-  // const useId = getCurUser.userId();
-  const [curUser, setCurUser] = useState('');
-=======
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
   const isCurrentUser = convo.sender === curUser;
   const containerClass = isCurrentUser
     ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
     : 'mr-auto bg-[#F5F5F5] rounded-bl-none';
->>>>>>> 723d74c708f0bf1232e9e55700c8bc46cb5148d0
 
   useEffect(() => {
     const getUser = async () => {
@@ -36,7 +29,7 @@ export default function UserConvo({
   console.log(curUser)
 
   // सेंडर की पहचान के लिए चेक करें
-  const isCurrentUser = convo.senderId === curUser?._id;
+  isCurrentUser = convo.senderId === curUser?._id;
 
   // स्टाइलिंग क्लासेज को अपडेट करें
   const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
