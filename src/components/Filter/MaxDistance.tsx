@@ -6,7 +6,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
-  const [distance, setDistance] = useState(5);
+  const [distance, setDistance] = useState(finalFilterdata.distance|0);
   const [isEnabled, setIsEnabled] = useState(finalFilterdata.exceedDistance);
 
   const handleSliderComplete = (value: any) => {
@@ -14,7 +14,11 @@ const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
       ...prevState,
       expandSearch: value,
     }));
+    setDistance(value);
   };
+  console.log("=================================");
+  console.log(finalFilterdata.distance);
+  console.log("=================================");
 
   return (
     <View className="p-3 mt-1 bg-white rounded-2xl border border-[#CACACA]">
@@ -29,10 +33,14 @@ const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
       </View>
       <Slider
         value={finalFilterdata.distance}
-        onValueChange={value => setFinalFilterData((prevState: any) => ({
-          ...prevState,
-          distance: value
-        }))}
+        onValueChange={value => 
+          { 
+              setFinalFilterData((prevState: any) => ({
+                ...prevState,
+                distance: value
+              }));
+              setDistance(value);
+          }}
         onSlidingComplete={handleSliderComplete}
         minimumValue={1}
         maximumValue={100}

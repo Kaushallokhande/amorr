@@ -1,13 +1,15 @@
-import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView, BackHandler, Alert} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {View, Text, ScrollView, BackHandler, Alert, Dimensions, TouchableOpacity} from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
 import ProfileCard from '../../../components/MatchPage/ProfileCard';
 import userIcon from '../../../../assets/AyushProfile.png';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+
 import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import NoMatchFound from '../../../AssetsComponents/General/NoMatchFound.tsx';
 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>([]);
@@ -15,9 +17,16 @@ const MatchPage = ({navigation}: any) => {
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
+<<<<<<< HEAD
   // useEffect(() => {
   //   AsyncStorage.removeItem('userData');
   // }, []);
+=======
+  const scrollViewRef = useRef(null);
+  const { height: screenHeight } = Dimensions.get('window');
+  const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
+
+>>>>>>> 723d74c708f0bf1232e9e55700c8bc46cb5148d0
   const routeIndex = useNavigationState(state => state.index);
   useEffect(() => {
     const backAction = () => {
@@ -130,21 +139,37 @@ const MatchPage = ({navigation}: any) => {
   }, []);
 
   return (
-    <View className="flex-1">
-      <Navbar navigation={navigation} userImage={undefined} />
+    <View className="flex-1 bg-white">
+      <Navbar navigation={navigation} />
       <TopBar profileImg={userIcon} />
-      <ScrollView className="pb-[3rem]">
+      <ScrollView 
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        snapToInterval={height*0.94}
+        decelerationRate="fast"
+        className="mt-2">
         {error ? (
-          <Text>{error}</Text>
-        ) : partners.length === 0 ? (
-          <Text>No matching profiles found.</Text>
+          // <Text>{error}</Text>
+          <View 
+            style={{
+              height: hp('70%'),
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
+            <NoMatchFound height= {hp('40%')} width= {wp('90%')}/>
+          </View>
+        ) : partners.length !== 0 ? (
+          <View 
+            style={{
+              height: hp('70%'),
+              justifyContent: "center",
+              alignItems: "center"
+            }}>
+            <NoMatchFound height= {hp('40%')} width= {wp('90%')}/>
+          </View>
         ) : (
           partners.map((partner: any, index: any) => (
-            <ProfileCard
-              key={index}
-              partn={partner?.match}
-              last={index === partners.length - 1}
-            />
+            <ProfileCard key={index} partn={partner?.match} last={index === partners.length - 1} />
           ))
         )}
       </ScrollView>

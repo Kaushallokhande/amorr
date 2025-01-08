@@ -8,7 +8,7 @@ import {
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import CircularLoader from './CircularLoader.tsx';
 
-const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
+const AuthButton = ({btnLabel, navTo='', navigation, onPress}: any) => {
   const [clicked, setClicked] = useState(false);
   const [containerHeight, setContainerHeight] = useState(
     Dimensions.get('window').height,
@@ -29,6 +29,7 @@ const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
                         And also we retained the functionality which was implemented initially
                         in that inline function on the onPress of TouchableOpacity.
      */
+<<<<<<< HEAD
   handleButtonClick = async () => {
     if (clicked) return;
     else if (navTo === '') {
@@ -39,6 +40,19 @@ const AuthButton = ({btnLabel, navTo, navigation, onPress}: any) => {
       navigation.navigate(navTo);
     }
   };
+=======
+    const handleButtonClick = async () => {
+        if(clicked)
+            return;
+        else if( navTo === '' ) {
+            setClicked(true);
+            await onPress();
+            setClicked(false);
+        } else {
+            navigation.navigate(navTo);
+        }
+    };
+>>>>>>> 723d74c708f0bf1232e9e55700c8bc46cb5148d0
   return (
     <View className="w-full">
       <TouchableOpacity

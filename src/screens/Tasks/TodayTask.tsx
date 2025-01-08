@@ -5,12 +5,14 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { useNavigation } from '@react-navigation/native';
 import TaskHeader from '../../components/Tasks/TaskHeader.tsx';
 import TaskTabs from '../../components/Tasks/TaskTabs.tsx';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const TodayTask = () => {
   const navigation = useNavigation();
   const [activeTabFlag, setActiveTabFlag] = useState("Pending");
   const handleValueFromChild = (currentTab) => {
-      setActiveTabFlag(currentTab);
+    setActiveTabFlag(currentTab);
   };
   const pendingTasks = [
     { id: 1, name: "Ananya Pandey", description: "Lorem Ipsum Dolor Sit Amet, Consectetur Adipisicing Elit.", image: image2 },
@@ -26,20 +28,25 @@ const TodayTask = () => {
     ];
 
   const renderTask = ({ item }) => (
-    <View className="flex-row items-center p-4 bg-white rounded-2xl shadow-sm mb-4 mx-4">
+    <View className="flex-row items-center p-4 bg-[#F3F3F3] rounded-2xl shadow-sm mb-4 mx-4 border border-gray-400">
       <Image
         source={image2}
         className="h-10 w-10 rounded-full mr-4"
+        style={{ height: hp('5%'), width: hp('5%') }}
       />
-      <View>
-        <Text className="text-black font-semibold">{item.name}</Text>
-        <Text className="text-gray-600">{item.description}</Text>
+      <View className="w-[90%]">
+        <Text 
+          style={{ fontSize: rf(2) }}
+          className="text-black font-semibold">{item.name}</Text>
+        <Text 
+          style={{ fontSize: rf(1.6) }}
+          className="text-gray-600">{item.description}</Text>
       </View>
     </View>
   );
 
   return (
-    <View className="flex-1 bg-gray-100">
+    <View className="flex-1 bg-white">
       {/* Header */}
       <TaskHeader title={"Today's Task"} navBackTo={"TaskOverview"} />
 

@@ -20,6 +20,7 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import socket from '../../../../server/socket';
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
@@ -143,7 +144,7 @@ export default function DirectMessagePage({route, navigation}: any) {
 
   return (
     <View>
-      <View className="flex h-full">
+      <View className="flex h-full bg-white">
         {!selectedMessage ? (
           <View className="flex-row justify-between w-full bg-white shadow-lg p-4">
             <View className="flex flex-row items-center gap-2">

@@ -6,19 +6,17 @@ import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
 import CircularProgressBar from '../../components/CirularProgressBar';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
-import PhotoPicker from '../../components/ProfileSection/PhotoPicker';
-import ProfilePhoto from '../../components/ProfilePhoto';
-import BlurredPhoto from '../../../assets/BlurredPhoto.png'
-import activityIcon from '../../../assets/activityBtn.png';
-import CompatibilityScore from '../../components/ProfileSection/CompatibilityScore';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { BlurView } from '@react-native-community/blur';
 import callApi from '../../util/api';
 import { getCurUser } from '../../util/getUser';
 import { useNavigation } from '@react-navigation/native';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import LinearGradient from 'react-native-linear-gradient';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function OtherProfile({ route }: any) {
-  const { profileId } = route.params;
+  const { profileId } = route.params || "6713e6ef4330778b2e5201d8";
   console.log(profileId);
   const totalPhotos = 4;
   const [curUser, setCurUser] = useState<any>();
@@ -128,12 +126,47 @@ export default function OtherProfile({ route }: any) {
 
   return (
     <ScrollView className="bg-white">
-      <View className="relative">
+      {/* <View className="relative">
         <CoverImage coverImage={curProfile && curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[0]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
-        <ProfilePhoto width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
+        <ProfilePhoto  width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
+      </View> */}
+
+
+      <View className="relative items-center">
+        <LinearGradient
+          style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
+          className="w-full" 
+          colors={['#00000099', '#00000000']}
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}>
+        </LinearGradient>
+        <CoverImage coverImage={AyushImage} />
+        
+        <View 
+          style={{zIndex: 2}}
+          className="absolute w-[100%] flex flex-row justify-between items-center p-3">
+          <View className="flex flex-row items-center">
+            <TouchableOpacity onPress={()=>{ navigation.goBack() }}>
+              <Icon name="chevron-left" size={hp('4%')} color="#FFF" />
+            </TouchableOpacity> 
+          </View>
+          <View
+            style={{ gap: wp('6%') }}
+            className="flex m-2 w-[25%] justify-end flex-row">
+            <TouchableOpacity>
+              <Icon name="more-vert" size={hp('3.5%')} color="#FFF" />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <CircularProgressBar
+          width={wp('50%')}
+          progress={40}
+          ProfileImage={ProfileIcon}
+        />
       </View>
 
-      <View className="translate-y-12 m-2">
+      <View className="m-2">
         <ProfileDescription user={curProfile} curUserProfile={curUserProfile} PartnerProfile={true} />
       </View>
 
@@ -163,21 +196,17 @@ export default function OtherProfile({ route }: any) {
       )
       }
 
-      <Text className="text-[#999] text-center mb-4">
-        Joined Amorr on 30th May 2024
-      </Text>
-      <View className="flex-row border items-center justify-around m-8">
-        <View>
-          <TouchableOpacity
-            onPress={() => handleLike()}
-          >
-            <Image className="object-contain" source={activityIcon} />
-          </TouchableOpacity>
-        </View>
-        <View>
-
-        </View>
-      </View>
+      {/* Share Profile Button */}
+      <TouchableOpacity 
+        style={{
+          marginTop: hp('2%'), 
+          marginHorizontal: wp('5%'),
+          marginBottom: wp('5%')}}
+        className="p-3 border justify-center rounded-xl border-violet-600">
+        <Text
+            style={{ fontSize: rf(2.2) }}
+            className="text-violet-600 text-center">Recommend them to a friend!</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }

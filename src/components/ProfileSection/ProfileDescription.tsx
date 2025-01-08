@@ -104,11 +104,11 @@ export default function ProfileDescription({
       </View>
       <View className=" m-1">
 
-        <View className="m-3 flex flex-row flex-wrap justify-between">
+        <View className="m-3 flex flex-row flex-wrap justify-start">
 
           {a.map((info: any, index: any) => (
             <InterestCapsule
-            key={index}
+              key={index}
               interest={info}
               selectedInterest={selectedInterest}
               setSelectedInterest={setSelectedInterest}
