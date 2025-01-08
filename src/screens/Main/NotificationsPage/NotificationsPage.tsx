@@ -23,7 +23,6 @@ export default function NotificationsPage() {
   const [curUser, setCurUser] = useState<any>('Ayush Awasthi');
   const [curCoins, setCurCoins] = useState<any>(208);
   const [likedNotifications, setLikedNotifications] = useState<any>(null);
-  // We can have a function that generates timeOld parameter in this, later.
   const [notifications, setNotifications] = useState<any>([
     {
       userName: 'Ananya Pandey',
@@ -31,9 +30,9 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Ananya completed her task!',
       viewed: false,
-      type: 'liked', // Added this parameter in notifications to categorize and display them differently on frontend.
+      type: "liked", // Added this parameter in notifications to categorize and display them differently on frontend.
       nav: 'ChatsPage',
-      time: '2024-10-08T00:01:00+05:30',
+      time: '2025-01-08T07:12:02.508409',
     },
     {
       userName: 'Ishita Mehrotra',
@@ -41,9 +40,9 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Ishita liked your profile!',
       viewed: true,
-      type: 'liked',
+      type: "liked",
       nav: 'ChatsPage',
-      time: '2024-10-08T00:01:00+05:30',
+      time: '2025-01-07T07:12:02.508409',
     },
     {
       userName: 'Nandini Singh',
@@ -61,7 +60,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Nandiniiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii',
       viewed: false,
-      type: 'liked',
+      type: "others",
       nav: 'ChatsPage',
       time: '2024-10-12T00:01:00+05:30',
     },
@@ -81,7 +80,7 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Ananya sent you a message. Tap to Chat!',
       viewed: false,
-      type: 'liked',
+      type: "others",
       nav: 'ChatsPage',
       time: '2024-12-12T00:01:00+05:30',
     },
@@ -101,9 +100,9 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
       label: 'Nandini liked your photo!',
       viewed: false,
-      type: 'liked',
+      type: "liked",
       nav: 'ChatsPage',
-      time: '2024-10-12T00:01:00+05:30',
+      time: '2024-12-31T07:26:57.770629',
     },
     {
       userName: 'Kanishtha Mishra',
@@ -111,20 +110,27 @@ export default function NotificationsPage() {
         'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
       label: 'Kanishtha sent a message. Tap to Chat',
       viewed: false,
-      type: 'liked',
+      type: "others",
       nav: 'ChatsPage',
       time: '2024-09-08T00:01:00+05:30',
     },
   ]);
 
   useEffect(()=>{
+    sortNotifications();
     if( likedNotifications == null )
-      updateNotificationsWithTimeOld();
       getLikedNotifications();
   },[]);
 
-  const updateNotificationsWithTimeOld = () => {
-    const updatedNotifications = notifications.map(notification => {
+  const sortNotifications = () => {
+    const sortedNotifications = [...notifications].sort((a, b) => {
+      const timeA = new Date(a.time).getTime();
+      const timeB = new Date(b.time).getTime();
+      return timeB - timeA;
+    });
+    setNotifications(sortedNotifications);
+  };
+  const getTimeOld = (notification: any) => {
       const notificationTime = moment(notification.time);
       const now = moment();
   
@@ -147,10 +153,7 @@ export default function NotificationsPage() {
         timeOld = `${diffInYears} year`;
       }
   
-      return { ...notification, timeOld };
-    });
-  
-    setNotifications(updatedNotifications);
+      return timeOld;
   };
   const getLikedNotifications =() => {
     let likedNotif = [];
@@ -159,7 +162,60 @@ export default function NotificationsPage() {
         likedNotif.push({image: notifications[i].image});
     setLikedNotifications(likedNotif);
   };
+  function isDateForThisWeek(dateString) {
+    const inputDate = new Date(dateString); // Convert input to Date object
+    const now = new Date();
   
+    // Get the start of this week (Monday)
+    const startOfWeek = new Date(now);
+    startOfWeek.setDate(now.getDate() - now.getDay() + 1); // Set to this week's Monday
+    startOfWeek.setHours(0, 0, 0, 0); // Reset time
+  
+    // Get the end of this week (Sunday)
+    const endOfWeek = new Date(startOfWeek);
+    endOfWeek.setDate(startOfWeek.getDate() + 6); // Set to this week's Sunday
+    endOfWeek.setHours(23, 59, 59, 999); // Max time
+  
+    // Check if the input date falls within the current week
+    return inputDate >= startOfWeek && inputDate <= endOfWeek;
+  }
+  function isDateForLastWeek(dateString) {
+    const inputDate = new Date(dateString); // Convert input to Date object
+    const now = new Date();
+  
+    // Get the start of this week (Monday)
+    const startOfThisWeek = new Date(now);
+    startOfThisWeek.setDate(now.getDate() - now.getDay() + 1); // Set to this week's Monday
+    startOfThisWeek.setHours(0, 0, 0, 0); // Reset time
+  
+    // Get the start of last week (Monday)
+    const startOfLastWeek = new Date(startOfThisWeek);
+    startOfLastWeek.setDate(startOfLastWeek.getDate() - 7);
+  
+    // Get the end of last week (Sunday)
+    const endOfLastWeek = new Date(startOfThisWeek);
+    endOfLastWeek.setDate(startOfThisWeek.getDate() - 1);
+    endOfLastWeek.setHours(23, 59, 59, 999); // Max time
+  
+    // Check if the input date falls within last week
+    return inputDate >= startOfLastWeek && inputDate <= endOfLastWeek;
+  }
+  function isDateOlderThanLastWeek(dateString) {
+    const inputDate = new Date(dateString); // Convert input to Date object
+    const now = new Date();
+  
+    // Get the start of this week (Monday)
+    const startOfThisWeek = new Date(now);
+    startOfThisWeek.setDate(now.getDate() - now.getDay() + 1); // Set to this week's Monday
+    startOfThisWeek.setHours(0, 0, 0, 0); // Reset time
+  
+    // Get the start of last week (Monday)
+    const startOfLastWeek = new Date(startOfThisWeek);
+    startOfLastWeek.setDate(startOfLastWeek.getDate() - 7);
+  
+    // Check if the input date is older than the start of last week
+    return inputDate < startOfLastWeek;
+  }
 
   return (
     <View className="flex-1 bg-white">
@@ -190,16 +246,16 @@ export default function NotificationsPage() {
       
 
       {/* Notifications */}
-      <ScrollView className="p-4 pt-0">
+      <ScrollView className="">
         { likedNotifications && likedNotifications.length > 0 &&
           <>
-            <View className="border-b border-gray-300 pb-2">
+            <View className="border-b border-gray-300 pb-2 px-4">
               <Text 
                 style={{ fontSize: rf(2.2) }}
                 className="font-semibold text-black"
                 >Liked You</Text>
             </View>
-            <ScrollView horizontal>
+            <ScrollView horizontal className="px-4">
               { likedNotifications.map((notification, index)=>(
                 <View
                   style={{ 
@@ -227,53 +283,89 @@ export default function NotificationsPage() {
           <View className="py-[2vh]">
             {notifications 
               && notifications.length > 0 
-              && [...notifications]
-              .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime()) // Sort notifications dynamically
-              .map((notification, index) => (
-                <View 
-                  key={index} // Add a unique key
-                  className="border-b border-gray-300 h-[11vh] w-full flex-row items-center justify-between"
-                >
-                  <TouchableOpacity 
-                    onPress={() => navigation.navigate(notification.nav)}
-                    className="flex w-[15%] object-contain h-full justify-center items-center"
-                  >
-                    <Image
-                      source={{ uri: notification.image }}
-                      style={{ width: wp('11%'), height: wp('11%'), resizeMode: 'cover' }}
-                      className="rounded-full mr-[3vw]"
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity 
-                    onPress={() => navigation.navigate(notification.nav)}
-                    className="w-[70%] h-full justify-center items-start"
-                  >
-                    <Text
-                      style={{ fontSize: rf(2) }}
-                      className="text-defaultText flex-wrap"
-                    >
-                      {notification.label}
-                    </Text>
-                  </TouchableOpacity>
-                  <View 
-                    style={{ width: '15%' }}
-                    className="flex-col justify-around items-center"
-                  >
-                    {notification.timeOld && (
+              && notifications.map((notification, index) => (
+                <>
+                  { index == 0 &&
+                    isDateForThisWeek(notification.time) && 
+                  <View className="border-b border-gray-300 pb-2 my-2 px-4">
                       <Text 
-                        style={{ fontSize: rf(1.6) }} 
+                        style={{ fontSize: rf(2.2) }}
+                        className="font-semibold text-black"
+                        >This Week</Text>
+                  </View>}
+                  { index != 0 &&
+                    isDateForThisWeek(notifications[index-1].time) &&
+                    isDateForLastWeek(notification.time) && 
+                  <View className="border-b border-gray-300 pb-2 my-2 px-4">
+                      <Text 
+                        style={{ fontSize: rf(2.2) }}
+                        className="font-semibold text-black"
+                        >Last Week</Text>
+                  </View>}
+                  { index != 0 &&
+                    (isDateForThisWeek(notifications[index-1].time) ||
+                     isDateForLastWeek(notifications[index-1].time)) &&
+                    isDateOlderThanLastWeek(notification.time) && 
+                  <View className="border-b border-gray-300 pb-2 my-2 px-4">
+                      <Text 
+                        style={{ fontSize: rf(2.2) }}
+                        className="font-semibold text-black"
+                        >Older</Text>
+                  </View>}
+                  {<View 
+                    key={index} // Add a unique key
+                    className={`${ notification.type=="recieved_match" ? "bg-[#FF738366]" : "bg-[#FFFFFF]"} 
+                      h-[9vh] w-full flex-row items-center justify-between`}
+                    style={{ 
+                      paddingLeft: notification.type=="recieved_match" ? hp('1%') : hp('3%'),
+                      paddingRight: hp('3%'),
+                    }}
+                  >
+                    { notification.type=="recieved_match" && <Icon
+                      name="circle"
+                      color="black"
+                      size={hp('1%')}
+                      style={{ marginRight: hp('1%') }}
+                    />}
+                    <TouchableOpacity 
+                      onPress={() => Navigation.navigate(notification.nav)}
+                      className="flex w-[15%] object-contain h-full justify-center items-center"
+                    >
+                      <Image
+                        source={{ uri: notification.image }}
+                        style={{ width: wp('11%'), height: wp('11%'), resizeMode: 'cover' }}
+                        className="rounded-full mr-[3vw]"
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      onPress={() => Navigation.navigate(notification.nav)}
+                      className="w-[70%] h-full justify-center items-start"
+                    >
+                      <Text
+                        style={{ fontSize: rf(2) }}
                         className="text-defaultText flex-wrap"
                       >
-                        {notification.timeOld}
+                        {notification.label}
                       </Text>
-                    )}
-                    <Icon name="more-horiz" size={hp('2.7%')} color="#000" />
-                  </View>
-                </View>
+                    </TouchableOpacity>
+                    <View 
+                      className="w-[15%] flex-col justify-around items-center"
+                    >
+                      {notification.time && (
+                        <Text 
+                          style={{ fontSize: rf(1.6) }} 
+                          className="text-defaultText flex-wrap text-center"
+                        >{getTimeOld(notification)}
+                        </Text>
+                      )}
+                      <Icon name="more-horiz" size={hp('2.7%')} color="#000" />
+                    </View>
+                  </View>}
+                </>
               ))}
           </View>
         }
-        { likedNotifications && likedNotifications.length == 0 && 
+        { notifications && notifications.length == 0 && 
           <View
             style={{ height: hp('50%'), width: wp('95%') }}
             className="flex justify-center items-center"
@@ -284,7 +376,7 @@ export default function NotificationsPage() {
                 >No Notifications for you !</Text>
           </View>
         }
-        { likedNotifications==null && 
+        { notifications==null && 
           <View
             style={{ height: hp('50%'), width: wp('95%') }}
             className="flex justify-center items-center"
@@ -295,7 +387,6 @@ export default function NotificationsPage() {
                 >Loading !</Text>
           </View>
         }
-
       </ScrollView>
     </View>
   );

@@ -28,6 +28,7 @@ export default function HeartLongingCompFilterAdvance() {
             className="border border-[#CACACA] rounded-2xl p-3">
             {heartLongingForQueries.map((heartLongingForQuery, index)=>(
                 <View 
+                    key={index}
                     className="border border-[#CACACA] rounded-2xl px-4 py-3 flex-col">
                     <View
                         className="flex-row justify-between items-center">

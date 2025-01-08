@@ -15,9 +15,12 @@ import BackButton from '../../../components/BackButton.tsx';
 import ForgotPassImageComp from '../../../AssetsComponents/ForgotPassImageComp.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { useToast } from 'react-native-toast-notifications';
+import callApi from '../../../util/api.js';
 
 const EmailInputForgotPassPage = ({ navigation }: any) => {
   const [email, setEmail] = useState('');
+  const toast = useToast();
 
   const handleSendOtp = () => {
       if(email.length == 0)
@@ -25,7 +28,9 @@ const EmailInputForgotPassPage = ({ navigation }: any) => {
       else if( validateEmail(email)==false )
         Alert.alert("Invalid Input","Entered Email ID is of Invalid Format !");
       else if( validateEmail(email) )
-        Alert.alert("Notice","Thanks for trying, but this feature is under Development for Now !");
+      {
+        sendOtp(email, true);
+      }
       else
         Alert.alert("Error","Something is wrong !");
   };
@@ -42,6 +47,37 @@ const EmailInputForgotPassPage = ({ navigation }: any) => {
   const handleEmailChange = (value) => {
     if( value.length < 100 )
         setEmail(value);
+  };
+
+  const sendOtp = async (userEmail: any, isforgotemail: any) => {
+    try {
+      const response = await callApi(
+        '/auth/send-email-otp',
+        { email: userEmail, isforgotemail: isforgotemail },
+        'POST',
+      );
+      if (response.statusCode === 200) {
+        console.log('OTP sent successfully');
+        navigation.navigate("Otp", {email: email});
+      } else {
+        toast.show('Failed to send OTP', {
+          type: "danger",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast.show("Failed to send OTP. Please try again later.", {
+        type: "danger",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
+    }
   };
 
   return (

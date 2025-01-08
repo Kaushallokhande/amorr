@@ -35,7 +35,7 @@ type OtherProfileScreenNavigationProp = StackNavigationProp<
 
 export default function ProfileCard({ key, partn, last }: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
-  const [partner, setPartner] = useState<any>(null); // Initialize with null
+  const [partner, setPartner] = useState<any>(null);
   const [curImg, setCurImg] = useState(0);
   const [curUser, setCurUser] = useState(getCurUser());
   const [popupText, setPopupText] = useState('');
@@ -191,7 +191,10 @@ export default function ProfileCard({ key, partn, last }: any) {
     navigation.navigate('OtherProfile', { profileId: partn });
   };
   return (
-    <View key={key} className={`mb-[20px]`}>
+    <View 
+      key={key}
+      style={{ marginBottom: hp('13%') }}
+      >
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>

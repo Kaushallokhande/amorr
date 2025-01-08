@@ -46,6 +46,7 @@ export default function LifeStylePreferencesAdvance() {
             className="border border-[#CACACA] rounded-2xl p-3">
             {preferences.map((preference, index)=>(
                 <View 
+                    key={index}
                     className="border border-[#CACACA] rounded-2xl px-4 py-3 flex-col">
                     <TouchableOpacity 
                         onPress={()=>handleExpandPreference(index)}

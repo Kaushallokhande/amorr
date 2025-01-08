@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Image,
   Alert,
+  Keyboard
 } from 'react-native';
 import AuthButton from '../../../components/AuthButton';
 import InputField from '../../../components/InputField';
@@ -23,13 +24,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Otp = ({ navigation, route }: any) => {
   const toast = useToast();
-  const [otp, setOtp] = useState(['', '', '', '']);
+  const [otp, setOtp] = useState("");
   const [curUser, setCurUser] = useState();
   const [loading, setLoading] = useState(false);
-  const useremail = route.params?.email;
+  const useremail = route.params?.email || "omsingh32123@gmail.com";
   const PayloadSingupForm = route?.params?.payload;
   const [email, setEmail] = useState('');
-  const inputRefs = useRef([]);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     const getEmail = async () => {
@@ -40,11 +41,17 @@ const Otp = ({ navigation, route }: any) => {
     getEmail();
   }, []);
 
-  const sendOtp = async (userEmail: any) => {
+  const focusInput = () => {
+    // Programmatically focus the input field
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+  const sendOtp = async (userEmail: any, isforgotemail: any) => {
     try {
       const response = await callApi(
         '/auth/send-email-otp',
-        { email: userEmail, isforgotemail: false },
+        { email: userEmail, isforgotemail: isforgotemail },
         'POST',
       );
       if (response.statusCode === 200) {
@@ -69,9 +76,8 @@ const Otp = ({ navigation, route }: any) => {
       });
     }
   };
-
   const verifyOtpForLogin = async () => {
-    const otpValue = otp.join('');
+    const otpValue = otp;
     if (otpValue.length !== 4) {
       Alert.alert('Error', 'Please enter the full OTP');
       return;
@@ -83,6 +89,7 @@ const Otp = ({ navigation, route }: any) => {
         { email: useremail, otp: otpValue },
         'POST',
       );
+      
       if (result.statusCode === 200) {
         AsyncStorage.setItem('userData', JSON.stringify(result.data));
         const userID = result.data.profileID;
@@ -123,38 +130,16 @@ const Otp = ({ navigation, route }: any) => {
       Alert.alert('Error', 'Failed to login. Please try again later.');
     }
   };
-
   const resendOtp = () => {
-    sendOtp(email);
+    sendOtp(email, true);
   };
-
-  const handleOtpChange = (value, index) => {
-    const otpArray = [...otp];
-    otpArray[index] = value;
-    setOtp(otpArray);
-
-    if (value && index < otp.length - 1) {
-      inputRefs.current[index + 1]?.focus();
-    }
+  const handleInputChange = (text) => {
+    if(text.length <= 4)
+      setOtp(text);
   };
-
-  const handleKeyPress = (e, index) => {
-    if (e.nativeEvent.key === 'Backspace') {
-      const otpArray = [...otp];
-      if (otp[index] === '' && index > 0) {
-        otpArray[index - 1] = '';
-        setOtp(otpArray);
-        inputRefs.current[index - 1]?.focus();
-      } else {
-        otpArray[index] = '';
-        setOtp(otpArray);
-      }
-    }
-  };
-
   const verifyOtp = async () => {
     console.log(email);
-    const otpValue = otp.join('');
+    const otpValue = otp;
     const payload = {
       email: email,
       otp: otpValue,
@@ -170,26 +155,7 @@ const Otp = ({ navigation, route }: any) => {
           offset: 30,
           animationType: "slide-in",
         });
-        // try {
-        //   const result = await callApi(
-        //     '/auth/register',
-        //     PayloadSingupForm,
-        //     'POST',
-        //   );
-        //   if (result.statusCode === 201) {
-        //     await AsyncStorage.setItem(
-        //       'userData',
-        //       JSON.stringify(result.data.user),
-        //     );
-        //     Alert.alert('Success', 'User registered successfully!');
-        //   } else {
-        //     Alert.alert('Error', result.data || 'Something went wrong');
-        //   }
-        // } catch (error) {
-        //   Alert.alert('Error', 'Failed to register. Please try again later.');
-        // }
         navigation.navigate('SetupInit');
-        // Alert.alert('Success', 'Email verified successfully');
       } else {
         toast.show('Something went wrong', {
           type: "danger",
@@ -228,10 +194,12 @@ const Otp = ({ navigation, route }: any) => {
             style={{ fontSize: rf(1.6) }}>
             Enter The OTP Sent on{' '}
             <Text className="font-semibold">
-              {email?.slice(0, 3)}*****{email?.slice(-12)}
+              {useremail?.slice(0, 3)}*****{useremail?.slice(-10)}
             </Text>
           </Text>
-          <TouchableOpacity className="flex flex-row items-center justify-center">
+          <TouchableOpacity 
+            onPress={()=> navigation.goBack()}
+            className="flex flex-row items-center justify-center">
             <Text className="text-indigo-600 text-center mr-1"
               style={{ fontSize: rf(1.6) }}>
               Edit Email
@@ -240,19 +208,44 @@ const Otp = ({ navigation, route }: any) => {
           </TouchableOpacity>
           {/* <View className="flex flex-row justify-center space-x-4">
                 <OTPInput otp={otp} setOtp={setOtp}/> */}
-          <View className="flex flex-row justify-center mt-8 space-x-4">
-            {otp.map((digit, index) => (
-              <TextInput
-                key={index}
-                value={digit}
-                onChangeText={value => handleOtpChange(value, index)}
-                keyboardType="numeric"
-                maxLength={1}
-                className="w-12 h-12 text-center border border-inputBg2 text-xl rounded-xl bg-inputBg2"
-                onKeyPress={e => handleKeyPress(e, index)}
-                ref={ref => (inputRefs.current[index] = ref)}
-              />
+          <View className="flex flex-col justify-center items-center mt-8 space-x-4">
+          <TextInput
+            ref={inputRef}
+            style={{opacity: 0, height: hp('0%'), width: wp('0%'), }}
+            value={otp}
+            onChangeText={handleInputChange}
+            keyboardType="numeric"  // Ensures only numbers can be entered
+          />
+            <View className="flex flex-row -mt-3">
+            {[0,1,2,3].map((digit, index) => (
+              <>
+                { otp[digit] && <TouchableOpacity 
+                  key={index}
+                  onPress={focusInput}
+                  className="border border-gray-400 bg-gray-200 mx-3 rounded-lg items-center justify-center"
+                  style={{ height: hp('7%'), width: wp('10%') }}
+                  >
+                  <Text 
+                    style={{ fontSize: rf(3) }}
+                    className="m-0 bg-gray-200 text-center text-black">
+                      {otp[digit]}
+                    </Text>
+                </TouchableOpacity>}
+                { !otp[digit] && <TouchableOpacity 
+                  key={index}
+                  onPress={focusInput}
+                  className="border border-gray-400 bg-white mx-3 rounded-lg items-center justify-center"
+                  style={{ height: hp('7%'), width: wp('10%') }}
+                  >
+                  <Text 
+                    style={{ fontSize: rf(3) }}
+                    className="m-0 bg-gray-200 text-center text-black">
+                      {otp[digit]}
+                    </Text>
+                </TouchableOpacity>}
+              </>
             ))}
+            </View>
           </View>
           <View className="flex flex-row justify-center mt-4">
             <Text className="flex flex-row justify-center text-defaultText"

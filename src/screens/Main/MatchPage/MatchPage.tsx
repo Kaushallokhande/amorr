@@ -10,9 +10,10 @@ import callApi from '../../../util/api.js';
 import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
 import NoMatchFound from '../../../AssetsComponents/General/NoMatchFound.tsx';
+import CircularLoader from '../../../components/CircularLoader.tsx';
 
 const MatchPage = ({navigation}: any) => {
-  const [partners, setPartners] = useState<any>([]);
+  const [partners, setPartners] = useState<any>(null);
   const [user, setCurUser] = useState<any>({});
   const [curProfile, setCurProfile] = useState<any>({});
   const [curUserPref, setCurUserPref] = useState<any>({});
@@ -132,6 +133,7 @@ const MatchPage = ({navigation}: any) => {
     fetchPartners();
   }, []);
 
+
   return (
     <View className="flex-1 bg-white">
       <Navbar navigation={navigation} />
@@ -152,7 +154,16 @@ const MatchPage = ({navigation}: any) => {
             }}>
             <NoMatchFound height= {hp('40%')} width= {wp('90%')}/>
           </View>
-        ) : partners.length !== 0 ? (
+        ) : !partners ?
+            <View 
+              style={{
+                height: hp('70%'),
+                justifyContent: "center",
+                alignItems: "center"
+              }}>
+                <CircularLoader color='#5108C4' />
+            </View>
+          : (partners.length === 0 ? (
           <View 
             style={{
               height: hp('70%'),
@@ -165,7 +176,7 @@ const MatchPage = ({navigation}: any) => {
           partners.map((partner: any, index: any) => (
             <ProfileCard key={index} partn={partner?.match} last={index === partners.length - 1} />
           ))
-        )}
+        ))}
       </ScrollView>
     </View>
   );

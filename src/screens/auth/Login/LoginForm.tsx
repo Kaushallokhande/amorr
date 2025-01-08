@@ -31,16 +31,18 @@ export default function LoginForm({ navigation }: any) {
   const ratioBig = (Dimensions.get('window').height / Dimensions.get('window').width) >= 2;
   const portraitMode = Dimensions.get('window').height > Dimensions.get('window').width;
 
-  const sendOtp = async (userEmail: any) => {
+  const sendOtp = async (userEmail: any, isforgotemail: any) => {
     try {
       const response = await callApi(
         '/auth/send-email-otp',
-        { email: userEmail, isforgotemail: false },
+        { email: userEmail, isforgotemail: isforgotemail },
         'POST',
       );
+      console.log(response);
+      
       if (response.statusCode === 200) {
         console.log('OTP sent successfully');
-        navigation.navigate('Otp');
+        navigation.navigate('Otp', { email: userEmail});
       } else {
         toast.show(response.message || 'Failed to send OTP', {
           type: "danger",
@@ -79,11 +81,12 @@ export default function LoginForm({ navigation }: any) {
     if (!loginWOtp) {
       try {
         const result = await callApi('/auth/login', { email: email.toLowerCase(), password }, 'POST');
+        
         if (result.statusCode === 200) {
           AsyncStorage.setItem('userData', JSON.stringify(result.data));
 
           if (!result.data?.isEmailVerified) {
-            sendOtp(email);
+            sendOtp(email, false);
             navigation.navigate('EmailOtp');
           } else {
             const userID = result.data.profileID;
@@ -154,8 +157,16 @@ export default function LoginForm({ navigation }: any) {
               });
             }
           }
+        } else if (result.statusCode === 404) {
+          toast.show(result.message, {
+            type: "danger",
+            placement: "bottom",
+            duration: 2000,
+            offset: 30,
+            animationType: "slide-in",
+          });
         } else {
-          toast.show("Something went wrong.", {
+          toast.show(result.message, {
             type: "danger",
             placement: "bottom",
             duration: 2000,
@@ -224,7 +235,7 @@ export default function LoginForm({ navigation }: any) {
                   alerted={alerted && form.password == ''}
                 />
               )}
-              { form.password!="" && <View
+              { !loginWOtp && form.password!="" && <View
                 style={{marginLeft: -wp('10%'), height: hp('6%')}} 
                 className='justify-center ' >
                 <TouchableOpacity 
@@ -258,7 +269,7 @@ export default function LoginForm({ navigation }: any) {
             <AuthButton
               btnLabel={loginWOtp ? 'Continue' : 'Login'}
               navTo=""
-              onPress={!loginWOtp ? handleLogin : () => sendOtp(form.email)}
+              onPress={!loginWOtp ? handleLogin : () => sendOtp(form.email, true)}
             />
           </View>
           <View className={`flex-row mt-2 justify-center`}>

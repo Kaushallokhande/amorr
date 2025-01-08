@@ -92,64 +92,6 @@ export default function AdvancedFilter({ finalFilterdata, setFinalFilterData }: 
   }, [selectedInterests]);
 
   return (
-    // <ScrollView className="flex-1 mb-44">
-    //   <Text className="text-defaultText mb-2">
-    //     What are your lifestyle preferences?
-    //   </Text>
-    //   <View className="bg-[#F5E0F7] rounded-lg p-3 rounded-xl">
-    //     {interestDemo?.map((interestCategory, index) => (
-    //       <TouchableOpacity
-    //         key={index}
-    //         onPress={() => handleCategoryPress(index)}
-    //         className="bg-white m-1 w-[100%] p-2 rounded-2xl mx-auto"
-    //       >
-    //         <View className="py-2 text-defaultText flex flex-row w-full items-center justify-between">
-    //           <Text className="p-2 text-defaultText">{interestCategory.interestCategory}</Text>
-    //           <Icon
-    //             name={`chevron-${expandedCategory === index ? 'down' : 'right'}`}
-    //             color="black"
-    //             size={25}
-    //           />
-    //         </View>
-    //         {expandedCategory === index && (
-    //           <View className="flex flex-row flex-wrap">
-    //             {interestCategory.interests?.map((interestItem, interestIndex) => (
-    //               <View key={interestIndex}>
-    //                 {/* Pass a handler to allow only one selection per category */}
-    //                 <InterestCapsule
-    //                   index={interestIndex}
-    //                   interest={interestItem}
-    //                   setSelectedInterest={() =>
-    //                     handleInterestSelection(
-    //                       interestItem,
-    //                       interestCategory.code,
-    //                       interestCategory.interestCategory
-    //                     )
-    //                   }
-    //                   selectedInterest={
-    //                     selectedInterests.find(
-    //                       (item) => item.code === interestCategory.code
-    //                     )?.answer === interestItem
-    //                       ? [interestItem]
-    //                       : [] // Pass selected items for highlighting
-    //                   }
-    //                 />
-    //               </View>
-    //             ))}
-    //           </View>
-    //         )}
-    //       </TouchableOpacity>
-    //     ))}
-    //   </View>
-
-    //   <Text className="p-2 mt-4">
-    //     <Text className="text-[#3B3535] font-bold font-[Aileron]">NOTE:</Text>{' '}
-    //     <Text className="text-[#3B3535] opacity-40">
-    //       The filters on this page are designed to refine your search for potential matches based on your preferences.
-    //       Adjusting these settings will help personalize your experience and improve your profile visibility.
-    //     </Text>
-    //   </Text>
-    // </ScrollView>
     <View className="flex-1 px-3 mb-20">
       <Text
         style={{ marginBottom: hp('1%'), fontSize: rf(1.8) }}

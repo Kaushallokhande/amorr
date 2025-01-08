@@ -36,6 +36,15 @@ export default function Main() {
     specInterests: [],
   });
 
+  console.log("====================================");
+  console.log("====================================");
+  console.log("====================================");
+  console.log(finalFilterdata);
+  console.log("====================================");
+  console.log("====================================");
+  console.log("====================================");
+  
+
   useEffect(() => {
     const getUser = async () => {
       const user = await getCurUser()
@@ -46,9 +55,10 @@ export default function Main() {
       }));
     };
     const getUserPreference = async () => {
-      console.log(curUser._id, "USER ID");
+      const user = await getCurUser()
+      console.log(user._id, "USER ID");
       try {
-        const response = await callApi(`/preference/get`, { userID: curUser?._id }, 'POST');
+        const response = await callApi(`/preference/get`, { userID: user?._id }, 'POST');
         if (response.statusCode === 200) {
           console.log(response.data, "PREF RES");
           setFinalFilterData(response.data);
@@ -72,8 +82,9 @@ export default function Main() {
       }
     }
     const getProfile = async () => {
+      const user = await getCurUser()
       try {
-        const response = await callApi(`/profile/fetch/id`, { profileID: curUser?.profileID }, 'POST');
+        const response = await callApi(`/profile/fetch/id`, { profileID: user?.profileID }, 'POST');
         if (response?.statusCode === 200) {
           setProfile(response?.data)
           const loc = await getLocation(response.data.location.latitude, response.data.location.longitude);
