@@ -41,7 +41,7 @@ const SplashScreen = ({ navigation }: any) => {
           return;
         } else {
           const {_id} = user;
-          // AsyncStorage.removeItem('userData');
+        //  AsyncStorage.removeItem('userData');
           Geolocation.getCurrentPosition(
             async position => {
               const {latitude, longitude} = position.coords;

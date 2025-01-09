@@ -14,10 +14,10 @@ export default function UserConvo({
   requestTime,
 }: any) {
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
-  const isCurrentUser = convo.sender === curUser;
-  const containerClass = isCurrentUser
-    ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
-    : 'mr-auto bg-[#F5F5F5] rounded-bl-none';
+  // const isCurrentUser = convo.sender === curUser;
+  // const containerClass = isCurrentUser
+  //   ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
+  //   : 'mr-auto bg-[#F5F5F5] rounded-bl-none';
 
   useEffect(() => {
     const getUser = async () => {
@@ -26,16 +26,14 @@ export default function UserConvo({
     };
     getUser();
   }, []);
-  console.log(curUser)
+  console.log(curUser);
 
-  // सेंडर की पहचान के लिए चेक करें
-  isCurrentUser = convo.senderId === curUser?._id;
+  let isCurrentUser = convo.senderId === curUser?._id;
 
-  // स्टाइलिंग क्लासेज को अपडेट करें
   const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
     isCurrentUser
-      ? 'ml-auto bg-chatUser rounded-tr-none' // सेंडर के लिए दाईं तरफ
-      : 'mr-auto bg-chatPartner rounded-tl-none' // रिसीवर के लिए बाईं तरफ
+      ? 'ml-auto bg-chatUser rounded-tr-none'
+      : 'mr-auto bg-chatPartner rounded-tl-none'
   } ${isSelected ? 'border-2 border-blue-500' : ''}`;
 
   const messageTextStyles = `text-[16px] ${
