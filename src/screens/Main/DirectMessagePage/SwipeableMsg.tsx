@@ -11,14 +11,13 @@ export function SwipeableMessage({
   isSelected,
   sessionId,
   requestTime,
+  onSwipeMessage
 }) {
   const translateX = useRef(new Animated.Value(0)).current;
 
-  // Set up PanResponder
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, gestureState) => {
-        // Enable responder if horizontal swipe is detected
         return Math.abs(gestureState.dx) > Math.abs(gestureState.dy);
       },
       onPanResponderMove: Animated.event([null, {dx: translateX}], {
@@ -26,9 +25,8 @@ export function SwipeableMessage({
       }),
       onPanResponderRelease: (_, gestureState) => {
         if (gestureState.dx < -50) {
-          // Right swipe detected
-          onSelectMessage(message);
-          setIsReply(!isReply);
+          onSwipeMessage(message);
+          setIsReply(true);
         }
         // Reset position
         Animated.spring(translateX, {

@@ -26,7 +26,6 @@ import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
 import {useSocket} from '../../../context/socketContext';
 
-
 export default function DirectMessagePage({route, navigation}: any) {
   const {chatId, curProfile, isTaskRequestVisible, sessionId, requestTime} =
     route.params;
@@ -47,11 +46,12 @@ export default function DirectMessagePage({route, navigation}: any) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [isReply, setIsReply] = useState(false);
+  const [replyToMessage, setReplyToMessage] = useState(null);
 
   const {joinChat: socketJoinChat} = useSocket();
 
   const scrollViewRef = React.useRef<ScrollView>(null);
-  
+
   useEffect(() => {
     const fetchMessages = async () => {
       try {
@@ -95,14 +95,19 @@ export default function DirectMessagePage({route, navigation}: any) {
     scrollToBottom();
   }, []);
 
-  const handleSelectMessage = message => {
+  const handleSelectMessage = (message: React.SetStateAction<null>) => {
     setSelectedMessage(message);
-    console.log(selectedMessage);
+    setIsReply(false);
+    setReplyToMessage(null);
   };
   const clearSelectedMessage = () => {
     setSelectedMessage(null);
   };
-
+  const handleSwipeMessage = (message: any) => {
+    setReplyToMessage(message);
+    setIsReply(true);
+    setSelectedMessage(null);
+  };
   const deleteMessage = async () => {
     if (!selectedMessage) return;
 
@@ -197,7 +202,6 @@ export default function DirectMessagePage({route, navigation}: any) {
           </View>
         )}
 
-        {/* Messages */}
         <View style={{marginBottom: hp('8%')}} className="flex-1">
           <ScrollView
             ref={scrollViewRef}
@@ -220,6 +224,7 @@ export default function DirectMessagePage({route, navigation}: any) {
                     isSelected={selectedMessage?.id === message.id}
                     sessionId={sessionId}
                     requestTime={requestTime}
+                    onSwipeMessage={handleSwipeMessage}
                   />
                 </View>
               ))
@@ -237,7 +242,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           messages={messages}
           isReply={isReply}
           setIsReply={setIsReply}
-          selectedMessage={selectedMessage}
+          selectedMessage={selectedMessage || replyToMessage}
           setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
           userName={userName}
