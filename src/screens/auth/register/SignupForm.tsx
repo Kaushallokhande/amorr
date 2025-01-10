@@ -147,20 +147,11 @@ const SignupForm = ({ navigation }: any) => {
       if (result.statusCode === 201) {
         console.log('201');
         console.log(result);
-
-        // navigation.navigate('SetupInit');
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data.user));
           console.log('User data saved to AsyncStorage');
           sendOtp(email);
           navigation.navigate('Otp');
-          toast.show("User registered successfully!", {
-            type: "success",
-            placement: "bottom",
-            duration: 2000,
-            offset: 30,
-            animationType: "slide-in",
-          });
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }

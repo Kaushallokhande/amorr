@@ -45,7 +45,6 @@ export default function InputForm({ navigation, route }: any) {
     const getCurUser = async () => {
       const user = await AsyncStorage.getItem('userData');
       const parsedUser = user ? JSON.parse(user) : null;
-      // console.log(parsedUser, "parsedUser");
       if (parsedUser) {
         setUserID(parsedUser._id);
         setFormData({ ...formData, userID: parsedUser._id });
@@ -86,8 +85,6 @@ export default function InputForm({ navigation, route }: any) {
       location,
       city
     } = formData;
-
-    // Basic validation
     if (!userID || !dob || !gender || !lookingFor || !height || !bio || !relationshipPreference || !org) {
       toast.show("All fields are required!", {
           type: "danger",
@@ -319,8 +316,6 @@ export default function InputForm({ navigation, route }: any) {
       },
     },
   };
-
-  // Handle form input updates
   const handleInputChange = (key: any, value: any) => {
     setFormData(prevData => ({
       ...prevData,
@@ -346,7 +341,6 @@ export default function InputForm({ navigation, route }: any) {
     }
   };
 
-  // Submit form data
   const submitForm = async () => {
     console.log('Final form data:', formData);
     try {

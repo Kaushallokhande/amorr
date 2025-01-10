@@ -1,16 +1,32 @@
 import React, {useState} from 'react';
-import {View, Text, TextInput, TouchableOpacity} from 'react-native';
+import {View, Text, TextInput, TouchableOpacity, Platform} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Ionicons library
 
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
+import {isDate} from 'moment';
 
 const EditPersonalInfo = ({finalData, setFinalData}: any) => {
   const {userName, bio, city, height, dob, org} = finalData;
-  // console.log('userName', userName);
+  console.log(finalData.org);
+  const [showDatePicker, setShowDatePicker] = useState(false);
   const [editingField, setEditingField] = useState(null);
   const [charCount, setcharCount] = useState(0);
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    setShowDatePicker(false);
+    if (event.type === 'dismissed') {
+      return;
+    }
+    if (selectedDate) {
+      handleChange('birthday', selectedDate.toISOString().split('T')[0]);
+    }
+  };
   const handleChange = (field: string, value: string | any[]) => {
     if (field === 'bio' && value.length > 500) {
       return;
@@ -18,9 +34,18 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
     if (field === 'bio' && value.length < 500) {
       setcharCount(value.length);
     }
+
+    const fieldMapping: {[key: string]: string} = {
+      name: 'userName',
+      location: 'city',
+      bio: 'bio',
+      height: 'height',
+      birthday: 'dob',
+      education: 'org',
+    };
     setFinalData((prevInfo: any) => ({
       ...prevInfo,
-      [field]: value,
+      [fieldMapping[field]]: value,
     }));
   };
 
@@ -37,7 +62,7 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
     {label: 'Location', field: 'location', value: city},
     {label: 'Bio', field: 'bio', value: bio, isTextArea: true},
     {label: 'Height', field: 'height', value: height},
-    {label: 'Birthday', field: 'birthday', value: dob},
+    {label: 'Birthday', field: 'birthday', value: dob, isDate: true},
     {label: 'Education', field: 'education', value: org},
   ];
 
@@ -69,7 +94,12 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                 className="text-defaultText border border-[#878A93] text-md"
               />
               {info.isTextArea && (
-                <Text style={{fontSize: rf(1.8), color: 'gray', textAlign: 'right'}}>
+                <Text
+                  style={{
+                    fontSize: rf(1.8),
+                    color: 'gray',
+                    textAlign: 'right',
+                  }}>
                   {charCount}/500 characters
                 </Text>
               )}
@@ -82,16 +112,22 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
                   alignItems: 'center',
                   marginTop: 10,
                 }}>
-                <Text style={{color: 'white', fontWeight: 'bold', fontSize: rf(2)}}>Save</Text>
+                <Text
+                  style={{color: 'white', fontWeight: 'bold', fontSize: rf(2)}}>
+                  Save
+                </Text>
               </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity
-              onPress={() => handleFieldEdit(info.field)} // Trigger edit mode
+              onPress={() => {
+                handleFieldEdit(info.field);
+                if (info.isDate) setShowDatePicker(true);
+              }} 
               className="flex-row justify-between border border-[#878A93] p-3 bg-white rounded-lg">
-              <Text 
-                style={{ fontSize: rf(1.8) }}
-                className="text-black">{info.label}</Text>
+              <Text style={{fontSize: rf(1.8)}} className="text-black">
+                {info.label}
+              </Text>
               <Text
                 style={{color: 'black', fontSize: rf(1.8)}}
                 className="text-gray-500 flex flex-row items-center">
@@ -111,6 +147,15 @@ const EditPersonalInfo = ({finalData, setFinalData}: any) => {
           )}
         </View>
       ))}
+      {showDatePicker && (
+        <DateTimePicker
+          value={new Date(dob || new Date())}
+          mode="date"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          onChange={handleDateChange}
+          maximumDate={new Date()}
+        />
+      )}
     </View>
   );
 };

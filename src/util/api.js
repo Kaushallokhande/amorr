@@ -1,6 +1,6 @@
 async function callApi(route, payload, method) {
   try {
-    const response = await fetch(`http://192.168.132.48:8005/api${route}`, { // this is default local host for android, try with this
+    const response = await fetch(`http://192.168.212.48:8005/api${route}`, { // this is default local host for android, try with this
       // const response = await fetch(`https://backend.amorr.in/api${route}`, {
       method: method,
       headers: {

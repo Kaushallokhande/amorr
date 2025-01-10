@@ -148,7 +148,6 @@ const MatchPage = ({navigation}: any) => {
         decelerationRate="fast"
         className="mt-2">
         {error ? (
-          // <Text>{error}</Text>
           <View 
             style={{
               height: hp('70%'),
