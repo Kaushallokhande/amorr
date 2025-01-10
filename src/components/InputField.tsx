@@ -4,7 +4,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import { red100 } from 'react-native-paper/lib/typescript/styles/themes/v2/colors';
 
-const InputField = ({ pl, value, handleChange, alerted, alertMessage, secureTextEntry = false }) => {
+const InputField = ({ pl="Enter here", value, handleChange, alerted=false, alertMessage="", secureTextEntry = false }) => {
   const [isFocused, setIsFocused] = useState(false);
   const animatedPlaceholder = new Animated.Value(value ? 1 : 0); // If there’s text, start with placeholder up
   const ratio = Dimensions.get('window').height / Dimensions.get('window').width;
@@ -53,12 +53,12 @@ const InputField = ({ pl, value, handleChange, alerted, alertMessage, secureText
                    fontSize:  (ratio < 2) ? rf(2) : rf(1.8),
                }}
         />
-        { alerted && <Text 
+        { alerted && alertMessage!="" && <Text 
           style={{
-            marginTop:(ratio < 2) ? -hp('0.8') : -hp('1.3'),
-            paddingTop: (ratio < 2) ? hp('0.1') : hp('.3'),
-            paddingBottom: (ratio < 2) ? hp('1.5') : hp('2'),
-            fontSize:  (ratio < 2) ? rf(2) : rf(1.8),
+            marginTop: -hp('1.3'),
+            paddingTop: hp('.3'),
+            paddingBottom: hp('2'),
+            fontSize: rf(1.8),
             color: '#FF0000',
           }}
           className="text-black"> {alertMessage} 

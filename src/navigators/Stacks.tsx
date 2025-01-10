@@ -48,13 +48,12 @@ const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
 
 export const AuthStackScreen = () => (
-  <AuthStack.Navigator
+  <AuthStack.Navigator 
     screenOptions={{headerShown: false}}
     initialRouteName="Login">
     <AuthStack.Screen name="Login" component={LoginForm} />
     <AuthStack.Screen name="Signup" component={Signup} />
     <AuthStack.Screen name="Otp" component={Otp} />
-    <AuthStack.Screen name="EmailOtp" component={EmailOtp} />
     <AuthStack.Screen name="Adhaar" component={Adhaar} />
     <AuthStack.Screen name="SetupInit" component={SetupInit} />
     <AuthStack.Screen name="Preferences" component={InputForm} />
@@ -63,12 +62,13 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="YourBestShots" component={YourBestShots} />
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
-    <AuthStack.Screen
+    <AuthStack.Screen 
       name="EmailInputForgotPassPage"
       component={EmailInputForgotPassPage}
     />
+    {/* <AuthStack.Screen name="SendOtp" component={SendOTP} />
+    <AuthStack.Screen name="EmailOtp" component={EmailOtp} /> */}
     <AuthStack.Screen name="ResetPassword" component={ResetPassword} />
-    <AuthStack.Screen name="SendOtp" component={SendOTP} />
   </AuthStack.Navigator>
 );
 

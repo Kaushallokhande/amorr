@@ -21,6 +21,19 @@ const MatchPage = ({navigation}: any) => {
   // useEffect(() => {
   //   AsyncStorage.removeItem('userData');
   // }, []);
+
+  console.log("====================================");
+  console.log("user");
+  console.log(user);
+  console.log("====================================");
+  console.log("curProfile");
+  console.log(curProfile);
+  console.log("====================================");
+  console.log("curUserPref");
+  console.log(curUserPref);
+  console.log("====================================");
+  
+  
   const scrollViewRef = useRef(null);
   const { height: screenHeight } = Dimensions.get('window');
   const { width: SCREEN_WIDTH, height } = Dimensions.get('window');

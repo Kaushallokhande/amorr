@@ -58,7 +58,7 @@ const EmailInputForgotPassPage = ({ navigation }: any) => {
       );
       if (response.statusCode === 200) {
         console.log('OTP sent successfully');
-        navigation.navigate("Otp", {email: email});
+        navigation.navigate("Otp", {email: email, passwordResetReq: true});
       } else {
         toast.show('Failed to send OTP', {
           type: "danger",

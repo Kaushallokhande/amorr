@@ -203,6 +203,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, FlatList, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import Icon2 from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
 import gameImage from '../../../assets/userIcon.jpeg';
 import TaskHeader from '../../components/Tasks/TaskHeader.tsx';
@@ -211,6 +212,8 @@ import getProfile from '../../util/getProfile.js';
 import {getCurUser} from '../../util/getUser.js';
 import callApi from '../../util/api.js';
 import socket from '../../util/socket.io.js';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const gamesData = [
   {
@@ -382,9 +385,28 @@ const GamePage = ({route}) => {
   );
 
   return (
-    <View className="flex-1 bg-gray-100">
+    <View className="flex-1 bg-white">
       {/* Header */}
-      <TaskHeader title="Strength Your Bond" navBackTo="TaskOverview" />
+      <View className="pt-6  justify-between flex-row items-center bg-white">
+        <Icon2
+          name="chevron-left"
+          color="black"
+          size={hp('5%')}
+          style={{marginHorizontal: wp('2%')}}
+          onPress={() => navigation.goBack()}
+        />
+        <Text
+          className="text-defaultText font-semibold"
+          style={{ fontSize: rf(2.8) }}>
+            Strength Your Bond
+        </Text>
+        <Icon2
+            name="error"
+            color="black"
+            size={hp('3.5%')}
+            style={{marginRight: 18}}
+          />
+      </View>
 
       {/* Tabs */}
       <TaskTabs

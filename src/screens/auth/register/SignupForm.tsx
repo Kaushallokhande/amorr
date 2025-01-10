@@ -13,15 +13,18 @@ import InputField from '../../../components/InputField';
 import callApi from '../../../util/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon2 from 'react-native-vector-icons/MaterialIcons';
 import RegisterImageComp from '../../../AssetsComponents/RegisterImageComp.tsx';
 import MyCheckBox from '../../../components/MyCheckBox.tsx';
 import BackButton from '../../../components/BackButton.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import { useToast } from "react-native-toast-notifications";
-
+ 
 const SignupForm = ({ navigation }: any) => {
   const toast = useToast();
+  const [isPasswordVisible, setIsPasswordVisible] = useState(true);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(true);
   const [isCheckBoxSelected, setCheckBoxSelected] = useState(false);
   const [form, setForm] = useState({
     username: '',
@@ -87,6 +90,13 @@ const SignupForm = ({ navigation }: any) => {
       );
       if (response.statusCode === 200) {
         console.log('OTP sent successfully');
+        toast.show('OTP sent successfully', {
+          type: "success",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
       } else {
         toast.show(response.message || 'Failed to send OTP', {
           type: "danger",
@@ -147,20 +157,11 @@ const SignupForm = ({ navigation }: any) => {
       if (result.statusCode === 201) {
         console.log('201');
         console.log(result);
-
-        // navigation.navigate('SetupInit');
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data.user));
           console.log('User data saved to AsyncStorage');
           sendOtp(email);
-          navigation.navigate('Otp');
-          toast.show("User registered successfully!", {
-            type: "success",
-            placement: "bottom",
-            duration: 2000,
-            offset: 30,
-            animationType: "slide-in",
-          });
+          navigation.navigate('Otp', {email: email, forgotPassRedirect: false});
         } catch (e) {
           console.log('Failed to save user data to AsyncStorage', e);
         }
@@ -184,6 +185,12 @@ const SignupForm = ({ navigation }: any) => {
         animationType: "slide-in",
       });
     }
+  };
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible(!isPasswordVisible);
+  };
+  const toggleConfirmPasswordVisibility = () => {
+    setIsConfirmPasswordVisible(!isConfirmPasswordVisible);
   };
 
   return (
@@ -230,28 +237,59 @@ const SignupForm = ({ navigation }: any) => {
             alerted={error.email ? true : false}
             alertMessage={error.email}
           />
-
+          <View className="flex flex-row ">
           {/* Password Input */}
-          <InputField
-            pl="Enter Your Password"
-            handleChange={(value: any) => setForm({ ...form, password: value })}
-            secureTextEntry
-            value={form.password}
-            alerted={error.password ? true : false}
-            alertMessage={error.password}
-          />
+            <InputField
+              pl="Enter Your Password"
+              handleChange={(value: any) => setForm({ ...form, password: value })}
+              secureTextEntry={isPasswordVisible}
+              value={form.password}
+              alerted={error.password ? true : false}
+              alertMessage={error.password}
+            />
 
+            { form.password!="" && <View
+              style={{marginLeft: -wp('10%'), height: hp('6%')}} 
+              className='justify-center ' >
+              <TouchableOpacity 
+                style={{ aspectRatio: 1, }} 
+                className='h-[70%] justify-center items-center rounded-lg' 
+                onPress={togglePasswordVisibility}>
+                <Icon2
+                  name={isPasswordVisible ? 'visibility-off' : 'visibility'}
+                  size={24}
+                  color="gray"
+                />
+              </TouchableOpacity>
+            </View>}
+          </View>
           {/* Confirm Password Input */}
-          <InputField
-            pl="Re-Enter Your Password"
-            handleChange={(value: any) =>
-              setForm({ ...form, confirmPassword: value })
-            }
-            secureTextEntry
-            value={form.confirmPassword}
-            alerted={error.confirmPassword ? true : false}
-            alertMessage={error.confirmPassword}
-          />
+          <View className="flex flex-row ">
+            <InputField
+              pl="Re-Enter Your Password"
+              handleChange={(value: any) =>
+                setForm({ ...form, confirmPassword: value })
+              }
+              secureTextEntry={isConfirmPasswordVisible}
+              value={form.confirmPassword}
+              alerted={error.confirmPassword ? true : false}
+              alertMessage={error.confirmPassword}
+            />
+            { form.confirmPassword!="" && <View
+              style={{marginLeft: -wp('10%'), height: hp('6%')}} 
+              className='justify-center ' >
+              <TouchableOpacity 
+                style={{ aspectRatio: 1, }} 
+                className='h-[70%] justify-center items-center rounded-lg' 
+                onPress={toggleConfirmPasswordVisibility}>
+                <Icon2
+                  name={isConfirmPasswordVisible ? 'visibility-off' : 'visibility'}
+                  size={24}
+                  color="gray"
+                />
+              </TouchableOpacity>
+            </View>}
+          </View>
 
           {/* Terms and Conditions */}
           <View className="flex-row items-start justify-start mb-6">

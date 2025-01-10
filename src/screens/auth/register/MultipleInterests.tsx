@@ -10,9 +10,17 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useToast } from "react-native-toast-notifications";
+import { useRoute } from '@react-navigation/native';
 
 export default function MultipleInterests({ navigation }: any) {
+  const route = useRoute(); // Access the route object
     const toast = useToast();
+    let navPath = route.params?.navPath || null;
+    const nextPath =    navPath 
+                        ?   navPath.length > 0 ? navPath[0]
+                                :   "MainStack"
+                        : "PromptAndAnswers";
+    const futurePath = navPath ? navPath?.slice(1) : null;
 
     const interests = [
         "🎨 Painting & Drawing",
@@ -87,7 +95,10 @@ export default function MultipleInterests({ navigation }: any) {
                     offset: 30,
                     animationType: "slide-in",
                   });
-                navigation.navigate('PromptAndAnswers');
+                  if(futurePath)
+                    navigation.navigate(nextPath, {navPath: futurePath});
+                  else
+                    navigation.navigate(nextPath);
             } else {
                 toast.show('Error updating profile', {
                     type: "danger",
@@ -141,7 +152,12 @@ export default function MultipleInterests({ navigation }: any) {
                     </Text>
                 </View>
                 <View className="w-[20%]">
-                    <TouchableOpacity onPress={()=> navigation.navigate('PromptAndAnswers')}>
+                    <TouchableOpacity onPress={() => {
+                        if(futurePath)
+                            navigation.navigate(nextPath, {navPath: futurePath})
+                        else
+                            navigation.navigate(nextPath);
+                        }}>
                     <Text
                         style={{fontFamily: 'Satoshi', fontSize: rf(2)}}
                         className="mt-2 font-bold text-center text-gray-500">

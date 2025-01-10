@@ -1,23 +1,51 @@
 import React, {useState} from 'react';
-import {View, TextInput, Button, Text, StyleSheet, Alert} from 'react-native';
+import {View, TextInput, Button, Text, StyleSheet, Alert, ScrollView} from 'react-native';
 import callApi from '../../../util/api';
 import GradientBackground from '../../../components/GradientBackground';
 import {TouchableOpacity} from 'react-native-gesture-handler';
+import AuthButton from '../../../components/AuthButton';
+import BackButton from '../../../components/BackButton';
+import ForgotPassImageComp from '../../../AssetsComponents/ForgotPassImageComp';
+import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
+import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import InputField from '../../../components/InputField';
+import Icon2 from 'react-native-vector-icons/MaterialIcons';
 
 const ResetPassword = ({navigation, route}) => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [message, setMessage] = useState('');
+  const [alerted, setAlerted] = useState(false);  
+  const [alertMessage, setAlertMessage] = useState("");  
+  const [isPasswordVisible, setIsPasswordVisible] = useState(true);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(true);
   const email = route.params?.forgotemail;
 
+  const handleSetConfirmPassword = async (data) => {
+    setConfirmPassword(data);
+    if(newPassword && confirmPassword)
+    {
+      setAlerted(false);
+      setAlertMessage("");
+    }
+  };
+  const handleSetNewPassword = async (data) => {
+    setNewPassword(data);
+    if(newPassword && confirmPassword)
+    {
+      setAlerted(false);
+      setAlertMessage("");
+    }
+  };
   const handleResetPassword = async () => {
     if (!newPassword || !confirmPassword) {
-      Alert.alert('Error', 'All fields are required.');
+      setAlerted(true);
+      setAlertMessage("All fields are required !");
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match.');
+      setAlerted(true);
+      setAlertMessage("Passwords do not match !");
       return;
     }
 
@@ -43,39 +71,95 @@ const ResetPassword = ({navigation, route}) => {
       Alert.alert('Error', 'Something went wrong. Please try again later.');
     }
   };
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible(!isPasswordVisible);
+  };
+  const toggleConfirmPasswordVisibility = () => {
+    setIsConfirmPasswordVisible(!isConfirmPasswordVisible);
+  };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Reset Password</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Create new password"
-        placeholderTextColor="gray"
-        value={newPassword}
-        onChangeText={setNewPassword}
-        className="text-defaultText"
-        secureTextEntry
-      />
+    <View className="bg-white flex-1">
+        <BackButton navigation={navigation} />
+        <ScrollView
+            className="flex-1 mx-auto"
+            style={{
+                gap: hp('5%'),
+                marginVertical: hp('4%') ,
+                paddingHorizontal: wp('6%'),
+                height: hp('60%')
+            }}>
+            <View className="mx-auto my-5">
+              <ForgotPassImageComp height={hp('30%')} width={wp('80%')} />
+            </View>
+            <View className="">
 
-      <TextInput
-        style={styles.input}
-        placeholder="Re-enter new password"
-        placeholderTextColor="gray"
-        value={confirmPassword}
-        className="text-defaultText"
-        onChangeText={setConfirmPassword}
-        secureTextEntry
-      />
+              <Text 
+                className="font-semibold text-center text-black"  
+                style={{ fontSize: rf(3.5), marginVertical: hp('3%')}}>
+                Reset Password
+              </Text>
 
-      <TouchableOpacity
-        className=""
-        onPress={() => handleResetPassword()}>
-        <GradientBackground className="rounded-2xl">
-          <Text className="text-white text-center p-3">Reset Your password</Text>
-        </GradientBackground>
-      </TouchableOpacity>
-      {message ? <Text style={styles.message}>{message}</Text> : null}
+              <View className="flex flex-row">
+                <InputField
+                    pl="Create New Password"
+                    handleChange={(value: any) => handleSetNewPassword(value)}
+                    value={newPassword}
+                    secureTextEntry={isPasswordVisible}
+                    alerted={alerted && newPassword == ''}
+                  />
+                  { newPassword!="" && <View
+                    style={{marginLeft: -wp('12%'), height: hp('6%')}} 
+                    className='flex justify-center items-center' >
+                    <TouchableOpacity 
+                      style={{ aspectRatio: 1, }} 
+                      className='h-[100%] justify-center items-center rounded-lg' 
+                      onPress={togglePasswordVisibility}>
+                      <Icon2
+                        name={isPasswordVisible ? 'visibility-off' : 'visibility'}
+                        size={24}
+                        color="gray"
+                      />
+                    </TouchableOpacity>
+                  </View>}
+              </View>
+              <View className="flex flex-row">
+                <InputField
+                    pl="Re-enter new password"
+                    handleChange={(value: any) => handleSetConfirmPassword(value)}
+                    value={confirmPassword}
+                    secureTextEntry={isConfirmPasswordVisible}
+                    alerted={alerted && confirmPassword == ''}
+                  />
+                  { confirmPassword!="" && <View
+                    style={{marginLeft: -wp('12%'), height: hp('6%')}} 
+                    className='flex justify-center items-center' >
+                    <TouchableOpacity 
+                      style={{ aspectRatio: 1, }} 
+                      className='h-[100%] justify-center items-center rounded-lg' 
+                      onPress={toggleConfirmPasswordVisibility}>
+                      <Icon2
+                        name={isConfirmPasswordVisible ? 'visibility-off' : 'visibility'}
+                        size={24}
+                        color="gray"
+                      />
+                    </TouchableOpacity>
+                  </View>}
+              </View>
+              { alertMessage!="" &&  
+                <Text style={{ fontSize: rf(1.7), color: "#FF0000" }} > 
+                  {alertMessage} 
+                </Text>
+              }
+            </View>
+        </ScrollView>
+
+        <View className="w-[95%] mx-auto pb-[2.5vw]">
+          <AuthButton btnLabel="Reset Your Password" onPress={handleResetPassword} navTo="" />
+        </View>
+
+
     </View>
   );
 };
@@ -84,7 +168,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    padding: 20,
     backgroundColor: '#ffffff',
   },
   title: {
@@ -100,7 +183,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 10,
-    marginBottom: 20,
+    marginBottom: 10,
     backgroundColor: '#fff',
   },
   message: {

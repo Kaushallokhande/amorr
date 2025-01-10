@@ -38,10 +38,7 @@ const SendOTP = () => {
         setMessage(response.message || 'OTP has been sent to your email!');
         //navigation.navigate('ResetPassword', {email});
         setTimeout(() => {
-          navigation.navigate('EmailOtp', {
-            flag: true,
-            forgotemail: forgotemail,
-          });
+          navigation.navigate('EmailOtp', { flag: true, forgotemail: forgotemail });
         }, 1000);
       } else {
         Alert.alert(

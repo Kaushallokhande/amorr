@@ -255,7 +255,7 @@ const EmailOtp = ({navigation, route}) => {
         'POST',
       );
       if (response.status === 200) {
-        console.log('OTP sent successfully');
+        console.log('OTP sent successfully'); 
       } else {
         Alert.alert('Error', response.message || 'Failed to send OTP');
       }

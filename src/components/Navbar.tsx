@@ -43,7 +43,9 @@ const Navbar = ({ navigation, userImage }: { navigation: any; userImage: any }) 
                         <ChatIconComp  height={'100%'} width={hp('3.3%')} />
                     </View>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity
+                    onPress={() => navigation.navigate('Settings')}
+                    >
                     <View className="h-full" style={{ width: wp('6.7%') }} >
                         <VibeIconComp  height={'100%'} width={hp('3.3%')} />
                     </View>

@@ -9,10 +9,18 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useRoute } from '@react-navigation/native';
 
 export default function KnowYouBetter({navigation}: any) {
+  const route = useRoute(); // Access the route object
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [curUser, setCurUser] = useState<any>();
+  let navPath = route.params?.navPath || null;
+  const nextPath =    navPath 
+                        ?   navPath.length > 0 ? navPath[0]
+                                :   "MainStack"
+                        : "YourBestShots";
+  const futurePath = navPath ? navPath?.slice(1) : null;
   const toast = useToast();
 
   useEffect(() => {
@@ -221,7 +229,10 @@ export default function KnowYouBetter({navigation}: any) {
           offset: 30,
           animationType: "slide-in",
         });
-        navigation.navigate('YourBestShots');
+        if(futurePath)
+          navigation.navigate(nextPath, {navPath: futurePath});
+        else
+          navigation.navigate(nextPath);
       } else {
         toast.show('Failed to update profile', {
           type: "danger",
@@ -265,7 +276,12 @@ export default function KnowYouBetter({navigation}: any) {
           </Text>
         </View>
         <View className="w-[20%]">
-          <TouchableOpacity onPress={()=> navigation.navigate('YourBestShots')}>
+          <TouchableOpacity onPress={()=> {
+            if(futurePath)
+              navigation.navigate(nextPath, {navPath: futurePath})
+            else
+              navigation.navigate(nextPath)
+            }}>
             <Text
               style={{fontFamily: 'Satoshi', fontSize: rf(2)}}
               className="mt-2 font-bold text-center text-gray-500">

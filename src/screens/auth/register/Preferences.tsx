@@ -99,11 +99,12 @@ export default function InputForm({ navigation, route }: any) {
       return;
     }
     console.log("PAYLOAD: ", formData);
+    // return;
     try {
       const result = await callApi('/profile/update', formData, 'POST');
       console.log(result);
       if (result.statusCode === 200) {
-        navigation.navigate('SetupEducation');
+        navigation.navigate('SetupEducation', { formData });
       } else {
         toast.show("Something went wrong!", {
           type: "danger",

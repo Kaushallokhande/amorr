@@ -72,6 +72,26 @@ export default function LoginForm({navigation}: any) {
       });
     }
   };
+  const handleLoginUsingOTP = async () => {
+    const {email} = form;
+    console.log(email);
+    if(!loginWOtp)
+      return;
+    if (!email) {
+      toast.show('All fields are necessary!', {
+        type: 'danger',
+        placement: 'bottom',
+        duration: 2000,
+        offset: 30,
+        animationType: 'slide-in',
+      });
+      setAlerted(true);
+      return;
+    }
+    else
+      sendOtp(email, true);
+
+  };
   const handleLogin = async () => {
     console.log('logging in...');
 
@@ -110,8 +130,13 @@ export default function LoginForm({navigation}: any) {
             console.log(profileResponse, 'profile');
 
             if (profileResponse.statusCode === 200) {
-              const profile = profileResponse.data;
-
+              const profile = profileResponse.data; 
+              // We will have Paths of those pages, whose data 
+              // are not filled by users yet, and then pass this array
+              // to pages, so page redirect to next page of this array only.
+              // If this is not passed to those pages, 
+              // they will work with there static values of next path only.
+              let navPath = [];
               if (
                 !profile.dob ||
                 !profile.height ||
@@ -127,34 +152,46 @@ export default function LoginForm({navigation}: any) {
               ) {
                 console.log('Profile incomplete. Redirecting to setup init...');
                 navigation.navigate('SetupInit');
-              } else if (
+              } 
+
+              if (
                 !profile.specInterests ||
                 profile.specInterests.length === 0
               ) {
                 console.log(
                   'No special interests. Redirecting to KnowYouBetter...',
                 );
-                navigation.navigate('KnowYouBetter');
-              } else if (
+                navPath.push('KnowYouBetter');
+              } 
+              
+              if (
+                !profile.userPhotos ||
+                profile.userPhotos.length === 0
+                ) {
+                console.log('No user photos. Redirecting to YourBestShots...');
+                navPath.push('YourBestShots');
+              } 
+              
+              if (!profile.interests || profile.interests.length === 0) {
+                console.log(
+                  'No interests. Redirecting to MultipleInterests...',
+                );
+                navPath.push('MultipleInterests');
+              } 
+              
+              if (
                 !profile.promptsAnswers ||
                 profile.promptsAnswers.length === 0
               ) {
                 console.log(
                   'No prompts answers. Redirecting to PromptAndAnswers...',
                 );
-                navigation.navigate('PromptAndAnswers');
-              } else if (!profile.interests || profile.interests.length === 0) {
-                console.log(
-                  'No interests. Redirecting to MultipleInterests...',
-                );
-                navigation.navigate('MultipleInterests');
-              } else if (
-                !profile.userPhotos ||
-                profile.userPhotos.length === 0
-              ) {
-                console.log('No user photos. Redirecting to YourBestShots...');
-                navigation.navigate('YourBestShots');
-              } else {
+                navPath.push('PromptAndAnswers');
+              } 
+              if(navPath.length > 0){
+                navigation.navigate(navPath[0], { navPath: navPath?.slice(1)});
+              }
+              else {
                 console.log('Profile complete. Redirecting to MainStack...');
                 navigation.replace('MainStack');
               }
@@ -295,7 +332,7 @@ export default function LoginForm({navigation}: any) {
             <AuthButton
               btnLabel={loginWOtp ? 'Continue' : 'Login'}
               navTo=""
-              onPress={!loginWOtp ? handleLogin : () => sendOtp(form.email, true)}
+              onPress={!loginWOtp ? handleLogin : () => handleLoginUsingOTP(form.email)}
             />
           </View>
           <View className={`flex-row mt-2 justify-center`}>

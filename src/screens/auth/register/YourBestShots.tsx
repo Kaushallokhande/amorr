@@ -228,13 +228,20 @@ import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import Icon1 from 'react-native-vector-icons/MaterialIcons';
 import AddImageComp from '../../../AssetsComponents/General/AddImageComp';
 import { useToast } from "react-native-toast-notifications";
-
+import { useRoute } from '@react-navigation/native';
 export default function YourBestShots({navigation}: any) {
+  const route = useRoute(); // Access the route object
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const [originalImages, setOriginalImages] = useState<any[]>([]); // To store the original images
   const [curUser, setCurUser] = useState<any>();
   const [userID, setUserID] = useState<any>();
   const toast = useToast();
+  let navPath = route.params?.navPath || null;
+  const nextPath =    navPath 
+                        ?   navPath.length > 0 ? navPath[0]
+                                :   "MainStack"
+                        : "MultipleInterests";
+  const futurePath = navPath ? navPath?.slice(1) : null;
 
   useEffect(() => {
     const getUser = async () => {
@@ -327,7 +334,10 @@ export default function YourBestShots({navigation}: any) {
     setSelectedImages(updatedImages);
   };
 
+  
+
   const handleSubmit = async () => {
+    console.log(selectedImages);
     if (selectedImages.length < 4) {
       toast.show('Please upload at least four images before submitting', {
         type: "danger",
@@ -338,15 +348,21 @@ export default function YourBestShots({navigation}: any) {
       });
       return;
     }
+    console.log(selectedImages);
 
     // Check if images have changed
     const imagesChanged = JSON.stringify(selectedImages) !== JSON.stringify(originalImages);
 
+    console.log(selectedImages);
     if (!imagesChanged) {
       // If images have not changed, navigate forward without API call
-      navigation.navigate('MultipleInterests');
+      if(futurePath)
+        navigation.navigate(nextPath, {navPath: futurePath});
+      else
+        navigation.navigate(nextPath);
       return;
     }
+    console.log(selectedImages);
 
     // Proceed with the API call if images are changed
     const profileData = {
@@ -361,7 +377,10 @@ export default function YourBestShots({navigation}: any) {
       );
 
       if (response.data?.statusCode === 200) {
-        navigation.navigate('MultipleInterests');
+        if(futurePath)
+          navigation.navigate(nextPath, {navPath: futurePath});
+        else
+          navigation.navigate(nextPath);
         toast.show('Profile updated successfully', {
           type: "success",
           placement: "bottom",
@@ -428,7 +447,19 @@ export default function YourBestShots({navigation}: any) {
             pictures.
           </Text>
         </View>
-        <View className="w-[10%]"></View>
+        <View className="w-[10%] pr-[2vw]">
+          <Icon
+            onPress={() => {
+              if(futurePath)
+                navigation.navigate(nextPath, {navPath: futurePath})
+              else
+                navigation.navigate(nextPath);
+            }}
+            name={'chevron-right'}
+            size={hp('5%')}
+            color="black"
+          />
+        </View>
       </View>
 
       <ScrollView 
@@ -473,6 +504,7 @@ export default function YourBestShots({navigation}: any) {
           })}
         </View>
       </ScrollView>
+      <Text className="text-black">om {selectedImages.length}</Text>
 
       <View 
         className="w-[90%] mx-auto">

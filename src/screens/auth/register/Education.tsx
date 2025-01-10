@@ -10,24 +10,30 @@ import { useToast } from "react-native-toast-notifications";
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import ProfessionImageComp from '../../../AssetsComponents/ProfessionImageComp';
+import { useRoute } from '@react-navigation/native';
 
 export default function Education({ navigation }: any) {
+    const route = useRoute(); // Access the route object
 
     const [selectedProfession, setSelectedProfession] = useState('');
+    const [formData, setFormData] = useState(route.params?.formData || {});
 
-    const [formData, setFormData] = useState({});
 
     const handleSubmit = async () => {
         const user = await getCurUser();
+        console.log(user, "user");
 
         const parsedUser = user;
-        console.log(user, "user");
         console.log(parsedUser, "parsedUser");
+
+        let tempData = formData;
         if (parsedUser._id) {
-            setFormData({ ...formData, profession: selectedProfession, userID: parsedUser._id })
+            tempData.profession = selectedProfession;
+            tempData.userID = parsedUser._id;
         }
+        setFormData(tempData);
         try {
-            const response = await callApi('/profile/update', formData, 'POST');
+            const response = await callApi('/profile/update', tempData, 'POST');
             console.log(response);
             if (response.statusCode === 200) {
                 navigation.navigate('KnowYouBetter');

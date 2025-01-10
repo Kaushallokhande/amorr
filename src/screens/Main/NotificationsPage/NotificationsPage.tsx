@@ -8,7 +8,7 @@ import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-nat
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import moment from 'moment';
 
-import {
+import { 
   format,
   isToday,
   isYesterday,

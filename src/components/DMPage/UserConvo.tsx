@@ -14,7 +14,7 @@ export default function UserConvo({
   requestTime,
 }: any) {
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
-  const isCurrentUser = convo.sender === curUser;
+  let isCurrentUser = convo.sender === curUser;
   const containerClass = isCurrentUser
     ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
     : 'mr-auto bg-[#F5F5F5] rounded-bl-none';

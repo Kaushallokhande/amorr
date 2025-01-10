@@ -27,7 +27,7 @@ const TaskTabs = ({ tab1, tab2, sendValueToParent }) => {
             <Text
               style={{ fontSize: rf(2.2) }}
               className={`${activeTabFlag==tab2 ? 'text-defaultText' : 'text-white'} text-[16px]`}>
-              Chats
+              {tab1}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -38,7 +38,7 @@ const TaskTabs = ({ tab1, tab2, sendValueToParent }) => {
               className={`${
                 activeTabFlag==tab1 ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>
-              Requests
+              {tab2}
             </Text>
           </TouchableOpacity>
         </View>
