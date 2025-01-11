@@ -63,6 +63,7 @@ export default function ChatsPage({navigation}: any) {
           if (pendingResponse?.statusCode === 200) {
             console.log('user match requests:', pendingResponse.data);
             setRequests(pendingResponse.data);
+            //recieverid===curuser.profile is hai -ye check krna h phir render krana
           }
 
           const acceptedPayload = {
