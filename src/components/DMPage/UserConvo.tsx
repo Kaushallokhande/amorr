@@ -1,8 +1,9 @@
-import {View, Text, TouchableOpacity} from 'react-native';
+
+import {View, Text, TouchableOpacity, Alert} from 'react-native';
 import React, {useState, useEffect} from 'react';
 import moment from 'moment';
+import {useNavigation} from '@react-navigation/native';
 import callApi from '../../util/api';
-// import {getCurUser} from '../../util/getUser';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getCurUser} from '../../util/getUser';
 
@@ -10,14 +11,12 @@ export default function UserConvo({
   convo,
   isSelected,
   onSelect,
-  sessionId,
   requestTime,
+  GameSessionMessage,
 }: any) {
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
-  // const isCurrentUser = convo.sender === curUser;
-  // const containerClass = isCurrentUser
-  //   ? 'ml-auto bg-[#F5E0F7] rounded-br-none'
-  //   : 'mr-auto bg-[#F5F5F5] rounded-bl-none';
+  const [sessionCancelled, setSessionCancelled] = useState(false);
+  const navigation = useNavigation();
 
   useEffect(() => {
     const getUser = async () => {
@@ -25,10 +24,24 @@ export default function UserConvo({
       setCurUser(userr);
     };
     getUser();
-  }, []);
-  console.log(curUser);
 
-  let isCurrentUser = convo.senderId === curUser?._id;
+    const checkTimeout = setTimeout(() => {
+      if (!sessionCancelled && convo.msg_task_status) {
+        setSessionCancelled(true);
+        Alert.alert(
+          'Session Expired',
+          'The game session was cancelled due to inactivity.',
+        );
+        updateSessionStatus('cancelled');
+      }
+    }, 10 * 60 * 1000); // 10 minutes
+
+    return () => clearTimeout(checkTimeout);
+  }, [sessionCancelled, convo.msg_task_status]);
+
+  const isCurrentUser =
+    convo.senderId === curUser?._id ||
+    convo.msg_sender_amorr_id === curUser?._id;
 
   const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
     isCurrentUser
@@ -46,67 +59,99 @@ export default function UserConvo({
 
   const handleAccept = async (sessionId: string) => {
     try {
-      const response = await callApi(
-        `/session/${sessionId}`,
-        {
-          requestTime: requestTime,
-        },
-        'POST',
-      );
-      if (response?.statusCode === 200) {
-        console.log('Session accepted successfully');
-      } else {
-        console.error('Error accepting session:', response.message);
-      }
+   
+      navigation.navigate('BasketBallGame', {sessionId});
+ 
     } catch (error) {
-      console.error('Error making API call:', error);
+      console.error('Error accepting session:', error);
     }
   };
 
   const handleReject = async (sessionId: string) => {
     try {
-      const response = await callApi(
-        `/session/reject/${sessionId}`,
-        {
-          requestTime: requestTime,
-        },
-        'POST',
-      );
-      if (response?.statusCode === 200) {
-        console.log('Session rejected successfully');
-      } else {
-        console.error('Error rejecting session:', response.message);
-      }
+      setSessionCancelled(true);
+      await callApi(`/game-session/${sessionId}/reject`, 'POST');
     } catch (error) {
-      console.error('Error making API call:', error);
+      console.error('Error rejecting session:', error);
     }
+  };
+
+  const updateSessionStatus = async (status: string) => {
+    try {
+      await callApi(
+        `/game-session/${GameSessionMessage?.data?.sessionId}/update-status`,
+        'POST',
+        {status},
+      );
+    } catch (error) {
+      console.error('Error updating session status:', error);
+    }
+  };
+
+  const renderSessionMessage = () => {
+    if (sessionCancelled) {
+      return (
+        <View className="ml-auto mt-2">
+          <Text className="text-red-500 text-right">Cancelled</Text>
+        </View>
+      );
+    }
+
+    if (convo.msg_task_status) {
+      if (isCurrentUser) {
+        return (
+          <View className="ml-auto mt-2">
+            <Text className="text-gray-200 text-right">
+             Game request has been sent
+            </Text>
+          </View>
+        );
+      } else {
+        return (
+          <View className="flex-row m-auto justify-around mt-2">
+            <TouchableOpacity
+              onPress={() => handleAccept(GameSessionMessage?.data?.sessionId)}
+              className="bg-green-500 px-4 py-2 rounded-lg">
+              <Text className="text-white font-semibold">Accept</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => handleReject(GameSessionMessage?.data?.sessionId)}
+              className="bg-red-500 px-4 py-2 rounded-lg">
+              <Text className="text-white font-semibold">Cancel the request</Text>
+            </TouchableOpacity>
+          </View>
+        );
+      }
+    }
+    return null;
   };
 
   return (
     <TouchableOpacity onLongPress={() => onSelect(convo)} activeOpacity={0.7}>
       <View className={containerStyles}>
-        {/* रिप्लाई व्यू */}
-        {convo.msg_reply_status && (
-          <View
-            className={`p-2 rounded-lg ${
-              isCurrentUser ? 'bg-opacity-30 bg-white' : 'bg-gray-200'
-            }`}>
-            <Text
-              className={`text-[14px] ${
-                isCurrentUser ? 'text-white' : 'text-gray-600'
+        <View>
+          {convo.msg_reply_status && (
+            <View
+              className={`p-2 rounded-lg ${
+                isCurrentUser ? 'bg-opacity-30 bg-white' : 'bg-gray-200'
               }`}>
-              <Text className="font-semibold">{convo.msg_text}: </Text>
-              {convo.msg_reply_text}
-            </Text>
-          </View>
-        )}
-
-        {/* मुख्य मैसेज */}
-        <View className="p-2">
-          <Text className={messageTextStyles}>{convo.msg_text}</Text>
+              <Text
+                className={`text-[14px] ${
+                  isCurrentUser ? 'text-white' : 'text-gray-600'
+                }`}>
+                <Text className="font-semibold">{convo.msg_text}: </Text>
+                {convo.msg_reply_text}
+              </Text>
+            </View>
+          )}
         </View>
 
-        {/* टाइमस्टैम्प */}
+        <View className="p-2">
+          <Text className={messageTextStyles}>{convo.msg_text}</Text>
+          {renderSessionMessage()}
+        </View>
+
         <Text className={timeStyles}>
           {moment(convo.timestamp).format('h:mm A')}
         </Text>

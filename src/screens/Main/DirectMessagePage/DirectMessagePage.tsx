@@ -27,8 +27,15 @@ import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
 import {useSocket} from '../../../context/socketContext';
 
 export default function DirectMessagePage({route, navigation}: any) {
-  const {chatId, curProfile, isTaskRequestVisible, sessionId, requestTime} =
-    route.params;
+  const {
+    chatId,
+    curProfile,
+    isTaskRequestVisible,
+    sessionId,
+    curUser,
+    requestTime,
+    GameSessionMessage,
+  } = route.params;
   const [isTaskRequestModalVisible, setIsTaskRequestModalVisible] =
     useState(false);
   useEffect(() => {
@@ -37,13 +44,13 @@ export default function DirectMessagePage({route, navigation}: any) {
     }
   }, [isTaskRequestVisible]);
 
-  const {userID, userName} = curProfile;
+  const {userID, username} = curProfile;
   const [partner, setPartner] = useState({
-    name: curProfile?.userName || 'Unknown User',
+    name: curProfile?.username || 'Unknown User',
     image: curProfile?.profilePic || userIcon,
   });
 
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState();
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [isReply, setIsReply] = useState(false);
   const [replyToMessage, setReplyToMessage] = useState(null);
@@ -57,7 +64,7 @@ export default function DirectMessagePage({route, navigation}: any) {
       try {
         const response = await callApi(
           `/message/chatmessage/chats/${chatId}`,
-          {userId: userID},
+          {userId: curUser._id},
           'POST',
         );
         if (response?.statusCode === 200) {
@@ -73,17 +80,11 @@ export default function DirectMessagePage({route, navigation}: any) {
     fetchMessages();
   }, [chatId, userID]);
 
-  // useEffect(() => {
-  //   joinChat(chatId);
-
-  //   socket.on('receive_message', (message: any) => {
-  //     setMessages(prevMessages => [...prevMessages, message]);
-  //   });
-
-  //   return () => {
-  //     socket.off('receive_message');
-  //   };
-  // }, [chatId]);
+  useEffect(() => {
+    if (GameSessionMessage) {
+      setMessages(prev => [...prev, GameSessionMessage.message]);
+    }
+  }, [GameSessionMessage]);
 
   const scrollToBottom = () => {
     if (scrollViewRef.current) {
@@ -126,7 +127,7 @@ export default function DirectMessagePage({route, navigation}: any) {
             try {
               const response = await callApi(
                 `/message/${chatId}/${selectedMessage.id}`,
-                {userId: userID},
+                {userId: curUser._id},
                 'DELETE',
               );
               if (response?.statusCode === 200) {
@@ -207,8 +208,8 @@ export default function DirectMessagePage({route, navigation}: any) {
             ref={scrollViewRef}
             onContentSizeChange={() => scrollToBottom()}
             className="p-6">
-            {messages.length > 0 ? (
-              [...messages].map((message: any, index: number) => (
+            {messages?.length > 0 ? (
+              [...messages]?.map((message: any, index: number) => (
                 <View
                   style={{
                     marginBottom:
@@ -225,6 +226,7 @@ export default function DirectMessagePage({route, navigation}: any) {
                     sessionId={sessionId}
                     requestTime={requestTime}
                     onSwipeMessage={handleSwipeMessage}
+                    GameSessionMessage={GameSessionMessage}
                   />
                 </View>
               ))
@@ -245,7 +247,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           selectedMessage={selectedMessage || replyToMessage}
           setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
-          userName={userName}
+          userName={username}
         />
       </View>
       {isTaskRequestModalVisible && (

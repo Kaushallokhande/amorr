@@ -2,10 +2,14 @@ import {View, Text, TouchableOpacity, Image} from 'react-native';
 import React, {useEffect} from 'react';
 import callApi from '../../../util/api';
 import userIcon from '../../../../assets/userIcon.jpeg';
-import { heightPercentageToDP } from 'react-native-responsive-screen';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {heightPercentageToDP} from 'react-native-responsive-screen';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../../assets/ProfileIcon.png';
+import {getCurUser} from '../../../util/getUser';
 
 export default function ChatCard({
   index,
@@ -14,6 +18,7 @@ export default function ChatCard({
   isSelected,
   setSelectedChat,
   chat,
+  curUser,
   isGroup,
 }: any) {
   const [curProfile, setCurProfile] = React.useState<any>({});
@@ -23,7 +28,12 @@ export default function ChatCard({
       try {
         const response = await callApi(
           '/profile/fetch/id',
-          {profileID: chat?.participants[0]},
+          {
+            profileID:
+              chat?.participants[0] === curUser.profileID
+                ? chat?.participants[1]
+                : chat?.participants[0],
+          },
           'POST',
         );
         if (response?.statusCode === 200) {
@@ -35,7 +45,8 @@ export default function ChatCard({
     };
     fetchProfile();
   }, [chat?.participants[0]]);
-  console.log('this is', chat?.participants[1]);
+  // console.log('curProfile', curProfile);
+  // console.log('this is', chat?.participants[1]);
   // console.log('This is profile id', currofile);
   const getRelativeTime = (dateTimeString: string) => {
     const date = new Date(dateTimeString);
@@ -58,10 +69,12 @@ export default function ChatCard({
       })}/${date.getFullYear()}`;
     }
   };
+  console.log('chat', chat.name);
   const OpenChat = () => {
     navigation.navigate('DirectMessagePage', {
       chatId: chat._id,
       curProfile,
+      curUser,
     });
   };
   return (
@@ -83,26 +96,26 @@ export default function ChatCard({
       <View className="flex flex-row items-center gap-[10px]">
         <Image
           source={curProfile?.profilePic || ProfileIcon}
-          style={{ height: hp('5%'), width: hp('5%') }}
+          style={{height: hp('5%'), width: hp('5%')}}
           className="rounded-full object-cover border border-black"
         />
         <View>
-          <Text 
-            style={{ fontSize: rf(2.4) }}
+          <Text
+            style={{fontSize: rf(2.4)}}
             className={'text-defaultText font-semibold'}>
-            {!isGroup ? curProfile.userName : chat.name || 'no name'}
+            {chat.partnerName}
           </Text>
-          <Text 
-            style={{ fontSize: rf(1.8) }}
-            className="text-defaultText">{chat.lastMessage}</Text>
+          <Text style={{fontSize: rf(1.8)}} className="text-defaultText">
+            {chat.lastMessage}
+          </Text>
           {/* <Text className="text-defaultText">{checkMsg(chat.msg)}</Text> */}
         </View>
       </View>
       <View>
-        <Text 
-            style={{ fontSize: rf(1.8) }}
-            className={'text-defaultText font-[600] mt-1'}>
-          {getRelativeTime(chat?.createdAt)}
+        <Text
+          style={{fontSize: rf(1.8)}}
+          className={'text-defaultText font-[600] mt-1'}>
+          {getRelativeTime(chat?.timestamp || chat?.createdAt)}
         </Text>
       </View>
     </TouchableOpacity>
