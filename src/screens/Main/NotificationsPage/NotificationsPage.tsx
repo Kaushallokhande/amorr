@@ -225,20 +225,20 @@ export default function NotificationsPage() {
           <Icon
             name="chevron-left"
             color="black"
-            size={hp('5%')}
+            size={hp('4%')}
             style={{marginHorizontal: wp('2%')}}
             onPress={() => Navigation.goBack()}
           />
           <Text
-            className="text-defaultText font-semibold"
-            style={{ fontSize: rf(2.8) }}>
+            className="text-defaultText font-semibold m-0"
+            style={{ fontSize: rf(2.2) }}>
             Notifications
           </Text>
         </View>
         <Icon
             name="error"
             color="black"
-            size={hp('3.5%')}
+            size={hp('3%')}
             style={{marginRight: 18}}
           />
       </View>
@@ -251,7 +251,7 @@ export default function NotificationsPage() {
           <>
             <View className="border-b border-gray-300 pb-2 px-4">
               <Text 
-                style={{ fontSize: rf(2.2) }}
+                style={{ fontSize: rf(1.8) }}
                 className="font-semibold text-black"
                 >Liked You</Text>
             </View>
@@ -289,7 +289,7 @@ export default function NotificationsPage() {
                     isDateForThisWeek(notification.time) && 
                   <View className="border-b border-gray-300 pb-2 my-2 px-4">
                       <Text 
-                        style={{ fontSize: rf(2.2) }}
+                        style={{ fontSize: rf(1.8) }}
                         className="font-semibold text-black"
                         >This Week</Text>
                   </View>}
@@ -298,7 +298,7 @@ export default function NotificationsPage() {
                     isDateForLastWeek(notification.time) && 
                   <View className="border-b border-gray-300 pb-2 my-2 px-4">
                       <Text 
-                        style={{ fontSize: rf(2.2) }}
+                        style={{ fontSize: rf(1.8) }}
                         className="font-semibold text-black"
                         >Last Week</Text>
                   </View>}
@@ -308,41 +308,40 @@ export default function NotificationsPage() {
                     isDateOlderThanLastWeek(notification.time) && 
                   <View className="border-b border-gray-300 pb-2 my-2 px-4">
                       <Text 
-                        style={{ fontSize: rf(2.2) }}
+                        style={{ fontSize: rf(1.8) }}
                         className="font-semibold text-black"
                         >Older</Text>
                   </View>}
                   {<View 
                     key={index} // Add a unique key
                     className={`${ notification.type=="recieved_match" ? "bg-[#FF738366]" : "bg-[#FFFFFF]"} 
-                      h-[9vh] w-full flex-row items-center justify-between`}
+                      h-[8vh] w-full flex-row items-center justify-between mb-[1px]`}
                     style={{ 
                       paddingLeft: notification.type=="recieved_match" ? hp('1%') : hp('3%'),
-                      paddingRight: hp('3%'),
+                      paddingRight: hp('1%'),
                     }}
                   >
                     { notification.type=="recieved_match" && <Icon
                       name="circle"
                       color="black"
                       size={hp('1%')}
-                      style={{ marginRight: hp('1%') }}
                     />}
                     <TouchableOpacity 
                       onPress={() => Navigation.navigate(notification.nav)}
-                      className="flex w-[15%] object-contain h-full justify-center items-center"
+                      className="flex w-[10%] object-contain h-full justify-center items-start"
                     >
                       <Image
                         source={{ uri: notification.image }}
-                        style={{ width: wp('11%'), height: wp('11%'), resizeMode: 'cover' }}
-                        className="rounded-full mr-[3vw]"
+                        style={{ width: wp('9%'), height: wp('9%'), resizeMode: 'cover' }}
+                        className="rounded-full mr-[2vw]"
                       />
                     </TouchableOpacity>
                     <TouchableOpacity 
                       onPress={() => Navigation.navigate(notification.nav)}
-                      className="w-[70%] h-full justify-center items-start"
+                      className="w-[65%] h-full justify-center items-start"
                     >
                       <Text
-                        style={{ fontSize: rf(2) }}
+                        style={{ fontSize: rf(1.6) }}
                         className="text-defaultText flex-wrap"
                       >
                         {notification.label}
@@ -353,12 +352,12 @@ export default function NotificationsPage() {
                     >
                       {notification.time && (
                         <Text 
-                          style={{ fontSize: rf(1.6) }} 
+                          style={{ fontSize: rf(1.4) }} 
                           className="text-defaultText flex-wrap text-center"
                         >{getTimeOld(notification)}
                         </Text>
                       )}
-                      <Icon name="more-horiz" size={hp('2.7%')} color="#000" />
+                      <Icon name="more-horiz" size={hp('2.2%')} color="#000" />
                     </View>
                   </View>}
                 </>
@@ -371,7 +370,7 @@ export default function NotificationsPage() {
             className="flex justify-center items-center"
           >
             <Text 
-                style={{ fontSize: rf(2.2) }}
+                style={{ fontSize: rf(2) }}
                 className="font-semibold text-gray-500"
                 >No Notifications for you !</Text>
           </View>
@@ -382,7 +381,7 @@ export default function NotificationsPage() {
             className="flex justify-center items-center"
           >
             <Text 
-                style={{ fontSize: rf(2.2) }}
+                style={{ fontSize: rf(2) }}
                 className="font-semibold text-gray-500"
                 >Loading !</Text>
           </View>

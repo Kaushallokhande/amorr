@@ -7,6 +7,7 @@ import {useNavigation} from '@react-navigation/native';
 import axios from 'axios';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { useToast } from "react-native-toast-notifications";
+import { getCurUser } from '../../util/getUser';
 
 export default function ({coverImage, finalData, setFinalData}: any) {
   const toast = useToast();
@@ -109,8 +110,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
               ? 'rounded-none'
               : 'rounded-none'
           } h-full`}
-          source={AyushProfile}
-          // source={{uri: coverImage}}
+          source={{uri: coverImage}}
         />
       </TouchableOpacity>
       {/* SVG Wave */}

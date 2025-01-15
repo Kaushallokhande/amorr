@@ -20,6 +20,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigators/types';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import ProfileIcon from '../../../assets/ProfileIcon.png';
 
 const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
@@ -107,7 +108,7 @@ export default function ProfileCard({ key, partn, last }: any) {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: Animated.event([null, { dx: position.x }], {
+      onPanResponderMove: Animated.event([null, { dx: position.x, dy: position.y  }], {
         useNativeDriver: false,
       }),
       onPanResponderRelease: (e, gestureState) => {
@@ -193,7 +194,7 @@ export default function ProfileCard({ key, partn, last }: any) {
   return (
     <View 
       key={key}
-      style={{ marginBottom: hp('13%') }}
+      style={{ marginBottom: hp('16%') }}
       >
       {popupText ? (
         <View style={styles.popupContainer}>
@@ -211,9 +212,8 @@ export default function ProfileCard({ key, partn, last }: any) {
             style={styles.card}
           >
             <ImageBackground
-              className="w-full h-full"
-              source={defaultProfile}
-              // source={{ uri: partner?.userPhotos[curImg]?.url }}
+              className="w-full h-full bg-gray-300"
+              source={{ uri: partner?.userPhotos[curImg]?.url }}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
@@ -247,39 +247,41 @@ export default function ProfileCard({ key, partn, last }: any) {
                     className="flex flex-row items-center gap-2"
                     onPress={navigateToOtherProfile}>
                     <Image
-                      style={{ height: hp('7%'), width: hp('7%') }}
+                      style={{ height: hp('6%'), width: hp('6%') }}
                       className="rounded-full"
-                      source={defaultProfile}
+                      source={ partner?.userPhotos[1]?.url 
+                        ? {uri: partner?.userPhotos[1]?.url} 
+                        : ProfileIcon}
                       // source={{ uri: partner?.userPhotos[1]?.url }}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
                         <Text 
-                          style={{ fontSize: rf(2.4) }}
+                          style={{ fontSize: rf(2.1) }}
                           className="font-bold  text-white">
-                          {partner?.userName || "User Name"}
+                          {partner?.userName || "No Name"}
                         </Text>
                         <Text 
-                          style={{ fontSize: rf(2) }}
+                          style={{ fontSize: rf(1.8) }}
                           className="text-white">
                           {partner?.city || "User Location"}
                         </Text> 
                       </View> 
                       <Text 
-                          style={{ fontSize: rf(2.4) }}
+                          style={{ fontSize: rf(2.1) }}
                           className="font-bold text-white mx-2">
                         |
                       </Text>
                       <Text 
-                          style={{ fontSize: rf(2.4) }}
+                          style={{ fontSize: rf(2.1) }}
                           className="font-bold text-white">
-                        {getAge(partner.dob) || "21"}
+                        {getAge(partner.dob) || "No Age"}
                       </Text>
                     </View>
                   </TouchableOpacity>
                   <View className="flex flex-col gap-2 mt-2">
                     <Text 
-                          style={{ fontSize: rf(1.8) }}
+                          style={{ fontSize: rf(1.6) }}
                           className="text-inputBg2">
                       {partner?.bio?.length > 100 ? `${partner?.bio?.slice(0, 97)}...` : partner?.bio}
                     </Text>
@@ -302,7 +304,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     width: '95%',
     // borderWidth: 1,
-    height: height * .76,
+    height: height * .78,
   },
   cardContainer: {
     width: '95%',

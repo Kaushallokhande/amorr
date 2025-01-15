@@ -2,8 +2,19 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import React, {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import { useToast } from 'react-native-toast-notifications';
 
 export default function EditPrompts({finalData, setFinalData}) {
+  const toast = useToast();
+  const giveToast = () => {
+      toast.show("It is under development yet !", {
+          type: "warning",
+          placement: "bottom",
+          duration: 2000,
+          offset: 30,
+          animationType: "slide-in",
+        });
+  }
   const {promptsAnswers} = finalData;
   const [holded, setHolded] = useState([]);
 
@@ -27,16 +38,19 @@ export default function EditPrompts({finalData, setFinalData}) {
 
   return (
     <View
-      className="mt-6 p-4 bg-[#FFFFFF] rounded-2xl border border-gray-300"
-      style={styles.container}>
-      <Text 
-        style={{fontSize: rf(2.3), fontWeight: 'bold', marginBottom: 10}}
-        className="text-defaultText font-bold pl-1">Prompts:</Text>
+    style={{padding: 15, borderRadius: 20}}
+    className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+      <Text
+        style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
+        className="text-defaultText font-bold pl-1">
+        Prompts
+      </Text>
 
       {promptsAnswers.map((prompt, index) => (
         <TouchableOpacity
           key={index}
-          onPress={() => navigation.navigate('PromptAndAnswers')}
+          // onPress={() => navigation.navigate('PromptAndAnswers')}
+          onPress={giveToast}
           activeOpacity={1}
           onPressIn={() => handleHold(index)}
           onPressOut={() => handleLeaveHold(index)}
@@ -51,9 +65,10 @@ export default function EditPrompts({finalData, setFinalData}) {
 
       {promptsAnswers.length < 3 && (
         <TouchableOpacity
-          onPress={() => navigation.navigate('PromptAndAnswers')}
-          className="p-3">
-          <View style={styles.addPromptContainer}>
+          // onPress={() => navigation.navigate('PromptAndAnswers')}
+          onPress={giveToast}
+          >
+          <View className="rounded-2xl" style={styles.addPromptContainer}>
             <Text style={styles.addPromptText}>
               Click here to add more prompts
             </Text>
@@ -83,12 +98,12 @@ const styles = StyleSheet.create({
   promptQuestion: {
     fontWeight: 'bold',
     color: '#333',
-    fontSize: 16,
+    fontSize: rf(1.6),
     marginBottom: 5,
   },
   promptAnswer: {
     color: '#555',
-    fontSize: 14,
+    fontSize: rf(1.5),
   },
   deleteButton: {
     position: 'absolute',
@@ -110,14 +125,12 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#E9A8F2',
     backgroundColor: '#F0F0F0',
-    padding: 20,
-    borderRadius: 10,
-    marginTop: 10,
+    padding: 15,
     alignItems: 'center',
   },
   addPromptText: {
     color: '#555',
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: rf(1.5),
   },
 });

@@ -141,8 +141,8 @@ export default function ProfilePhoto({
           style={{ width: width - 10, height: width - 10, }}
           className="bg-gradient-purple rounded-full justify-center items-center">
           <Image
-            // source={ProfileImage}
-            source={AyushProfile}
+            source={{uri : finalData?.userPhotos[1]?.url}}
+            // source={AyushProfile}
             style={{
               width: width - 20,
               height: width - 20,

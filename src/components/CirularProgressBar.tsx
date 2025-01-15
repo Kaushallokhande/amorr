@@ -49,8 +49,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
       {/* Profile Image */}
       <Image
         className="relative object-cover"
-        // source={{uri: ProfileImage}}
-        source={testImage}
+        source={{uri: ProfileImage}}
         style={{
           width: width - 20, // Adjust based on the strokeWidth
           height: width - 20,
@@ -62,7 +61,7 @@ export default function CircularProgressBar({width, progress, ProfileImage}) {
       />
       <GradientBackground className="px-2 py-1 bg-gradient-purple mx-auto -translate-y-3 rounded-xl">
         <Text
-            style={{ fontSize: rf(1.7) }}
+            style={{ fontSize: rf(1.5) }}
             className="text-white text-center p-1 ">
           {progress}% Completed
         </Text>

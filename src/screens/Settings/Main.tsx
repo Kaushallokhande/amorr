@@ -48,9 +48,9 @@ export default function Main({ navigation }: any) {
       <View className="bg-white">
         <View className="flex-row items-center space-x-2 m-3 mb-1 pt-4 pb-2">
           <TouchableOpacity className=" " onPress={() => navigation.goBack()}>
-            <Icon name="chevron-left" color={'#3B3535'} size={hp('5%')} />
+            <Icon name="chevron-left" color={'#3B3535'} size={hp('4.5%')} />
           </TouchableOpacity>
-          <Text style={{ fontSize: rf(2.6)}} className="text-black text-xl">Settings</Text>
+          <Text style={{ fontSize: rf(2.2)}} className="text-black text-xl">Settings</Text>
         </View>
       </View>
 
@@ -73,11 +73,11 @@ export default function Main({ navigation }: any) {
             className={`flex-row p-3 rounded items-center`}>
           <View className="mr-5">{option.icon}</View>
             {index != 1 && (
-              <Text style={{ fontSize: rf(2.2)}} className="text-black text-base">{option.name}</Text>
+              <Text style={{ fontSize: rf(1.9)}} className="text-black text-base">{option.name}</Text>
             )}
             {index == 1 && (
               <View  className="flex flex-row justify-between w-[90%]">
-                <Text style={{ fontSize: rf(2.2)}} className="text-black text-base">{option.name}</Text>
+                <Text style={{ fontSize: rf(1.9)}} className="text-black text-base">{option.name}</Text>
                 {/* <Switch
                   trackColor={{ false: '#C2C2C2', true: '#81b0ff' }}
                   thumbColor={isDarkMode ? '#f5dd4b' : '#f4f3f4'}
@@ -96,7 +96,7 @@ export default function Main({ navigation }: any) {
           className={`p-3 rounded flex-row items-center`}>
           <LogOutIcon height={hp('2.9%')} width={hp('2.9%')}  />
           <View className="flex flex-row ml-5 justify-between">
-            <Text style={{ fontSize: rf(2.2)}} className="text-red-600 text-base">Logout</Text>
+            <Text style={{ fontSize: rf(1.9)}} className="text-red-600 text-base">Logout</Text>
           </View>
         </TouchableOpacity>
       </View>

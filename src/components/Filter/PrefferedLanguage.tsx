@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Modal, TouchableOpacity, FlatList } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
@@ -7,7 +7,10 @@ import BottomModal from '../BottomModal';
 
 const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
   const [isModalVisible, setModalVisible] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState(finalFilterdata?.language || null); // initialize it with default language selected
+
+  useEffect(()=>{
+    setSelectedLanguage(finalFilterdata?.language);
+  },[finalFilterdata?.language]);
 
   const languages = [
     'English',
@@ -21,18 +24,15 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
     'Hindi',
     'Arabic',
   ];
-  console.log(finalFilterdata);
-  const toggleModal = () => {
-    setModalVisible(!isModalVisible);
-  };
 
-  const handleLanguageSelect = language => {
-    setSelectedLanguage(language);
+  const setSelectedLanguage = (data) => {
     setFinalFilterData(prevdata => ({
       ...prevdata,
-      language: language,
+      language: data,
     }));
-    toggleModal(); // Close the modal after selection
+  };
+  const toggleModal = () => {
+    setModalVisible(!isModalVisible);
   };
 
   return (
@@ -40,7 +40,7 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
       {/* Preferred Language */}
       <View className="mb-4">
         <Text
-            style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.8) }}
+            style={{ marginBottom: hp('1%'), marginTop: hp('0.5%'), fontSize: rf(1.7) }}
             className="text-defaultText font-bold">
           What's The Language Of Love For You?
         </Text>
@@ -48,9 +48,9 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
           onPress={toggleModal}
           className="bg-white p-3 rounded-2xl flex flex-row justify-between border border-[#CACACA]">
           <Text
-            style={{ fontSize: rf(1.8) }}
+            style={{ fontSize: rf(1.7) }}
             className="text-defaultText justify-center mt-1 font-bold">
-            {selectedLanguage ? selectedLanguage : 'Preferred Language'}
+            {finalFilterdata?.language ? finalFilterdata?.language : 'Preferred Language'}
           </Text>
           <Icon name="chevron-right" color="black" size={30} />
         </TouchableOpacity>
@@ -58,41 +58,12 @@ const PrefferedLanguage = ({ finalFilterdata, setFinalFilterData }) => {
 
       { isModalVisible && 
         <BottomModal
-          finalData={selectedLanguage}
+          finalData={finalFilterdata?.language}
           setFinalData={setSelectedLanguage}
           sliderContent={languages}
           setStatus={() => setModalVisible(false)}
           choice='single'
         />}
-
-      {/* Language Selection Modal */}
-      {/* <Modal
-        visible={isModalVisible}
-        animationType="slide"
-        transparent={true}
-        onRequestClose={toggleModal}>
-        <View className="flex-1 justify-center items-center bg-[#00000070] bg-opacity-50">
-          <View className="bg-white p-4 rounded-3xl w-80">
-            <Text className="text-lg text-center mb-4">Select Your Language</Text>
-            <FlatList
-              data={languages}
-              renderItem={({ item }) => (
-                <TouchableOpacity
-                  onPress={() => handleLanguageSelect(item)}
-                  className="p-3 border-b border-gray-200">
-                  <Text className="text-base text-gray-800">{item}</Text>
-                </TouchableOpacity>
-              )}
-              keyExtractor={(item, index) => index.toString()}
-            />
-            <TouchableOpacity
-              className="p-4"
-              onPress={toggleModal}>
-              <Text className="text-center text-red-500">Cancel</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal> */}
     </View>
   );
 };

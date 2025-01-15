@@ -15,16 +15,16 @@ export default function TopBar({ profileImg }: any) {
       </View>
       <View className="flex-1 flex-row items-center justify-between">
         <View className="flex-1 flex-row items-center justify-end ">
-          <TouchableOpacity className="p-3"
+          <TouchableOpacity className="p-3 mr-2"
             onPress={() => Navigation.navigate('NotificationsPage')}
           >
-            <NotificationsIconComp height={hp('3%')} width={hp('3%')} />
+            <NotificationsIconComp height={hp('2.7%')} width={hp('2.7%')} />
           </TouchableOpacity>
           <TouchableOpacity
             className="p-3"
             onPress={() => Navigation.navigate('MainFilter')}
           >
-            <FilterIcon height={hp('3%')} width={hp('3%')} />
+            <FilterIcon height={hp('2.7%')} width={hp('2.7%')} />
           </TouchableOpacity>
         </View>
       </View>

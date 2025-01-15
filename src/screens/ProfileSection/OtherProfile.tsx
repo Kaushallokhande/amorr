@@ -19,7 +19,6 @@ export default function OtherProfile({ route }: any) {
   const { profileId } = route.params || "6713e6ef4330778b2e5201d8";
   console.log(profileId);
   const totalPhotos = 4;
-  const [curUser, setCurUser] = useState<any>();
   const [user, setUser] = useState<any>();
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
@@ -39,6 +38,8 @@ export default function OtherProfile({ route }: any) {
       }
     };
 
+    
+
     // Fetch partner profile data
     const fetchProfileData = async () => {
       console.log(profileId, "profile ID \n\n\n\n\n\n\n\n\n\n\n...");
@@ -48,6 +49,7 @@ export default function OtherProfile({ route }: any) {
         console.log(response, "\n\nPROFILE RESP")
         if (response?.statusCode === 200) {
           setCurProfile(response?.data);
+          getCompatibilityScore();
           console.log(curProfile, "cur profile");
         }
         else {
@@ -125,13 +127,15 @@ export default function OtherProfile({ route }: any) {
   };
 
   return (
-    <ScrollView className="bg-white">
+    <ScrollView className="bg-white"
+      bounces={false} 
+      overScrollMode="never"  >
       {/* <View className="relative">
         <CoverImage coverImage={curProfile && curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[0]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
         <ProfilePhoto  width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
       </View> */}
 
-
+ 
       <View className="relative items-center">
         <LinearGradient
           style={{zIndex: 2, height: hp('12%'), marginBottom: -hp('12%') }}
@@ -140,7 +144,7 @@ export default function OtherProfile({ route }: any) {
           start={{x: 0, y: 0}}
           end={{x: 0, y: 1}}>
         </LinearGradient>
-        <CoverImage coverImage={AyushImage} />
+        <CoverImage coverImage={curProfile?.userPhotos[0]?.url} />
         
         <View 
           style={{zIndex: 2}}
@@ -153,16 +157,13 @@ export default function OtherProfile({ route }: any) {
           <View
             style={{ gap: wp('6%') }}
             className="flex m-2 w-[25%] justify-end flex-row">
-            <TouchableOpacity>
-              <Icon name="more-vert" size={hp('3.5%')} color="#FFF" />
-            </TouchableOpacity>
           </View>
         </View>
 
         <CircularProgressBar
           width={wp('50%')}
           progress={40}
-          ProfileImage={ProfileIcon}
+          ProfileImage={curProfile?.userPhotos[1]?.url}
         />
       </View>
 
@@ -204,7 +205,7 @@ export default function OtherProfile({ route }: any) {
           marginBottom: wp('5%')}}
         className="p-3 border justify-center rounded-xl border-violet-600">
         <Text
-            style={{ fontSize: rf(2.2) }}
+            style={{ fontSize: rf(1.8) }}
             className="text-violet-600 text-center">Recommend them to a friend!</Text>
       </TouchableOpacity>
     </ScrollView>

@@ -35,14 +35,6 @@ export default function Main() {
     },
     specInterests: [],
   });
-
-  console.log("====================================");
-  console.log("====================================");
-  console.log("====================================");
-  console.log(finalFilterdata);
-  console.log("====================================");
-  console.log("====================================");
-  console.log("====================================");
   
 
   useEffect(() => {
@@ -60,7 +52,6 @@ export default function Main() {
       try {
         const response = await callApi(`/preference/get`, { userID: user?._id }, 'POST');
         if (response.statusCode === 200) {
-          console.log(response.data, "PREF RES");
           setFinalFilterData(response.data);
           setFinalFilterData((prevData: any) => ({
             ...prevData,
@@ -110,9 +101,9 @@ export default function Main() {
   useEffect(() => {
     console.log(location, "LOCa");
   }, [location]);
-
+  console.log(finalFilterdata);
+  
   useEffect(() => {
-    console.log(finalFilterdata, "FILTER DATA");
   }, [finalFilterdata]);
   const getLocation = async (lat: any, lon: any) => {
     try {
@@ -128,14 +119,12 @@ export default function Main() {
     }
   }
 
-
   const navigation = useNavigation();
 
   const applyPreference = async () => {
     try {
       const Response = await callApi('/preference/update', finalFilterdata, 'POST');
-      console.log(Response, "UPDATE RES");
-      console.log(Response.status, "UPDATE STATUS");
+      console.log(Response, "UPDATED RESPONSE");
       if (Response.statusCode === 200) {
         console.log('Applied preference successfully');
         Alert.alert('Success', 'Preferences applied');
@@ -151,13 +140,10 @@ export default function Main() {
       );
     }
   };
-  const [viewBasicFilter, setViewBasicFilter] = useState(true); // Default to basic filters
-  //const [bg, setBg] = useState('white');
-  // console.log(finalFilterdata);
+  const [viewBasicFilter, setViewBasicFilter] = useState(true); 
   const toggleBasicFilter = () => {
     setViewBasicFilter(true)
   };
-
   const toggleAdvancedFilter = () => {
     setViewBasicFilter(false)
   };
@@ -180,7 +166,7 @@ export default function Main() {
           />
           <View>
             <Text
-                style={{ fontSize: rf(2.4) }}
+                style={{ fontSize: rf(2.2) }}
                 className="text-defaultText font-semibold translate-y-2">
               Refine your match
             </Text>
@@ -196,14 +182,14 @@ export default function Main() {
             {viewBasicFilter ? (
               <View className="bg-[#752CC8] px-3 rounded-full">
                 <Text
-                    style={{ fontSize: rf(1.8) }}
-                    className="text-white p-2 ">Basic Filters</Text>
+                    style={{ fontSize: rf(1.6) }}
+                    className="text-white p-2  font-bold">Basic Filters</Text>
               </View>
             ) : (
               <View className="bg-white px-3 rounded-full">
                 <Text
-                    style={{ fontSize: rf(1.8) }}
-                    className="text-defaultText p-2 ">Basic Filters</Text>
+                    style={{ fontSize: rf(1.6) }}
+                    className="text-defaultText p-2  font-bold">Basic Filters</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -214,13 +200,13 @@ export default function Main() {
             {/* Linear Gradient for Basic Filters */}
             { !viewBasicFilter ? (<View className="bg-[#752CC8] px-3 rounded-full">
                 <Text
-                    style={{ fontSize: rf(1.8) }}
-                    className="text-white p-2 ">Advanced Filters</Text>
+                    style={{ fontSize: rf(1.6) }}
+                    className="text-white p-2  font-bold">Advanced Filters</Text>
               </View>
             ) : (<View className="bg-white px-3 rounded-full">
                 <Text
-                    style={{ fontSize: rf(1.8) }}
-                    className="text-defaultText p-2 ">Advanced Filters</Text>
+                    style={{ fontSize: rf(1.6) }}
+                    className="text-defaultText p-2  font-bold">Advanced Filters</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -246,8 +232,8 @@ export default function Main() {
       </View>
     </ScrollView>
     <View className='bg-white absolute bottom-0 right-0 left-0 pb-4 pt-3'>
-      <TouchableOpacity className="bg-[#752CC8] rounded-2xl mx-3 p-4 " onPress={applyPreference}>
-        <Text className="text-white text-base font-bold text-center">Apply</Text>
+      <TouchableOpacity className="bg-[#752CC8] rounded-2xl mx-3 p-3 " onPress={applyPreference}>
+        <Text className="text-white font-bold text-center">Apply</Text>
       </TouchableOpacity>
     </View>
     </View>

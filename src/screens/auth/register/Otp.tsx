@@ -152,10 +152,10 @@ const Otp = ({ navigation, route }: any) => {
           // If this is not passed to those pages, 
           // they will work with there static values of next path only.
           let navPath = [];
-
           if(isResetPasswordReq)
           {
             navigation.navigate('ResetPassword', {forgotemail: useremail});
+            return;
           }
           else if (
             !profile.dob ||

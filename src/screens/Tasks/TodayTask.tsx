@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, Image } from 'react-native';
 import image2 from '../../../assets/Female.png';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
 import TaskHeader from '../../components/Tasks/TaskHeader.tsx';
 import TaskTabs from '../../components/Tasks/TaskTabs.tsx';
@@ -36,7 +36,7 @@ const TodayTask = () => {
       />
       <View className="w-[90%]">
         <Text 
-          style={{ fontSize: rf(2) }}
+          style={{ fontSize: rf(1.8) }}
           className="text-black font-semibold">{item.name}</Text>
         <Text 
           style={{ fontSize: rf(1.6) }}
@@ -48,7 +48,26 @@ const TodayTask = () => {
   return (
     <View className="flex-1 bg-white">
       {/* Header */}
-      <TaskHeader title={"Today's Task"} navBackTo={"TaskOverview"} />
+      <View className="pt-6 pb-2 mb-2 justify-between flex-row items-center bg-white">
+          <Icon
+            name="chevron-left"
+            color="black"
+            size={hp('4%')}
+            style={{marginHorizontal: wp('2%')}}
+            onPress={() => navigation.goBack()}
+          />
+          <Text
+            className="text-defaultText font-semibold m-0"
+            style={{ fontSize: rf(2.2) }}>
+            Today's Task
+          </Text>
+        <Icon
+            name="error"
+            color="black"
+            size={hp('3%')}
+            style={{marginRight: 18}}
+          />
+      </View>
 
       {/* Tab Navigation */}
       <TaskTabs tab1={"Pending"} tab2={"Done"} sendValueToParent={handleValueFromChild} />

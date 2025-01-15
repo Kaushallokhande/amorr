@@ -7,39 +7,37 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import TickedCheckBoxComp from '../../AssetsComponents/General/TickedCheckBoxComp';
 import UntickedCheckBoxComp from '../../AssetsComponents/General/UntickedCheckBoxComp';
 
-export default function HeartLongingCompFilterAdvance() {
-    // Implement functionalities, for now everything is just built hard coded for frontend tweeking.
-    const [heartLongingForQueries, setHeartLongingForQueries] = useState([
-        {query: "Life Long Partner", choice: false},
-        {query: "Long Term Relationship", choice: false},
-        {query: "Short Term Relationship", choice: false},
+export default function HeartLongingCompFilterAdvance({finalFilterdata, setFinalFilterData}) {
+    const [preferenceOptions, setPreferenceOptions] = useState([
+        "Life Long partner", "Long term relationship", 
+        "Short term relationship", "Friendship & connection",
+        'Situationship', "Something Casual"
     ]);
-    const handleTickSelection = (index) => {
-        setHeartLongingForQueries((prevQueries) =>
-            prevQueries.map((item, idx) =>
-                idx === index ? { ...item, choice: !item.choice } : item
-            )
-        );
+    const setSelectedPreference = (data) => {
+        setFinalFilterData((prevState) => ({
+            ...prevState,
+            relationshipPreference: data,
+        }));
     };
 
     return (
         <View 
             style={{ gap: hp('1.5%') }}
             className="border border-[#CACACA] rounded-2xl p-3">
-            {heartLongingForQueries.map((heartLongingForQuery, index)=>(
+            {preferenceOptions.map((preferenceOption, index)=>(
                 <View 
                     key={index}
                     className="border border-[#CACACA] rounded-2xl px-4 py-3 flex-col">
                     <View
                         className="flex-row justify-between items-center">
                         <Text
-                            style={{fontSize: rf(1.8), color: '#000'}}
-                            >{heartLongingForQuery.query}
+                            style={{fontSize: rf(1.7), color: '#000'}}
+                            >{preferenceOption}
                         </Text>
                         <TouchableOpacity 
-                            onPress={()=>handleTickSelection(index)}
+                            onPress={()=>setSelectedPreference(preferenceOption)}
                             className="flex-row items-center">
-                            { heartLongingForQuery.choice 
+                            { finalFilterdata.relationshipPreference == preferenceOption
                                 ? <TickedCheckBoxComp height={hp('2%')} width={hp('2%')} />
                                 : <UntickedCheckBoxComp height={hp('2%')} width={hp('2%')} />}
                         </TouchableOpacity>

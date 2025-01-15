@@ -20,7 +20,6 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
       setProfilePic(finalData?.profilePic);
     }
   }, [finalData]);
-
   useEffect(() => {
     const getUser = async () => {
       const user = await getCurUser();
@@ -29,10 +28,6 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
     };
     getUser();
   }, []);
-
-  const [flag, setFlag] = useState(true);
-
-
   const handleImagePicker = async (index: number) => {
     try {
       const croppedImage = await ImageCropPicker.openPicker({
@@ -98,8 +93,7 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
               ? 'rounded-none'
               : 'rounded-none'
           } h-full`}
-          // source={{uri: coverImage}}
-          source={AyushProfile}
+          source={{uri: coverImage}}
         />
       </TouchableOpacity>
       {/* SVG Wave */}
