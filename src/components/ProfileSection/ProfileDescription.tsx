@@ -1,8 +1,7 @@
-import React, { useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import CompatibilityScore from './CompatibilityScore';
 import InterestCapsule from '../InterestSection/InterestCapsuleDisplay';
-import PremiumBtn from '../../../assets/PremiumIcon.png';
 import StarTick from '../../AssetsComponents/General/StarTick.tsx';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
@@ -16,8 +15,20 @@ export default function ProfileDescription({
 }: any) {
   const [selectedInterest, setSelectedInterest] = useState([]);
   const [curUser, setCurUser] = useState(userr);
+    const [CScore, setCScore] = useState<any>(null);
 
   console.log(user, "FROM PROFILE DESCRIPTION");
+  useEffect(()=>{
+    if(user && !CScore)
+    getCompatibilityScore();
+  }, [user]);
+
+  const getCompatibilityScore = () => {
+    user?.preferredProfiles?.map((profile: any)=>{
+      if(profile.match==user._id)
+        setCScore(Math.round(profile.score));
+    });
+  };
 
   const getInterest = (code: any) => user?.specInterests?.find(
     (specInterest: any) =>
@@ -83,22 +94,22 @@ export default function ProfileDescription({
   return (
     <View>
       <View className=" flex flex-row justify-center items-center">
-        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold">
+        <Text style={{ fontSize: rf(2.5) }} className="text-defaultText font-bold">
           {user?.userName || user?.username}
         </Text>
-        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mx-2">|</Text>
-        <Text style={{ fontSize: rf(3) }} className="text-defaultText font-bold mr-3">
+        <Text style={{ fontSize: rf(2.5) }} className="text-defaultText font-bold mx-2">|</Text>
+        <Text style={{ fontSize: rf(2.5) }} className="text-defaultText font-bold mr-3">
           {getAge(new Date(user?.dob)) || 20}
         </Text>
-        <StarTick height={hp('3%')} width={hp('3%')} />
+        <StarTick height={hp('2.5%')} width={hp('2.5%')} />
       </View>
 
-      <Text style={{ fontSize: rf(1.6) }} className="text-center pt-1 text-defaultText">
+      <Text style={{ fontSize: rf(1.5) }} className="text-center pt-1 text-gray-500">
         {user?.city || "Lucknow"}
       </Text>
 
       <View className="m-2 p-1">
-        <Text style={{ fontSize: rf(1.7) }} className="text-defaultText text-center text-justify">
+        <Text style={{ fontSize: rf(1.6) }} className="text-defaultText text-center text-justify">
           {user?.bio || 'Bio not available'}
         </Text>
       </View>
@@ -116,9 +127,9 @@ export default function ProfileDescription({
           ))}
         </View>
       </View>
-      {PartnerProfile && (
+      {PartnerProfile && CScore && (
         <View className="">
-          <CompatibilityScore name={user?.userName} score={98.20} />
+          <CompatibilityScore name={user?.username} score={CScore} />
         </View>
       )}
       <View>
@@ -126,11 +137,11 @@ export default function ProfileDescription({
         {lookingFor && lookingFor.length > 0 && (
           <>
             <Text
-              style={{ fontSize: rf(2.5) }}
-              className="text-defaultText p-2 ml-2">
+              style={{ fontSize: rf(1.8) }}
+              className="text-defaultText font-semibold p-2 ml-2">
               I'm Looking For
             </Text>
-            <View className="flex m-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
+            <View className="flex mx-3 mb-3 bg-[#f3f3f3] border border-[#cacaca] rounded-lg flex-row flex-wrap p-2">
               {lookingFor.map((info: any, index: any) => (
                 <View
                   key={index}
@@ -145,8 +156,8 @@ export default function ProfileDescription({
           {user?.interests && user.interests.length > 0 && (
             <View>
               <Text
-                style={{ fontSize: rf(2.5) }}
-                className="text-defaultText ml-2 p-2">
+                style={{ fontSize: rf(1.8) }}
+                className="text-defaultText font-semibold p-2 ml-2">
                   My Interest
               </Text>
               

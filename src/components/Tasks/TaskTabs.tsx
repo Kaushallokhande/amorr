@@ -14,7 +14,7 @@ const TaskTabs = ({ tab1, tab2, sendValueToParent }) => {
   return (
     <View className="flex-row justify-center items-center pb-2 bg-white border-b border-gray-300 mb-5">
 
-      <View className="border-2 border-blueText w-[80%] h-[5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
+      <View className="border-2 border-blueText w-[80%] h-[4.5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${
               activeTabFlag==tab1 ? 'flex-row' : 'flex-row-reverse'
@@ -25,7 +25,7 @@ const TaskTabs = ({ tab1, tab2, sendValueToParent }) => {
             onPress={() => onTabChange(tab1)}
             className="w-1/2 h-full flex items-center justify-center">
             <Text
-              style={{ fontSize: rf(2.2) }}
+              style={{ fontSize: rf(1.8) }}
               className={`${activeTabFlag==tab2 ? 'text-defaultText' : 'text-white'} text-[16px]`}>
               {tab1}
             </Text>
@@ -34,7 +34,7 @@ const TaskTabs = ({ tab1, tab2, sendValueToParent }) => {
             onPress={() => onTabChange(tab2)}
             className="w-1/2 h-full flex items-center justify-center">
             <Text
-              style={{ fontSize: rf(2.2) }}
+              style={{ fontSize: rf(1.8) }}
               className={`${
                 activeTabFlag==tab1 ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>

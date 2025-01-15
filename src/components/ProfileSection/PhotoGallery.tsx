@@ -41,8 +41,7 @@ export default function PhotoGallery({
         {ph && (
           <Image
             className="w-[100%] h-[100vw] mb-5 rounded-lg"
-            // source={{uri: ph}}
-            source={AyushProfile}
+            source={{uri: ph}}
             style={{}}
             resizeMode="cover" // Cover the area
           />
@@ -62,11 +61,11 @@ export default function PhotoGallery({
         {pr && (
           <View className={`bg-[#f3f3f3] border border-[#cacaca] p-4  rounded-lg`}>
             <Text
-                style={{ fontSize: rf(1.8) }}
+                style={{ fontSize: rf(1.6) }}
                 className="text-gray-500">
               {pr.prompt}
             </Text>
-            <Text style={{ fontSize: rf(2.4) }} className={`text-gray-900`}>{pr.ans}</Text>
+            <Text style={{ fontSize: rf(1.8) }} className={`text-gray-900`}>{pr.ans}</Text>
           </View>
         )}
       </View>

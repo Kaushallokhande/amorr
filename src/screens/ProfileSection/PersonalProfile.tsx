@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, ScrollView, Image, TouchableOpacity} from 'react-native';
-import AyushImage from '../../../assets/AyushProfile.png';
+import AyushImage from '../../../assets/Ayushprofile?.png';
 import PhotoGallery from '../../components/ProfileSection/PhotoGallery';
 import CoverImage from '../../components/ProfileSection/CoverImage';
 import ProfileDescription from '../../components/ProfileSection/ProfileDescription';
@@ -27,9 +27,10 @@ import { useToast } from "react-native-toast-notifications";
 export default function PersonalProfile() {
   const toast = useToast();
   const [curUser, setCurUser] = useState<any>(null);
+  const [profileProgress, setProfileProgress] = useState(0);
   const [profile, setProfile] = useState<any>(null);
   const navigation = useNavigation();
-  const profilePhotos = [];
+  
 
   useEffect(() => {
     const fetchProfileData = async () => {
@@ -47,9 +48,10 @@ export default function PersonalProfile() {
           );
           if (response?.statusCode === 200) {
             setProfile(response?.data);
+            calculateProgress();
             console.log(response?.data?.userPhotos);
             console.log(profile?.promptsAnswers, 'profile');
-          } else {b
+          } else {
             console.error('Failed to fetch profile:', response?.message);
           }
         }
@@ -57,10 +59,108 @@ export default function PersonalProfile() {
         console.error('Error fetching profile data:', error);
       }
     };
-
+    if(profile==null)
     fetchProfileData();
   }, []);
+  useEffect(()=>{
+    if(profile && profile?.username)
+      calculateProgress();
+  },[profile]);
+  const calculateProgress = () => {
+    const unitProgress = 100/20; // because there are 23 different aspect to be checked
+    var prog = 0;
+    var remains = [];
+    if(profile?.username && profile?.username!="")
+      prog = prog + unitProgress;
+    else
+      remains.push("username");
 
+    if(profile?.bio && profile?.bio!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("bio");
+      
+    if(profile?.gender && profile?.gender != "")
+        prog = prog + unitProgress;
+    else
+      remains.push("gender");
+
+    if(profile?.lookingFor && profile?.lookingFor!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("lookingFor");
+
+    if(profile?.interests && profile?.interests.length > 0 )
+        prog = prog + unitProgress;
+    else
+      remains.push("interests");
+
+    if(profile?.city && profile?.city!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("city");
+
+    if(profile?.dob)
+        prog = prog + unitProgress;
+    else
+      remains.push("dob");
+
+    if(profile?.org && profile?.org!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("org");
+
+    if(profile?.profession && profile?.profession!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("profession");
+
+    if(profile?.height && profile?.height!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("height");
+
+    if(profile?.relationshipPreference && profile?.relationshipPreference!="")
+        prog = prog + unitProgress;
+    else
+      remains.push("relationshipPreference");
+
+    if(profile?.specInterests && profile?.specInterests.length > 0 )
+      prog = prog + unitProgress;
+    else
+      remains.push("specInterests");
+
+    if(profile?.preferredProfiles && profile?.preferredProfiles.length > 0 )
+      prog = prog + unitProgress;
+    else
+      remains.push("preferredProfiles");
+
+    if(profile?.userPhotos && profile?.userPhotos.length > 0 )
+      if(profile?.userPhotos.length == 1)
+       prog = prog + unitProgress;
+      else if(profile?.userPhotos.length == 2)
+       prog = prog + 2*unitProgress;
+      else if(profile?.userPhotos.length == 3)
+       prog = prog + 3*unitProgress;
+      else if(profile?.userPhotos.length == 4)
+       prog = prog + 4*unitProgress;
+      else if(profile?.userPhotos.length == 5)
+       prog = prog + 5*unitProgress;
+      else if(profile?.userPhotos.length == 6)
+       prog = prog + 6*unitProgress;
+      else {} 
+    else
+      remains.push("userPhotos");
+
+    if(profile?.promptsAnswers && profile?.promptsAnswers.length > 0 )
+      prog = prog + unitProgress;
+    else
+      remains.push("promptsAnswers");
+
+    setProfileProgress(Math.round(prog));
+
+    console.log("Data un-filled in your profile : ", (6-profile?.userPhotos.length), " ", remains.join());
+  };
   const handleImagePicker = async (index: number) => {
     try {
       const croppedImage = await ImageCropPicker.openPicker({
@@ -82,16 +182,27 @@ export default function PersonalProfile() {
       });
     }
   };
+  const giveToast = () => {
+    toast.show("This button is not finalized yet!", {
+        type: "warning",
+        placement: "bottom",
+        duration: 2000,
+        offset: 30,
+        animationType: "slide-in",
+      });
+}
 
   if (!curUser || !profile) {
     return (
       <View className="flex-1 justify-center items-center">
-        <Text>Loading...</Text>
+        <Text className="text-gray-500" >Loading...</Text>
       </View>
     );
   }
   return (
-    <ScrollView className="bg-[#FFFFFF]">
+    <ScrollView className="bg-[#FFFFFF]" 
+    bounces={false} 
+    overScrollMode="never"  >
       {/* Cover Section */}
       <View className="relative items-center">
         <LinearGradient
@@ -100,21 +211,21 @@ export default function PersonalProfile() {
           colors={['#00000099', '#00000000']}
           start={{x: 0, y: 0}}
           end={{x: 0, y: 1}}></LinearGradient>
-        <CoverImage coverImage={profile?.userPhotos[0]?.url || AyushImage} />
+        <CoverImage coverImage={profile?.userPhotos[0]?.url} />
         <View
           style={{zIndex: 2}}
           className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row items-center">
             <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
-            <Text style={{fontSize: rf(2.2)}} className="ml-2 text-white">
-              {profile.amorrcoins | 0}
+            <Text style={{fontSize: rf(2)}} className="ml-2 text-white">
+              {profile?.amorrcoins | 0}
             </Text>
           </View>
           <View
             style={{gap: wp('6%')}}
             className="flex m-2 w-[25%] justify-center flex-row">
             <TouchableOpacity
-              onPress={() => navigation.navigate('EditProfile')}>
+               onPress={() => navigation.navigate('EditProfile')}>
               <Icon name="edit" size={hp('3.5%')} color="#FFF" />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
@@ -124,8 +235,8 @@ export default function PersonalProfile() {
         </View>
         <CircularProgressBar
           width={wp('50%')}
-          progress={profile.profileCompletion || 40}
-          ProfileImage={profile?.userPhotos[1]?.url || ProfileIcon}
+          progress={profileProgress}
+          ProfileImage={profile?.userPhotos[1]?.url}
         />
       </View>
 
@@ -142,8 +253,8 @@ export default function PersonalProfile() {
             PartnerProfile={false}
             key={index}
             ph={photo.url}
-            pr={profile.promptsAnswers[index]}
-            profileId={profile.profileID}
+            pr={profile?.promptsAnswers[index]}
+            profileId={profile?.profileID}
           />
         ))
       ) : (
@@ -154,7 +265,7 @@ export default function PersonalProfile() {
             key={index}
             ph={profile?.userPhotos[index]?.url}
             pr={prompt}
-            profileId={profile.profileID}
+            profileId={profile?.profileID}
           />
         ))
       )}
@@ -171,13 +282,14 @@ export default function PersonalProfile() {
 
       {/* Share Profile Button */}
       <TouchableOpacity 
+      onPress={giveToast}
         style={{
           marginTop: hp('7%'), 
           marginHorizontal: wp('5%'),
           marginBottom: wp('5%')}}
         className="p-3 border justify-center rounded-xl border-violet-600">
         <Text
-          style={{fontSize: rf(2.2)}}
+          style={{fontSize: rf(1.8)}}
           className="text-violet-600 text-center">
           Share your Profile
         </Text>
@@ -185,9 +297,9 @@ export default function PersonalProfile() {
 
       <View className="flex flex-row items-center">
         <Text
-          style={{fontSize: rf(1.7)}}
+          style={{fontSize: rf(1.5)}}
           className="text-gray-500 mx-auto mb-4">
-          Joined on {profile.joiningDate || '23rd September, 2024'}
+          Joined on {profile?.joiningDate || '23rd September, 2024'}
         </Text>
       </View>
     </ScrollView>

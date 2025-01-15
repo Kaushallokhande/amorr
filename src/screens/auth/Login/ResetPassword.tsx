@@ -60,7 +60,6 @@ const ResetPassword = ({navigation, route}) => {
         'POST',
       );
       if (response.statusCode === 200) {
-       
         setTimeout(() => {
           navigation.replace('AuthStack');
         }, 1000);

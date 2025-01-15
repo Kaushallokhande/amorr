@@ -10,7 +10,7 @@ export default function InterestCapsule({ index, interest}: any) {
             className={`bg-[#f3f3f3] m-1 p-3 py-1 rounded-full flex flex-row justify-between items-center`}
         >
             <Text
-                style={{ fontSize: rf(1.7) }}
+                style={{ fontSize: rf(1.6) }}
                 className={`text-black`}>
                 {interest}
             </Text>

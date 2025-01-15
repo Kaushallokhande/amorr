@@ -1,35 +1,36 @@
 import Slider from '@react-native-community/slider';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import Switch from '../Switch';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 
 const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
-  const [distance, setDistance] = useState(finalFilterdata.distance|0);
   const [isEnabled, setIsEnabled] = useState(finalFilterdata.exceedDistance);
+  
+  useEffect(() => {
+    if (finalFilterdata?.exceedAge !== undefined) {
+      setIsEnabled(finalFilterdata.exceedDistance);
+    }
+  }, [finalFilterdata.exceedDistance]);
 
   const handleSliderComplete = (value: any) => {
     setFinalFilterData((prevState: any) => ({
       ...prevState,
-      expandSearch: value,
+      distance: value,
     }));
-    setDistance(value);
   };
-  console.log("=================================");
-  console.log(finalFilterdata.distance);
-  console.log("=================================");
 
   return (
     <View className="p-3 mt-1 bg-white rounded-2xl border border-[#CACACA]">
       {/* Maximum Distance */}
       <View className="flex-row justify-between mb-2">
         <Text
-            style={{ fontSize: rf(1.8) }}
+            style={{ fontSize: rf(1.7) }}
             className=" font-bold text-defaultText">Maximum Distance</Text>
         <Text
-             style={{ fontSize: rf(1.8) }}
-             className="font-bold text-gray-500">{distance} Km</Text>
+             style={{ fontSize: rf(1.7) }}
+             className="font-bold text-gray-500">{finalFilterdata.distance} Km</Text>
       </View>
       <Slider
         value={finalFilterdata.distance}
@@ -39,7 +40,6 @@ const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
                 ...prevState,
                 distance: value
               }));
-              setDistance(value);
           }}
         onSlidingComplete={handleSliderComplete}
         minimumValue={1}
@@ -49,7 +49,7 @@ const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
         minimumTrackTintColor="black"
         maximumTrackTintColor="gray"
         thumbTintColor="black"
-        style={{height: 25}}
+        style={{height: 25, width: "106%", marginLeft: "-3%"}}
         thumbStyle={{
           width: 30,
           height: 30,
@@ -59,7 +59,7 @@ const MaxDistance = ({ finalFilterdata, setFinalFilterData }: any) => {
 
       <View className="flex-row justify-between items-center">
         <Text
-            style={{ fontSize: rf(1.8) }}
+            style={{ fontSize: rf(1.7) }}
             className="w-[75%] text-black font-bold">
           Show Profiles Further Away If I Run Out Of Matches.
         </Text>

@@ -11,7 +11,14 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
     min: finalFilterdata.ageRange?.min || 18,
     max: finalFilterdata.ageRange?.max || 100,
   });
-  const [isEnabled, setIsEnabled] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(finalFilterdata?.exceedAge);
+
+  
+  useEffect(() => {
+    if (finalFilterdata?.exceedAge !== undefined) {
+      setIsEnabled(finalFilterdata.exceedAge);
+    }
+  }, [finalFilterdata.exceedAge]);
 
   // Sync local state with finalFilterdata whenever it changes
   useEffect(() => {
@@ -52,13 +59,13 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
   return (
     <View className="bg-white border border-[#CACACA] rounded-2xl p-3">
       {/* Age Range Text */}
-      <View className="flex-row justify-between items-center mb-1">
+      <View className="flex-row justify-between items-center">
         <Text 
-          style={{ fontSize: rf(1.8) }}
-          className="font-medium text-black">Age Range</Text>
+          style={{ fontSize: rf(1.7) }}
+          className="font-medium text-black  font-bold">Age Range</Text>
         <Text 
-          style={{ fontSize: rf(1.8) }}
-          className="text-base font-bold text-gray-700">{`${ageRange.min} - ${ageRange.max}`}</Text>
+          style={{ fontSize: rf(1.7) }}
+          className="text-base  text-gray-700 font-bold">{`${ageRange.min} - ${ageRange.max}`}</Text>
       </View>
 
       {/* Manual Input Fields */}
@@ -96,13 +103,14 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
       </View> */}
 
       {/* Range Slider */}
-      <View className="w-[max-content] mx-auto">
+      <View className="w-[100%] justify-center items-center">
         <MultiSlider
           values={[ageRange.min, ageRange.max]}
           onValuesChange={handleSliderChange} // Real-time updates on slider move
           min={18}
           max={100}
           step={1}
+          sliderLength={wp("80%")}
           selectedStyle={{
             backgroundColor: '#5108C4', // Track filled color
           }}
@@ -110,26 +118,25 @@ const AgeRange = ({ finalFilterdata, setFinalFilterData }: any) => {
             backgroundColor: 'gray', // Track unfilled color
           }}
           trackStyle={{
-            height: 3, // Track height
+            height: 2, // Track height
           }}
           markerStyle={{
-            height: 20,
-            width: 20,
+            height: 13,
+            width: 13,
             borderRadius: 12.5,
             backgroundColor: '#5108C4', // Thumb color
           }}
         />
       </View>
-
       {/* Toggle Switch */}
-      <View className="flex flex-row items-center justify-between m-2">
+      <View className="flex flex-row items-center justify-between ">
         <Text 
-          style={{ fontSize: rf(1.8) }}
-          className="text-black font-bold flex flex-wrap w-[87%]">
+          style={{ fontSize: rf(1.7) }}
+          className="text-black  flex flex-wrap w-[87%] font-bold">
           Show Profiles Slightly Beyond My Preferred Distance If I Run Out Of Matches.
         </Text>
         <Switch
-          value={isEnabled || true}
+          value={isEnabled}
           onValueChange={
             () => {
               setFinalFilterData((prevState: any) => ({

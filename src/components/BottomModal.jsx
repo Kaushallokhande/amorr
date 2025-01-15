@@ -95,7 +95,7 @@ const BottomModal = ({
                   select={content}
                   selectedOptions={selectedSingle}
                   setSelectedOptions={setSelectedSingle}
-                  isSelected={selectedSingle.includes(content)}
+                  isSelected={selectedSingle==content}
                 />
               ))}
             </View>

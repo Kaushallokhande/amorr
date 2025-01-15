@@ -4,40 +4,176 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { RFPercentage as rf } from 'react-native-responsive-fontsize';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import InterestCapsule from '../InterestSection/InterestCapsule';
 import BottomModal from '../BottomModal';
 
-export default function LifeStylePreferencesAdvance() {
-    // Implement functionalities, for now everything is just built hard coded for frontend tweeking.
+export default function LifeStylePreferencesAdvance({finalFilterdata, setFinalFilterData}) {
     const [preferences, setPreferences] = useState([
-        {query: "Smoking Habits", answer: "", options: ["Option 11", "Option 12", "Option 13", "Option 14"]},
-        {query: "Religion", answer: "", options: ["Option 21", "Option 22", "Option 23", "Option 24"]},
-        {query: "Pet Preference", answer: "", options: ["Option 31", "Option 32", "Option 33", "Option 34"]},
-        {query: "Alcohol Consumption", answer: "", options: ["Option 41", "Option 42", "Option 43", "Option 44"]},
-        {query: "Exercise Frequency", answer: "", options: ["Option 51", "Option 52", "Option 53", "Option 54"]},
-        {query: "Favourite Weather", answer: "", options: ["Option 61", "Option 62", "Option 63", "Option 64"]},
+        {
+            code: "own_pet", query: "Should they own a pet?", answer: "", 
+            options: ['😺 Yes, Cat', 
+                '🐶 Yes, Dog', 
+                '🐰 Yes, Other',
+                '🦖 Yes, Exotic Pets',
+                '🐾 Yes, Both',
+                '🚫 No Pets'
+            ]
+        },
+        {
+            code: "religion", query: "Their religion ?", answer: "", 
+            options: ['✝️ Christianity',
+                '🕉️ Hinduism',
+                '🕌 Islam',
+                '🌟 Prefer Not To Say',
+                '🚫 Atheist',
+                '🌏 Other',
+            ]
+        },
+        {
+            code: "kids", query: "Should they have or want kids?", answer: "", 
+            options: ['👶 I Have Kids',
+                '👶 I Want Kids Someday',
+                '🚫 I Don’t Want Kids',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "fitness", query: "Their fitness preference ?", answer: "", 
+            options: ['💪 Fitness Enthusiast',
+                '🏃‍♂️ Regularly Active',
+                '🛋️ Lightly Active',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "diet", query: "Their diet preference ?", answer: "", 
+            options: ['🥩 Non-Vegetarian',
+                '🥗 Vegetarian',
+                '🌱 Vegan',
+                '🐟 Pescatarian',
+                '🥚 Eggetarian',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "smoking", query: "Should they be smoking?", answer: "", 
+            options: ['🚬 Yes, Regularly',
+                '💨 Occasionally',
+                '🚫 No',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "drink", query: "Should they be drinking?", answer: "", 
+            options: ['🍺 Yes, Regularly',
+                '🍷 Occasionally',
+                '🚫 No',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "travel_frequency", query: "Their travelling preference?", answer: "", 
+            options: ['✈️ Frequently',
+                '🚗 Occasionally',
+                '🏡 Rarely',
+                '🚫 Never',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "political_views", query: "Their political views must be ?", answer: "", 
+            options: ['🗳️ Liberal',
+                '🤝 Moderate',
+                '🏛️ Conservative',
+                '🚫 Apolitical',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "music_taste", query: "Their music genre must be?", answer: "", 
+            options: ['🎸 Rock',
+                '🎤 Pop',
+                '🎹 Classical',
+                '🎵 Hip-Hop',
+                '🎼 Jazz',
+                '🎻 Country',
+                '🎧 EDM',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "movie_genre", query: "Their movie genre must be?", answer: "", 
+            options: ['🎥 Action',
+                '🤣 Comedy',
+                '💘 Romance',
+                '👻 Horror',
+                '🧠 Thriller',
+                '🎞️ Drama',
+                '🛸 Sci-Fi',
+                '🤷 Prefer Not To Say',
+            ]
+        },
+        {
+            code: "cuisine", query: "Cuisine they should enjoy ?", answer: "", 
+            options: ['🍕 Italian',
+                '🍣 Japanese',
+                '🌮 Mexican',
+                '🥘 Indian',
+                '🍔 American',
+                '🍜 Chinese',
+                '🥗 Mediterranean',
+                '🌍 African',
+                '🍷 French',
+                '🍤 Thai',
+                '🥩 BBQ/Grill',
+                '🧀 European',
+                '🤷 Prefer Not To Say',
+            ]
+        },
     ]);
-
     const [expandedPreference, setExpandedPreference] = useState(-1);
-    const [selectedOption, setSelectedOption] = useState("");
+    
+    useEffect(() => {
+        if (finalFilterdata?.specInterests?.length > 0 && preferences.some(pref => pref.answer === "")) {
+            const temp = fillPreferencesWithDefaultData();
+            setPreferences(temp);
+        }
+    }, [finalFilterdata, finalFilterdata?.specInterests]);
+
+    const fillPreferencesWithDefaultData = () => {
+        const tempArr = finalFilterdata?.specInterests || [];
+        const updatedPreferences = preferences.map(pref => {
+            const matchedSpec = tempArr.find(spec => spec.code === pref.code);
+            return matchedSpec ? { ...pref, answer: matchedSpec.answer } : pref;
+        });
+        return updatedPreferences;
+    };
+
     const handleExpandPreference = (index) => {
         if(expandedPreference!=index)
             setExpandedPreference(index);
         else
-        {
             setExpandedPreference(-1);
-            setSelectedOption("");
-        }
     };
     const setModalVisible = (value) => {
         if(!value)
-        {
             handleExpandPreference(-1);
-        }
+    };
+    const updateAnswerOfCode = (currCode, currAnswer) => {
+        var tempObj = finalFilterdata?.specInterests;
+        tempObj.map((tElement)=>{
+            if(tElement.code == currCode)
+                tElement.answer = currAnswer;
+        });
+        setFinalFilterData((prevState) => ({
+          ...prevState,
+          specInterests: tempObj,
+        }));
     };
     const setPreferenceAnswer = (value) => {
         var obj = preferences;
         obj[expandedPreference].answer = value;
+        var currCode = obj[expandedPreference].code;
+        updateAnswerOfCode(currCode, value);
         setPreferences(obj);
     };
     return (
@@ -52,11 +188,13 @@ export default function LifeStylePreferencesAdvance() {
                         onPress={()=>handleExpandPreference(index)}
                         className="flex-row justify-between items-center">
                         <Text
-                            style={{fontSize: rf(1.8), color: '#000'}}
+                            className="w-[60%] flex-wrap"
+                            style={{fontSize: rf(1.7), color: '#000'}}
                             >{preference.query}</Text>
-                        <View className="flex-row items-center">
+                        <View className="w-[40%] flex-row items-center">
                             <Text
-                                style={{fontSize: rf(1.8), color: '#1D252C'}}
+                            className="w-[80%] flex-wrap text-right text-gray-500"
+                                style={{fontSize: rf(1.7)}}
                                 >{preference.answer||"Not Set"}
                             </Text>
                             <Icon name="chevron-right" color="black" size={hp('3%')} />

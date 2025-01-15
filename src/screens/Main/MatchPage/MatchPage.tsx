@@ -11,11 +11,11 @@ import {getCurUser} from '../../../util/getUser.js';
 import {useNavigationState} from '@react-navigation/native';
 import NoMatchFound from '../../../AssetsComponents/General/NoMatchFound.tsx';
 import CircularLoader from '../../../components/CircularLoader.tsx';
-
+ 
 const MatchPage = ({navigation}: any) => {
   const [partners, setPartners] = useState<any>(null);
   const [user, setCurUser] = useState<any>({});
-  const [curProfile, setCurProfile] = useState<any>({});
+  const [curProfile, setCurProfile] = useState<any>(null);
   const [curUserPref, setCurUserPref] = useState<any>({});
   const [error, setError] = useState<string | null>(null);
   // useEffect(() => {
@@ -152,7 +152,7 @@ const MatchPage = ({navigation}: any) => {
 
   return (
     <View className="flex-1 bg-white">
-      <Navbar navigation={navigation} />
+      <Navbar navigation={navigation} userImage={curProfile?.userPhotos[0]?.url || null} />
       <TopBar profileImg={userIcon} />
       <ScrollView 
         ref={scrollViewRef}

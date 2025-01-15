@@ -90,7 +90,7 @@ const TaskOverview = () => {
 
       {/* In Progress Section */}
       <Text 
-        style={{ fontSize: rf(2.2) }}
+        style={{ fontSize: rf(1.8) }}
         className="text-black font-bold mt-6 px-4">In progress</Text>
       <ScrollView horizontal className="flex-row mt-4 px-4">
         {InProgressUserData.map((inProgressUser) => (
@@ -104,7 +104,7 @@ const TaskOverview = () => {
 
       {/* Your Top Humsafars Section */}
       <Text 
-        style={{ fontSize: rf(2.2) }}
+        style={{ fontSize: rf(1.8) }}
         className="text-black font-bold mt-6 px-4">Your Top Humsafars</Text>
         { HumsafarCardUserData.map((cardData)=>(
           <HumsafarCard
@@ -118,7 +118,7 @@ const TaskOverview = () => {
           />
         ))}
       <Text 
-        style={{ fontSize: rf(2) }}
+        style={{ fontSize: rf(1.8) }}
         className="w-[70%] mx-auto mt-2 mb-4 text-center"> Show all
       </Text>
 
@@ -126,7 +126,7 @@ const TaskOverview = () => {
         <View className="flex-row items-center gap-x-5">
           <Icon name="emoji-events" color="white" size={hp('3%')} />
           <Text
-            style={{ fontSize: rf(2.2), color: '#FFF' }}
+            style={{ fontSize: rf(1.8), color: '#FFF' }}
             >Redeem Rewards</Text>
         </View>
         <Icon name="chevron-right" color="white" size={hp('3%')} />

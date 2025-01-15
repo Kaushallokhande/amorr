@@ -112,7 +112,7 @@ export default function LoginForm({navigation}: any) {
     if (!loginWOtp) {
       try {
         const result = await callApi('/auth/login', { email: email.toLowerCase(), password }, 'POST');
-        
+        console.log(result);
         if (result.statusCode === 200) {
           AsyncStorage.setItem('userData', JSON.stringify(result.data));
 

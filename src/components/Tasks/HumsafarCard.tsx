@@ -15,17 +15,17 @@ const HumsafarCard = ({ name, age, location, description, image, taskProgress, e
               />
               <View className="ml-4">
                 <Text 
-                  style={{ fontSize: rf(2.4) }}
+                  style={{ fontSize: rf(2) }}
                   className="font-bold text-gray-800">{name} | {age}</Text>
                 <Text 
-                  style={{ fontSize: rf(2) }}
+                  style={{ fontSize: rf(1.6) }}
                   className="text-sm text-gray-600">{location}</Text>
               </View>
             </View>
             <View className="flex flex-row">
                 <View className="flex flex-col flex-[7.5]">
                     <Text 
-                      style={{ fontSize: rf(1.8) }}
+                      style={{ fontSize: rf(1.6) }}
                       className="text-sm text-gray-800 mt-4">
                       {description}
                     </Text>

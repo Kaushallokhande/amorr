@@ -77,7 +77,7 @@ export default function PhotoPicker({
     try {
       console.log('formData', formData);
       const response = await axios.post(
-        'http://192.168.255.48:8005/api/bunny/upload',
+        'http://192.168.1.9:8005/api/bunny/upload',
         formData,
         {
           headers: {
@@ -158,26 +158,32 @@ export default function PhotoPicker({
                 return (
                   <View key={index} className="w-[40vw] h-[40vw] m-1 relative">
                     {image ? (
-                      <View className="relative">
+                      <View 
+                        className="relative bg-black"
+                        style={{borderRadius: 15}}>
                         {/* {imgLabel(index) && (
                           <Text className="absolute px-2 top-2 left-2 rounded text-black bg-[#00000020] z-20">
                             {imgLabel(index)}
                           </Text>
                         )} */}
                         <Image
-                          // source={{uri: image.url}} // Updated to use `uri`
-                          source={AyushProfile} // Updated to use `uri`
+                          source={{uri: image.url}} // Updated to use `uri`
+                          // source={AyushProfile} // Updated to use `uri`
                           style={{width: '100%', height: '100%', borderRadius: 15}}
+                          className="opacity-[0.6]"
                           resizeMode="cover"
                         />
                         <TouchableOpacity
-                          className="w-8 h-8 absolute top-1 right-1 bg-red-500 rounded-full flex items-center justify-center"
+                          className="w-8 h-8 absolute top-1 right-1 bg-white rounded-full flex items-center justify-center"
                           onPress={() => handleDelete(index)}>
-                          <Icon name="close" size={22} color="#FFF" />
+                          <Icon name="delete" size={20} color="#000" />
                         </TouchableOpacity>
                       </View>
                     ) : (
-                      <TouchableOpacity onPressIn={handleImagePicker}>
+                      <TouchableOpacity 
+                      delayPressIn={100} // Delay before the press is recognized (in milliseconds)
+                      delayPressOut={100} // Delay before the touch is released     
+                        onPressIn={handleImagePicker}>
                         {/* {imgLabel(index) && (
                           <Text className="absolute text-black px-2 top-2 left-2 rounded bg-[#00000020] z-20">
                             {imgLabel(index)}

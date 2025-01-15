@@ -1,13 +1,19 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {TouchableOpacity, View, Animated, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 export default function CustomSwitch({value, onValueChange}: any) {
-  const [switchAnim] = useState(new Animated.Value(value ? 1 : 0));
+  const [switchAnim, setSwitchAnim] = useState(new Animated.Value(value==true ? 1 : 0));
 
+  useEffect(() => {
+    if (value !== undefined) {
+      setSwitchAnim(new Animated.Value(value==true ? 1 : 0));
+    }
+  }, [value]);
+  
   const toggleSwitch = () => {
     Animated.timing(switchAnim, {
-      toValue: value ? 0 : 1,
+      toValue: value==true  ? 0 : 1,
       duration: 300,
       useNativeDriver: false,
     }).start();

@@ -154,7 +154,7 @@ export default function EditProfile() {
         <View className="flex flex-row justify-between items-center pt-5 pl-5">
           <Icon name="cross" color={'#000'} size={hp('4%')} onPress={() => navigation.goBack()} />
           <Text 
-            style={{ fontSize: rf(2.7) }}
+            style={{ fontSize: rf(2.2) }}
             className="text-defaultText font-bold text-2xl ml-6">
             Edit Profile
           </Text>
@@ -166,9 +166,9 @@ export default function EditProfile() {
         </View>
 
         <Text 
-            style={{ fontSize: rf(1.7) }}
+            style={{ fontSize: rf(1.6) }}
             className="text-lightGrayText mb-2 text-center">
-          Lorem ipsum dolor sit amet consectetur
+          Edit your profile and be a new you !
         </Text>
 
         <EditableCoverImage
@@ -189,16 +189,16 @@ export default function EditProfile() {
           setFinalData={setFinalData}
           handleChildData={handleChildData}
         />
-        {status && (
+        {/* {status && (
           <BottomModal
             finalData={finalData}
             setFinalData={setFinalData}
             sliderContent={temp}
             setStatus={() => setStatus(false)}
           />
-        )}
+        )} */}
         <Text 
-            style={{ fontSize: rf(1.7) }}
+            style={{ fontSize: rf(1.5) }}
             className="text-defaultText">Joined On 23rd September,2024</Text>
       </ScrollView>
     </View>

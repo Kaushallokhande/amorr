@@ -29,7 +29,6 @@ export default function OtherProfile({route}: any) {
   const {profileId, isRequest} = route.params;
   console.log(profileId);
   const totalPhotos = 4;
-  const [curUser, setCurUser] = useState<any>();
   const [user, setUser] = useState<any>();
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
@@ -80,6 +79,8 @@ export default function OtherProfile({route}: any) {
       }
     };
 
+    
+
     // Fetch partner profile data
     const fetchProfileData = async () => {
       console.log(profileId, 'profile ID \n\n\n\n\n\n\n\n\n\n\n...');
@@ -93,9 +94,11 @@ export default function OtherProfile({route}: any) {
         console.log(response, '\n\nPROFILE RESP');
         if (response?.statusCode === 200) {
           setCurProfile(response?.data);
-          console.log(curProfile, 'cur profile');
-        } else {
-          console.log('Error fetching profile:', response);
+          getCompatibilityScore();
+          console.log(curProfile, "cur profile");
+        }
+        else {
+          console.log("Error fetching profile:", response);
         }
       } catch (error) {
         console.error('Error fetching profile:', error);
@@ -176,7 +179,9 @@ export default function OtherProfile({route}: any) {
   };
 
   return (
-    <ScrollView className="bg-white">
+    <ScrollView className="bg-white"
+      bounces={false} 
+      overScrollMode="never"  >
       {/* <View className="relative">
         <CoverImage coverImage={curProfile && curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[0]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
         <ProfilePhoto  width={200} editable={false} ProfileImage={curProfile?.userPhotos?.length > 0 ? curProfile?.userPhotos[1]?.url : "https://amorr.b-cdn.net/amorr/assets/BlurredPhoto.png"} />
@@ -223,10 +228,11 @@ export default function OtherProfile({route}: any) {
           className="w-full"
           colors={['#00000099', '#00000000']}
           start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}></LinearGradient>
-        <CoverImage coverImage={AyushImage} />
-
-        <View
+          end={{x: 0, y: 1}}>
+        </LinearGradient>
+        <CoverImage coverImage={curProfile?.userPhotos[0]?.url} />
+        
+        <View 
           style={{zIndex: 2}}
           className="absolute w-[100%] flex flex-row justify-between items-center p-3">
           <View className="flex flex-row items-center">
@@ -240,16 +246,13 @@ export default function OtherProfile({route}: any) {
           <View
             style={{gap: wp('6%')}}
             className="flex m-2 w-[25%] justify-end flex-row">
-            <TouchableOpacity>
-              <Icon name="more-vert" size={hp('3.5%')} color="#FFF" />
-            </TouchableOpacity>
           </View>
         </View>
 
         <CircularProgressBar
           width={wp('50%')}
           progress={40}
-          ProfileImage={ProfileIcon}
+          ProfileImage={curProfile?.userPhotos[1]?.url}
         />
       </View>
 
@@ -293,10 +296,8 @@ export default function OtherProfile({route}: any) {
         }}
         className="p-3 border justify-center rounded-xl border-violet-600">
         <Text
-          style={{fontSize: rf(2.2)}}
-          className="text-violet-600 text-center">
-          Recommend them to a friend!
-        </Text>
+            style={{ fontSize: rf(1.8) }}
+            className="text-violet-600 text-center">Recommend them to a friend!</Text>
       </TouchableOpacity>
     </ScrollView>
   );
