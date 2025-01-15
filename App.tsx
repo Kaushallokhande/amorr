@@ -23,7 +23,7 @@ const App = () => {
     fetchUser();
   }, []);
   return (
-    <SocketProvider userId="6713e6ef4330778b2e5201d8">
+    <SocketProvider userId="678027c007f7f3776f98c9f9">
       <SafeAreaProvider>
         <ToastProvider>
           <NavigationContainer>
