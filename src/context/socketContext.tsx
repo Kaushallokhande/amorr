@@ -1,5 +1,6 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import io, {Socket} from 'socket.io-client';
+import { getCurUser } from '../util/getUser';
 
 type SocketContextType = {
   joinChat: (chatId: string) => void;
@@ -11,14 +12,22 @@ const SocketContext = createContext<SocketContextType | undefined>(undefined);
 
 export const SocketProvider = ({
   children,
-  userId,
 }: {
   children: React.ReactNode;
   userId: string;
 }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-
+  const [userId, setUserId] = useState<string | null>(null);
+  useEffect(() => {
+    const fetchUser = async () => {
+      const user = await getCurUser();
+      if (user && user._id) {
+        setUserId(user._id);
+      }
+    };
+    fetchUser();
+  }, []);
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
