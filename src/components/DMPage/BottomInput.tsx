@@ -63,7 +63,7 @@ export default function BottomInput({
       );
       const newMessage = {
         ...response.data,
-        senderId: curUser?._id, // सेंडर ID को एक्सप्लिसिटली सेट करें
+        senderId: curUser?._id, 
         msg_text: messageText,
         timestamp: new Date().toISOString(),
       };

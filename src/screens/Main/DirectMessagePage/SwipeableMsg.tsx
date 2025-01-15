@@ -11,10 +11,10 @@ export function SwipeableMessage({
   isSelected,
   sessionId,
   requestTime,
-  onSwipeMessage
+  onSwipeMessage,
+  GameSessionMessage
 }) {
   const translateX = useRef(new Animated.Value(0)).current;
-
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, gestureState) => {
@@ -49,6 +49,7 @@ export function SwipeableMessage({
           isSelected={isSelected}
           sessionId={sessionId}
           requestTime={requestTime}
+          GameSessionMessage={GameSessionMessage}
         />
       </TouchableOpacity>
     </Animated.View>

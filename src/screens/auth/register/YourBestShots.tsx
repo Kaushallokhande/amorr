@@ -275,8 +275,6 @@ export default function YourBestShots({navigation}: any) {
         width: 400,
         height: 400,
       });
-
-      // Upload the image to the server after it's selected
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
@@ -301,7 +299,7 @@ export default function YourBestShots({navigation}: any) {
 
     try {
       const response = await axios.post(
-        'http://192.168.142.48:8005/api/bunny/upload',
+        'http://192.168.139.48:8005/api/bunny/upload',
         formData,
         {
           headers: {

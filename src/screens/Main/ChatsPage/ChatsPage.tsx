@@ -40,6 +40,8 @@ export default function ChatsPage({navigation}: any) {
   const [selectedChat, setSelectedChat] = useState<any>([]);
   const [GroupName, setGroupName] = useState('');
   const [PartnerChatProfile, setPartnerChatProfile] = useState('');
+  const [chatDetails, setChatDetails] = useState<{[key: string]: any}>({});
+  const [matchDetails, setMatchDetails] = useState<{[key: string]: any}>({});
 
   useEffect(() => {
     setMatches([]);
@@ -47,25 +49,32 @@ export default function ChatsPage({navigation}: any) {
       setLoading(true);
       try {
         const user = await getCurUser();
-        // console.log('curUser:', user);
         setCurUser(user);
+        // console.log('user', user);
         if (user && user?.profileID) {
           const profileData = await getProfile(user.profileID);
-          // console.log('curProfile:', profileData);
           setCurProfile(profileData);
 
           const pendingPayload = {profileId: user.profileID, status: 'pending'};
+          //   console.log('pendingPayload', pendingPayload);
           const pendingResponse = await callApi(
             `/swipe/get_matches_by_status`,
             pendingPayload,
             'POST',
           );
+          console.log('pendingResponse', pendingResponse);
           if (pendingResponse?.statusCode === 200) {
-            console.log('user match requests:', pendingResponse.data);
-            setRequests(pendingResponse.data);
-            //recieverid===curuser.profile is hai -ye check krna h phir render krana
+            //    console.log('user match requests:', pendingResponse.data);
+            setRequests(
+              pendingResponse.data.filter(
+                (data: any) =>
+                  user?.profileID === data.recieverID &&
+                  data.status === 'pending',
+              ),
+            );
           }
-
+          console.log('requests', requests);
+          console.log('user', user._id);
           const acceptedPayload = {
             profileId: user.profileID,
             status: 'accepted',
@@ -76,7 +85,7 @@ export default function ChatsPage({navigation}: any) {
             'POST',
           );
           if (fetchAllChats?.statusCode === 200) {
-            console.log('fetchAllChats:', fetchAllChats.data);
+            //   console.log('fetchAllChats:', fetchAllChats.data);
             setAllChats(fetchAllChats.data);
           }
           const acceptedResponse = await callApi(
@@ -85,16 +94,6 @@ export default function ChatsPage({navigation}: any) {
             'POST',
           );
           if (acceptedResponse?.statusCode === 200) {
-            // console.log('User matches received:', acceptedResponse.data);
-            // const updatedMatches = acceptedResponse.data.filter(match => {
-            //   return !allChats.some(
-            //     chat =>
-            //       chat.participants.includes(match.recieverID) &&
-            //       chat.participants.includes(match.senderID),
-            //   );
-            // });
-            // console.log(acceptedResponse.data.recieverID, acceptedResponse.data.senderID);
-            // console.log('updatedMAtchs', updatedMatches);
             setMatches(acceptedResponse.data);
           }
         }
@@ -120,57 +119,130 @@ export default function ChatsPage({navigation}: any) {
       setFilteredMatches(filteredMatches);
     }
   }, [allChats, matches]);
+  console.log('filtered', filteredMatches);
 
-  const [stories, setStories] = useState<any>([
-    {
-      userName: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      viewed: false,
-    },
-    {
-      userName: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      viewed: true,
-    },
-    {
-      userName: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      viewed: false,
-    },
-    {
-      userName: 'Kanishtha Mishra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      viewed: false,
-    },
-    {
-      userName: 'Ananya Pandey',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      viewed: false,
-    },
-    {
-      userName: 'Ishita Mehrotra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      viewed: false,
-    },
-    {
-      userName: 'Nandini Singh',
-      image:
-        'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-      viewed: false,
-    },
-    {
-      userName: 'Kanishtha Mishra',
-      image:
-        'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-      viewed: false,
-    },
-  ]);
+  useEffect(() => {
+    const fetchMatchDetails = async () => {
+      if (filteredMatches.length > 0) {
+        const details: {[key: string]: any} = {};
+        for (const match of filteredMatches) {
+          const partnerId =
+            match.senderID === curUser.profileID
+              ? match.recieverID
+              : match.senderID;
+          if (partnerId) {
+            try {
+              const partnerProfile = await getProfile(partnerId);
+              details[match._id] = {
+                partnerName: partnerProfile?.username || 'unknow',
+                partnerProfile: partnerProfile,
+              };
+            } catch (error) {
+              console.log('Error fetching match details:', error);
+            }
+          }
+        }
+        setMatchDetails(details);
+      }
+    };
+    fetchMatchDetails();
+  }, [filteredMatches]);
+
+  useEffect(() => {
+    const fetchChatDetails = async () => {
+      if (allChats.length > 0 && curUser?._id) {
+        const details: {[key: string]: any} = {};
+
+        for (const chat of allChats) {
+          const partnerId = chat.participants.find(
+            (id: string) => id !== curUser.profileID,
+          );
+          console.log('partnerId', partnerId);
+          console.log('userId', curUser._id);
+          if (partnerId) {
+            const partnerProfile = await getProfile(partnerId);
+            console.log('partnerProfile', partnerProfile);
+            console.log('chat.lastMessage', chat.lastMessage);
+            try {
+              const lastMessageResponse = await callApi(
+                `/message/singleMessage/${chat.lastMessage}`,
+                {},
+                'POST',
+              );
+              console.log('lastMessageResponse', lastMessageResponse);
+              if (lastMessageResponse.statusCode === 200) {
+                console.log('lastMessageResponse', lastMessageResponse.message);
+                details[chat._id] = {
+                  partnerName: partnerProfile?.username || 'Unknown',
+                  lastMessage: lastMessageResponse?.data?.msg_text || '',
+                  timestamp: lastMessageResponse?.data?.timestamp,
+                };
+              } else {
+                console.log('error');
+              }
+            } catch (error) {
+              console.log('error', error);
+            }
+          }
+        }
+        setChatDetails(details);
+      }
+    };
+    console.log('chatDetails', chatDetails);
+
+    fetchChatDetails();
+  }, [allChats]);
+
+  // const [stories, setStories] = useState<any>([
+  //   {
+  //     userName: 'Ananya Pandey',
+  //     image:
+  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Ishita Mehrotra',
+  //     image:
+  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  //     viewed: true,
+  //   },
+  //   {
+  //     userName: 'Nandini Singh',
+  //     image:
+  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Kanishtha Mishra',
+  //     image:
+  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Ananya Pandey',
+  //     image:
+  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Ishita Mehrotra',
+  //     image:
+  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Nandini Singh',
+  //     image:
+  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
+  //     viewed: false,
+  //   },
+  //   {
+  //     userName: 'Kanishtha Mishra',
+  //     image:
+  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  //     viewed: false,
+  //   },
+  // ]);
 
   const handleLongPress = (chatId: String) => {
     setSelectedChat(prev =>
@@ -190,7 +262,7 @@ export default function ChatsPage({navigation}: any) {
 
       navigation.navigate('GroupCreationPage', {
         selectedChat,
-        userID: curUser._id,
+        userID: curUser?._id,
       });
     } else {
       Alert.alert('Please select at least one profile to create a group.');
@@ -267,7 +339,6 @@ export default function ChatsPage({navigation}: any) {
           </View>
         </View>
       )}
-
       {selectedChat.length > 0 && (
         <View className="flex flex-row items-center justify-end p-8 pb-4">
           <TouchableOpacity onPress={handleGroupCreation}>
@@ -275,7 +346,6 @@ export default function ChatsPage({navigation}: any) {
           </TouchableOpacity>
         </View>
       )}
-
       <View className="pt-0 border-b border-gray-400">
         <View className="border border-gray-400 mx-auto w-[90%] flex flex-row items-center rounded-full p-0 px-3">
           <Icon2 name="search" color={'#3B3535'} size={20} />
@@ -285,29 +355,6 @@ export default function ChatsPage({navigation}: any) {
             className="text-black p-1 ml-3 justify-center w-full"
           />
         </View>
-
-        {/* Stories */}
-        {/* <ScrollView    
-          horizontal
-          className="flex flex-row flex-wrap pl-[4vw] pt-[3vh] pb-[1vh] overflow-x-scroll">
-          <TouchableOpacity
-            style={{height: hp('8%'), width: hp('8%')}}
-            className="bg-white rounded-full mr-[4vw] border-[2px] border-[#606470] justify-center items-center">
-            <Icon name="plus" size={30} color="#606470" />
-          </TouchableOpacity>
-          {stories.map(story => (
-            <TouchableOpacity
-              style={{height: hp('8%'), width: hp('8%')}}
-              className="bg-gray-200 rounded-full overflow-hidden mr-[4vw]
-                          border-[2px] border-[#752CC8]">
-              <Image
-                source={story.image | ProfileIcon}
-                className="h-full w-full object-cover"
-              />
-            </TouchableOpacity>
-          ))}
-        </ScrollView  > */}
-
         <View className="border-2 border-blueText w-[80%] h-[5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${
@@ -342,19 +389,31 @@ export default function ChatsPage({navigation}: any) {
 
       <View className="flex-1 p-4">
         {chatsTab ? (
-          // Display Matches
           <ScrollView>
             {filteredMatches.length > 0 &&
               filteredMatches.map((match: any, index: any) => (
-                <MatchCard key={index} match={match} navigation={navigation} />
+                <MatchCard
+                  key={index}
+                  match={{
+                    ...match,
+                    partnerName: matchDetails[match._id]?.username,
+                    partnerProfile: matchDetails[match._id]?.partnerProfile,
+                  }}
+                  navigation={navigation}
+                />
               ))}
-
             {allChats.length > 0 &&
               allChats.map((chat: any, index: any) => (
                 <ChatCard
                   key={index}
                   onLongPress={() => handleLongPress(chat._id)}
-                  chat={chat}
+                  chat={{
+                    ...chat,
+                    partnerName: chatDetails[chat._id]?.partnerName,
+                    lastMessage: chatDetails[chat._id]?.lastMessage,
+                    timestamp: chatDetails[chat._id]?.timestamp,
+                  }}
+                  curUser={curUser}
                   navigation={navigation}
                   isSelected={selectedChat.includes(chat._id)}
                   setSelectedChat={setSelectedChat}

@@ -1,5 +1,5 @@
-import { View, Text, TouchableOpacity, Image } from 'react-native';
-import React, { useEffect } from 'react';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
+import React, {useEffect} from 'react';
 import callApi from '../../../util/api';
 import userIcon from '../../../../assets/userIcon.jpeg';
 import {useNavigation} from '@react-navigation/native';
@@ -18,6 +18,7 @@ export default function MatchCard({index, match}: any) {
         );
         if (response?.statusCode === 200) {
           setCurProfile(response.data);
+          console.log('response', response.data);
         }
       } catch (error) {
         console.error('Error making API request:', error, 'h');
@@ -51,7 +52,10 @@ export default function MatchCard({index, match}: any) {
   return (
     <TouchableOpacity
       onPress={() =>
-        navigation.navigate('OtherProfile', {profileId: match?.senderID})
+        navigation.navigate('OtherProfile', {
+          profileId: match?.senderID,
+          isRequest: true,
+        })
       }
       key={index}
       className="p-4 flex flex-row items-center justify-between">
@@ -62,9 +66,8 @@ export default function MatchCard({index, match}: any) {
         />
         <View>
           <Text className="text-defaultText text-[18px] font-[500]">
-            {curProfile?.userName || 'no name'}
+            {curProfile?.username || 'no name'}
           </Text>
-          {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
         </View>
       </View>
       <View>

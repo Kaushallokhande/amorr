@@ -8,23 +8,6 @@ export default function MatchCard({index, match}: any) {
   const navigation = useNavigation();
   const [curProfile, setCurProfile] = React.useState<any>({});
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const response = await callApi(
-          '/profile/fetch/id',
-          {profileID: match?.senderID},
-          'POST',
-        );
-        if (response?.statusCode === 200) {
-          setCurProfile(response.data);
-        }
-      } catch (error) {
-        console.error('Error making API request:', error, 'h');
-      }
-    };
-    fetchProfile();
-  }, [match?.senderID]);
   console.log('this is', match?.recieverID);
   // console.log('This is profile id', currofile);
   const getRelativeTime = (dateTimeString: string) => {
@@ -49,19 +32,22 @@ export default function MatchCard({index, match}: any) {
     }
   };
   const createChat = async () => {
+    console.log("ds",match?.senderID);
     try {
-      console.log('raunik', match?.recieverID, match?.senderID);
       const response = await callApi(
         '/chat/oneOnone',
-        {receiverProfileID: match?.recieverID, userProfileID: match?.senderID},
+        {
+          receiverProfileID: match?.recieverID,
+          userProfileID: match?.senderID,
+        },
         'POST',
       );
-      if (response?.statusCode === 200) {
+      if (response?.statusCode === 201) {
         navigation.navigate('DirectMessagePage', {
           chatId: response.data._id,
           senderID: match.senderID,
-          recieverID: match.recieverID,
-          curProfile,
+          recieverID: match?.partnerProfile?.profileID,
+          curProfile: match?.partnerProfile,
         });
       } else {
         console.error('Error creating or retrieving chat:', response.message);
@@ -77,14 +63,17 @@ export default function MatchCard({index, match}: any) {
       className="p-4 flex flex-row items-center justify-between">
       <View className="flex flex-row items-center gap-[10px]">
         <Image
-          source={curProfile?.profilePic || userIcon}
+          source={
+            match?.partnerProfile?.profilePic ||
+            curProfile?.profilePic ||
+            userIcon
+          }
           className="w-[60px] h-[60px] rounded-full object-cover border border-black"
         />
         <View>
           <Text className={`text-defaultText font-bold text-[18px] }`}>
-            {curProfile?.userName || 'no name'}
+            {match?.partnerProfile?.username || 'no name'}
           </Text>
-          {/* <Text className="text-defaultText">{checkMsg(match.msg)}</Text> */}
         </View>
       </View>
       <View>
