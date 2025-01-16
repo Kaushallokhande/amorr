@@ -14,10 +14,13 @@ export default function UserConvo({
   requestTime,
   GameSessionMessage,
 }: any) {
-  const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
+  const [curUser, setCurUser] = useState();
   const [sessionCancelled, setSessionCancelled] = useState(false);
   const navigation = useNavigation();
-
+  console.log("==========================");
+  console.log(convo);
+  console.log("==========================");
+  
   useEffect(() => {
     const getUser = async () => {
       const userr = await getCurUser();
@@ -134,7 +137,7 @@ export default function UserConvo({
           {convo.msg_reply_status && (
             <View
               className={`p-2 rounded-lg ${
-                isCurrentUser ? 'bg-opacity-30 bg-white' : 'bg-gray-200'
+                isCurrentUser ? 'bg-[#C270CD]' : 'bg-gray-200'
               }`}>
               <Text
                 className={`text-[14px] ${

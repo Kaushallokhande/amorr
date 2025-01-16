@@ -88,7 +88,7 @@ export default function BottomInput({
       try {
         const response = await callApi(
           `/message/${chatId}/${selectedMessage.id}`,
-          {userId: userID, content: replyText},
+          {userId: curUser?._id, content: replyText},
           'POST',
         );
 
@@ -124,9 +124,12 @@ export default function BottomInput({
             </TouchableOpacity>
           </View>
           <Text
-            style={{fontSize: rf(1.7), color: 'black'}}
-            className="bg-gray-300 p-[1vh] rounded-xl">
-            {selectedMessage.text || 'No message selected!'}
+            style={{fontSize: rf(1.7), color: 'white'}}
+            className="bg-[#C270CD] p-[1vh] rounded-xl ">
+            {(selectedMessage.msg_text?.length > 130 
+              ? selectedMessage.msg_text.slice(0, 130) + "..." 
+              : selectedMessage.msg_text) || 'No message selected!'}
+
           </Text>
         </View>
       )}

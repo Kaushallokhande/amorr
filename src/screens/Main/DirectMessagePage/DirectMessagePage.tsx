@@ -69,6 +69,8 @@ export default function DirectMessagePage({route, navigation}: any) {
         );
         if (response?.statusCode === 200) {
           setMessages(response.data);
+          console.log(response.data);
+          
           socketJoinChat(chatId);
         } else {
           console.error('Error fetching messages:', response.message);
@@ -158,12 +160,12 @@ export default function DirectMessagePage({route, navigation}: any) {
                 <Icon name="chevron-left" color={'#000'} size={hp('4%')} />
               </TouchableOpacity>
               <Image
-                style={{height: hp('4.5%'), width: hp('4.5%')}}
+                style={{height: hp('3.5%'), width: hp('3.5%')}}
                 className="rounded-full object-contain"
                 source={partner.image | ProfileIcon}
               />
               <Text
-                style={{fontSize: rf(2.5)}}
+                style={{fontSize: rf(2)}}
                 className="text-black font-[500]">
                 {partner?.name}
               </Text>

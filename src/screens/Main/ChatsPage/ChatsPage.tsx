@@ -42,7 +42,14 @@ export default function ChatsPage({navigation}: any) {
   const [PartnerChatProfile, setPartnerChatProfile] = useState('');
   const [chatDetails, setChatDetails] = useState<{[key: string]: any}>({});
   const [matchDetails, setMatchDetails] = useState<{[key: string]: any}>({});
-
+  console.log("==================================");
+  console.log("==================================");
+  console.log("==================================");
+  console.log("allChats =", allChats);
+  console.log("==================================");
+  console.log("==================================");
+  console.log("==================================");
+  
   useEffect(() => {
     setMatches([]);
     const fetchData = async () => {
@@ -86,6 +93,9 @@ export default function ChatsPage({navigation}: any) {
           );
           if (fetchAllChats?.statusCode === 200) {
             //   console.log('fetchAllChats:', fetchAllChats.data);
+            var tempData = fetchAllChats.data;
+            // fetch Partner Name
+            // fetch last message text
             setAllChats(fetchAllChats.data);
           }
           const acceptedResponse = await callApi(
@@ -323,17 +333,17 @@ export default function ChatsPage({navigation}: any) {
       {selectedChat.length == 0 && (
         <View className="flex flex-row items-center justify-between p-8 pb-4">
           <Text
-            style={{fontSize: rf(2.8)}}
+            style={{fontSize: rf(2.2)}}
             className="text-defaultText font-[500]">
             {curUser?.username}
           </Text>
           <View className="flex flex-row items-center gap-[10px]">
-            <Icon name="information" color={'#3B3535'} size={hp('3%')} />
+            <Icon name="information" color={'#3B3535'} size={hp('2.5%')} />
             <Image
               source={amorrCoin}
-              style={{height: hp('3.5%'), width: hp('3.5%')}}
+              style={{height: hp('3%'), width: hp('3%')}}
             />
-            <Text style={{fontSize: rf(2.5)}} className="text-defaultText">
+            <Text style={{fontSize: rf(2)}} className="text-defaultText">
               {curCoins}
             </Text>
           </View>
@@ -355,7 +365,7 @@ export default function ChatsPage({navigation}: any) {
             className="text-black p-1 ml-3 justify-center w-full"
           />
         </View>
-        <View className="border-2 border-blueText w-[80%] h-[5vh] rounded-2xl mx-auto my-4 flex flex-row items-center">
+        <View className="border-2 border-blueText w-[70%] h-[4.5vh] rounded-2xl mx-auto my-5 flex flex-row items-center">
           <View
             className={`absolute h-full w-full flex ${
               chatsTab ? 'flex-row' : 'flex-row-reverse'
@@ -366,7 +376,7 @@ export default function ChatsPage({navigation}: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(true)}>
             <Text
-              style={{fontSize: rf(2.2)}}
+              style={{fontSize: rf(1.9)}}
               className={`${
                 !chatsTab ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>
@@ -377,7 +387,7 @@ export default function ChatsPage({navigation}: any) {
             className="w-1/2 h-full flex items-center justify-center"
             onPress={() => setChatsTab(false)}>
             <Text
-              style={{fontSize: rf(2.2)}}
+              style={{fontSize: rf(1.9)}}
               className={`${
                 chatsTab ? 'text-defaultText' : 'text-white'
               } text-[16px]`}>
