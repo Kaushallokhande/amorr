@@ -25,6 +25,7 @@ import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
 import {useSocket} from '../../../context/socketContext';
+import io from 'socket.io-client';
 
 export default function DirectMessagePage({route, navigation}: any) {
   const {
@@ -54,6 +55,7 @@ export default function DirectMessagePage({route, navigation}: any) {
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [isReply, setIsReply] = useState(false);
   const [replyToMessage, setReplyToMessage] = useState(null);
+  const [allMessagesCopy, setAllMessagesCopy] = useState();
 
   const {joinChat: socketJoinChat} = useSocket();
   const {deleteMessage: socketDeleteMessage} = useSocket();
@@ -71,6 +73,7 @@ export default function DirectMessagePage({route, navigation}: any) {
         if (response?.statusCode === 200) {
           setMessages(response.data);
           socketJoinChat(chatId);
+          setAllMessagesCopy(messages);
         } else {
           console.error('Error fetching messages:', response.message);
         }
@@ -80,6 +83,27 @@ export default function DirectMessagePage({route, navigation}: any) {
     };
     fetchMessages();
   }, [chatId, userID]);
+
+  const socket = io('http://192.168.140.48:8005', {
+    query: {userID},
+  });
+
+  useEffect(() => {
+    const handleNewMessage = newMessage => {
+      setMessages(prevMessages => {
+        if (prevMessages.some(msg => msg._id === newMessage._id)) {
+          return prevMessages; 
+        }
+        return [...prevMessages, newMessage];
+      });
+    };
+
+    socket.on('newMessage', handleNewMessage);
+
+    return () => {
+      socket.off('newMessage', handleNewMessage); 
+    };
+  }, [chatId]); 
 
   useEffect(() => {
     if (GameSessionMessage) {
@@ -135,15 +159,12 @@ export default function DirectMessagePage({route, navigation}: any) {
                 setMessages(prevMessages =>
                   prevMessages.filter(msg => msg.id !== selectedMessage.id),
                 );
-                console.log(
-                  'message deleted successfully',
-                  response.data,
-                );
+                console.log('message deleted successfully', response.data);
                 const payload = {
                   msg_hash: response.data.msg_hash,
                   userId: response.data.msg_sender_amorr_id,
                   deleteForEveryone: true,
-                }
+                };
                 socketDeleteMessage(payload);
                 setSelectedMessage(null);
               } else {

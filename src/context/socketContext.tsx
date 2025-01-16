@@ -14,13 +14,14 @@ const SocketContext = createContext<SocketContextType | undefined>(undefined);
 
 export const SocketProvider = ({
   children,
+  userId,
 }: {
   children: React.ReactNode;
   userId: string;
 }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [userID, setUserId] = useState<string | null>(null);
   useEffect(() => {
     const fetchUser = async () => {
       const user = await getCurUser();
@@ -28,12 +29,13 @@ export const SocketProvider = ({
         setUserId(user._id);
       }
     };
+    console.log(userID);
     fetchUser();
   }, []);
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-      const newSocket = io('http://192.168.187.48:8005', {
+      const newSocket = io('http://192.168.40.48:8005', {
         query: {userId},
       });
       newSocket.on('connect', () => {
