@@ -56,6 +56,7 @@ export default function DirectMessagePage({route, navigation}: any) {
   const [replyToMessage, setReplyToMessage] = useState(null);
 
   const {joinChat: socketJoinChat} = useSocket();
+  const {deleteMessage: socketDeleteMessage} = useSocket();
 
   const scrollViewRef = React.useRef<ScrollView>(null);
 
@@ -136,7 +137,16 @@ export default function DirectMessagePage({route, navigation}: any) {
                 setMessages(prevMessages =>
                   prevMessages.filter(msg => msg.id !== selectedMessage.id),
                 );
-                console.log('message deleted successfully');
+                console.log(
+                  'message deleted successfully',
+                  response.data,
+                );
+                const payload = {
+                  msg_hash: response.data.msg_hash,
+                  userId: response.data.msg_sender_amorr_id,
+                  deleteForEveryone: true,
+                }
+                socketDeleteMessage(payload);
                 setSelectedMessage(null);
               } else {
                 console.error('Error deleting message:', response.message);
