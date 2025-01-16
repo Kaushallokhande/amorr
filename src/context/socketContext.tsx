@@ -1,10 +1,12 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import io, {Socket} from 'socket.io-client';
-import { getCurUser } from '../util/getUser';
+import {getCurUser} from '../util/getUser';
 
 type SocketContextType = {
   joinChat: (chatId: string) => void;
   sendMessage: (message: any) => void;
+  deleteMessage: (payload: {}) => void;
+  socket: () => void;
   isConnected: boolean;
 };
 
@@ -31,7 +33,7 @@ export const SocketProvider = ({
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-      const newSocket = io('http://192.168.179.48:8005', {
+      const newSocket = io('http://192.168.187.48:8005', {
         query: {userId},
       });
       newSocket.on('connect', () => {
@@ -69,11 +71,26 @@ export const SocketProvider = ({
       console.warn('Socket not connected, cannot send message');
     }
   };
-  
+  const deleteMessage = payload => {
+    console.log(payload.msg_hash, payload.userId, payload.deleteForEveryone);
+    if (socket && isConnected) {
+      socket.emit('deleteMessage', payload);
+      console.log('socket Deleted Message', payload);
+    } else {
+      console.warn('Socket not connected, cannot send message');
+    }
+  };
 
   return (
     <SocketContext.Provider
-      value={{joinChat, sendMessage, isConnected, socket, setSocket}}>
+      value={{
+        joinChat,
+        sendMessage,
+        deleteMessage,
+        isConnected,
+        socket,
+        setSocket,
+      }}>
       {children}
     </SocketContext.Provider>
   );
