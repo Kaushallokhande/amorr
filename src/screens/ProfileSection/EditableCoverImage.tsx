@@ -6,8 +6,8 @@ import AyushProfile from '../../../assets/AyushProfile.png'; // Default profile 
 import {useNavigation} from '@react-navigation/native';
 import axios from 'axios';
 import ImageCropPicker from 'react-native-image-crop-picker';
-import { useToast } from "react-native-toast-notifications";
-import { getCurUser } from '../../util/getUser';
+import {useToast} from 'react-native-toast-notifications';
+import {getCurUser} from '../../util/getUser';
 
 export default function ({coverImage, finalData, setFinalData}: any) {
   const toast = useToast();
@@ -32,7 +32,6 @@ export default function ({coverImage, finalData, setFinalData}: any) {
 
   const [flag, setFlag] = useState(true);
 
-
   const handleImagePicker = async (index: number) => {
     try {
       const croppedImage = await ImageCropPicker.openPicker({
@@ -48,12 +47,12 @@ export default function ({coverImage, finalData, setFinalData}: any) {
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      toast.show("Failed to select or upload the image", {
-        type: "danger",
-        placement: "bottom",
+      toast.show('Failed to select or upload the image', {
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -68,7 +67,8 @@ export default function ({coverImage, finalData, setFinalData}: any) {
 
     try {
       const response = await axios.post(
-        'http://192.168.142.48:8005/api/bunny/upload',
+        // 'http://192.168.158.48:8005/api/bunny/upload',
+        'https://backend.amorr.in/api/bunny/upload',
         formData,
         {
           headers: {
@@ -76,22 +76,22 @@ export default function ({coverImage, finalData, setFinalData}: any) {
           },
         },
       );
-      console.log('Upload Result:', response?.data?.fileUp);
-
-      // Update selectedImages with the URL from backend response
-      // setSelectedImages([
-      //   ...selectedImages,
-      //   {url: response.data?.fileUp, label: 'userPhoto'},
-      // ]);
-      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+      if (response?.data?.fileUp) {
+        const updatedImageUrl = response.data.fileUp;
+        setFinalData(prev => {
+          const updatedPhotos = [...prev.userPhotos];
+          updatedPhotos[0] = {url: updatedImageUrl, label: 'userPhoto'};
+          return {...prev, userPhotos: updatedPhotos};
+        });
+      }
     } catch (error) {
       console.error('Upload failed:', error);
-      toast.show("Failed to upload image", {
-        type: "danger",
-        placement: "bottom",
+      toast.show('Failed to upload image', {
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -99,9 +99,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
   return (
     <View className="h-80 w-[100vw]">
       {/* Cover Image */}
-      <TouchableOpacity
-        className=""
-        onPressIn={coverImage === '' ? handleImagePicker : null}>
+      <TouchableOpacity className="" onPressIn={handleImagePicker}>
         <Image
           className={`w-full object-center ${
             navigation.getState()?.routes[

@@ -35,7 +35,7 @@ export const SocketProvider = ({
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-      const newSocket = io('http://192.168.40.48:8005', {
+      const newSocket = io('https://backend.amorr.in', {
         query: {userId},
       });
       newSocket.on('connect', () => {

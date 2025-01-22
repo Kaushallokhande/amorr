@@ -6,7 +6,7 @@ import cameraIcon from '../../assets/cameraIcon.png';
 import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
 import axios from 'axios';
 import {getCurUser} from '../util/getUser';
-import { useToast } from "react-native-toast-notifications";
+import {useToast} from 'react-native-toast-notifications';
 import GradientBackground from './GradientBackground';
 
 export default function ProfilePhoto({
@@ -34,7 +34,7 @@ export default function ProfilePhoto({
       setUserID(user._id);
     };
     getUser();
-    console.log(ProfileImage, "USERPHOTOS")
+    console.log(ProfileImage, 'USERPHOTOS');
   }, []);
 
   const [flag, setFlag] = useState(true);
@@ -48,17 +48,15 @@ export default function ProfilePhoto({
         width: 400,
         height: 400,
       });
-
-      // Upload the image to the server after it's selected
       uploadImage(croppedImage);
     } catch (error) {
       console.log(error);
-      toast.show("Failed to select or upload the image", {
-        type: "danger",
-        placement: "bottom",
+      toast.show('Failed to select or upload the image', {
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -72,8 +70,10 @@ export default function ProfilePhoto({
     formData.append('amorrID', `${curUser?.amorrID}`);
 
     try {
+      console.log('formData', formData);
       const response = await axios.post(
-        'http://192.168.139.48:8005/api/bunny/upload',
+        //  'http://192.168.158.48:8005/api/bunny/upload',
+        'https://backend.amorr.in/api/bunny/upload',
         formData,
         {
           headers: {
@@ -81,17 +81,24 @@ export default function ProfilePhoto({
           },
         },
       );
-      console.log('Upload Result:', response?.data?.fileUp);
-
-      setFinalData(prev => [...prev, {profilePic: profilePic}]);
+      console.log('upload Result', response?.data?.fileUp);
+      if (response?.data?.fileUp) {
+        const updatedImageUrl = response.data.fileUp;
+        setFinalData(prev => {
+          const updatedPhotos = [...prev.userPhotos];
+          updatedPhotos[1] = {url: updatedImageUrl, label: 'userPhoto'};
+          return {...prev, userPhotos: updatedPhotos};
+        });
+      }
+      // setFinalData(prev => [...prev, {profilePic: profilePic}]);
     } catch (error) {
       console.error('Upload failed:', error);
-      toast.show("Failed to upload image", {
-        type: "danger",
-        placement: "bottom",
+      toast.show('Failed to upload image', {
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -137,11 +144,11 @@ export default function ProfilePhoto({
         activeOpacity={flag ? 0.7 : 1} // Active opacity if clickable
         // style={{ opacity: flag ? 0.5 : 1 }} // Reduced opacity when flag is true
       >
-        <GradientBackground 
-          style={{ width: width - 10, height: width - 10, }}
+        <GradientBackground
+          style={{width: width - 10, height: width - 10}}
           className="bg-gradient-purple rounded-full justify-center items-center">
           <Image
-            source={{uri : finalData?.userPhotos[1]?.url}}
+            source={{uri: finalData?.userPhotos[1]?.url}}
             // source={AyushProfile}
             style={{
               width: width - 20,

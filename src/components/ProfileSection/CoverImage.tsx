@@ -28,63 +28,10 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
     };
     getUser();
   }, []);
-  const handleImagePicker = async (index: number) => {
-    try {
-      const croppedImage = await ImageCropPicker.openPicker({
-        mediaType: 'photo',
-        cropping: true,
-        cropperCircleOverlay: index === 1 ? true : false,
-        freeStyleCropEnabled: true,
-        width: 400,
-        height: 400,
-      });
-
-      // Upload the image to the server after it's selected
-      uploadImage(croppedImage);
-    } catch (error) {
-      console.log(error);
-      Alert.alert('Error', 'Failed to select or upload the image.');
-    }
-  };
-  const uploadImage = async (image: any) => {
-    const formData = new FormData();
-    formData.append('image', {
-      uri: image.path,
-      type: image.mime,
-      name: image.filename,
-    });
-    formData.append('amorrID', `${curUser?.amorrID}`);
-
-    try {
-      const response = await axios.post(
-        'http://192.168.142.48:8005/api/bunny/upload',
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        },
-      );
-      console.log('Upload Result:', response?.data?.fileUp);
-
-      // Update selectedImages with the URL from backend response
-      // setSelectedImages([
-      //   ...selectedImages,
-      //   {url: response.data?.fileUp, label: 'userPhoto'},
-      // ]);
-      setFinalData((prev) => [...prev, {profilePic: profilePic}]);
-    } catch (error) {
-      console.error('Upload failed:', error);
-      Alert.alert('Error', 'Failed to upload image.');
-    }
-  };
+ 
 
   return (
     <View style={{ height: hp('35%'), width: wp('100%'), zIndex: 1 }}>
-      {/* Cover Image */}
-      <TouchableOpacity
-        className=""
-        onPressIn={coverImage === '' ? handleImagePicker : null}>
         <Image
           className={`w-full object-center ${
             navigation.getState()?.routes[
@@ -95,8 +42,6 @@ export default function ({coverImage, editable, finalData, setFinalData}: any) {
           } h-full`}
           source={{uri: coverImage}}
         />
-      </TouchableOpacity>
-      {/* SVG Wave */}
       <Svg
         height="100"
         width="100%"

@@ -178,7 +178,7 @@
 //                       onPress={() => handleDelete(index)}>
 //                       {/* <Text className="text-white text-[25px]">×</Text> */}
 //                       <Icon name="close" color={'#fff'} size={20} />
-                      
+
 //                     </TouchableOpacity>
 //                   </View>
 //                 ) : (
@@ -213,7 +213,6 @@
 
 // DON'T REMOVE THIS COMMENTED CODE. IT IS THE CODE WHEN BUNNY WAS WORKING
 
-
 import React, {useEffect, useState} from 'react';
 import {View, Text, Image, TouchableOpacity, Alert} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -223,12 +222,15 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {getCurUser} from '../../../util/getUser';
 import axios from 'axios';
 import callApi from '../../../util/api';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import Icon1 from 'react-native-vector-icons/MaterialIcons';
 import AddImageComp from '../../../AssetsComponents/General/AddImageComp';
-import { useToast } from "react-native-toast-notifications";
-import { useRoute } from '@react-navigation/native';
+import {useToast} from 'react-native-toast-notifications';
+import {useRoute} from '@react-navigation/native';
 export default function YourBestShots({navigation}: any) {
   const route = useRoute(); // Access the route object
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
@@ -237,10 +239,11 @@ export default function YourBestShots({navigation}: any) {
   const [userID, setUserID] = useState<any>();
   const toast = useToast();
   let navPath = route.params?.navPath || null;
-  const nextPath =    navPath 
-                        ?   navPath.length > 0 ? navPath[0]
-                                :   "MainStack"
-                        : "MultipleInterests";
+  const nextPath = navPath
+    ? navPath.length > 0
+      ? navPath[0]
+      : 'MainStack'
+    : 'MultipleInterests';
   const futurePath = navPath ? navPath?.slice(1) : null;
 
   useEffect(() => {
@@ -252,7 +255,11 @@ export default function YourBestShots({navigation}: any) {
     const getProfile = async () => {
       const user = await getCurUser();
       try {
-        const response = await callApi('/profile/fetch/id', {profileID: user?.profileID}, 'POST');
+        const response = await callApi(
+          '/profile/fetch/id',
+          {profileID: user?.profileID},
+          'POST',
+        );
         if (response?.statusCode === 200) {
           setSelectedImages(response?.data?.userPhotos);
           setOriginalImages(response?.data?.userPhotos); // Save the original images
@@ -279,11 +286,11 @@ export default function YourBestShots({navigation}: any) {
     } catch (error) {
       console.log(error);
       toast.show('Failed to select or upload the image', {
-        type: "danger",
-        placement: "bottom",
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -296,10 +303,11 @@ export default function YourBestShots({navigation}: any) {
       name: image.filename,
     });
     formData.append('amorrID', `${curUser?.amorrID}`);
+    console.log('form Data', formData);
 
     try {
       const response = await axios.post(
-        'http://192.168.139.48:8005/api/bunny/upload',
+        'https://backend.amorr.in/api/bunny/upload',
         formData,
         {
           headers: {
@@ -307,9 +315,12 @@ export default function YourBestShots({navigation}: any) {
           },
         },
       );
-      console.log('Upload Result:', response?.data?.fileUp);
+      console.log(
+        'Upload Result:',
+        response?.data?.fileUp,
+        response?.data?.message,
+      );
 
-      // Update selectedImages with the URL from backend response
       setSelectedImages([
         ...selectedImages,
         {url: response.data?.fileUp, label: 'userPhoto'},
@@ -318,11 +329,11 @@ export default function YourBestShots({navigation}: any) {
     } catch (error) {
       console.error('Upload failed:', error);
       toast.show('Failed to upload image', {
-        type: "danger",
-        placement: "bottom",
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -332,32 +343,25 @@ export default function YourBestShots({navigation}: any) {
     setSelectedImages(updatedImages);
   };
 
-  
-
   const handleSubmit = async () => {
     console.log(selectedImages);
     if (selectedImages.length < 4) {
       toast.show('Please upload at least four images before submitting', {
-        type: "danger",
-        placement: "bottom",
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
       return;
     }
     console.log(selectedImages);
-
-    // Check if images have changed
-    const imagesChanged = JSON.stringify(selectedImages) !== JSON.stringify(originalImages);
-
+    const imagesChanged =
+      JSON.stringify(selectedImages) !== JSON.stringify(originalImages);
     console.log(selectedImages);
     if (!imagesChanged) {
-      // If images have not changed, navigate forward without API call
-      if(futurePath)
-        navigation.navigate(nextPath, {navPath: futurePath});
-      else
-        navigation.navigate(nextPath);
+      if (futurePath) navigation.navigate(nextPath, {navPath: futurePath});
+      else navigation.navigate(nextPath);
       return;
     }
     console.log(selectedImages);
@@ -375,34 +379,32 @@ export default function YourBestShots({navigation}: any) {
       );
 
       if (response.data?.statusCode === 200) {
-        if(futurePath)
-          navigation.navigate(nextPath, {navPath: futurePath});
-        else
-          navigation.navigate(nextPath);
+        if (futurePath) navigation.navigate(nextPath, {navPath: futurePath});
+        else navigation.navigate(nextPath);
         toast.show('Profile updated successfully', {
-          type: "success",
-          placement: "bottom",
+          type: 'success',
+          placement: 'bottom',
           duration: 2000,
           offset: 30,
-          animationType: "slide-in",
+          animationType: 'slide-in',
         });
       } else {
         toast.show('Failed to update profile', {
-          type: "danger",
-          placement: "bottom",
+          type: 'danger',
+          placement: 'bottom',
           duration: 2000,
           offset: 30,
-          animationType: "slide-in",
+          animationType: 'slide-in',
         });
       }
     } catch (error) {
       console.error('Error submitting profile:', error);
       toast.show('An unexpected error occurred. Please try again.', {
-        type: "danger",
-        placement: "bottom",
+        type: 'danger',
+        placement: 'bottom',
         duration: 2000,
         offset: 30,
-        animationType: "slide-in",
+        animationType: 'slide-in',
       });
     }
   };
@@ -418,12 +420,10 @@ export default function YourBestShots({navigation}: any) {
   };
 
   return (
-    <View 
+    <View
       style={{paddingTop: hp('3%'), paddingBottom: wp('2.5%')}}
       className="h-full flex-1 bg-white">
-      <View 
-        style={{height: hp('12%')}}
-        className="flex-row">
+      <View style={{height: hp('12%')}} className="flex-row">
         <View className="w-[10%] pl-[2vw]">
           <Icon
             onPress={() => navigation.navigate('ChatsPage')}
@@ -438,20 +438,19 @@ export default function YourBestShots({navigation}: any) {
             className="text-[40px] font-bold text-center text-gray-800">
             Show Us Your Best Shots!
           </Text>
-          <Text 
+          <Text
             style={{fontFamily: 'Satoshi', fontSize: rf(1.8)}}
             className="text-center text-defaultText mx-auto p-2 w-[90%]">
-            Upload at least 1 picture to get started. You can upload a total of 6
-            pictures.
+            Upload at least 1 picture to get started. You can upload a total of
+            6 pictures.
           </Text>
         </View>
         <View className="w-[10%] pr-[2vw]">
           <Icon
             onPress={() => {
-              if(futurePath)
-                navigation.navigate(nextPath, {navPath: futurePath})
-              else
-                navigation.navigate(nextPath);
+              if (futurePath)
+                navigation.navigate(nextPath, {navPath: futurePath});
+              else navigation.navigate(nextPath);
             }}
             name={'chevron-right'}
             size={hp('5%')}
@@ -460,8 +459,8 @@ export default function YourBestShots({navigation}: any) {
         </View>
       </View>
 
-      <ScrollView 
-        style={{height: hp('80%'), gap: 2,}}
+      <ScrollView
+        style={{height: hp('80%'), gap: 2}}
         className="w-[100%] mx-auto p-2">
         <View className="flex flex-row flex-wrap justify-center">
           {Array.from({length: 6}).map((_, index) => {
@@ -486,9 +485,8 @@ export default function YourBestShots({navigation}: any) {
                       <Icon1 name="close" color={'#fff'} size={20} />
                     </TouchableOpacity>
                   </View>
-                ) 
-                : <TouchableOpacity
-                    onPress={() => handleImagePicker(index)} >
+                ) : (
+                  <TouchableOpacity onPress={() => handleImagePicker(index)}>
                     {imgLabel(index) && (
                       <Text className="absolute text-black px-2 top-4 left-3 rounded bg-[#00000020] z-20">
                         {imgLabel(index)}
@@ -496,7 +494,7 @@ export default function YourBestShots({navigation}: any) {
                     )}
                     <AddImageComp height={wp('43%')} width={wp('43%')} />
                   </TouchableOpacity>
-                }
+                )}
               </View>
             );
           })}
@@ -504,8 +502,7 @@ export default function YourBestShots({navigation}: any) {
       </ScrollView>
       <Text className="text-black">om {selectedImages.length}</Text>
 
-      <View 
-        className="w-[90%] mx-auto">
+      <View className="w-[90%] mx-auto">
         <AuthButton btnLabel="Next" navTo="" onPress={handleSubmit} />
       </View>
     </View>
