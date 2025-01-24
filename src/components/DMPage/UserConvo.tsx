@@ -9,7 +9,7 @@ import {getCurUser} from '../../util/getUser';
 
 export default function UserConvo({
   convo,
-  isSelected,
+  isSelected=false,
   onSelect,
   requestTime,
   GameSessionMessage,
@@ -17,9 +17,6 @@ export default function UserConvo({
   const [curUser, setCurUser] = useState();
   const [sessionCancelled, setSessionCancelled] = useState(false);
   const navigation = useNavigation();
-  console.log("==========================");
-  console.log(convo);
-  console.log("==========================");
   
   useEffect(() => {
     const getUser = async () => {
@@ -42,9 +39,7 @@ export default function UserConvo({
     return () => clearTimeout(checkTimeout);
   }, [sessionCancelled, convo.msg_task_status]);
 
-  const isCurrentUser =
-    convo.senderId === curUser?._id ||
-    convo.msg_sender_amorr_id === curUser?._id;
+  const isCurrentUser = convo.senderId === curUser?._id ;
 
   const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
     isCurrentUser
@@ -52,12 +47,10 @@ export default function UserConvo({
       : 'mr-auto bg-chatPartner rounded-tl-none'
   } ${isSelected ? 'border-2 border-blue-500' : ''}`;
 
-  const messageTextStyles = `text-[16px] ${
-    isCurrentUser ? 'text-white' : 'text-black'
-  }`;
+  const messageTextStyles = `text-[16px] text-black`;
 
   const timeStyles = `text-[12px] mt-1 ${
-    isCurrentUser ? 'text-gray-200 text-right' : 'text-gray-500 text-left'
+    isCurrentUser ? 'text-gray-500 text-right' : 'text-gray-500 text-left'
   }`;
 
   const handleAccept = async (sessionId: string) => {
@@ -137,13 +130,13 @@ export default function UserConvo({
           {convo.msg_reply_status && (
             <View
               className={`p-2 rounded-lg ${
-                isCurrentUser ? 'bg-[#C270CD]' : 'bg-gray-200'
+                isCurrentUser ? 'bg-[#E1B3E5]' : 'bg-gray-200'
               }`}>
               <Text
                 className={`text-[14px] ${
                   isCurrentUser ? 'text-white' : 'text-gray-600'
                 }`}>
-                <Text className="font-semibold">{convo.msg_text}: </Text>
+                {/* <Text className="font-semibold">{convo.msg_text}: </Text> */}
                 {convo.msg_reply_text}
               </Text>
             </View>

@@ -13,8 +13,8 @@ module.exports = {
         inputBg: '#D9D9D9',
         inputBg2: '#D4CFD5',
 
-        chatUser: '#E9A8F2',
-        chatPartner: '#F6E1F7',
+        chatUser: '#F5E0F7',
+        chatPartner: '#F5F5F5',
       },
     },
   },

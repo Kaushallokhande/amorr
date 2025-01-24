@@ -70,8 +70,6 @@ export default function DirectMessagePage({route, navigation}: any) {
         );
         if (response?.statusCode === 200) {
           setMessages(response.data);
-          console.log(response.data);
-          
           socketJoinChat(chatId);
         } else {
           console.error('Error fetching messages:', response.message);
@@ -221,7 +219,7 @@ export default function DirectMessagePage({route, navigation}: any) {
             onContentSizeChange={() => scrollToBottom()}
             className="p-6">
             {messages?.length > 0 ? (
-              [...messages]?.map((message: any, index: number) => (
+              [...messages]?.map((message: any, index: number) => (                
                 <View
                   style={{
                     marginBottom:
@@ -234,7 +232,7 @@ export default function DirectMessagePage({route, navigation}: any) {
                     message={message}
                     onSelectMessage={handleSelectMessage}
                     clearSelectedMessage={clearSelectedMessage}
-                    isSelected={selectedMessage?.id === message.id}
+                    isSelected={selectedMessage && selectedMessage?.id === message.id}
                     sessionId={sessionId}
                     requestTime={requestTime}
                     onSwipeMessage={handleSwipeMessage}
@@ -260,6 +258,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
           userName={username}
+          clearSelectedMessage={clearSelectedMessage}
         />
       </View>
       {isTaskRequestModalVisible && (

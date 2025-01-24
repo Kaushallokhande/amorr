@@ -73,7 +73,7 @@ export default function ProfilePhoto({
 
     try {
       const response = await axios.post(
-        'http://192.168.139.48:8005/api/bunny/upload',
+        'http://192.168.1.9:8005/api/bunny/upload',
         formData,
         {
           headers: {

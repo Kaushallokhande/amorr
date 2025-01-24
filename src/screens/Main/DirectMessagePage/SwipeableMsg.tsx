@@ -14,6 +14,8 @@ export function SwipeableMessage({
   onSwipeMessage,
   GameSessionMessage
 }) {
+  
+  
   const translateX = useRef(new Animated.Value(0)).current;
   const panResponder = useRef(
     PanResponder.create({

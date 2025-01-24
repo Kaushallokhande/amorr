@@ -26,6 +26,7 @@ export default function BottomInput({
   setMessages,
   selectedMessage,
   setSelectedMessage,
+  clearSelectedMessage
 }: any) {
   const [replyText, setReplyText] = useState('');
   const [messageText, setMessageText] = useState('');
@@ -61,13 +62,18 @@ export default function BottomInput({
         {userId: curUser?._id, content: messageText},
         'POST',
       );
+      setSelectedMessage(null); // Clear selected message after reply
+      clearSelectedMessage();
       const newMessage = {
         ...response.data,
         senderId: curUser?._id, 
         msg_text: messageText,
         timestamp: new Date().toISOString(),
       };
-      console.log(response.data);
+      // console.log("===================newMessage===================");
+      // console.log("newMessage = ", newMessage);
+      // console.log("===================newMessage===================");
+      // console.log(response.data);
       setMessages((prevMessages: any) => [...prevMessages, newMessage]);
       socketSendMessage(response.data);
 
@@ -91,12 +97,16 @@ export default function BottomInput({
           {userId: curUser?._id, content: replyText},
           'POST',
         );
-
+        setSelectedMessage(null); // Clear selected message after reply
+        clearSelectedMessage();
+        
         if (response?.statusCode === 201) {
           setMessages(prevMessages => [
             ...prevMessages,
             {
               ...response.data,
+              senderId: curUser?._id, 
+              msg_text: replyText,
               timestamp: new Date().toISOString(),
             },
           ]);

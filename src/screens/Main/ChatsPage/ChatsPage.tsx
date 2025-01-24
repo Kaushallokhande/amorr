@@ -26,6 +26,8 @@ import callApi from '../../../util/api';
 import RequestCard from './RequestCard';
 import MatchCard from './MatchCard';
 import ChatCard from './ChatCard';
+import CircularProgressBar from '../../../components/CirularProgressBar';
+import CircularLoader from '../../../components/CircularLoader';
 
 export default function ChatsPage({navigation}: any) {
   const [curUser, setCurUser] = useState<any>();
@@ -42,80 +44,13 @@ export default function ChatsPage({navigation}: any) {
   const [PartnerChatProfile, setPartnerChatProfile] = useState('');
   const [chatDetails, setChatDetails] = useState<{[key: string]: any}>({});
   const [matchDetails, setMatchDetails] = useState<{[key: string]: any}>({});
-  console.log("==================================");
-  console.log("==================================");
-  console.log("==================================");
-  console.log("allChats =", allChats);
-  console.log("==================================");
-  console.log("==================================");
-  console.log("==================================");
   
   useEffect(() => {
-    setMatches([]);
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const user = await getCurUser();
-        setCurUser(user);
-        // console.log('user', user);
-        if (user && user?.profileID) {
-          const profileData = await getProfile(user.profileID);
-          setCurProfile(profileData);
-
-          const pendingPayload = {profileId: user.profileID, status: 'pending'};
-          //   console.log('pendingPayload', pendingPayload);
-          const pendingResponse = await callApi(
-            `/swipe/get_matches_by_status`,
-            pendingPayload,
-            'POST',
-          );
-          console.log('pendingResponse', pendingResponse);
-          if (pendingResponse?.statusCode === 200) {
-            //    console.log('user match requests:', pendingResponse.data);
-            setRequests(
-              pendingResponse.data.filter(
-                (data: any) =>
-                  user?.profileID === data.recieverID &&
-                  data.status === 'pending',
-              ),
-            );
-          }
-          console.log('requests', requests);
-          console.log('user', user._id);
-          const acceptedPayload = {
-            profileId: user.profileID,
-            status: 'accepted',
-          };
-          const fetchAllChats = await callApi(
-            '/chat/allchats',
-            {userId: user._id},
-            'POST',
-          );
-          if (fetchAllChats?.statusCode === 200) {
-            //   console.log('fetchAllChats:', fetchAllChats.data);
-            var tempData = fetchAllChats.data;
-            // fetch Partner Name
-            // fetch last message text
-            setAllChats(fetchAllChats.data);
-          }
-          const acceptedResponse = await callApi(
-            `/swipe/get_matches_by_status`,
-            acceptedPayload,
-            'POST',
-          );
-          if (acceptedResponse?.statusCode === 200) {
-            setMatches(acceptedResponse.data);
-          }
-        }
-      } catch (error) {
-        console.error('Error in fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
+    // const intervalId = setInterval(() => {
+      setMatches([]);
+      fetchData();
+    // }, 2000);
+  },[]);
 
   useEffect(() => {
     if (allChats.length > 0 && matches.length > 0) {
@@ -129,7 +64,6 @@ export default function ChatsPage({navigation}: any) {
       setFilteredMatches(filteredMatches);
     }
   }, [allChats, matches]);
-  console.log('filtered', filteredMatches);
 
   useEffect(() => {
     const fetchMatchDetails = async () => {
@@ -203,57 +137,67 @@ export default function ChatsPage({navigation}: any) {
     fetchChatDetails();
   }, [allChats]);
 
-  // const [stories, setStories] = useState<any>([
-  //   {
-  //     userName: 'Ananya Pandey',
-  //     image:
-  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Ishita Mehrotra',
-  //     image:
-  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  //     viewed: true,
-  //   },
-  //   {
-  //     userName: 'Nandini Singh',
-  //     image:
-  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Kanishtha Mishra',
-  //     image:
-  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Ananya Pandey',
-  //     image:
-  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Ishita Mehrotra',
-  //     image:
-  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Nandini Singh',
-  //     image:
-  //       'https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg',
-  //     viewed: false,
-  //   },
-  //   {
-  //     userName: 'Kanishtha Mishra',
-  //     image:
-  //       'https://images.pexels.com/photos/825904/pexels-photo-825904.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  //     viewed: false,
-  //   },
-  // ]);
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const user = await getCurUser();
+      setCurUser(user);
+      // console.log('user', user);
+      if (user && user?.profileID) {
+        const profileData = await getProfile(user.profileID);
+        setCurProfile(profileData);
 
+        const pendingPayload = {profileId: user.profileID, status: 'pending'};
+        //   console.log('pendingPayload', pendingPayload);
+        const pendingResponse = await callApi(
+          `/swipe/get_matches_by_status`,
+          pendingPayload,
+          'POST',
+        );
+        console.log('pendingResponse', pendingResponse);
+        if (pendingResponse?.statusCode === 200) {
+          //    console.log('user match requests:', pendingResponse.data);
+          setRequests(
+            pendingResponse.data.filter(
+              (data: any) =>
+                user?.profileID === data.recieverID &&
+                data.status === 'pending',
+            ),
+          );
+        }
+        console.log('requests', requests);
+        console.log('user', user._id);
+        const acceptedPayload = {
+          profileId: user.profileID,
+          status: 'accepted',
+        };
+        const fetchAllChats = await callApi(
+          '/chat/allchats',
+          {userId: user._id},
+          'POST',
+        );
+        if (fetchAllChats?.statusCode === 200) {
+          //   console.log('fetchAllChats:', fetchAllChats.data);
+          var tempData = fetchAllChats.data;
+          // fetch Partner Name
+          // fetch last message text
+          setAllChats(fetchAllChats.data);
+        }
+        const acceptedResponse = await callApi(
+          `/swipe/get_matches_by_status`,
+          acceptedPayload,
+          'POST',
+        );
+        if (acceptedResponse?.statusCode === 200) {
+          setMatches(acceptedResponse.data);
+        }
+      }
+    } catch (error) {
+      console.error('Error in fetching data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
   const handleLongPress = (chatId: String) => {
     setSelectedChat(prev =>
       prev.includes(chatId)
@@ -299,7 +243,6 @@ export default function ChatsPage({navigation}: any) {
       })}/${date.getFullYear()}`;
     }
   };
-
   const checkMsg = (msg: any) => {
     if (msg?.length > 1) {
       return (
@@ -412,6 +355,7 @@ export default function ChatsPage({navigation}: any) {
                   navigation={navigation}
                 />
               ))}
+              
             {allChats.length > 0 &&
               allChats.map((chat: any, index: any) => (
                 <ChatCard
