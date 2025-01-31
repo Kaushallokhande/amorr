@@ -72,7 +72,7 @@ export default function MatchCard({index, match}: any) {
         />
         <View>
           <Text className={`text-defaultText font-bold text-[18px] }`}>
-            {match?.partnerProfile?.username || 'no name'}
+            {match?.partnerProfile?.username || 'No Name'}
           </Text>
         </View>
       </View>

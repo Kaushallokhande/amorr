@@ -101,19 +101,19 @@ export default function ChatCard({
         />
         <View>
           <Text
-            style={{fontSize: rf(2.4)}}
+            style={{fontSize: rf(1.9)}}
             className={'text-defaultText font-semibold'}>
-            {chat.partnerName}
+            {chat.partnerName || "User Name"}
           </Text>
-          <Text style={{fontSize: rf(1.8)}} className="text-defaultText">
-            {chat.lastMessage}
+          <Text style={{fontSize: rf(1.5)}} className="text-gray-500">
+            {chat.lastMessage || "Last message of this user"}
           </Text>
           {/* <Text className="text-defaultText">{checkMsg(chat.msg)}</Text> */}
         </View>
       </View>
       <View>
         <Text
-          style={{fontSize: rf(1.8)}}
+          style={{fontSize: rf(1.4)}}
           className={'text-defaultText font-[600] mt-1'}>
           {getRelativeTime(chat?.timestamp || chat?.createdAt)}
         </Text>

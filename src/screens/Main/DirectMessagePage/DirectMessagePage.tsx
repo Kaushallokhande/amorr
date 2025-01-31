@@ -189,12 +189,12 @@ export default function DirectMessagePage({route, navigation}: any) {
                 <Icon name="chevron-left" color={'#000'} size={hp('4%')} />
               </TouchableOpacity>
               <Image
-                style={{height: hp('4.5%'), width: hp('4.5%')}}
+                style={{height: hp('3.5%'), width: hp('3.5%')}}
                 className="rounded-full object-contain"
                 source={partner.image | ProfileIcon}
               />
               <Text
-                style={{fontSize: rf(2.5)}}
+                style={{fontSize: rf(2)}}
                 className="text-black font-[500]">
                 {partner?.name}
               </Text>
@@ -240,7 +240,7 @@ export default function DirectMessagePage({route, navigation}: any) {
             onContentSizeChange={() => scrollToBottom()}
             className="p-6">
             {messages?.length > 0 ? (
-              [...messages]?.map((message: any, index: number) => (
+              [...messages]?.map((message: any, index: number) => (                
                 <View
                   style={{
                     marginBottom:
@@ -253,7 +253,7 @@ export default function DirectMessagePage({route, navigation}: any) {
                     message={message}
                     onSelectMessage={handleSelectMessage}
                     clearSelectedMessage={clearSelectedMessage}
-                    isSelected={selectedMessage?.id === message.id}
+                    isSelected={selectedMessage && selectedMessage?.id === message.id}
                     sessionId={sessionId}
                     requestTime={requestTime}
                     onSwipeMessage={handleSwipeMessage}
@@ -280,6 +280,7 @@ export default function DirectMessagePage({route, navigation}: any) {
           setSelectedMessage={setSelectedMessage}
           setMessages={setMessages}
           userName={username}
+          clearSelectedMessage={clearSelectedMessage}
         />
       </View>
       {isTaskRequestModalVisible && (

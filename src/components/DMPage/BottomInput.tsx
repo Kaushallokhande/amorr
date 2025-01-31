@@ -26,6 +26,7 @@ export default function BottomInput({
   setMessages,
   selectedMessage,
   setSelectedMessage,
+  clearSelectedMessage
 }: any) {
   const [replyText, setReplyText] = useState('');
   const [messageText, setMessageText] = useState('');
@@ -62,13 +63,18 @@ export default function BottomInput({
         {userId: curUser?._id, content: messageText},
         'POST',
       );
+      setSelectedMessage(null); // Clear selected message after reply
+      clearSelectedMessage();
       const newMessage = {
         ...response.data,
         senderId: curUser?._id, 
         msg_text: messageText,
         timestamp: new Date().toISOString(),
       };
-      console.log(response.data);
+      // console.log("===================newMessage===================");
+      // console.log("newMessage = ", newMessage);
+      // console.log("===================newMessage===================");
+      // console.log(response.data);
       setMessages((prevMessages: any) => [...prevMessages, newMessage]);
       socketSendMessage(response.data);
 
@@ -89,15 +95,19 @@ export default function BottomInput({
       try {
         const response = await callApi(
           `/message/${chatId}/${selectedMessage.id}`,
-          {userId: userID, content: replyText},
+          {userId: curUser?._id, content: replyText},
           'POST',
         );
-
+        setSelectedMessage(null); // Clear selected message after reply
+        clearSelectedMessage();
+        
         if (response?.statusCode === 201) {
           setMessages(prevMessages => [
             ...prevMessages,
             {
               ...response.data,
+              senderId: curUser?._id, 
+              msg_text: replyText,
               timestamp: new Date().toISOString(),
             },
           ]);
@@ -125,9 +135,12 @@ export default function BottomInput({
             </TouchableOpacity>
           </View>
           <Text
-            style={{fontSize: rf(1.7), color: 'black'}}
-            className="bg-gray-300 p-[1vh] rounded-xl">
-            {selectedMessage.text || 'No message selected!'}
+            style={{fontSize: rf(1.7), color: 'white'}}
+            className="bg-[#C270CD] p-[1vh] rounded-xl ">
+            {(selectedMessage.msg_text?.length > 130 
+              ? selectedMessage.msg_text.slice(0, 130) + "..." 
+              : selectedMessage.msg_text) || 'No message selected!'}
+
           </Text>
         </View>
       )}
