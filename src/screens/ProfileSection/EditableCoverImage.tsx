@@ -68,7 +68,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
     try {
       const response = await axios.post(
         // 'http://192.168.158.48:8005/api/bunny/upload',
-        'https://backend.amorr.in/api/bunny/upload',
+        `${process.env.SERVER_URL}/api/bunny/upload`,
         formData,
         {
           headers: {
@@ -98,7 +98,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
 
   return (
     <View className="h-80 w-[100vw]">
-      {/* Cover Image */}
+    
       <TouchableOpacity className="" onPressIn={handleImagePicker}>
         <Image
           className={`w-full object-center ${
@@ -111,7 +111,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
           source={{uri: coverImage}}
         />
       </TouchableOpacity>
-      {/* SVG Wave */}
+   
       <Svg
         height="100"
         width="100%"

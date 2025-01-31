@@ -1,7 +1,8 @@
 async function callApi(route, payload, method) {
   try {
-    //const response = await fetch(`http://192.168.158.48:8005/api${route}`, { // this is default local host for android, try with this
-       const response = await fetch(`https://backend.amorr.in/api${route}`, {
+    const response = await fetch(`http://192.168.129.48:8005/api${route}`, {
+      // this is default local host for android, try with this
+      //const response = await fetch(`https://backend.amorr.in/api${route}`, {
       method: method,
       headers: {
         'Content-Type': 'application/json',
@@ -10,7 +11,6 @@ async function callApi(route, payload, method) {
     });
     const data = await response.json();
     return data;
-    
   } catch (error) {
     console.error('Something went wrong !');
     throw error;

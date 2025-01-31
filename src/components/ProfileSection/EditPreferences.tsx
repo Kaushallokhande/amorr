@@ -48,10 +48,8 @@ const EditPreferences = ({
   const updateLifestyleModalData = (value: string) => {
     const tempArr = finalData?.specInterests.map((element: any) => {
       if (element.code === modalField) {
-        // Return a new object with the updated answer
         return { ...element, answer: value };
       }
-      // Return the unchanged element
       return element;
     });
     setFinalData((prevData: {interest: any[]}) => ({
@@ -301,12 +299,9 @@ const EditPreferences = ({
     'Hindi',
     'Arabic',
   ];
-  
-
   return (
     <View>
       <ScrollView className="p-3 h-full">
-        {/* Premium Section */}
         <TouchableOpacity 
           onPress={giveToast}
           className="bg-white flex-row justify-between items-center p-3 rounded-2xl border border-gray-300">
@@ -323,8 +318,6 @@ const EditPreferences = ({
             style={{marginLeft: 5}}
           />
         </TouchableOpacity>
-
-        {/* Personal Info Section */}
         <View className="bg-[#FFFFFF] rounded-2xl mt-4 border border-gray-300">
           <EditPersonalInfo
             personalInfo={personalInfo}
@@ -333,8 +326,6 @@ const EditPreferences = ({
             setPersonalInfo={setPersonalInfo}
           />
         </View>
-
-        {/* Photo Upload Section */}
         <View 
           style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
@@ -345,11 +336,7 @@ const EditPreferences = ({
           </Text>
           <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
         </View>
-
-        {/* Prompts Section */}
         <EditPrompts finalData={finalData} setFinalData={setFinalData} />
-
-        {/* Preferences Section */}
         <View style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
@@ -373,8 +360,6 @@ const EditPreferences = ({
             </TouchableOpacity>
           ))}
         </View>
-
-        {/* Lifestyle Section */}
         <View style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
@@ -424,8 +409,8 @@ const EditPreferences = ({
             ))}
           </View>
           <TouchableOpacity
-            // onPress={() => navigation.navigate('MultipleInterests')}
-            onPress={giveToast}
+            onPress={() => navigation.navigate('MultipleInterests')}
+           // onPress={giveToast}
             className="flex-row">
             <Text
               style={{fontSize: rf(1.6)}}

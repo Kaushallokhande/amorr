@@ -160,7 +160,6 @@ const GamePage = ({route}) => {
 
   return (
     <View className="flex-1 bg-white">
-      {/* Header */}
       <View className="pt-6  justify-between flex-row items-center bg-white">
         <Icon2
           name="chevron-left"

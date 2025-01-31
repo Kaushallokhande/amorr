@@ -2,8 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {View, Image, TouchableOpacity, Alert} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
 import ImageCropPicker from 'react-native-image-crop-picker';
-import cameraIcon from '../../assets/cameraIcon.png';
-import AyushProfile from '../../assets/partner1.jpeg'; // Default profile image
+
 import axios from 'axios';
 import {getCurUser} from '../util/getUser';
 import {useToast} from 'react-native-toast-notifications';
@@ -73,7 +72,7 @@ export default function ProfilePhoto({
       console.log('formData', formData);
       const response = await axios.post(
         //  'http://192.168.158.48:8005/api/bunny/upload',
-        'https://backend.amorr.in/api/bunny/upload',
+        `${process.env.SERVER_URL}/api/bunny/upload`,
         formData,
         {
           headers: {

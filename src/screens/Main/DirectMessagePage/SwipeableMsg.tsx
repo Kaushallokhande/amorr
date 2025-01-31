@@ -12,7 +12,8 @@ export function SwipeableMessage({
   sessionId,
   requestTime,
   onSwipeMessage,
-  GameSessionMessage
+  GameSessionMessage,
+  curProfile
 }) {
   const translateX = useRef(new Animated.Value(0)).current;
   const panResponder = useRef(
@@ -50,6 +51,7 @@ export function SwipeableMessage({
           sessionId={sessionId}
           requestTime={requestTime}
           GameSessionMessage={GameSessionMessage}
+          curProfile={curProfile}
         />
       </TouchableOpacity>
     </Animated.View>

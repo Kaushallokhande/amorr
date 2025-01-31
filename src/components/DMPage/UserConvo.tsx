@@ -1,4 +1,3 @@
-
 import {View, Text, TouchableOpacity, Alert} from 'react-native';
 import React, {useState, useEffect} from 'react';
 import moment from 'moment';
@@ -11,8 +10,8 @@ export default function UserConvo({
   convo,
   isSelected,
   onSelect,
-  requestTime,
   GameSessionMessage,
+  curProfile,
 }: any) {
   const [curUser, setCurUser] = useState<string>('Ayush Awasthi');
   const [sessionCancelled, setSessionCancelled] = useState(false);
@@ -44,7 +43,7 @@ export default function UserConvo({
     convo.msg_sender_amorr_id === curUser?._id;
 
   const containerStyles = `mb-3 max-w-[80%] p-2 rounded-xl ${
-    isCurrentUser
+    isCurrentUser || curProfile._id !== curUser?.profileID
       ? 'ml-auto bg-chatUser rounded-tr-none'
       : 'mr-auto bg-chatPartner rounded-tl-none'
   } ${isSelected ? 'border-2 border-blue-500' : ''}`;
@@ -58,10 +57,22 @@ export default function UserConvo({
   }`;
 
   const handleAccept = async (sessionId: string) => {
+    console.log(sessionId)
     try {
-   
-      navigation.navigate('BasketBallGame', {sessionId});
- 
+      const response = await callApi(`game/session/${sessionId}`, 'GET', {});
+      if (response.status == 200) {
+        navigation.navigate('BasketBallGame', {
+          sessionId: sessionId,
+          userId: curUser?._id,
+        });
+      } else {
+        console.log(
+          'game not found please ask the sender to send request again',
+        );
+        Alert.alert(
+          'game not found please ask the sender to send request again',
+        );
+      }
     } catch (error) {
       console.error('Error accepting session:', error);
     }
@@ -70,7 +81,6 @@ export default function UserConvo({
   const handleReject = async (sessionId: string) => {
     try {
       setSessionCancelled(true);
-      await callApi(`/game-session/${sessionId}/reject`, 'POST');
     } catch (error) {
       console.error('Error rejecting session:', error);
     }
@@ -96,35 +106,31 @@ export default function UserConvo({
         </View>
       );
     }
+    if (isCurrentUser) {
+      return (
+        <View className="ml-auto mt-2">
+          <Text className="text-gray-200 text-right">
+            Game request has been sent
+          </Text>
+        </View>
+      );
+    } else {
+      return (
+        <View className="flex-row m-auto justify-around mt-2">
+          <TouchableOpacity
+            onPress={() => handleAccept(GameSessionMessage?.data?.sessionId)}
+            className="bg-green-500 px-4 py-2 rounded-lg">
+            <Text className="text-white font-semibold">Accept</Text>
+          </TouchableOpacity>
 
-    if (convo.msg_task_status) {
-      if (isCurrentUser) {
-        return (
-          <View className="ml-auto mt-2">
-            <Text className="text-gray-200 text-right">
-             Game request has been sent
-            </Text>
-          </View>
-        );
-      } else {
-        return (
-          <View className="flex-row m-auto justify-around mt-2">
-            <TouchableOpacity
-              onPress={() => handleAccept(GameSessionMessage?.data?.sessionId)}
-              className="bg-green-500 px-4 py-2 rounded-lg">
-              <Text className="text-white font-semibold">Accept</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => handleReject(GameSessionMessage?.data?.sessionId)}
-              className="bg-red-500 px-4 py-2 rounded-lg">
-              <Text className="text-white font-semibold">Cancel the request</Text>
-            </TouchableOpacity>
-          </View>
-        );
-      }
+          <TouchableOpacity
+            onPress={() => handleReject(GameSessionMessage?.data?.sessionId)}
+            className="bg-red-500 px-4 py-2 rounded-lg">
+            <Text className="text-white font-semibold">Cancel the request</Text>
+          </TouchableOpacity>
+        </View>
+      );
     }
-    return null;
   };
 
   return (

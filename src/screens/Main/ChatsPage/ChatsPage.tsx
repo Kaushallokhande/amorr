@@ -319,7 +319,10 @@ export default function ChatsPage({navigation}: any) {
 
   return (
     <View className="flex-1 pb-[100px] bg-white">
-      <Navbar navigation={navigation} />
+      <Navbar
+        navigation={navigation}
+        userImage={curProfile?.userPhotos?.[0]?.url || null}
+      />
       {selectedChat.length == 0 && (
         <View className="flex flex-row items-center justify-between p-8 pb-4">
           <Text
@@ -418,6 +421,7 @@ export default function ChatsPage({navigation}: any) {
                   isSelected={selectedChat.includes(chat._id)}
                   setSelectedChat={setSelectedChat}
                   isGroup={chat.isGroup}
+                 
                 />
               ))}
           </ScrollView>

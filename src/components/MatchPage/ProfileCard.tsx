@@ -9,20 +9,23 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import activityIcon from '../../../assets/activityBtn.png';
 import LinearGradient from 'react-native-linear-gradient';
 import callApi from '../../util/api'; // Import your callApi function
-import { getCurUser } from '../../util/getUser';
-import { useNavigation } from '@react-navigation/native';
+import {getCurUser} from '../../util/getUser';
+import {useNavigation} from '@react-navigation/native';
 import defaultProfile from '../../../assets/partner1.jpeg';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../navigators/types';
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {RootStackParamList} from '../../navigators/types';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../assets/ProfileIcon.png';
 
-const { width: SCREEN_WIDTH, height } = Dimensions.get('window');
+const {width: SCREEN_WIDTH, height} = Dimensions.get('window');
 const SWIPE_THRESHOLD = SCREEN_WIDTH / 3;
 
 type ProfileCardScreenNavigationProp = StackNavigationProp<
@@ -34,7 +37,7 @@ type OtherProfileScreenNavigationProp = StackNavigationProp<
   'OtherProfile'
 >;
 
-export default function ProfileCard({ key, partn, last }: any) {
+export default function ProfileCard({key, partn, last}: any) {
   const navigation = useNavigation<OtherProfileScreenNavigationProp>();
   const [partner, setPartner] = useState<any>(null);
   const [curImg, setCurImg] = useState(0);
@@ -43,10 +46,8 @@ export default function ProfileCard({ key, partn, last }: any) {
   const [cardHt, setCardHt] = useState(77);
 
   useEffect(() => {
-    if (cardHt === 77)
-      setCardHt(76);
-    else
-      setCardHt(77)
+    if (cardHt === 77) setCardHt(76);
+    else setCardHt(77);
   }, []);
 
   const position = useRef(new Animated.ValueXY()).current;
@@ -57,12 +58,12 @@ export default function ProfileCard({ key, partn, last }: any) {
       try {
         const response = await callApi(
           '/profile/fetch/id',
-          { profileID: partn },
+          {profileID: partn},
           'POST',
         );
         if (response?.statusCode === 200) {
           setPartner(response?.data);
-          console.log(partner, 'partner');
+          // console.log(partner, 'partner');
         }
       } catch (error) {
         console.error('Error making API request:', error);
@@ -108,27 +109,26 @@ export default function ProfileCard({ key, partn, last }: any) {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderMove: Animated.event([null, { dx: position.x, dy: position.y  }], {
-        useNativeDriver: false,
-      }),
+      onPanResponderMove: Animated.event(
+        [null, {dx: position.x, dy: position.y}],
+        {
+          useNativeDriver: false,
+        },
+      ),
       onPanResponderRelease: (e, gestureState) => {
         if (gestureState.dx > SWIPE_THRESHOLD) {
-          // Swiped right
           likeProfile();
         } else if (gestureState.dx < -SWIPE_THRESHOLD) {
-          // Swiped left
           dislikeProfile();
         } else {
-          // Reset position if not swiped far enough
           resetPosition();
         }
       },
     }),
   ).current;
-
   const resetPosition = () => {
     Animated.spring(position, {
-      toValue: { x: 0, y: 0 },
+      toValue: {x: 0, y: 0},
       useNativeDriver: false,
     }).start();
   };
@@ -189,19 +189,17 @@ export default function ProfileCard({ key, partn, last }: any) {
   };
 
   const navigateToOtherProfile = () => {
-    navigation.navigate('OtherProfile', { profileId: partn });
+    navigation.navigate('OtherProfile', {profileId: partn});
   };
+
   return (
-    <View 
-      key={key}
-      style={{ marginBottom: hp('16%') }}
-      >
+    <View key={key} style={{marginBottom: hp('14%')}}>
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
         </View>
       ) : null}
-      {partner && (
+      {partner && partner._id !== curUser?._j?.profileID && (
         <Animated.View
           {...panResponder.panHandlers}
           style={[position.getLayout(), styles.cardContainer]}>
@@ -209,31 +207,36 @@ export default function ProfileCard({ key, partn, last }: any) {
             onPress={() =>
               setCurImg(prev => (prev + 1) % partner.userPhotos.length)
             }
-            style={styles.card}
-          >
+            style={styles.card}>
             <ImageBackground
               className="w-full h-full bg-gray-300"
-              source={{ uri: partner?.userPhotos[curImg]?.url }}
+              source={{uri: partner?.userPhotos[curImg]?.url}}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">
                 <View className="p-4 flex flex-row justify-around">
                   {partner.userPhotos.map((img: any, index: any) => (
                     <View
                       key={index}
-                      className={`h-[10px] rounded-full transition-all ${curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
-                        }`}
+                      className={`h-[10px] rounded-full transition-all ${
+                        curImg === index ? 'bg-blueText' : 'bg-[#ffffff75]'
+                      }`}
                       style={{
-                        width: `${100 / Math.min(partner.userPhotos.length, 6) - 2
-                          }%`,
+                        width: `${
+                          100 / Math.min(partner.userPhotos.length, 6) - 2
+                        }%`,
                       }}></View>
                   ))}
                 </View>
                 <TouchableOpacity
-                  style={{ bottom : hp('20%') }}
+                  style={{bottom: hp('20%')}}
                   className="LIKE_PROFILE absolute right-3 z-[5]"
                   onPress={likeProfile}>
-                  <View 
-                    style={{ height: hp('5%'), width: hp('5%'), padding: hp('3.7%')  }}
+                  <View
+                    style={{
+                      height: hp('5%'),
+                      width: hp('5%'),
+                      padding: hp('3.7%'),
+                    }}
                     className="rounded-full bg-[#ffffff] flex items-center justify-center">
                     <Image className="object-contain" source={activityIcon} />
                   </View>
@@ -241,49 +244,51 @@ export default function ProfileCard({ key, partn, last }: any) {
                 <LinearGradient
                   className="h-[25%] justify-center px-4"
                   colors={['#000000', 'transparent']}
-                  start={{ x: 0, y: 1 }}
-                  end={{ x: 0, y: 0 }}>
+                  start={{x: 0, y: 1}}
+                  end={{x: 0, y: 0}}>
                   <TouchableOpacity
                     className="flex flex-row items-center gap-2"
                     onPress={navigateToOtherProfile}>
                     <Image
-                      style={{ height: hp('6%'), width: hp('6%') }}
+                      style={{height: hp('6%'), width: hp('6%')}}
                       className="rounded-full"
-                      source={ partner?.userPhotos[1]?.url 
-                        ? {uri: partner?.userPhotos[1]?.url} 
-                        : ProfileIcon}
+                      source={
+                        partner?.userPhotos[1]?.url
+                          ? {uri: partner?.userPhotos[1]?.url}
+                          : ProfileIcon
+                      }
                       // source={{ uri: partner?.userPhotos[1]?.url }}
                     />
                     <View className="flex flex-row gap-[1rem]">
                       <View>
-                        <Text 
-                          style={{ fontSize: rf(2.1) }}
+                        <Text
+                          style={{fontSize: rf(2.1)}}
                           className="font-bold  text-white">
-                          {partner?.userName || "No Name"}
+                          {partner?.username || 'No Name'}
                         </Text>
-                        <Text 
-                          style={{ fontSize: rf(1.8) }}
+                        <Text
+                          style={{fontSize: rf(1.8)}}
                           className="text-white">
-                          {partner?.city || "User Location"}
-                        </Text> 
-                      </View> 
-                      <Text 
-                          style={{ fontSize: rf(2.1) }}
-                          className="font-bold text-white mx-2">
+                          {partner?.city || 'User Location'}
+                        </Text>
+                      </View>
+                      <Text
+                        style={{fontSize: rf(2.1)}}
+                        className="font-bold text-white mx-2">
                         |
                       </Text>
-                      <Text 
-                          style={{ fontSize: rf(2.1) }}
-                          className="font-bold text-white">
-                        {getAge(partner.dob) || "No Age"}
+                      <Text
+                        style={{fontSize: rf(2.1)}}
+                        className="font-bold text-white">
+                        {getAge(partner.dob) || 'No Age'}
                       </Text>
                     </View>
                   </TouchableOpacity>
                   <View className="flex flex-col gap-2 mt-2">
-                    <Text 
-                          style={{ fontSize: rf(1.6) }}
-                          className="text-inputBg2">
-                      {partner?.bio?.length > 100 ? `${partner?.bio?.slice(0, 97)}...` : partner?.bio}
+                    <Text style={{fontSize: rf(1.6)}} className="text-inputBg2">
+                      {partner?.bio?.length > 100
+                        ? `${partner?.bio?.slice(0, 97)}...`
+                        : partner?.bio}
                     </Text>
                   </View>
                 </LinearGradient>
@@ -304,7 +309,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     width: '95%',
     // borderWidth: 1,
-    height: height * .78,
+    height: height * 0.78,
   },
   cardContainer: {
     width: '95%',

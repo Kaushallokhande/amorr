@@ -51,6 +51,7 @@ export default function BottomInput({
       userID,
     });
   };
+  console.log("curProofileif",curProfile);
 
   const sendMessage = async () => {
  

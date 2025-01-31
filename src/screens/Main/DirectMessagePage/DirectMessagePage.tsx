@@ -67,7 +67,7 @@ export default function DirectMessagePage({route, navigation}: any) {
       try {
         const response = await callApi(
           `/message/chatmessage/chats/${chatId}`,
-          {userId: curUser._id},
+          {userId: curUser?._id},
           'POST',
         );
         if (response?.statusCode === 200) {
@@ -258,6 +258,7 @@ export default function DirectMessagePage({route, navigation}: any) {
                     requestTime={requestTime}
                     onSwipeMessage={handleSwipeMessage}
                     GameSessionMessage={GameSessionMessage}
+                    curProfile={curProfile}
                   />
                 </View>
               ))

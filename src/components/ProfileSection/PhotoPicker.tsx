@@ -77,8 +77,8 @@ export default function PhotoPicker({
     try {
       console.log('formData', formData);
       const response = await axios.post(
-        //'http://192.168.158.48:8005/api/bunny/upload',
-        'https://backend.amorr.in/api/bunny/upload',
+        'http://192.168.237.48:8005/api/bunny/upload',
+        // 'https://backend.amorr.in/api/bunny/upload',
         formData,
         {
           headers: {
