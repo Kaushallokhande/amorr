@@ -84,7 +84,7 @@ export default function DirectMessagePage({route, navigation}: any) {
     fetchMessages();
   }, [chatId, userID]);
 
-  const socket = io('http://192.168.140.48:8005', {
+  const socket = io('http://10.0.2.2:8005', {
     query: {userID},
   });
 

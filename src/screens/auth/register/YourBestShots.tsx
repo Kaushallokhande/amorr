@@ -374,7 +374,7 @@ export default function YourBestShots({navigation}: any) {
 
     try {
       const response = await axios.post(
-        'http://192.168.142.48:8005/api/profile/update',
+        'http://10.0.2.2:8005/api/profile/update',
         profileData,
       );
 
