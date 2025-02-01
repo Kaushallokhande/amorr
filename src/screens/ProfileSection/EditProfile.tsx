@@ -41,7 +41,6 @@ export default function EditProfile() {
           if (response?.statusCode === 200) {
             console.log('resopnse', response?.data);
             setFinalData(response?.data);
-            // console.log('Profile', profile);
           } else {
             console.error('Failed to fetch profile', response?.message);
           }
@@ -53,51 +52,6 @@ export default function EditProfile() {
     fetchProfieData();
   }, []);
 
-  // const [finalData, setFinalData] = useState({
-  //   userID: profile?._id || '6714ea297edf4246c3e6f4cb',
-  //   profileVerify: 'false',
-  //   profilePic: {
-  //     url: AyushImage,
-  //     label: 'Profile Image',
-  //   },
-  //   userName: profile?.userName,
-  //   coverPic: profile?.coverPic,
-  //   bio: profile?.bio,
-  //   gender: profile?.gender,
-  //   lookingFor: profile?.lookingFor,
-  //   location: profile?.location,
-  //   dob: profile?.dob,
-  //   height: profile?.height,
-  //   relationshipPreference: profile?.relationshipPreference,
-  //   education: profile?.org,
-  //   userPhotos: profile?.userPhotos,
-  //   promptsAnswers: profile?.promptsAnswers || [
-  //     {
-  //       _id: '6755f26e5fcfa0b0d98b3130',
-  //       ans: 'Coding karta rahta hu',
-  //       prompt: 'Favorite Way To Spend A Weekend?',
-  //     },
-  //     {
-  //       _id: '6755f26e5fcfa0b0d98b3131',
-  //       ans: 'Eye contact!',
-  //       prompt: 'The Best Part Of A First Date?',
-  //     },
-  //     {
-  //       _id: '6755f26e5fcfa0b0d98b3132',
-  //       ans: 'Coding hai bhaai alwz',
-  //       prompt: 'One Hobby I Could Never Give Up Is...',
-  //     },
-  //   ],
-  //   smoke: '',
-  //   religion: '',
-  //   pet: '',
-  //   alcohol: '',
-  //   gym: '',
-  //   wheather: '',
-  //   interests: [],
-  //   language: [],
-  // });
-  // console.log('finaldata', finalData.userName);
   const [status, setStatus] = useState(false);
 
   const handleChildData = useCallback((field, options) => {
@@ -189,14 +143,6 @@ export default function EditProfile() {
           setFinalData={setFinalData}
           handleChildData={handleChildData}
         />
-        {/* {status && (
-          <BottomModal
-            finalData={finalData}
-            setFinalData={setFinalData}
-            sliderContent={temp}
-            setStatus={() => setStatus(false)}
-          />
-        )} */}
         <Text 
             style={{ fontSize: rf(1.5) }}
             className="text-defaultText">Joined On 23rd September,2024</Text>

@@ -17,7 +17,6 @@ export default function ProfileDescription({
   const [curUser, setCurUser] = useState(userr);
     const [CScore, setCScore] = useState<any>(null);
 
-  console.log(user, "FROM PROFILE DESCRIPTION");
   useEffect(()=>{
     if(user && !CScore)
     getCompatibilityScore();

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {View, Text, Image, TouchableOpacity, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -15,7 +15,7 @@ import {
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import SlidingTabsExample from './SlidingTabsExample';
 import PrefferedLanguage from '../Filter/PrefferedLanguage';
-import { useToast } from "react-native-toast-notifications";
+import {useToast} from 'react-native-toast-notifications';
 import BottomModal from '../BottomModal';
 
 const EditPreferences = ({
@@ -42,13 +42,13 @@ const EditPreferences = ({
   } = finalData;
   const [isModalVisible, setModalVisible] = useState(false);
   const [sliderOptions, setSliderOptions] = useState([]);
-  const [modalField, setModalField] = useState("");
-  const [modalDataType, setModalDataType] = useState("");
+  const [modalField, setModalField] = useState('');
+  const [modalDataType, setModalDataType] = useState('');
 
   const updateLifestyleModalData = (value: string) => {
     const tempArr = finalData?.specInterests.map((element: any) => {
       if (element.code === modalField) {
-        return { ...element, answer: value };
+        return {...element, answer: value};
       }
       return element;
     });
@@ -56,20 +56,20 @@ const EditPreferences = ({
       ...prevData,
       specInterests: tempArr,
     }));
-    setModalField("");
+    setModalField('');
     setSliderOptions([]);
     setModalVisible(false);
   };
   const updatePreferenceModalData = (value: string) => {
     setFinalData((prevData: {interest: any[]}) => ({
       ...prevData,
-      [modalField]: value=="Male" ? "m" : ( value=="Female" ? "f" : value ),
+      [modalField]: value == 'Male' ? 'm' : value == 'Female' ? 'f' : value,
     }));
-    setModalField("");
+    setModalField('');
     setSliderOptions([]);
     setModalVisible(false);
   };
-  const setSelectedLanguage = (data) => {
+  const setSelectedLanguage = data => {
     setFinalData(prevdata => ({
       ...prevdata,
       language: data,
@@ -85,14 +85,14 @@ const EditPreferences = ({
   };
   const toast = useToast();
   const giveToast = () => {
-      toast.show("Use of this button is not finalized yet!", {
-          type: "warning",
-          placement: "bottom",
-          duration: 2000,
-          offset: 30,
-          animationType: "slide-in",
-        });
-  }
+    toast.show('Use of this button is not finalized yet!', {
+      type: 'warning',
+      placement: 'bottom',
+      duration: 2000,
+      offset: 30,
+      animationType: 'slide-in',
+    });
+  };
   const handleRemoveInterest = (itemToRemove: any) => {
     setFinalData((prevData: {interest: any[]}) => ({
       ...prevData,
@@ -100,10 +100,8 @@ const EditPreferences = ({
     }));
   };
   const getFullForm = (item: any) => {
-    if(item=="f" || item=="Female")
-      return "Female";
-    if(item=="m" || item=="Male")
-      return "Male";
+    if (item == 'f' || item == 'Female') return 'Female';
+    if (item == 'm' || item == 'Male') return 'Male';
     return item;
   };
   const Preferences = [
@@ -122,9 +120,14 @@ const EditPreferences = ({
     {
       label: 'Relationship Type',
       field: 'relationshipPreference',
-      options: ["Life Long partner", "Long term relationship", 
-        "Short term relationship", "Friendship & connection",
-        'Situationship', "Something Casual"],
+      options: [
+        'Life Long partner',
+        'Long term relationship',
+        'Short term relationship',
+        'Friendship & connection',
+        'Situationship',
+        'Something Casual',
+      ],
       value: relationshipPreference,
     },
   ];
@@ -302,7 +305,7 @@ const EditPreferences = ({
   return (
     <View>
       <ScrollView className="p-3 h-full">
-        <TouchableOpacity 
+        <TouchableOpacity
           onPress={giveToast}
           className="bg-white flex-row justify-between items-center p-3 rounded-2xl border border-gray-300">
           <View className="flex flex-row items-center">
@@ -326,7 +329,7 @@ const EditPreferences = ({
             setPersonalInfo={setPersonalInfo}
           />
         </View>
-        <View 
+        <View
           style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
@@ -337,7 +340,8 @@ const EditPreferences = ({
           <PhotoPicker finalData={finalData} setFinalData={setFinalData} />
         </View>
         <EditPrompts finalData={finalData} setFinalData={setFinalData} />
-        <View style={{padding: 15, borderRadius: 20}}
+        <View
+          style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
             style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
@@ -349,7 +353,11 @@ const EditPreferences = ({
               key={preference.field}
               className="flex-row justify-between items-center border border-[#878A93] p-3 bg-white rounded-lg mb-4"
               onPress={() =>
-                handleFieldClick(preference.field, preference.options, "preference")
+                handleFieldClick(
+                  preference.field,
+                  preference.options,
+                  'preference',
+                )
               }>
               <Text style={{fontSize: rf(1.6)}} className="text-defaultText">
                 {preference.label}
@@ -360,7 +368,8 @@ const EditPreferences = ({
             </TouchableOpacity>
           ))}
         </View>
-        <View style={{padding: 15, borderRadius: 20}}
+        <View
+          style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
             style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
@@ -371,16 +380,18 @@ const EditPreferences = ({
             <TouchableOpacity
               key={item.field}
               className="flex-row justify-between items-center border border-[#878A93] p-3 bg-white rounded-lg mb-4"
-              onPress={() => handleFieldClick(item.field, item.options, "lifestyle")}
+              onPress={() =>
+                handleFieldClick(item.field, item.options, 'lifestyle')
+              }
               // onPress={giveToast}
-              >
-              <Text 
-                style={{fontSize: rf(1.6)}} 
+            >
+              <Text
+                style={{fontSize: rf(1.6)}}
                 className="text-defaultText w-[55%] flex-wrap">
                 {item.label}
               </Text>
-              <Text 
-                style={{fontSize: rf(1.6)}} 
+              <Text
+                style={{fontSize: rf(1.6)}}
                 className="text-gray-500 w-[40%] flex-wrap text-right">
                 {item.value}
               </Text>
@@ -388,7 +399,8 @@ const EditPreferences = ({
           ))}
         </View>
 
-        <View style={{padding: 15, borderRadius: 20}}
+        <View
+          style={{padding: 15, borderRadius: 20}}
           className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
           <Text
             style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
@@ -403,14 +415,16 @@ const EditPreferences = ({
                 onPress={giveToast}
                 className="m-1 p-1 bg-white rounded-lg">
                 <Text style={{fontSize: rf(1.8)}} className="text-gray-500">
-                  {item} 
+                  {item}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
           <TouchableOpacity
-            onPress={() => navigation.navigate('MultipleInterests')}
-           // onPress={giveToast}
+            onPress={() =>
+              navigation.navigate('MultipleInterests', {MainStackScreen: true})
+            }
+            // onPress={giveToast}
             className="flex-row">
             <Text
               style={{fontSize: rf(1.6)}}
@@ -419,41 +433,21 @@ const EditPreferences = ({
             </Text>
           </TouchableOpacity>
         </View>
-
-        {/* Languages Section */}
-        {/* <View style={{padding: 15, borderRadius: 20}}
-          className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
-          <Text
-            style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
-            className="text-defaultText font-bold pl-1">
-            Language
-          </Text>
-          <TouchableOpacity
-            // onPress={giveToast}
-            onPress={()=>handleFieldClick("language", languages, "language")}
-            className="flex-row">
-            <Text 
-                style={{ fontSize: rf(1.6) }}
-                className="flex-grow text-gray-500 mr-2 p-3 border border-[#878A93] rounded-xl">
-              {language || "Not Selected"}
-            </Text>
-          </TouchableOpacity>
-        </View> */}
-
-
-        { isModalVisible && 
+        {isModalVisible && (
           <BottomModal
             finalData={finalData}
-            setFinalData={modalDataType=="lifestyle" 
-                            ? updateLifestyleModalData 
-                            :  modalDataType=="language" 
-                              ? setSelectedLanguage
-                              : updatePreferenceModalData}
+            setFinalData={
+              modalDataType == 'lifestyle'
+                ? updateLifestyleModalData
+                : modalDataType == 'language'
+                ? setSelectedLanguage
+                : updatePreferenceModalData
+            }
             sliderContent={sliderOptions}
             setStatus={() => setModalVisible(false)}
-            choice='single'
-          />}
-
+            choice="single"
+          />
+        )}
 
         <View className="flex flex-row items-center mt-6">
           <Text style={{fontSize: rf(1.6)}} className="text-gray-500 mx-auto">

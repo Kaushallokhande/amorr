@@ -195,7 +195,7 @@ export default function PersonalProfile() {
           <View className="flex flex-row items-center">
             <CoinComp height={hp('3.5%')} width={hp('3.5%')} />
             <Text style={{fontSize: rf(2)}} className="ml-2 text-white">
-              {profile?.amorrcoins | 0}
+              {curUser?.points || 0}
             </Text>
           </View>
           <View

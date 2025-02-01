@@ -107,7 +107,7 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="TasksQuesAns" component={TasksQuesAns} />
     <MainStack.Screen name="BasketBallGame" component={BasketBallGame} />
     <MainStack.Screen name="MultipleInterests" component={MultipleInterests} />
-    <MainStack.Screen name="PromptsAndAnswers" component={PromptAndAnswers} />
+    <MainStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
   
   </MainStack.Navigator>
 );

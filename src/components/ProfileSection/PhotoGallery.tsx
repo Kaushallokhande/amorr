@@ -50,7 +50,7 @@ export default function PhotoGallery({
                 resizeMode="cover"
               />
             ) : (
-              <BlurredImagePlaceholder uri={ph} />
+              <BlurredImagePlaceholder uri={ph}   />
             )}
           </View>
         ) : null}

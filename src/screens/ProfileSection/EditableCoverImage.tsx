@@ -67,8 +67,8 @@ export default function ({coverImage, finalData, setFinalData}: any) {
 
     try {
       const response = await axios.post(
-        // 'http://192.168.158.48:8005/api/bunny/upload',
-        `${process.env.SERVER_URL}/api/bunny/upload`,
+        'http://192.168.131.48:8005/api/bunny/upload',
+        // `${process.env.SERVER_URL}/api/bunny/upload`,
         formData,
         {
           headers: {

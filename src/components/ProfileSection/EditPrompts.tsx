@@ -1,20 +1,22 @@
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import React, {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import { RFPercentage as rf } from 'react-native-responsive-fontsize';
-import { useToast } from 'react-native-toast-notifications';
+import {RFPercentage as rf} from 'react-native-responsive-fontsize';
+import {useToast} from 'react-native-toast-notifications';
+
 
 export default function EditPrompts({finalData, setFinalData}) {
+
   const toast = useToast();
   const giveToast = () => {
-      toast.show("It is under development yet !", {
-          type: "warning",
-          placement: "bottom",
-          duration: 2000,
-          offset: 30,
-          animationType: "slide-in",
-        });
-  }
+    toast.show('It is under development yet !', {
+      type: 'warning',
+      placement: 'bottom',
+      duration: 2000,
+      offset: 30,
+      animationType: 'slide-in',
+    });
+  };
   const {promptsAnswers} = finalData;
   const [holded, setHolded] = useState([]);
 
@@ -27,19 +29,18 @@ export default function EditPrompts({finalData, setFinalData}) {
     setFinalData({...finalData, prompts: updatedPrompts});
   };
 
-  const handleHold = (index) => {
-    if( !holded.includes(index) )
-      setHolded([...holded, index]);
+  const handleHold = index => {
+    if (!holded.includes(index)) setHolded([...holded, index]);
   };
 
-  const handleLeaveHold = (index) => {
-    setHolded((prevNumbers) => prevNumbers.filter((num) => num !== index));
+  const handleLeaveHold = index => {
+    setHolded(prevNumbers => prevNumbers.filter(num => num !== index));
   };
 
   return (
     <View
-    style={{padding: 15, borderRadius: 20}}
-    className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
+      style={{padding: 15, borderRadius: 20}}
+      className="mt-4 bg-[#FFFFFF] rounded-2xl border border-gray-300">
       <Text
         style={{fontSize: rf(1.8), fontWeight: 'bold', marginBottom: 10}}
         className="text-defaultText font-bold pl-1">
@@ -50,14 +51,19 @@ export default function EditPrompts({finalData, setFinalData}) {
         <TouchableOpacity
           key={index}
           // onPress={() => navigation.navigate('PromptAndAnswers')}
-          onPress={giveToast}
+          onPress={() =>
+            navigation.navigate('PromptAndAnswers', {MainStackScreen: true})
+          }
+          
           activeOpacity={1}
           onPressIn={() => handleHold(index)}
           onPressOut={() => handleLeaveHold(index)}
           style={styles.promptContainer}
-          className={holded.includes(index) 
-            ? "bg-[#F5E0F7] rounded-2xl p-3 rounded-lg" 
-            : "bg-[#F0F0F0] rounded-2xl p-3"}>
+          className={
+            holded.includes(index)
+              ? 'bg-[#F5E0F7] rounded-2xl p-3 rounded-lg'
+              : 'bg-[#F0F0F0] rounded-2xl p-3'
+          }>
           <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
           <Text style={styles.promptAnswer}>{prompt.ans}</Text>
         </TouchableOpacity>
@@ -65,9 +71,11 @@ export default function EditPrompts({finalData, setFinalData}) {
 
       {promptsAnswers.length < 3 && (
         <TouchableOpacity
-          // onPress={() => navigation.navigate('PromptAndAnswers')}
-          onPress={giveToast}
-          >
+          onPress={() =>
+            navigation.navigate('PromptAndAnswers', {MainStackScreen: true})
+          }
+          // onPress={giveToast}
+        >
           <View className="rounded-2xl" style={styles.addPromptContainer}>
             <Text style={styles.addPromptText}>
               Click here to add more prompts
