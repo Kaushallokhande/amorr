@@ -24,6 +24,7 @@ import {
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import CircularLoader from '../../components/CircularLoader';
 
 export default function OtherProfile({route}: any) {
   const {profileId, isRequest} = route.params;
@@ -31,10 +32,22 @@ export default function OtherProfile({route}: any) {
   const [user, setUser] = useState<any>();
   const [photos, setPhotos] = useState([AyushImage, AyushImage]);
   const [selectedInterest, setSelectedInterest] = useState([]);
-  const [curProfile, setCurProfile] = useState<any>();
-  const [curUserProfile, setCurUserProfile] = useState({});
+  const [curProfile, setCurProfile] = useState<any>(null);
+  const [curUserProfile, setCurUserProfile] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  console.log(curProfile==null ? "curProfile NULL " : "curProfile FILLED");
+  console.log(curUserProfile==null ? "curUserProfile NULL " : "curUserProfile FILLED");
+  
 
   const navigation = useNavigation();
+
+  useEffect(()=>{
+    if(curUserProfile && curProfile)
+      setIsLoading(false);
+    if(!curUserProfile && curProfile)
+      fetchUserProfileData();
+  },[curUserProfile,curProfile]);
 
   const handleUpdateMatchStatus = async (status: 'accepted' | 'rejected') => {
     try {
@@ -96,27 +109,29 @@ export default function OtherProfile({route}: any) {
       }
     };
 
-    const fetchUserProfileData = async () => {
-      try {
-        console.log("fetcihng current profile");
-        const response = await callApi(
-          `/profile/fetch/id`,
-          {profileID: user?.profileID},
-          'POST',
-        );
-        if (response?.statusCode === 200) {
-          setCurUserProfile(response?.data);
-        }
-      } catch (error) {
-        console.error('Error fetching profile:', error);
-      }
-    };
+    
 
     
     fetchCurUser();
     fetchProfileData();
     fetchUserProfileData();
   }, []);
+
+  const fetchUserProfileData = async () => {
+    try {
+      console.log("fetcihng current profile");
+      const response = await callApi(
+        `/profile/fetch/id`,
+        {profileID: user?.profileID},
+        'POST',
+      );
+      if (response?.statusCode === 200) {
+        setCurUserProfile(response?.data);
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+    }
+  };
 
   const createOrGetChat = async () => {
     try {
@@ -161,7 +176,13 @@ export default function OtherProfile({route}: any) {
       console.error('Error liking profile:', error);
     }
   };
-
+  if(isLoading)
+    return (
+      <View className="flex-1">
+        <CircularLoader />
+      </View>
+    );
+  else
   return (
     <ScrollView className="bg-white" bounces={false} overScrollMode="never">
       {/* <View className="relative">
