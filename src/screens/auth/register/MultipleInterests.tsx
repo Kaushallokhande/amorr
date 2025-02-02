@@ -18,7 +18,7 @@ import {useRoute} from '@react-navigation/native';
 export default function MultipleInterests({navigation}: any) {
   const route = useRoute(); // Access the route object
   const toast = useToast();
-  const {MainStackScreen} = route.params;
+  const {MainStackScreen, selectedInterestEditProfile} = route.params;
   let navPath = route.params?.navPath || null;
   const nextPath = navPath
     ? navPath.length > 0
@@ -156,7 +156,7 @@ export default function MultipleInterests({navigation}: any) {
             Please select two or more to proceed.
           </Text>
         </View>
-        {MainStackScreen && (
+        {!MainStackScreen && (
           <View className="w-[20%]">
             <TouchableOpacity
               onPress={() => {
@@ -175,7 +175,7 @@ export default function MultipleInterests({navigation}: any) {
       </View>
 
       <ScrollView>
-        <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
+        <View className="F-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
           {interests?.map((interest, index) => (
             <InterestCapsule
               key={index}

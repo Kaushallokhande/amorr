@@ -44,7 +44,24 @@ const EditPreferences = ({
   const [sliderOptions, setSliderOptions] = useState([]);
   const [modalField, setModalField] = useState('');
   const [modalDataType, setModalDataType] = useState('');
+  const [selectedInterestEditProfile, setSelectedInteresEditProfile] =
+    useState(interests);
 
+  const EditInterests = item => {
+    selectedInterestEditProfile(prev => [...prev, item]);
+  };
+  const openInterestEditor = () => {
+    navigation.navigate('EditInterest', {
+      initialSelectedInterests: finalData.interests || [],
+      onInterestsUpdate: updatedInterests => {
+        setFinalData(prev => ({
+          ...prev,
+          interests: updatedInterests,
+        }));
+      },
+    });
+  };
+  
   const updateLifestyleModalData = (value: string) => {
     const tempArr = finalData?.specInterests.map((element: any) => {
       if (element.code === modalField) {
@@ -100,8 +117,12 @@ const EditPreferences = ({
     }));
   };
   const getFullForm = (item: any) => {
-    if (item == 'f' || item == 'Female') return 'Female';
-    if (item == 'm' || item == 'Male') return 'Male';
+    if (item == 'f' || item == 'Female') {
+      return 'Female';
+    }
+    if (item == 'm' || item == 'Male') {
+      return 'Male';
+    }
     return item;
   };
   const Preferences = [
@@ -382,9 +403,7 @@ const EditPreferences = ({
               className="flex-row justify-between items-center border border-[#878A93] p-3 bg-white rounded-lg mb-4"
               onPress={() =>
                 handleFieldClick(item.field, item.options, 'lifestyle')
-              }
-              // onPress={giveToast}
-            >
+              }>
               <Text
                 style={{fontSize: rf(1.6)}}
                 className="text-defaultText w-[55%] flex-wrap">
@@ -421,9 +440,7 @@ const EditPreferences = ({
             ))}
           </View>
           <TouchableOpacity
-            onPress={() =>
-              navigation.navigate('MultipleInterests', {MainStackScreen: true})
-            }
+            onPress={openInterestEditor}
             // onPress={giveToast}
             className="flex-row">
             <Text

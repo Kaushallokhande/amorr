@@ -43,6 +43,8 @@ import TaskRequestCard from '../components/Tasks/TaskRequestCard';
 import TaskOnboarding from '../screens/Tasks/TaskOnboarding';
 import TasksQuesAns from '../screens/Tasks/TasksQuesAns';
 import BasketBallGame from '../components/Games/BasketBallGame';
+import EditInterest from '../screens/ProfileSection/EditInterestPage.tsx';
+import EditPromptPage from '../screens/ProfileSection/EditPromptPage.tsx';
 
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
@@ -106,8 +108,8 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="TaskOnboarding" component={TaskOnboarding} />
     <MainStack.Screen name="TasksQuesAns" component={TasksQuesAns} />
     <MainStack.Screen name="BasketBallGame" component={BasketBallGame} />
-    <MainStack.Screen name="MultipleInterests" component={MultipleInterests} />
-    <MainStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
+    <MainStack.Screen name="EditInterest" component={EditInterest} />
+    <MainStack.Screen name="EditPromptPage" component={EditPromptPage} />
   
   </MainStack.Navigator>
 );

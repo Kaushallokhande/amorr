@@ -7,6 +7,9 @@ import {useToast} from 'react-native-toast-notifications';
 
 export default function EditPrompts({finalData, setFinalData}) {
 
+
+  
+
   const toast = useToast();
   const giveToast = () => {
     toast.show('It is under development yet !', {
@@ -37,6 +40,18 @@ export default function EditPrompts({finalData, setFinalData}) {
     setHolded(prevNumbers => prevNumbers.filter(num => num !== index));
   };
 
+  const openPromptEditor = () => {
+    navigation.navigate('EditPromptPage', {
+      initialFilledPrompts: finalData.promptsAnswers|| [],
+      onPrompsUpdate: updatedPrompts => {
+        setFinalData(prev => ({
+          ...prev,
+          promptsAnswers: updatedPrompts,
+        }));
+      },
+    });
+  };
+
   return (
     <View
       style={{padding: 15, borderRadius: 20}}
@@ -51,10 +66,7 @@ export default function EditPrompts({finalData, setFinalData}) {
         <TouchableOpacity
           key={index}
           // onPress={() => navigation.navigate('PromptAndAnswers')}
-          onPress={() =>
-            navigation.navigate('PromptAndAnswers', {MainStackScreen: true})
-          }
-          
+          onPress={openPromptEditor}
           activeOpacity={1}
           onPressIn={() => handleHold(index)}
           onPressOut={() => handleLeaveHold(index)}
