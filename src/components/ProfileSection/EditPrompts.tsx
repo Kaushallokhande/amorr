@@ -3,13 +3,9 @@ import React, {useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import {useToast} from 'react-native-toast-notifications';
-
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function EditPrompts({finalData, setFinalData}) {
-
-
-  
-
   const toast = useToast();
   const giveToast = () => {
     toast.show('It is under development yet !', {
@@ -42,13 +38,22 @@ export default function EditPrompts({finalData, setFinalData}) {
 
   const openPromptEditor = () => {
     navigation.navigate('EditPromptPage', {
-      initialFilledPrompts: finalData.promptsAnswers|| [],
-      onPrompsUpdate: updatedPrompts => {
+      initialPrompts: finalData.promptsAnswers || [],
+      onPromptsUpdate: updatedPrompts => {
         setFinalData(prev => ({
           ...prev,
           promptsAnswers: updatedPrompts,
         }));
       },
+    });
+  };
+  const handleDelete = index => {
+    setFinalData(prev => {
+      if (!finalData.promptsAnswers) {
+        return prev;
+      }
+      const updatedPrompts = prev.promptsAnswers.filter((_, i) => i !== index);
+      return {...prev, promptsAnswers: updatedPrompts};
     });
   };
 
@@ -66,7 +71,6 @@ export default function EditPrompts({finalData, setFinalData}) {
         <TouchableOpacity
           key={index}
           // onPress={() => navigation.navigate('PromptAndAnswers')}
-          onPress={openPromptEditor}
           activeOpacity={1}
           onPressIn={() => handleHold(index)}
           onPressOut={() => handleLeaveHold(index)}
@@ -78,14 +82,17 @@ export default function EditPrompts({finalData, setFinalData}) {
           }>
           <Text style={styles.promptQuestion}>{prompt.prompt}</Text>
           <Text style={styles.promptAnswer}>{prompt.ans}</Text>
+          <TouchableOpacity
+            className="w-8 h-8 absolute top-1 right-1 bg-white rounded-full flex items-center justify-center"
+            onPress={() => handleDelete(index)}>
+            <Icon name="delete" size={20} color="#000" />
+          </TouchableOpacity>
         </TouchableOpacity>
       ))}
 
       {promptsAnswers.length < 3 && (
         <TouchableOpacity
-          onPress={() =>
-            navigation.navigate('PromptAndAnswers', {MainStackScreen: true})
-          }
+          onPress={openPromptEditor}
           // onPress={giveToast}
         >
           <View className="rounded-2xl" style={styles.addPromptContainer}>

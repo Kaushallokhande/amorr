@@ -36,8 +36,8 @@ export default function OtherProfile({route}: any) {
   const [curUserProfile, setCurUserProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  console.log(curProfile==null ? "curProfile NULL " : "curProfile FILLED");
-  console.log(curUserProfile==null ? "curUserProfile NULL " : "curUserProfile FILLED");
+  // console.log(curProfile==null ? "curProfile NULL " : "curProfile FILLED");
+  // console.log(curUserProfile==null ? "curUserProfile NULL " : "curUserProfile FILLED");
   
 
   const navigation = useNavigation();

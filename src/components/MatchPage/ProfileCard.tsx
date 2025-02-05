@@ -167,12 +167,12 @@ export default function ProfileCard({key, partn, last}: any) {
     }
   };
 
-  // Function to handle disliking a profile
+  
   const dislikeProfile = async () => {
     showPopup('Disliked');
     const payload = {
-      profileId: curUser?._j?.profileID, // Pass the logged-in user's ID here
-      targetUserId: partn, // The ID of the profile being disliked
+      profileId: curUser?._j?.profileID,
+      targetUserId: partn, 
       action: 'dislike',
     };
 
@@ -209,7 +209,7 @@ export default function ProfileCard({key, partn, last}: any) {
             }
             style={styles.card}>
             <ImageBackground
-              className="w-full h-full bg-gray-300"
+              className="w-fuAll h-full bg-gray-300"
               source={{uri: partner?.userPhotos[curImg]?.url}}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">

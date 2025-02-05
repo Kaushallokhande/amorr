@@ -246,7 +246,7 @@ export default function PersonalProfile() {
           ))}
       {profile?.userPhotos?.length < 4 && (
         <TouchableOpacity
-          onPress={handleImagePicker}
+          onPress={() => navigation.navigate('EditProfile')}
           style={{
             marginTop: hp('5%'),
             marginHorizontal: 'auto',

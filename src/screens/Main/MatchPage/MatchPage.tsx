@@ -203,6 +203,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
+  Animated,
   Alert,
   FlatList,
   BackHandler,
@@ -227,6 +228,7 @@ const MatchPage = ({navigation}: any) => {
   const [error, setError] = useState<string | null>(null);
   const flatListRef = useRef<FlatList<any>>(null);
   const routeIndex = useNavigationState(state => state.index);
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     const backAction = () => {
@@ -264,6 +266,7 @@ const MatchPage = ({navigation}: any) => {
         );
         if (response?.data) {
           setPartners(response.data);
+          console.log('partner', response.data);
         } else {
           setError('No matches found.');
         }
@@ -275,7 +278,7 @@ const MatchPage = ({navigation}: any) => {
 
     fetchData();
   }, []);
- 
+
   return (
     <View className="flex-1 bg-white">
       <Navbar
@@ -293,16 +296,20 @@ const MatchPage = ({navigation}: any) => {
           <CircularLoader color="#5108C4" />
         </View>
       ) : (
-        <FlatList
+        <Animated.FlatList
           ref={flatListRef}
           data={partners}
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={item => item._id.toString()}
           renderItem={({item}) => <ProfileCard partn={item.match} />}
           pagingEnabled
           showsVerticalScrollIndicator={false}
           decelerationRate="fast"
           snapToAlignment="center"
           snapToInterval={height}
+          onScroll={Animated.event(
+            [{nativeEvent: {contentOffset: {y: scrollY}}}],
+            {useNativeDriver: false},
+          )}
         />
       )}
     </View>

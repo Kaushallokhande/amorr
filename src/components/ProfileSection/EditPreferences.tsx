@@ -44,12 +44,6 @@ const EditPreferences = ({
   const [sliderOptions, setSliderOptions] = useState([]);
   const [modalField, setModalField] = useState('');
   const [modalDataType, setModalDataType] = useState('');
-  const [selectedInterestEditProfile, setSelectedInteresEditProfile] =
-    useState(interests);
-
-  const EditInterests = item => {
-    selectedInterestEditProfile(prev => [...prev, item]);
-  };
   const openInterestEditor = () => {
     navigation.navigate('EditInterest', {
       initialSelectedInterests: finalData.interests || [],
@@ -61,7 +55,6 @@ const EditPreferences = ({
       },
     });
   };
-  
   const updateLifestyleModalData = (value: string) => {
     const tempArr = finalData?.specInterests.map((element: any) => {
       if (element.code === modalField) {
@@ -439,10 +432,7 @@ const EditPreferences = ({
               </TouchableOpacity>
             ))}
           </View>
-          <TouchableOpacity
-            onPress={openInterestEditor}
-            // onPress={giveToast}
-            className="flex-row">
+          <TouchableOpacity onPress={openInterestEditor} className="flex-row">
             <Text
               style={{fontSize: rf(1.6)}}
               className="flex-grow mr-2 p-3 text-gray-500 border border-[#878A93] rounded-xl pl-3">

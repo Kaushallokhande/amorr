@@ -1,20 +1,18 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {ScrollView, View, Text, Alert} from 'react-native';
 import AuthButton from '../../components/AuthButton';
 import PromptTextarea from '../../components/PromptTextarea';
-import callApi from '../../util/api';
-import {getCurUser} from '../../util/getUser';
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 
 export default function EditPromptPage({navigation, route}: any) {
   const {onPromptsUpdate, initialPrompts} = route.params;
   const [open, setOpen] = useState(-1);
+
   const prompts = [
     'Favorite Way To Spend A Weekend?',
     "What's A Small Thing That Makes Your Day Better?",
@@ -26,35 +24,43 @@ export default function EditPromptPage({navigation, route}: any) {
     "I'm Most Passionate About...",
   ];
 
-  const [answers, setAnswers] = useState(
-    initialPrompts && initialPrompts.length > 0
-      ? initialPrompts
-      : prompts.map(prompt => ({prompt, ans: ''})),
-  );
-  const [curUser, setCurUser] = useState<any>();
+  const [answers, setAnswers] = useState(() => {
+    const answerMap = new Map(
+      initialPrompts?.map(({prompt, ans}) => [prompt, ans]),
+    );
+    return prompts.map(prompt => ({
+      prompt,
+      ans: answerMap.get(prompt) || '',
+    }));
+  });
 
-  useEffect(() => {
-    const getUser = async () => {
-      const user = await getCurUser();
-      setCurUser(user);
-    };
-    getUser();
-  }, []);
-
-  const handleAnswerChange = (index: any, newAnswer: any) => {
-    const updatedAnswers = [...answers];
-    updatedAnswers[index].ans = newAnswer;
-    setAnswers(updatedAnswers);
+  const promptsDeselection = prompt => {
+    setAnswers((prompt.ans = ''));
   };
 
-  const handleNext = async () => {
-    const filledAnswers = answers.filter(({ans}) => ans.trim() !== '');
+  const [filledAnswers, setFilledAnswers] = useState(
+    answers.filter(answer => answer.ans.trim() !== ''),
+  );
+
+  useEffect(() => {
+    setFilledAnswers(answers.filter(({ans}) => ans.trim() !== ''));
+  }, [answers]);
+
+  const handleAnswerChange = (index: number, newAnswer: string) => {
+    setAnswers(prevAnswers =>
+      prevAnswers.map((item, i) =>
+        i === index ? {...item, ans: newAnswer} : item,
+      ),
+    );
+  };
+
+  const handleNext = () => {
     if (filledAnswers.length < 1) {
-      Alert.alert('Validation Error', 'Please answer atleast one prompts.');
+      Alert.alert('Validation Error', 'Please answer at least one prompt.');
       return;
     }
     if (onPromptsUpdate) {
-      onPromptsUpdate(answers);
+      onPromptsUpdate(filledAnswers);
     }
     navigation.goBack();
   };
@@ -86,6 +92,7 @@ export default function EditPromptPage({navigation, route}: any) {
           </Text>
         </View>
       </View>
+
       <ScrollView>
         <View className="w-[95%] flex flex-row justify-center flex-wrap mx-auto p-2">
           {prompts.map((prompt, index) => (
@@ -95,7 +102,8 @@ export default function EditPromptPage({navigation, route}: any) {
               open={open}
               index={index}
               setOpen={setOpen}
-              answered={answers[index].ans != ''}
+              value={answers[index].ans}
+              answered={answers[index].ans.trim() !== ''}
               onChange={(newAnswer: any) =>
                 handleAnswerChange(index, newAnswer)
               }
@@ -103,6 +111,7 @@ export default function EditPromptPage({navigation, route}: any) {
           ))}
         </View>
       </ScrollView>
+
       <View className="w-[95%] mx-auto">
         <AuthButton btnLabel="Next" navTo="" onPress={handleNext} />
       </View>

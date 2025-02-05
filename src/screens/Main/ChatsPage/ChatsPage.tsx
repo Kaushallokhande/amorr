@@ -44,13 +44,14 @@ export default function ChatsPage({navigation}: any) {
   const [PartnerChatProfile, setPartnerChatProfile] = useState('');
   const [chatDetails, setChatDetails] = useState<{[key: string]: any}>({});
   const [matchDetails, setMatchDetails] = useState<{[key: string]: any}>({});
-  
+  const [isLoading, setIsLoading] = useState(true);
+  const [areChatsLoaded, setAreChatsLoaded] = useState(false);
+  const [areMatchesLoaded, setAreMatchesLoaded] = useState(false);
+
   useEffect(() => {
-    // const intervalId = setInterval(() => {
-      setMatches([]);
-      fetchData();
-    // }, 2000);
-  },[]);
+    setMatches([]);
+    fetchData();
+  }, []);
 
   useEffect(() => {
     if (allChats.length > 0 && matches.length > 0) {
@@ -69,7 +70,7 @@ export default function ChatsPage({navigation}: any) {
     const fetchMatchDetails = async () => {
       if (filteredMatches.length > 0) {
         const details: {[key: string]: any} = {};
-        for (const match of filteredMatches) {
+        const promises = filteredMatches.map(async (match: any) => {
           const partnerId =
             match.senderID === curUser.profileID
               ? match.recieverID
@@ -80,13 +81,16 @@ export default function ChatsPage({navigation}: any) {
               details[match._id] = {
                 partnerName: partnerProfile?.username || 'unknow',
                 partnerProfile: partnerProfile,
+                partnerProfilePic: partnerProfile?.userPhotos?.[0]?.url || null,
               };
             } catch (error) {
               console.log('Error fetching match details:', error);
             }
           }
-        }
+        });
+        await Promise.all(promises);
         setMatchDetails(details);
+        setAreMatchesLoaded(true);
       }
     };
     fetchMatchDetails();
@@ -97,29 +101,29 @@ export default function ChatsPage({navigation}: any) {
       if (allChats.length > 0 && curUser?._id) {
         const details: {[key: string]: any} = {};
 
-        for (const chat of allChats) {
+        const promises = allChats.map(async (chat: any) => {
           const partnerId = chat.participants.find(
             (id: string) => id !== curUser.profileID,
           );
-          console.log('partnerId', partnerId);
-          console.log('userId', curUser._id);
+
           if (partnerId) {
             const partnerProfile = await getProfile(partnerId);
-            console.log('partnerProfile', partnerProfile);
-            console.log('chat.lastMessage', chat.lastMessage);
+            //console.log('partnerProfile', partnerProfile.userPhotos[0].url);
             try {
               const lastMessageResponse = await callApi(
                 `/message/singleMessage/${chat.lastMessage}`,
                 {},
                 'POST',
               );
-              console.log('lastMessageResponse', lastMessageResponse);
+
               if (lastMessageResponse.statusCode === 200) {
                 console.log('lastMessageResponse', lastMessageResponse.message);
                 details[chat._id] = {
                   partnerName: partnerProfile?.username || 'Unknown',
                   lastMessage: lastMessageResponse?.data?.msg_text || '',
                   timestamp: lastMessageResponse?.data?.timestamp,
+                  partnerProfilePic:
+                    partnerProfile?.userPhotos?.[0]?.url || null,
                 };
               } else {
                 console.log('error');
@@ -128,17 +132,25 @@ export default function ChatsPage({navigation}: any) {
               console.log('error', error);
             }
           }
-        }
+        });
+        await Promise.all(promises);
         setChatDetails(details);
+        setAreChatsLoaded(true);
       }
     };
-    console.log('chatDetails', chatDetails);
 
     fetchChatDetails();
-  }, [allChats]);
+  }, [allChats, curUser]);
+
+  useEffect(() => {
+    if (areChatsLoaded || areMatchesLoaded) {
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+  }, [areChatsLoaded, areMatchesLoaded]);
 
   const fetchData = async () => {
-    setLoading(true);
     try {
       const user = await getCurUser();
       setCurUser(user);
@@ -194,8 +206,6 @@ export default function ChatsPage({navigation}: any) {
       }
     } catch (error) {
       console.error('Error in fetching data:', error);
-    } finally {
-      setLoading(false);
     }
   };
   const handleLongPress = (chatId: String) => {
@@ -268,135 +278,147 @@ export default function ChatsPage({navigation}: any) {
       }
     }
   };
-  console.log('selected', selectedChat);
+  // useEffect(() => {
+  //   if (chatDetails) {
+  //     setIsLoading(false);
+  //   }
+  // }, [chatDetails]);
 
-  return (
-    <View className="flex-1 pb-[100px] bg-white">
-      <Navbar
-        navigation={navigation}
-        userImage={curProfile?.userPhotos?.[0]?.url || null}
-      />
-      {selectedChat.length == 0 && (
-        <View className="flex flex-row items-center justify-between p-8 pb-4">
-          <Text
-            style={{fontSize: rf(2.2)}}
-            className="text-defaultText font-[500]">
-            {curUser?.username}
-          </Text>
-          <View className="flex flex-row items-center gap-[10px]">
-            <Icon name="information" color={'#3B3535'} size={hp('2.5%')} />
-            <Image
-              source={amorrCoin}
-              style={{height: hp('3%'), width: hp('3%')}}
-            />
-            <Text style={{fontSize: rf(2)}} className="text-defaultText">
-              {curCoins}
-            </Text>
-          </View>
-        </View>
-      )}
-      {selectedChat.length > 0 && (
-        <View className="flex flex-row items-center justify-end p-8 pb-4">
-          <TouchableOpacity onPress={handleGroupCreation}>
-            <Icon name="group" size={hp('3%')} color="#000" />
-          </TouchableOpacity>
-        </View>
-      )}
-      <View className="pt-0 border-b border-gray-400">
-        <View className="border border-gray-400 mx-auto w-[90%] flex flex-row items-center rounded-full p-0 px-3">
-          <Icon2 name="search" color={'#3B3535'} size={20} />
-          <TextInput
-            placeholder="Search"
-            placeholderTextColor="gray"
-            className="text-black p-1 ml-3 justify-center w-full"
-          />
-        </View>
-        <View className="border-2 border-blueText w-[70%] h-[4.5vh] rounded-2xl mx-auto my-5 flex flex-row items-center">
-          <View
-            className={`absolute h-full w-full flex ${
-              chatsTab ? 'flex-row' : 'flex-row-reverse'
-            }`}>
-            <View className="h-full w-1/2 bg-blueText rounded-xl"></View>
-          </View>
-          <TouchableOpacity
-            className="w-1/2 h-full flex items-center justify-center"
-            onPress={() => setChatsTab(true)}>
-            <Text
-              style={{fontSize: rf(1.9)}}
-              className={`${
-                !chatsTab ? 'text-defaultText' : 'text-white'
-              } text-[16px]`}>
-              Chats
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            className="w-1/2 h-full flex items-center justify-center"
-            onPress={() => setChatsTab(false)}>
-            <Text
-              style={{fontSize: rf(1.9)}}
-              className={`${
-                chatsTab ? 'text-defaultText' : 'text-white'
-              } text-[16px]`}>
-              Requests
-            </Text>
-          </TouchableOpacity>
-        </View>
+  if (isLoading) {
+    return (
+      <View className="flex-1">
+        <CircularLoader />
       </View>
-
-      <View className="flex-1 p-4">
-        {chatsTab ? (
-          <ScrollView>
-            {filteredMatches.length > 0 &&
-              filteredMatches.map((match: any, index: any) => (
-                <MatchCard
-                  key={index}
-                  match={{
-                    ...match,
-                    partnerName: matchDetails[match._id]?.username,
-                    partnerProfile: matchDetails[match._id]?.partnerProfile,
-                  }}
-                  navigation={navigation}
-                />
-              ))}
-              
-            {allChats.length > 0 &&
-              allChats.map((chat: any, index: any) => (
-                <ChatCard
-                  key={index}
-                  onLongPress={() => handleLongPress(chat._id)}
-                  chat={{
-                    ...chat,
-                    partnerName: chatDetails[chat._id]?.partnerName,
-                    lastMessage: chatDetails[chat._id]?.lastMessage,
-                    timestamp: chatDetails[chat._id]?.timestamp,
-                  }}
-                  curUser={curUser}
-                  navigation={navigation}
-                  isSelected={selectedChat.includes(chat._id)}
-                  setSelectedChat={setSelectedChat}
-                  isGroup={chat.isGroup}
-                 
-                />
-              ))}
-          </ScrollView>
-        ) : (
-          <ScrollView>
-            {requests.length > 0 ? (
-              requests.map((request: any, index: any) => (
-                <RequestCard
-                  key={index}
-                  match={request}
-                  navigation={navigation}
-                />
-              ))
-            ) : (
-              <Text className="text-gray-500 text-center mt-4">
-                No requests at the moment.
+    );
+  } else
+    return (
+      <View className="flex-1 pb-[100px] bg-white">
+        <Navbar
+          navigation={navigation}
+          userImage={curProfile?.userPhotos?.[0]?.url || null}
+        />
+        {selectedChat.length == 0 && (
+          <View className="flex flex-row items-center justify-between p-8 pb-4">
+            <Text
+              style={{fontSize: rf(2.2)}}
+              className="text-defaultText font-[500]">
+              {curUser?.username}
+            </Text>
+            <View className="flex flex-row items-center gap-[10px]">
+              <Icon name="information" color={'#3B3535'} size={hp('2.5%')} />
+              <Image
+                source={amorrCoin}
+                style={{height: hp('3%'), width: hp('3%')}}
+              />
+              <Text style={{fontSize: rf(2)}} className="text-defaultText">
+                {curCoins}
               </Text>
-            )}
-          </ScrollView>
+            </View>
+          </View>
         )}
+        {selectedChat.length > 0 && (
+          <View className="flex flex-row items-center justify-end p-8 pb-4">
+            <TouchableOpacity onPress={handleGroupCreation}>
+              <Icon name="group" size={hp('3%')} color="#000" />
+            </TouchableOpacity>
+          </View>
+        )}
+        <View className="pt-0 border-b border-gray-400">
+          <View className="border border-gray-400 mx-auto w-[90%] flex flex-row items-center rounded-full p-0 px-3">
+            <Icon2 name="search" color={'#3B3535'} size={20} />
+            <TextInput
+              placeholder="Search"
+              placeholderTextColor="gray"
+              className="text-black p-1 ml-3 justify-center w-full"
+            />
+          </View>
+          <View className="border-2 border-blueText w-[70%] h-[4.5vh] rounded-2xl mx-auto my-5 flex flex-row items-center">
+            <View
+              className={`absolute h-full w-full flex ${
+                chatsTab ? 'flex-row' : 'flex-row-reverse'
+              }`}>
+              <View className="h-full w-1/2 bg-blueText rounded-xl"></View>
+            </View>
+            <TouchableOpacity
+              className="w-1/2 h-full flex items-center justify-center"
+              onPress={() => setChatsTab(true)}>
+              <Text
+                style={{fontSize: rf(1.9)}}
+                className={`${
+                  !chatsTab ? 'text-defaultText' : 'text-white'
+                } text-[16px]`}>
+                Chats
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              className="w-1/2 h-full flex items-center justify-center"
+              onPress={() => setChatsTab(false)}>
+              <Text
+                style={{fontSize: rf(1.9)}}
+                className={`${
+                  chatsTab ? 'text-defaultText' : 'text-white'
+                } text-[16px]`}>
+                Requests
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View className="flex-1 p-4">
+          {chatsTab ? (
+            <ScrollView>
+              {filteredMatches.length > 0 &&
+                filteredMatches.map((match: any, index: any) => (
+                  <MatchCard
+                    key={index}
+                    match={{
+                      ...match,
+                      partnerName: matchDetails[match._id]?.username,
+                      partnerProfile: matchDetails[match._id]?.partnerProfile,
+                    }}
+                    navigation={navigation}
+                  />
+                ))}
+
+              {allChats.length > 0 &&
+                allChats.map((chat: any, index: any) => (
+                  <ChatCard
+                    key={index}
+                    onLongPress={() => handleLongPress(chat._id)}
+                    chat={{
+                      ...chat,
+                      partnerName: chatDetails[chat._id]?.partnerName,
+                      lastMessage: chatDetails[chat._id]?.lastMessage,
+                      timestamp: chatDetails[chat._id]?.timestamp,
+                      partnerProfilePic:
+                        chatDetails[chat._id]?.partnerProfilePic,
+                    }}
+                    curUser={curUser}
+                    navigation={navigation}
+                    isSelected={selectedChat.includes(chat._id)}
+                    setSelectedChat={setSelectedChat}
+                    isGroup={chat.isGroup}
+                  />
+                ))}
+            </ScrollView>
+          ) : (
+            <ScrollView>
+              {requests.length > 0 ? (
+                requests.map((request: any, index: any) => (
+                  <RequestCard
+                    key={index}
+                    match={request}
+                    navigation={navigation}
+                  />
+                ))
+              ) : (
+                <Text className="text-gray-500 text-center mt-4">
+                  No requests at the moment.
+                </Text>
+              )}
+            </ScrollView>
+          )}
+        </View>
       </View>
-    </View>
-  );
+    );
 }

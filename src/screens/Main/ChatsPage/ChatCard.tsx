@@ -1,5 +1,5 @@
 import {View, Text, TouchableOpacity, Image} from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import callApi from '../../../util/api';
 import userIcon from '../../../../assets/userIcon.jpeg';
 import {heightPercentageToDP} from 'react-native-responsive-screen';
@@ -10,6 +10,7 @@ import {
 import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import {getCurUser} from '../../../util/getUser';
+import CircularLoader from '../../../components/CircularLoader';
 
 export default function ChatCard({
   index,
@@ -21,7 +22,9 @@ export default function ChatCard({
   curUser,
   isGroup,
 }: any) {
-  const [curProfile, setCurProfile] = React.useState<any>({});
+  const [curProfile, setCurProfile] = useState<any>({});
+  const [isLoading, setIsLoading] = useState(true);
+  console.log('chatrr', chat.partnerProfilePic);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -77,6 +80,7 @@ export default function ChatCard({
       curUser,
     });
   };
+
   return (
     <TouchableOpacity
       onPress={() =>
@@ -95,7 +99,7 @@ export default function ChatCard({
       className="p-4 flex flex-row items-start justify-between">
       <View className="flex flex-row items-center gap-[10px]">
         <Image
-          source={curProfile?.profilePic || ProfileIcon}
+          source={{uri: chat.partnerProfilePic} || ProfileIcon}
           style={{height: hp('5%'), width: hp('5%')}}
           className="rounded-full object-cover border border-black"
         />
@@ -103,10 +107,10 @@ export default function ChatCard({
           <Text
             style={{fontSize: rf(1.9)}}
             className={'text-defaultText font-semibold'}>
-            {chat.partnerName || "User Name"}
+            {chat.partnerName || 'User Name'}
           </Text>
           <Text style={{fontSize: rf(1.5)}} className="text-gray-500">
-            {chat.lastMessage || "Last message of this user"}
+            {chat.lastMessage || 'Last message of this user'}
           </Text>
           {/* <Text className="text-defaultText">{checkMsg(chat.msg)}</Text> */}
         </View>

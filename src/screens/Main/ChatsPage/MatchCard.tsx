@@ -32,7 +32,7 @@ export default function MatchCard({index, match}: any) {
     }
   };
   const createChat = async () => {
-    console.log("ds",match?.senderID);
+    console.log('ds', match?.senderID);
     try {
       const response = await callApi(
         '/chat/oneOnone',
@@ -63,11 +63,7 @@ export default function MatchCard({index, match}: any) {
       className="p-4 flex flex-row items-center justify-between">
       <View className="flex flex-row items-center gap-[10px]">
         <Image
-          source={
-            match?.partnerProfile?.profilePic ||
-            curProfile?.profilePic ||
-            userIcon
-          }
+          source={{uri: match?.partnerProfilePic} || userIcon}
           className="w-[60px] h-[60px] rounded-full object-cover border border-black"
         />
         <View>
