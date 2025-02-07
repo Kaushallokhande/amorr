@@ -35,7 +35,7 @@ export const SocketProvider = ({
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-      const newSocket = io('http://10.0.2.2:8005', {
+      const newSocket = io('https://backend.amorr.in/api/bunny/upload', {
         query: {userId},
       });
       newSocket.on('connect', () => {

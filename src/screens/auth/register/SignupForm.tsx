@@ -153,10 +153,7 @@ const SignupForm = ({ navigation }: any) => {
     console.log('Payload:', payload);
     try {
       const result = await callApi('/auth/register', payload, 'POST');
-      console.log('Result:', result);
       if (result.statusCode === 201) {
-        console.log('201');
-        console.log(result);
         try {
           await AsyncStorage.setItem('userData', JSON.stringify(result.data.user));
           console.log('User data saved to AsyncStorage');
@@ -166,7 +163,6 @@ const SignupForm = ({ navigation }: any) => {
           console.log('Failed to save user data to AsyncStorage', e);
         }
       } else {
-        console.log("else");
         toast.show(result.message || 'Something went wrong', {
           type: "danger",
           placement: "bottom",

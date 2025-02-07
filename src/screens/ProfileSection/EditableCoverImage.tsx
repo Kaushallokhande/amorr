@@ -67,7 +67,7 @@ export default function ({coverImage, finalData, setFinalData}: any) {
 
     try {
       const response = await axios.post(
-        'http://10.0.2.2:8005/api/bunny/upload',
+        'https://backend.amorr.in/api/bunny/upload',
         // `${process.env.SERVER_URL}/api/bunny/upload`,
         formData,
         {

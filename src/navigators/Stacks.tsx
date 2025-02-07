@@ -46,11 +46,12 @@ import BasketBallGame from '../components/Games/BasketBallGame';
 import EditInterest from '../screens/ProfileSection/EditInterestPage.tsx';
 import EditPromptPage from '../screens/ProfileSection/EditPromptPage.tsx';
 
+
 const AuthStack = createStackNavigator();
 const MainStack = createStackNavigator();
 
 export const AuthStackScreen = () => (
-  <AuthStack.Navigator 
+  <AuthStack.Navigator
     screenOptions={{headerShown: false}}
     initialRouteName="Login">
     <AuthStack.Screen name="Login" component={LoginForm} />
@@ -64,7 +65,7 @@ export const AuthStackScreen = () => (
     <AuthStack.Screen name="YourBestShots" component={YourBestShots} />
     <AuthStack.Screen name="MultipleInterests" component={MultipleInterests} />
     <AuthStack.Screen name="PromptAndAnswers" component={PromptAndAnswers} />
-    <AuthStack.Screen 
+    <AuthStack.Screen
       name="EmailInputForgotPassPage"
       component={EmailInputForgotPassPage}
     />
@@ -110,6 +111,6 @@ export const MainStackScreen = () => (
     <MainStack.Screen name="BasketBallGame" component={BasketBallGame} />
     <MainStack.Screen name="EditInterest" component={EditInterest} />
     <MainStack.Screen name="EditPromptPage" component={EditPromptPage} />
-  
+
   </MainStack.Navigator>
 );

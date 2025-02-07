@@ -102,7 +102,6 @@ export default function ProfileCard({key, partn, last}: any) {
     if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
       age--;
     }
-
     return age;
   }
 
@@ -167,12 +166,11 @@ export default function ProfileCard({key, partn, last}: any) {
     }
   };
 
-  
   const dislikeProfile = async () => {
     showPopup('Disliked');
     const payload = {
       profileId: curUser?._j?.profileID,
-      targetUserId: partn, 
+      targetUserId: partn,
       action: 'dislike',
     };
 
@@ -191,9 +189,10 @@ export default function ProfileCard({key, partn, last}: any) {
   const navigateToOtherProfile = () => {
     navigation.navigate('OtherProfile', {profileId: partn});
   };
+  
 
   return (
-    <View key={key} style={{marginBottom: hp('14%')}}>
+    <View className='border' key={key} style={{marginBottom: hp('14%')}}>
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>
@@ -209,7 +208,7 @@ export default function ProfileCard({key, partn, last}: any) {
             }
             style={styles.card}>
             <ImageBackground
-              className="w-fuAll h-full bg-gray-300"
+              className="w-full h-full bg-gray-300"
               source={{uri: partner?.userPhotos[curImg]?.url}}
               resizeMode="cover">
               <View className="flex-1 flex-col justify-between">

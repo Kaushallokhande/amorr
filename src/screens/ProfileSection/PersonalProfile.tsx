@@ -23,6 +23,7 @@ import AddImageComp from '../../AssetsComponents/General/AddImageComp.tsx';
 import AddImageBigComp from '../../AssetsComponents/General/AddImageBigComp.tsx';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import {useToast} from 'react-native-toast-notifications';
+import Carausal from '../Carausal.tsx';
 
 export default function PersonalProfile() {
   const toast = useToast();
@@ -278,6 +279,7 @@ export default function PersonalProfile() {
           Joined on {profile?.joiningDate || '23rd September, 2024'}
         </Text>
       </View>
+      <Carausal />
     </ScrollView>
   );
 }
