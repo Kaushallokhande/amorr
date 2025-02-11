@@ -7,6 +7,7 @@ import {
   FlatList,
   BackHandler,
   Dimensions,
+  StyleSheet,
 } from 'react-native';
 import Navbar from '../../../components/Navbar';
 import TopBar from '../../../components/MatchPage/TopBar';
@@ -23,6 +24,14 @@ import {useSharedValue} from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import {renderItem} from '../../../util/render-item.tsx';
 import Carausal from '../../Carausal.tsx';
+import TinderCard from 'react-tinder-card';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+import MatchProfileCard from '../../../components/MatchPage/MatchProfileCard.tsx';
+import SwipeCards from '../../../components/MatchPage/SwipeCards.tsx';
+
 
 const {height} = Dimensions.get('window');
 const width = height * 0.78;
@@ -40,6 +49,15 @@ const MatchPage = ({navigation}: any) => {
   // useEffect(() => {
   //   AsyncStorage.removeItem('userData');
   // }, []);
+  // console.log("partners => ", partners);
+
+  const onSwipe = (direction) => {
+    console.log('You swiped: ' + direction)
+  }
+  
+  const onCardLeftScreen = (myIdentifier) => {
+    console.log(myIdentifier + ' left the screen')
+  }
 
   useEffect(() => {
     const backAction = () => {
@@ -99,8 +117,8 @@ const MatchPage = ({navigation}: any) => {
       <TopBar profileImg={userIcon} />
 
       {error ? (
-        <View className="flex-1 justify-center items-center">
-          <NoMatchFound />
+        <View className="flex-1 justify-center items-center pb-[10vh]">
+          <NoMatchFound height={hp('30%')} width={wp('80%')} />
         </View>
       ) : partners.length === 0 ? (
         <View className="flex-1 justify-center items-center">
@@ -122,33 +140,37 @@ const MatchPage = ({navigation}: any) => {
         //     {useNativeDriver: false},
         //   )}
         // />
-        <View
-          id="carousel-component"
-          dataSet={{kind: 'basic-layouts', name: 'normal'}}>
-          <Carousel
-            ref={carouselRef}
-            loop={false}
-            width={Dimensions.get('window').width}
-            height={Dimensions.get('window').height * 0.7}
-            snapEnabled={true}
-            pagingEnabled={true}
-            autoPlay={false}
-            data={partners}
-            defaultScrollOffsetValue={scrollOffsetValue}
-            vertical={true}
-            style={{width: '100%', height: '100%'}}
-            onScrollStart={() => console.log('scroll start')}
-            onScrollEnd={() => console.log('scroll end')}
-            onSnapToItem={(index: number) =>
-              console.log('Current index', index)
-            }
-            onConfigurePanGesture={(g: {enabled: (arg0: boolean) => any}) => {
-              'worklet';
-              g.enabled(false);
-            }}
-            renderItem={renderItem({rounded: true})}
-          />
-        </View>
+
+        // UPDATED TTHING BY DEEPAK
+        // <View
+        //   id="carousel-component"
+        //   dataSet={{kind: 'basic-layouts', name: 'normal'}}>
+        //   <Carousel
+        //     ref={carouselRef}
+        //     loop={false}
+        //     width={Dimensions.get('window').width}
+        //     height={Dimensions.get('window').height * 0.7}
+        //     snapEnabled={true}
+        //     pagingEnabled={true}
+        //     autoPlay={false}
+        //     data={partners}
+        //     defaultScrollOffsetValue={scrollOffsetValue}
+        //     vertical={true}
+        //     style={{width: '100%', height: '100%'}}
+        //     onScrollStart={() => console.log('scroll start')}
+        //     onScrollEnd={() => console.log('scroll end')}
+        //     onSnapToItem={(index: number) =>
+        //       console.log('Current index', index)
+        //     }
+        //     onConfigurePanGesture={(g: {enabled: (arg0: boolean) => any}) => {
+        //       'worklet';
+        //       g.enabled(false);
+        //     }}
+        //     renderItem={renderItem({rounded: true})}
+        //   />
+        // </View>
+
+        <SwipeCards partners={partners}/>
       )}
     </View>
   );

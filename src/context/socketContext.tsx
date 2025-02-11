@@ -1,6 +1,7 @@
 import React, {createContext, useContext, useEffect, useState} from 'react';
 import io, {Socket} from 'socket.io-client';
 import {getCurUser} from '../util/getUser';
+import { BACKEND_URI } from '../util/apiDetails';
 
 type SocketContextType = {
   joinChat: (chatId: string) => void;
@@ -35,7 +36,7 @@ export const SocketProvider = ({
   useEffect(() => {
     if (userId) {
       console.log('Connecting socket with userId:', userId);
-      const newSocket = io('https://backend.amorr.in/api/bunny/upload', {
+      const newSocket = io(`${BACKEND_URI}/api/bunny/upload`, {
         query: {userId},
       });
       newSocket.on('connect', () => {

@@ -18,7 +18,7 @@ import SlidingTabsExample from './SlidingTabsExample';
 import LinearGradient from 'react-native-linear-gradient';
 import AddImageComp from '../../AssetsComponents/General/AddImageComp';
 import {useToast} from 'react-native-toast-notifications';
-
+import { BACKEND_URI } from '../../util/apiDetails';
 export default function PhotoPicker({
   navigation,
   finalData,
@@ -76,8 +76,7 @@ export default function PhotoPicker({
     try {
       console.log('formData', formData);
       const response = await axios.post(
-       // 'http://192.168.117.48:8005/api/bunny/upload',
-        'https://backend.amorr.in/api/bunny/upload',
+        `${BACKEND_URI}/api/bunny/upload`,
         formData,
         {
           headers: {

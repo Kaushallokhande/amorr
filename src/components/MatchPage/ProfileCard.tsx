@@ -192,7 +192,7 @@ export default function ProfileCard({key, partn, last}: any) {
   
 
   return (
-    <View className='border' key={key} style={{marginBottom: hp('14%')}}>
+    <View className='border h-[40vh] w-[80vw]' key={key} style={{marginBottom: hp('14%')}}>
       {popupText ? (
         <View style={styles.popupContainer}>
           <Text style={styles.popupText}>{popupText}</Text>

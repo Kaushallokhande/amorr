@@ -26,6 +26,7 @@ import ProfileIcon from '../../../../assets/ProfileIcon.png';
 import TaskRequestCard from '../../../components/Tasks/TaskRequestCard';
 import {useSocket} from '../../../context/socketContext';
 import io from 'socket.io-client';
+import { BACKEND_URI } from '../../../util/apiDetails';
 
 export default function DirectMessagePage({route, navigation}: any) {
   const {
@@ -84,7 +85,7 @@ export default function DirectMessagePage({route, navigation}: any) {
     fetchMessages();
   }, [chatId, userID]);
 
-  const socket = io('http://10.0.2.2:8005', {
+  const socket = io(BACKEND_URI, {
     query: {userID},
   });
 

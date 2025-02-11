@@ -231,6 +231,8 @@ import Icon1 from 'react-native-vector-icons/MaterialIcons';
 import AddImageComp from '../../../AssetsComponents/General/AddImageComp';
 import {useToast} from 'react-native-toast-notifications';
 import {useRoute} from '@react-navigation/native';
+import { BACKEND_URI } from '../../../util/apiDetails';
+
 export default function YourBestShots({navigation}: any) {
   const route = useRoute(); // Access the route object
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
@@ -307,7 +309,7 @@ export default function YourBestShots({navigation}: any) {
 
     try {
       const response = await axios.post(
-        'https://backend.amorr.in/api/bunny/upload',
+        `${BACKEND_URI}/api/bunny/upload`,
         formData,
         {
           headers: {
@@ -374,7 +376,7 @@ export default function YourBestShots({navigation}: any) {
 
     try {
       const response = await axios.post(
-        'http://10.0.2.2:8005/api/profile/update',
+        `${BACKEND_URI}/api/profile/update`,
         profileData,
       );
 

@@ -25,6 +25,7 @@ import {RFPercentage as rf} from 'react-native-responsive-fontsize';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import CircularLoader from '../../components/CircularLoader';
+import { BACKEND_URI } from '../../util/apiDetails';
 
 export default function OtherProfile({route}: any) {
   const {profileId, isRequest} = route.params;
@@ -136,7 +137,7 @@ export default function OtherProfile({route}: any) {
   const createOrGetChat = async () => {
     try {
       const response = await fetch(
-        `http://10.0.2.2:8005/api/chat/${curProfile?.userID}`,
+        `${BACKEND_URI}/api/chat/${curProfile?.userID}`,
         {
           method: 'POST',
           headers: {
